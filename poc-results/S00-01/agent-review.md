@@ -1,0 +1,47 @@
+# S00-01 Independent Review — 2026-12-01 (Asia/Saigon)
+
+- **Classification:** `INDEPENDENT_REVIEW` of the S00-01 implementation, performed by Codex in a separate session from the implementer. This review inspected the task card, source, tests, prior review/remediation, gate evidence, and current Git state; it did not implement product code.
+- **Reviewed branch/commit:** `chore/s00-01-foundation` at `81b1ff8297039d5b2d9c98c6ac1d9cec069c8523`; tested runtime implementation remains `d1550c6113e18c61c190f896315436c1653d5415`.
+- **Verdict:** No newly confirmed code defect. On 2026-12-01, the owner kept S00-01 in `REVIEW` and requested another `agy` remediation round before S00-02. This review is not gate acceptance.
+- **Legacy note:** S00-01 was implemented before the `agy-review.md` requirement was adopted. No `agy` self-review file is claimed retroactively.
+
+## Checks run in this review
+
+| Command | Result |
+|---|---|
+| `git status --short --branch` | Exit 0; clean `chore/s00-01-foundation` before this review file. |
+| `python tools/validate_handoff.py` | Exit 0; 22 task cards, acyclic graph, 92 gate records, 22 LV mappings. |
+| `pnpm check:ts` | Exit 0; API and worker typecheck passed. |
+| `pnpm test:unit` with `check:ts` running at the same time | Exit 1; worker implicit-DI test timed out at 5 seconds; API 3/3 and worker 1/2 passed. First failure preserved here. |
+| `pnpm --filter @azync/worker test:unit` alone | Exit 0; worker 2/2 passed. |
+| `pnpm test:unit` alone | Exit 0; API 3/3 and worker 2/2 passed. |
+| `pnpm check:ts` and `pnpm test:unit` concurrently, repeated once | Both exit 0; worker 2/2 and API 3/3 passed. The first timeout was not reproduced. |
+| `pnpm test:smoke` | Exit 0; production TS build and compiled ESM smoke 4/4 passed. |
+| `pnpm mobile:analyze` | Exit 0; no issues found (54.6 seconds). |
+| `pnpm test:mobile` | Exit 0; widget test 1/1 passed. |
+| `pnpm mobile:build:debug` | Exit 0; debug APK built (Gradle `assembleDebug` 154.3 seconds). |
+| `flutter devices` | Exit 0; Windows, Chrome, Edge only; no Android device/emulator connected for a new integration run. |
+| `docker info --format '{{.ServerVersion}}'` | Exit 1; Docker Desktop Linux engine pipe absent. |
+| `git diff --check main...HEAD` | Exit 1 only for trailing spaces in archived Android command output `logs/android-integration-redacted.txt`; raw evidence preserved. |
+
+First failure excerpt (`pnpm test:unit` while `pnpm check:ts` also ran):
+
+```text
+apps/worker test:unit: FAIL src/worker.spec.ts > worker module wiring > emits constructor metadata and resolves implicit injection
+apps/worker test:unit: TestTimeoutError: Test timed out in 5000ms.
+apps/worker test:unit: Tests 1 failed | 1 passed (2); Duration 20.80s
+apps/api test:unit: Tests 3 passed (3); Duration 21.21s
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @azync/worker@ test:unit: `vitest run src`; Exit status 1
+```
+
+## Findings and remaining limits
+
+| ID | Severity / status | Evidence and disposition |
+|---|---|---|
+| `IR-01` | Low / `NOT_VERIFIED` | One worker DI test timed out during concurrent typecheck/test execution; isolated and repeated concurrent runs passed. No reproducible code fault or safe fix established. Preserve this first failure for CI follow-up if it recurs. |
+| `IR-02` | Gate limit / `UNRESOLVED` | `P09.2` Linux AMD64 and macOS ARM64 remain `NOT_RUN` (`B-01`). Windows results do not prove portability. |
+| `IR-03` | Environment / `UNRESOLVED` | Docker engine remains unavailable, so PostgreSQL 18.7 and driver/runtime checks remain for S00-02 after owner acceptance (`B-02`, `O-02`). |
+| `IR-04` | Gate limit / `UNRESOLVED` | Prior cold-boot Android integration passed 1/1, but quick-boot ADB/WebSocket stall was not isolated (`B-03`, `P10.3` stays `PARTIAL`). No Android device was connected in this review. Owner requested targeted `agy` investigation before acceptance. |
+| `IR-05` | Decision / `UNRESOLVED` | Flutter SDK version is recorded, not enforced across hosts (`B-04`, `O-02`). |
+
+`IR-04` is assigned to `agy` with the scoped prompt in [agy-remediation-prompt.md](agy-remediation-prompt.md). `IR-01` remains an unconfirmed one-off unless it recurs. Keep `P09.1`, `P09.2`, `P10.1`, and `P10.3` decisions `PENDING`. Next action: `agy` investigates and updates evidence, then an independent agent re-reviews before another owner decision. S00-02/S00-03 remain blocked.

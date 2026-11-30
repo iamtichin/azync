@@ -1,0 +1,10 @@
+# S00-01 Remediation Assignment — 2026-12-01
+
+Use `agy --model gemini-4-hydrogen-medium` in `D:\azync` on branch `chore/s00-01-foundation`. Confirm the active model with `/model`. The owner kept S00-01 in `REVIEW` and requested more work before S00-02. This is a remediation round for S00-01 only; do not start dependent tasks.
+
+Read `AGENTS.md`, `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, `docs/execution/*`, `docs/sprints/sprint-00/tasks/S00-01.md`, `poc-results/S00-01/agent-review.md`, the existing report/results and Android diagnostic logs. Preserve current commits and evidence.
+
+1. Investigate `IR-04` / `B-03`: reproduce or isolate the Android quick-boot ADB/WebSocket stall on a synthetic emulator if available. Record exact emulator/Flutter/ADB commands, environment, first failures, timestamps, and redacted logs. Compare quick boot with the prior cold-boot pass. Fix only a confirmed repo cause; do not weaken tests, bypass Android sandbox/TLS, or call live providers. If the root cause is host state or cannot be reproduced, record `NOT_VERIFIED` with evidence and a concrete next diagnostic step.
+2. Recheck `IR-01` only if the worker timeout recurs under normal task commands. The previous isolated and repeated concurrent runs passed; do not raise timeouts without evidence of a code or runner defect.
+3. Recheck `B-01`, `B-02`, and `B-04` only with safe, available tools. Report Linux/macOS, Docker/PostgreSQL and cross-host Flutter SDK pins as `NOT_RUN`/`BLOCKED` where unavailable. Do not install infrastructure, change the Step 07 architecture, make live provider calls, or approve O-02 yourself.
+4. Run affected task checks after any change. Update `poc-results/S00-01/agy-review.md` as `SELF_REVIEW`, evidence/results/report, `docs/execution/*`, and the phase checklist. Include exact commit/diff, model observed at start/end, commands and exit codes, findings/resolutions, limits and one next action. Run `python tools/validate_handoff.py`. Leave gate decisions `PENDING`, do not push/merge/deploy, and stop at a local checkpoint for independent re-review.
