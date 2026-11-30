@@ -1,0 +1,2 @@
+# Workflow specifications — not active YAML
+Intentional: no runnable application CI until S00-01/02 creates real scripts and S00-03 pins verified action SHAs. Avoid false green workflows. S00-03 implements the following and verifies actual checks with a passing and failing PR. See docs/engineering/CI_SPEC.md. No production deployment workflow enabled. GitHub Actions files use approved pinned actions and explicit least privilege. No secrets in untrusted PR code.

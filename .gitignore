@@ -1,0 +1,30 @@
+# Secrets and private data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+key.properties
+*service-account*.json
+*firebase-adminsdk*.json
+private-data/
+*.sql.gz
+*.dump
+# Runtime
+node_modules/
+dist/
+coverage/
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+.gradle/
+*.log
+.tmp/
+.DS_Store
+.idea/
+# Keep reviewed evidence summaries; raw outputs local
+poc-results/**/raw/
+poc-results/**/private/

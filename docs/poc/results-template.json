@@ -1,0 +1,21 @@
+{
+  "gateId": null,
+  "execution": "NOT_RUN",
+  "decision": "PENDING",
+  "commitSha": null,
+  "environment": null,
+  "fixtures": null,
+  "budget": null,
+  "criteria": [
+    {
+      "id": null,
+      "expected": null,
+      "actual": null,
+      "result": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "metrics": null,
+  "limitations": [],
+  "ownerApproval": null
+}

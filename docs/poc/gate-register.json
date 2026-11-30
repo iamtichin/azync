@@ -1,0 +1,839 @@
+[
+  {
+    "id": "P01",
+    "scope": "Approved five-role/location query matrix; annotated relevance/unique active yield/coverage/cost; permissions and budgets preapproved; no fabricated coverage.",
+    "tasks": [
+      "S00-07"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P02",
+    "scope": "Approved 100 eligible URL sample candidate, reference labels, permitted ATS/JSON-LD/HTTP/browser; ≥80% read, ≥90% annotated fields, 100% provenance, zero fabricated JD proposed; blocked/missing separate.",
+    "tasks": [
+      "S00-07"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P03",
+    "scope": "Paired profiles/JD, adequate/missing/conflicting evidence, dynamic forms, skip/edit, malformed schema and injection; zero unsupported controls/silent writes/fabrication; human useful questions rubric.",
+    "tasks": [
+      "S00-08"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P04",
+    "scope": "Real PG/pg-boss/Drizzle; Q01–10: rollback enqueue, duplicate occurrence/manual overlap, restart/timezone/missed, crash before/after commit/lease, wait/resume/stale approval, pause/revoke, timeout/quota/retry, bounded concurrency, file recovery/cross-account, backup/migration. No duplicate logical commit or revoked call/commit; metrics and actual outcomes.",
+    "tasks": [
+      "S00-05"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P05",
+    "scope": "Both fixed templates, VI glyphs/fonts/reading order, long/missing sections, JD-tailored kit, same approved revision preview/export, Android viewer/share, isolated Chromium, concurrent render/crash/duplicate/storage failure/ownership/revoke/deletion/injection/CI. Zero missing glyph/clipping/unauthorized/duplicate and no invented facts, actual measured targets before run.",
+    "tasks": [
+      "S00-10"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "AUTH",
+    "scope": "Better Auth Nest mounted routes, DB sessions and Drizzle, bearer transport Flutter, secure storage/expiry/revocation/account switch/reset/verification, negative integration/security tests. Production email/session policies TBD.",
+    "tasks": [
+      "S00-11"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW01",
+    "scope": "basic text; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW02",
+    "scope": "system message; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW03",
+    "scope": "single tool; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW04",
+    "scope": "multi-step tool; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW05",
+    "scope": "structured schema output; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW06",
+    "scope": "dynamic form; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW07",
+    "scope": "SSE streaming; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW08",
+    "scope": "usage accounting; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW09",
+    "scope": "model aliases/capabilities; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW10",
+    "scope": "timeouts/error mapping; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW11",
+    "scope": "concurrency; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW12",
+    "scope": "compaction/context; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW13",
+    "scope": "quota accounting; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "GW14",
+    "scope": "privacy/permission; record actual request/response safely, version, fixture, usage and provider limits. Synthetic only; live requires owner budget/key approval. GW14 rights review does not approve production.",
+    "tasks": [
+      "S00-06"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F01",
+    "scope": "provider overrides/fakes; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F02",
+    "scope": "nested stacks/back/deep links; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F03",
+    "scope": "account switch late response fence; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F04",
+    "scope": "valid/unknown/skip/stale form; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F05",
+    "scope": "task kill/resume; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F06",
+    "scope": "optional SSE split UTF8/duplicate/disconnect; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12",
+      "S00-14"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F07",
+    "scope": "hidden/background polling; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F08",
+    "scope": "session concurrency/idempotent writes; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F09",
+    "scope": "VI/theme/text scale/native controls; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "F10",
+    "scope": "Android resolver/build/codegen; O-01 before dependent architecture, report actual emulator/device/build evidence. F06 optional; native device gaps BLOCKED.",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P06.1",
+    "scope": "FCM SDK/FID compatibility and register/unregister/reinstall",
+    "tasks": [
+      "S00-13"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P06.2",
+    "scope": "Android foreground/background/terminated/permission denied/force-stop",
+    "tasks": [
+      "S00-13"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P06.3",
+    "scope": "ownership/logout/switch/multi-device/stale invalid deletion",
+    "tasks": [
+      "S00-13"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P06.4",
+    "scope": "transactional dispatch or single outbox/retry/crash/dedup",
+    "tasks": [
+      "S00-13"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P06.5",
+    "scope": "generic payload, authorized deep link, expired session",
+    "tasks": [
+      "S00-13"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P06.6",
+    "scope": "REST durable recovery/polling/no duplicate task",
+    "tasks": [
+      "S00-13"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P06.7",
+    "scope": "optional SSE checkpoint/reconnect/sequence/proxy",
+    "tasks": [
+      "S00-14"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P06.8",
+    "scope": "mixed workload queue/DB/RSS/API latency",
+    "tasks": [
+      "S00-18"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.1",
+    "scope": "structured logging/correlation/safe serializers",
+    "tasks": [
+      "S00-04"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.2",
+    "scope": "privacy redaction logs/traces/CI/artifacts",
+    "tasks": [
+      "S00-04"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.3",
+    "scope": "API→worker→provider cross-process trace",
+    "tasks": [
+      "S00-04"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.4",
+    "scope": "usage missing/retries/reserve/reconcile",
+    "tasks": [
+      "S00-04"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.5",
+    "scope": "audit durability/protected masked access",
+    "tasks": [
+      "S00-04"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.6",
+    "scope": "health metrics queue lag/heartbeat alert",
+    "tasks": [
+      "S00-16"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.7",
+    "scope": "synthetic eval deterministic policy and reviewed quality",
+    "tasks": [
+      "S00-08",
+      "S00-16"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.8",
+    "scope": "telemetry failure bounded buffers",
+    "tasks": [
+      "S00-04",
+      "S00-16"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.9",
+    "scope": "mixed resource benchmark",
+    "tasks": [
+      "S00-18"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P07.10",
+    "scope": "optional specialized tooling",
+    "tasks": [
+      "S00-20"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.1",
+    "scope": "auth/session/BOLA/property authorization",
+    "tasks": [
+      "S00-11"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.2",
+    "scope": "rate/body limits, durable budget abuse",
+    "tasks": [
+      "S00-05"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.3",
+    "scope": "database role isolation",
+    "tasks": [
+      "S00-02"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.4",
+    "scope": "selective RLS pool/rollback/worker or reviewed equivalent",
+    "tasks": [
+      "S00-15"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.5",
+    "scope": "AEAD rotation/backup/recovery",
+    "tasks": [
+      "S00-15"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.6",
+    "scope": "secrets scope env/service/CI",
+    "tasks": [
+      "S00-02"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.7",
+    "scope": "mobile secure storage/backup/cache/logout",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.8",
+    "scope": "tool capability enforcement",
+    "tasks": [
+      "S00-08"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.9",
+    "scope": "untrusted injection form/tool/memory",
+    "tasks": [
+      "S00-08"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.10",
+    "scope": "consent/approval fencing",
+    "tasks": [
+      "S00-05",
+      "S00-15"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.11",
+    "scope": "SSRF/browser and renderer isolation",
+    "tasks": [
+      "S00-09"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.12",
+    "scope": "deletion DB/artifacts/processors/restore",
+    "tasks": [
+      "S00-15"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.13",
+    "scope": "telemetry privacy",
+    "tasks": [
+      "S00-04"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.14",
+    "scope": "supply chain CI permissions/scanning",
+    "tasks": [
+      "S00-03"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.15",
+    "scope": "provider rights/privacy before real data",
+    "tasks": [
+      "REL-01"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P08.16",
+    "scope": "incident containment/recovery",
+    "tasks": [
+      "S00-19",
+      "REL-01"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.1",
+    "scope": "clean bootstrap/pinned tooling",
+    "tasks": [
+      "S00-01"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.2",
+    "scope": "Windows/macOS ARM64/Linux target compatibility",
+    "tasks": [
+      "S00-01"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.3",
+    "scope": "Compose lifecycle/persistence/graceful shutdown",
+    "tasks": [
+      "S00-02"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.4",
+    "scope": "private networks and browser/renderer egress",
+    "tasks": [
+      "S00-09"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.5",
+    "scope": "worktree DB/ports/migration isolation",
+    "tasks": [
+      "S00-02"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.6",
+    "scope": "GitHub CI meaningful checks",
+    "tasks": [
+      "S00-03"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.7",
+    "scope": "immutable image digest/provenance/scan",
+    "tasks": [
+      "S00-17"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.8",
+    "scope": "TLS/proxy limits/private routes/optional SSE",
+    "tasks": [
+      "S00-17"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.9",
+    "scope": "encrypted backup/restore keys/deletion",
+    "tasks": [
+      "S00-19"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.10",
+    "scope": "controlled migration and staging smoke",
+    "tasks": [
+      "S00-17"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.11",
+    "scope": "compatible rollback and queue recovery",
+    "tasks": [
+      "S00-17",
+      "S00-19"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.12",
+    "scope": "mixed workload resource benchmark",
+    "tasks": [
+      "S00-18"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.13",
+    "scope": "cost validation before procurement",
+    "tasks": [
+      "S00-18"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P09.14",
+    "scope": "human prod promotion/credentials",
+    "tasks": [
+      "REL-01"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.1",
+    "scope": "TS runner/Nest DI/decorators/ESM/build",
+    "tasks": [
+      "S00-01"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.2",
+    "scope": "real PG harness/migrations/isolation",
+    "tasks": [
+      "S00-02"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.3",
+    "scope": "Flutter unit/widget/integration harness",
+    "tasks": [
+      "S00-01",
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.4",
+    "scope": "contract drift/runtime/Dart decoding",
+    "tasks": [
+      "S00-12",
+      "S00-16"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.5",
+    "scope": "real orchestrator scripted model/tool/stream/usage",
+    "tasks": [
+      "S00-08"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.6",
+    "scope": "versioned fixtures/seed/clock",
+    "tasks": [
+      "S00-02"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.7",
+    "scope": "reviewed goldens/reference env",
+    "tasks": [
+      "S00-12",
+      "S00-16"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.8",
+    "scope": "actual PDF text/fonts/layout",
+    "tasks": [
+      "S00-10"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.9",
+    "scope": "k6 harness/thresholds/dropped iterations",
+    "tasks": [
+      "S00-18"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.10",
+    "scope": "fault injection/crash/recovery harness",
+    "tasks": [
+      "S00-05"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.11",
+    "scope": "required CI dependency-aware checks",
+    "tasks": [
+      "S00-03"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.12",
+    "scope": "evidence schema/results/artifacts",
+    "tasks": [
+      "S00-03"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.13",
+    "scope": "native Android permission/push/lifecycle",
+    "tasks": [
+      "S00-12"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  },
+  {
+    "id": "P10.14",
+    "scope": "optional Promptfoo/fast-check/Alchemist",
+    "tasks": [
+      "S00-20"
+    ],
+    "execution": "NOT_RUN",
+    "decision": "PENDING"
+  }
+]

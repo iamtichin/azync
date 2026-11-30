@@ -1,0 +1,22 @@
+# Azync — Engineering Handoff AH v0.1
+
+Date: 2026-11-29 | Input: Technology v0.13 / DC v0.1 / Lean MVP v2.0.
+
+**Documentation starter only.** No application, dependency lockfiles, live credentials, provider calls, VPS, GitHub configuration, or successful PoC is included. All tasks are NOT_STARTED; all gates NOT_RUN. Step 07 is unresolved. Proposed interfaces, tasks and durations are not approved production decisions.
+
+## Start here
+1. Read [AGENTS.md](AGENTS.md), [SETUP.md](SETUP.md), [baseline](docs/architecture/BASELINE.md) and [open decisions](docs/decisions/OPEN_DECISIONS.md).
+2. Owner initializes a private GitHub repository and chooses agent permission boundaries. No production secrets.
+3. First agent task: [S00-01](docs/sprints/sprint-00/tasks/S00-01.md). Do not scaffold all features. Read [backlog](docs/sprints/sprint-00/BACKLOG.md) and [dependencies](docs/sprints/sprint-00/DEPENDENCIES.md).
+4. Read only the task's required domain files and original Space sources; [SOURCE_MAP](docs/SOURCE_MAP.md) explains precedence. Local files are curated handoff specifications, not byte-for-byte exports of the Space. If exact requirements are absent, ask owner for the relevant source excerpt or open a decision issue. No invented defaults.
+5. Review PR and actual evidence before accepting tasks. Sprint 01 starts only for slices whose dependencies pass or have an approved fallback. Production/release gates remain separate.
+
+## Contents
+- Product and design: `docs/product/`, `docs/design/`.
+- Engineering baseline, contracts and ADRs: `docs/architecture/`, `docs/contracts/`, `docs/decisions/`.
+- Security, testing, operations: `docs/security/`, `docs/testing/`, `docs/operations/`.
+- Experiment specs and evidence: `docs/poc/`.
+- Sprint 00 task cards, machine-readable backlog, feature sequence: `docs/sprints/`.
+- GitHub issue/PR templates and workflow specifications; **no active deployment workflow**. S00-03 creates executable CI after tools and exact action SHAs are validated.
+
+Use English for code/identifiers/contracts; Vietnamese user-facing strings. Report in Vietnamese or English. Do not expose private sources in a public repo.
