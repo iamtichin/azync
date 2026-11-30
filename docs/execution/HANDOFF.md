@@ -1,17 +1,18 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-12-01T04:53+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T04:56+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `agy` (`Gemini 4 Hydrogen (Medium)`) remediated `IR-09` and `IR-10` on top of `f0c3498`, recorded `SELF_REVIEW` in `agy-review.md`, and stopped for independent re-review. `IR-08` and independent review remain open. `S00-01` remains `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** Independent re-review of `bb4cb34` and `8e01717` completed; `IR-06`..`IR-10` resolved in `agent-review.md`. Owner acceptance remains pending. `S00-01` stays `REVIEW` / `PENDING`.
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
 - **Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
 - **Latest `agy` Closure Commit SHA:** `bb4cb34b8a33d2000d1a09ffb6ba33e5a0f07d76`
+- **Latest `agy` Remediation Commit SHA:** `8e01717c90b60c93cfd88f435912804642835253`
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (verify latest commit via `git rev-parse HEAD`)
 - **Current workflow update:** owner-directed `agy` delegation and phase/checklist review policy is documented in this local checkpoint; verify its SHA with `git rev-parse HEAD`. S00-01 implementation/evidence SHAs above remain unchanged.
 - **Independent review checkpoint:** `poc-results/S00-01/agent-review.md` and this handoff are committed in the latest local checkpoint; inspect `git rev-parse HEAD` for its SHA.
@@ -39,11 +40,12 @@
 - **`IR-09` / `IR-10` remediation (`2026-12-01T04:53+07:00`, `Gemini 4 Hydrogen (Medium)`):** Updated `SETUP.md` (and 5 `#selected-windows-android-device-ldplayer-9` links) to describe LDPlayer 9 as the selected Windows Android development/test device while remaining outside CI/release requirements (`IR-09`), and fixed `poc-results/S00-01/metrics.json` `flutterVersionCheck.evidence` to `../../tools/check-flutter-version.mjs` (`IR-10`). Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 
 ## 5. Remaining Work
-- Resume [partial independent review](../../poc-results/S00-01/agent-review.md) to verify `IR-08`, `IR-09`, `IR-10`, and `bb4cb34`/this remediation checkpoint, then present finished evidence to the owner.
+- Owner acceptance of the completed [independent review](../../poc-results/S00-01/agent-review.md), [agy self-review](../../poc-results/S00-01/agy-review.md), and [S00-01 report](../../poc-results/S00-01/report.md). `IR-06`..`IR-10` are resolved; partial gate limits remain for owner decision.
 - Owner decision on `S00-01` acceptance / exceptions (`P09.1`, `P09.2`, `P10.1`, `P10.3`) and `O-02` candidate toolchain versions.
 - Linux AMD64 Flutter/Android CI (`S00-03`) and `pg`/Drizzle driver compatibility (`S00-02`). macOS ARM64 was permanently removed by owner decision on `2026-12-01`.
 
 ## 6. Actual Test Results
+- Independent re-review (`2026-12-01T04:56+07:00`): `python tools/validate_handoff.py` **PASS** (22 task cards, 92 gates, 22 LV mappings); `pnpm mobile:check-version` **PASS** (`3.47.7`); `pnpm test:smoke` **PASS** (`4/4`); 11 metrics evidence paths resolve; all four S00-01 gate decisions remain `PENDING`. Linux AMD64 Node and PostgreSQL 18.7 container checks were reviewed through preserved logs, not independently rerun in this review round.
 - `bb4cb34` closure: Linux AMD64 `node:24.18.0-bookworm-slim` frozen install, TypeScript checks, API `3/3` and worker `2/2` unit tests, and ESM smoke `4/4` passed after a corrected POSIX `SIGINT` expectation; `postgres:18.7` synthetic container passed version/readiness/rollback/commit; Flutter `3.47.7` version check passed and a `3.24.0` shim failed as expected; Windows `pnpm check`, unit, smoke, and mobile widget checks passed. Exact commands, first failures, and limits: [agy-review.md](../../poc-results/S00-01/agy-review.md), [Linux log](../../poc-results/S00-01/logs/linux-amd64-node-redacted.txt), [PostgreSQL log](../../poc-results/S00-01/logs/postgres-18-7-redacted.txt). These results have not received final independent review.
 - `python tools/validate_handoff.py`: **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings)
 - `git diff --check` (2026-12-01 workflow docs): **PASS** (no whitespace errors; Git warned only about future LF-to-CRLF conversion).
@@ -81,7 +83,7 @@ See [BLOCKERS.md](BLOCKERS.md): `B-01` (`P09.2` Linux Flutter/Android CI; macOS 
 - `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`PARTIAL`), `P10.1` (`COMPLETE`), `P10.3` (`PARTIAL`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, `tools/check-flutter-version.mjs`, `tools/smoke-built.mjs`, and the workflow standardization docs.
 
 ## 10. Exact Next Action
-Resume independent re-review from [agent-review.md](../../poc-results/S00-01/agent-review.md) to verify `IR-08`, `IR-09`, `IR-10`, and all gate evidence, then present the finished S00-01 diff and remaining partial-gate limits to the owner. Do not mark S00-01 DONE or start S00-02 before owner acceptance.
+Present the finished S00-01 diff, [independent review](../../poc-results/S00-01/agent-review.md), gate evidence, and remaining partial-gate limits to the owner. The owner decides acceptance and `O-02`; do not mark S00-01 DONE or start S00-02 before that decision.
 
 ## Review Status Separation
 - **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).
@@ -91,5 +93,6 @@ Resume independent re-review from [agent-review.md](../../poc-results/S00-01/age
 - **2026-12-01 `agy` Remediation (`Gemini 4 Hydrogen (Medium)`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 - **2026-12-01 closure (`bb4cb34`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md); partial independent review in [agent-review.md](../../poc-results/S00-01/agent-review.md) with `IR-08`..`IR-10` open. Owner acceptance remains `PENDING`.
 - **2026-12-01 `IR-09` / `IR-10` remediation (`Gemini 4 Hydrogen (Medium)`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md); `IR-08` and independent re-review remain open. Owner acceptance remains `PENDING`.
+- **Final independent re-review (`2026-12-01T04:56+07:00`):** `INDEPENDENT_REVIEW` recorded in [agent-review.md](../../poc-results/S00-01/agent-review.md); `IR-06`..`IR-10` resolved. Owner acceptance remains `PENDING`.
 - **LDPlayer setup:** `SELF_REVIEW` recorded in [ldplayer-setup-review.md](../../poc-results/S00-01/ldplayer-setup-review.md); no independent gate acceptance is implied.
 - **Owner Acceptance:** `PENDING`.

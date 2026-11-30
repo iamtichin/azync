@@ -69,3 +69,19 @@ apps/api test:unit: Tests 3 passed (3); Duration 21.21s
 | `IR-10` | Low / `OPEN` | `metrics.json` uses `tools/check-flutter-version.mjs` as an evidence path relative to `poc-results/S00-01/`; it does not resolve there. Point it to `../../tools/check-flutter-version.mjs` or a sanitized test log, then rerun evidence validation. |
 
 **Handoff disposition:** Stop here per owner request. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` stay blocked. The next agent should resume the independent review, delegate actionable fixes to `agy` under the repository workflow, verify the resulting diff/tests, and present the finished evidence to the owner for acceptance.
+
+## Final independent re-review of `bb4cb34` and `8e01717` (2026-12-01)
+
+**Classification:** `INDEPENDENT_REVIEW` by the receiving agent, separate from `agy`'s `SELF_REVIEW`. Reviewed the committed diffs, S00-01 task card, active gate/evidence files, and `agy-review.md`. The installed NestJS `nest-application-context.js` re-raises `SIGINT` after shutdown, so the Linux smoke assertion in `tools/smoke-built.mjs` matches the observed process exit. No new blocking implementation or evidence finding remains.
+
+| ID | Final status | Independent evidence |
+|---|---|---|
+| `IR-06` | `RESOLVED` | Active `results-P10.3.json`, report, and execution docs state that cold boot works, no repository defect was confirmed, and the quick-boot cause remains `NOT_VERIFIED`; the first failure is preserved. |
+| `IR-07` | `RESOLVED` | The earlier `agy-review.md` remediation checklist matches its local checkpoint, while owner acceptance stays unchecked. |
+| `IR-08` | `RESOLVED` | The handoff no longer treats the old paused process or review edits as current. This review checkpoint records `bb4cb34` and `8e01717` explicitly in live execution state. |
+| `IR-09` | `RESOLVED` | `SETUP.md` names LDPlayer 9 as the selected Windows Android development/test device and retains the local firewall/ADB condition. All active links point to `#selected-windows-android-device-ldplayer-9`; it is not made a CI/release requirement. |
+| `IR-10` | `RESOLVED` | `metrics.json` points to `../../tools/check-flutter-version.mjs`; all 11 `selectedExecutedChecks` evidence paths resolve. |
+
+**Fresh checks on Windows x64:** `python tools/validate_handoff.py` exit `0` (22 task cards, 92 gates, 22 LV mappings); `pnpm mobile:check-version` exit `0` (`3.47.7`); `pnpm test:smoke` exit `0` (build plus 4/4 TAP tests); `git show --check --oneline 8e01717` exit `0`; evidence-path Python check exit `0` (11 paths, none missing); gate-register check confirmed `P09.1` and `P09.2` `PARTIAL`, `P10.1` `COMPLETE`, `P10.3` `PARTIAL`, all decisions `PENDING`. The Linux AMD64 Node and PostgreSQL 18.7 experiments were reviewed through the preserved `agy` logs and were not independently rerun in this review round.
+
+**Disposition for owner:** S00-01 is ready for the owner's final review of the partial gates and candidate versions (`O-02`). `B-01` Linux Flutter/Android CI, `B-02` pg/Drizzle compatibility, `B-03` API 36 quick-boot cause, and `B-04` CI Flutter installation remain scoped follow-ups or owner decisions. `IR-01`'s one-off concurrent test timeout did not recur but its cause is unverified. Keep S00-01 `REVIEW`, all gate decisions `PENDING`, and dependent tasks blocked until the owner records acceptance.

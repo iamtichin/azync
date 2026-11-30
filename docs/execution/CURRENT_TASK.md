@@ -1,13 +1,14 @@
 # Current Task
 
-- **Updated:** `2026-12-01T04:53+07:00`
+- **Updated:** `2026-12-01T04:56+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `agy` (`Gemini 4 Hydrogen (Medium)`) remediated `IR-09` and `IR-10` on top of `f0c3498`, recorded `SELF_REVIEW` in `agy-review.md`, and stopped for independent re-review. `IR-08` and independent review remain open. `S00-01` remains `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** Independent re-review of `bb4cb34` and `8e01717` completed; `IR-06`..`IR-10` resolved in `agent-review.md`. Owner acceptance remains pending. `S00-01` stays `REVIEW` / `PENDING`.
 - **Branch:** `chore/s00-01-foundation`
 - **Tested Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
 - **Latest agy Closure Commit SHA:** `bb4cb34b8a33d2000d1a09ffb6ba33e5a0f07d76`
+- **Latest agy Remediation Commit SHA:** `8e01717c90b60c93cfd88f435912804642835253`
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (followed by iterative review/gitignore refinement)
 
 ## Scope & Target Gates
@@ -33,7 +34,7 @@
 - [x] 3. Implementation — no repo code changes needed; cold-boot workaround supported, no repo defect confirmed, cause remains `NOT_VERIFIED`.
 - [x] 4. Testing — quick-boot vs cold-boot comparison and affected checks executed; missing platforms/PG remain blocked.
 - [x] 5. Self-review — `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md).
-- [ ] 6. Independent review and remediation — independent re-review of `agy-review.md` and `logs/android-quick-boot-repro-redacted.txt` remains.
+- [x] 6. Independent review and remediation — `IR-06`/`IR-07` re-reviewed and resolved; quick-boot cause remains a documented limitation for owner decision.
 - [x] 7. Evidence validation — `poc-results/S00-01/*` and `docs/execution/*` updated; `python tools/validate_handoff.py` passed.
 - [x] 8. Git checkpoint — local checkpoint committed on `chore/s00-01-foundation` (no push/merge).
 - [ ] 9. Owner acceptance — S00-01 and gate decisions are still `PENDING`.
@@ -53,7 +54,7 @@
 - `2026-12-01`: Flutter recognized LDPlayer 9 instance 0 as `emulator-5554` (Android 9 / API 28, x64), and `integration_test/app_test.dart` passed `1/1` twice. The normal app installed via `flutter run` reopened after force-stop; the earlier test app reopen failure was an absent package (`Error type 3`). The owner enabled Windows Firewall; LDPlayer local ADB remains enabled. See [setup](../../SETUP.md#selected-windows-android-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt). This does not resolve the API 36 quick-boot blocker or change gate decisions.
 
 ## Exact Next Action
-Resume independent re-review in [agent-review.md](../../poc-results/S00-01/agent-review.md) to verify `IR-08`, `IR-09`, `IR-10`, and the `S00-01` closure evidence, then present finished evidence to the owner. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked.
+Present the completed [independent review](../../poc-results/S00-01/agent-review.md), [agy self-review](../../poc-results/S00-01/agy-review.md), and [S00-01 report](../../poc-results/S00-01/report.md) to the owner for acceptance of partial gates and `O-02` candidate versions. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked until the owner's decision.
 
 ## S00-01 Closure Phase Checklist
 - [x] 1. Context recovery — branch `chore/s00-01-foundation` at `eee323a`, two dirty review files, task/evidence/gates/blockers inspected.
@@ -61,7 +62,7 @@ Resume independent re-review in [agent-review.md](../../poc-results/S00-01/agent
 - [x] 3. Implementation — `agy` reconciled `IR-06`/`IR-07`, LDPlayer/macOS scope, `tools/check-flutter-version.mjs`, `apps/mobile/pubspec.yaml`, `tools/smoke-built.mjs:74`, and evidence.
 - [x] 4. Testing — Linux AMD64 (`node:24.18.0-bookworm-slim`), `postgres:18.7`, Flutter `3.47.7` positive/negative checks, and Windows `check`/`test:unit`/`test:smoke`/`test:mobile` recorded.
 - [x] 5. Self-review — `agy-review.md` updated with `SELF_REVIEW`.
-- [ ] 6. Independent review/remediation — partial review recorded; `IR-08`..`IR-10` need resolution/re-review after owner-requested handoff.
+- [x] 6. Independent review/remediation — `IR-06`..`IR-10` resolved in `agent-review.md`; remaining gate limits are recorded for owner decision.
 - [x] 7. Evidence validation — `validate_handoff.py`, JSON, links, `git diff --check`, and gate statuses reconciled.
 - [x] 8. Git checkpoint — scoped local commit recorded; no push/merge.
 - [ ] 9. Owner acceptance — pending owner's explicit final review.
