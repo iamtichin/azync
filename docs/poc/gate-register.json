@@ -586,7 +586,8 @@
     "tasks": [
       "S00-01"
     ],
-    "execution": "NOT_RUN",
+    "execution": "COMPLETE",
+    "evidence": "poc-results/S00-01/report.md",
     "decision": "PENDING"
   },
   {
@@ -595,7 +596,8 @@
     "tasks": [
       "S00-01"
     ],
-    "execution": "NOT_RUN",
+    "execution": "PARTIAL",
+    "evidence": "poc-results/S00-01/report.md",
     "decision": "PENDING"
   },
   {
@@ -713,7 +715,8 @@
     "tasks": [
       "S00-01"
     ],
-    "execution": "NOT_RUN",
+    "execution": "COMPLETE",
+    "evidence": "poc-results/S00-01/report.md",
     "decision": "PENDING"
   },
   {
@@ -732,7 +735,8 @@
       "S00-01",
       "S00-12"
     ],
-    "execution": "NOT_RUN",
+    "execution": "PARTIAL",
+    "evidence": "poc-results/S00-01/report.md",
     "decision": "PENDING"
   },
   {

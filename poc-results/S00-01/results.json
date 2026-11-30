@@ -1,0 +1,18 @@
+{
+  "taskId": "S00-01",
+  "execution": "PARTIAL",
+  "technicalResult": "BLOCKED_FOR_ACCEPTANCE",
+  "decision": "PENDING",
+  "sourceCommit": "99c2c03eeb49f4479d36e61bf9503bcf6174dca1",
+  "criteria": [
+    { "id": "P09.1", "result": "PASS_LOCAL", "evidence": "report.md#reproduction-and-actual-results" },
+    { "id": "P09.2.windows_x64", "result": "PASS", "evidence": "report.md#reproduction-and-actual-results" },
+    { "id": "P09.2.macos_arm64", "result": "NOT_RUN", "evidence": "report.md#gate-mapping-limits-and-review" },
+    { "id": "P09.2.linux_amd64", "result": "NOT_RUN", "evidence": "report.md#gate-mapping-limits-and-review" },
+    { "id": "P10.1", "result": "PASS", "evidence": "report.md#reproduction-and-actual-results" },
+    { "id": "P10.3.widget_analyze_build", "result": "PASS", "evidence": "report.md#reproduction-and-actual-results" },
+    { "id": "P10.3.android_integration", "result": "FAIL", "evidence": "report.md#reproduction-and-actual-results" }
+  ],
+  "cost": "local package downloads only; no paid provider calls",
+  "ownerApproval": null
+}

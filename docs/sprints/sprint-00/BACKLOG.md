@@ -1,6 +1,6 @@
-# Sprint 00 backlog — proposed, not started
+# Sprint 00 backlog — proposed; S00-01 in review
 
-21 Sprint00 work packages plus REL-01 release gate. Task IDs are planning aliases; original PoC IDs preserved. Dependencies are acceptance gates, not mere completion. Optional S00-14/20 may be deferred. Parallelize only when prerequisite reports accepted and no shared file conflict. O-01 blocks S00-12; no budgeted live call until owner approves. All statuses NOT_STARTED; actual effort not measured.
+21 Sprint00 work packages plus REL-01 release gate. Task IDs are planning aliases; original PoC IDs preserved. Dependencies are acceptance gates, not mere completion. Optional S00-14/20 may be deferred. Parallelize only when prerequisite reports accepted and no shared file conflict. O-01 blocks S00-12; no budgeted live call until owner approves. S00-01 is in REVIEW with partial local evidence; owner acceptance is pending. Other tasks are NOT_STARTED; actual effort not measured.
 
 | ID | Phase | Work package | Prerequisites | Priority |
 |---|---|---|---|---|
