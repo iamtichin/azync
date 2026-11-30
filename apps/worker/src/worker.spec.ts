@@ -6,9 +6,17 @@ import { WorkerProbe } from './worker.probe.js';
 import { WorkerService } from './worker.service.js';
 
 describe('worker module wiring', () => {
-  it('injects the service through Nest', async () => {
+  it('emits constructor metadata and resolves implicit injection', async () => {
+    expect(Reflect.getMetadata('design:paramtypes', WorkerProbe)).toEqual([WorkerService]);
     const module = await Test.createTestingModule({ imports: [WorkerModule] }).compile();
-    expect(module.get(WorkerProbe).identity()).toBe('worker');
-    await module.close();
+    try {
+      expect(module.get(WorkerProbe).identity()).toBe('worker');
+    } finally {
+      await module.close();
+    }
+  });
+
+  it('fails when the injected service is absent', async () => {
+    await expect(Test.createTestingModule({ providers: [WorkerProbe] }).compile()).rejects.toThrow();
   });
 });
