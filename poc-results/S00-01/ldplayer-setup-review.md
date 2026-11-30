@@ -7,7 +7,7 @@
 - Inspected the existing S00-01 task/evidence and preserved the paused `IR-06`/`IR-07` review edits. No app, dependency, schema, or product behavior changed.
 - Enabled LDPlayer 9 instance 0 local ADB only after Windows Firewall became enabled. Confirmed `adb -s emulator-5554 shell echo ping` returned `ping` and `flutter devices` showed one supported Android 9 / API 28 x64 device after disconnecting the duplicate manual ADB transport.
 - Ran `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` from `apps/mobile` twice: both `1/1`, exit `0` (second run with Windows Firewall enabled).
-- Investigated the reported reopen failure: the package was absent after the test (`am start` returned `Error type 3`). `flutter run -d emulator-5554 --no-pub` installed the normal target; after detaching and force-stopping, the app reopened with `MainActivity` resumed and focused. Evidence and setup instructions are in [log](logs/ldplayer-connectivity-redacted.txt) and [SETUP.md](../../SETUP.md#optional-windows-device-ldplayer-9).
+- Investigated the reported reopen failure: the package was absent after the test (`am start` returned `Error type 3`). `flutter run -d emulator-5554 --no-pub` installed the normal target; after detaching and force-stopping, the app reopened with `MainActivity` resumed and focused. Evidence and setup instructions are in [log](logs/ldplayer-connectivity-redacted.txt) and [SETUP.md](../../SETUP.md#selected-windows-android-device-ldplayer-9).
 - Reviewed the diff for stale pause instructions, gate overclaims, and accidental inclusion of host configuration or user data. Only docs and synthetic PoC evidence are in this change.
 
 ## Limits

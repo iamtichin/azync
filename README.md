@@ -6,7 +6,7 @@ Date: 2026-11-29 | Input: Technology v0.13 / DC v0.1 / Lean MVP v2.0.
 
 ## Start here
 1. Read [AGENTS.md](AGENTS.md), [SETUP.md](SETUP.md), [baseline](docs/architecture/BASELINE.md) and [open decisions](docs/decisions/OPEN_DECISIONS.md).
-   Windows developers using LDPlayer 9 should follow the [LDPlayer device setup](SETUP.md#optional-windows-device-ldplayer-9) before running Android integration tests.
+   Windows developers using LDPlayer 9 should follow the [LDPlayer device setup](SETUP.md#selected-windows-android-device-ldplayer-9) before running Android integration tests.
 2. Read the platform-independent intake/review workflow in [AGENT_WORKFLOW.md](docs/engineering/AGENT_WORKFLOW.md), [HANDOFF_PROTOCOL.md](docs/engineering/HANDOFF_PROTOCOL.md), and live state under `docs/execution/`. The receiving agent delegates implementation to Antigravity CLI (`agy`, Gemini 4 Hydrogen Medium), may exit while it works, then independently reviews its task review file, diff, and tests. Each task tracks the nine-phase checklist in `CURRENT_TASK.md`.
 3. Owner initializes a private GitHub repository and chooses agent permission boundaries. No production secrets.
 4. First agent task: [S00-01](docs/sprints/sprint-00/tasks/S00-01.md). Do not scaffold all features. Read [backlog](docs/sprints/sprint-00/BACKLOG.md) and [dependencies](docs/sprints/sprint-00/DEPENDENCIES.md).

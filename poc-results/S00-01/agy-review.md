@@ -103,3 +103,57 @@
 - `P10.1` (`COMPLETE` / `PENDING`): `SIGINT` verified on Windows and Linux; `SIGTERM` direct check remains for `S00-03`.
 - `P10.3` (`PARTIAL` / `PENDING`): Cold-boot API 36 emulator (`1/1`) and LDPlayer 9 API 28 (`2/2`) passed; quick-boot API 36 stall cause remains `NOT_VERIFIED` (`B-03`).
 - `IR-01` (one-off concurrent worker timeout): did not recur across Windows or Linux runs.
+
+
+---
+
+# S00-01 IR-09 / IR-10 Remediation Self-Review — 2026-12-01 (Asia/Saigon)
+
+- **Classification:** `SELF_REVIEW` (does not constitute `INDEPENDENT_REVIEW` or owner acceptance)
+- **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
+- **Branch:** `chore/s00-01-foundation`
+- **Base Commit Reviewed:** `f0c3498dd84e60ab300283f957878e4fd0a7583c` (tested runtime commit `d1550c6113e18c61c190f896315436c1653d5415`; no product code changes made)
+- **Timestamp:** `2026-12-01T04:53+07:00`
+- **Model Observed (Start / End):** `Gemini 4 Hydrogen (Medium)` / `Gemini 4 Hydrogen (Medium)`
+- **Task & Gate Status:** `S00-01` remains `REVIEW`; `P09.1` (`PARTIAL`), `P09.2` (`PARTIAL`), `P10.1` (`COMPLETE`), `P10.3` (`PARTIAL`) all remain `PENDING`. `IR-08` and independent review are NOT marked resolved by this self-review.
+
+## IR-09 / IR-10 Phase Checklist
+- [x] **1. Context recovery:** Read `AGENTS.md`, `docs/execution/CURRENT_TASK.md`, `docs/execution/HANDOFF.md`, `poc-results/S00-01/agent-review.md`, `SETUP.md`, and `poc-results/S00-01/metrics.json`.
+- [x] **2. Planning:** Scoped strictly to `IR-09` (`SETUP.md` LDPlayer 9 wording/heading + anchor links) and `IR-10` (`metrics.json` Flutter evidence path), plus `SELF_REVIEW` and execution doc updates.
+- [x] **3. Implementation:**
+  - `IR-09`: Updated `SETUP.md` heading to `### Selected Windows Android device: LDPlayer 9` and aligned the paragraph to describe LDPlayer 9 as the selected Windows Android development and test device while keeping it a local Windows development/test device and not a CI or release device requirement. Updated anchor links (`#selected-windows-android-device-ldplayer-9`) in `README.md`, `docs/execution/CURRENT_TASK.md`, `docs/execution/HANDOFF.md`, `poc-results/S00-01/ldplayer-setup-review.md`, and `poc-results/S00-01/report.md`.
+  - `IR-10`: Updated `poc-results/S00-01/metrics.json` `selectedExecutedChecks.flutterVersionCheck.evidence` from `tools/check-flutter-version.mjs` to `../../tools/check-flutter-version.mjs` so it resolves relative to `poc-results/S00-01/`.
+- [x] **4. Testing / Validation:** Ran `python tools/validate_handoff.py`, `git diff --check`, and Python JSON + relative path resolution check across all 11 evidence paths in `metrics.json`. No product code or runtime files changed, so product runtime tests were not rerun.
+- [x] **5. Self-review:** Recorded in this `SELF_REVIEW` section.
+- [ ] **6. Independent review/remediation:** `IR-09` and `IR-10` remediated; `IR-08` and independent re-review remain open for the independent reviewer.
+- [x] **7. Evidence validation:** `validate_handoff.py`, `git diff --check`, and `metrics.json` path check passed after final edits.
+- [x] **8. Git checkpoint:** Scoped local commit on `chore/s00-01-foundation` (no push/merge, `main` untouched).
+- [ ] **9. Owner acceptance:** `PENDING`.
+
+## Findings & Resolutions
+
+| ID | Status | Summary & Evidence |
+|---|---|---|
+| `IR-08` | `OPEN` (left for independent reviewer) | Not modified or marked resolved in this round; independent reviewer verifies handoff/SHA references. |
+| `IR-09` | `REMEDIATED` (re-review pending) | `SETUP.md` heading and text now state LDPlayer 9 is the selected Windows Android development and test device while remaining outside CI/release requirements; all 5 `#optional-windows-device-ldplayer-9` links updated to `#selected-windows-android-device-ldplayer-9`. |
+| `IR-10` | `REMEDIATED` (re-review pending) | `poc-results/S00-01/metrics.json` `flutterVersionCheck.evidence` updated to `../../tools/check-flutter-version.mjs`; verified all 11 evidence paths in `selectedExecutedChecks` resolve relative to `poc-results/S00-01/`. |
+
+## Validation Commands & Exit Codes
+
+| Command | Exit | Result |
+|---|---|---|
+| `python tools/validate_handoff.py` | `0` | `PASS: 22 task cards, acyclic graph, 92 gate records, 22 LV mappings. Documentation integrity only; gate outcomes require owner review.` |
+| `git diff --check` | `0` | No whitespace errors (LF-to-CRLF conversion warnings only). |
+| `python -c "import json, pathlib; p = pathlib.Path('poc-results/S00-01/metrics.json'); d = json.loads(p.read_text(encoding='utf-8')); evs = [v['evidence'] for v in d['selectedExecutedChecks'].values()]; flat = [x for e in evs for x in (e if isinstance(e, list) else [e])]; missing = [x for x in flat if not (p.parent / x).is_file()]; print('metrics.json evidence paths:', len(flat), 'missing:', missing); assert not missing"` | `0` | `metrics.json evidence paths: 11 missing: []` |
+
+## Changed Paths
+- `SETUP.md`
+- `README.md`
+- `poc-results/S00-01/metrics.json`
+- `poc-results/S00-01/ldplayer-setup-review.md`
+- `poc-results/S00-01/report.md`
+- `poc-results/S00-01/agy-review.md`
+- `docs/execution/CURRENT_TASK.md`, `docs/execution/HANDOFF.md`, `docs/execution/PROJECT_STATUS.md`
+
+## Exact Next Action
+Stop for independent re-review of `IR-08`, `IR-09`, `IR-10`, and the `S00-01` closure checkpoint before requesting owner acceptance.

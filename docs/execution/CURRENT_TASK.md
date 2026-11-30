@@ -1,9 +1,9 @@
 # Current Task
 
-- **Updated:** `2026-12-01T04:46+07:00`
+- **Updated:** `2026-12-01T04:53+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `agy` completed closure commit `bb4cb34` and `SELF_REVIEW`; independent review started but owner requested handoff before completion. Findings `IR-08`..`IR-10` are open in `agent-review.md`. `S00-01` remains `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** `agy` (`Gemini 4 Hydrogen (Medium)`) remediated `IR-09` and `IR-10` on top of `f0c3498`, recorded `SELF_REVIEW` in `agy-review.md`, and stopped for independent re-review. `IR-08` and independent review remain open. `S00-01` remains `REVIEW` / `PENDING`.
 - **Branch:** `chore/s00-01-foundation`
 - **Tested Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
@@ -25,6 +25,7 @@
 8. **Post-remediation independent review (`2026-12-01`):** Reviewed S00-01 implementation/evidence and reran TypeScript, smoke, Flutter analyze/widget/debug build checks. No newly confirmed code defect; first concurrent worker test run timed out, but isolated and repeated concurrent runs passed. Docker engine unavailable and no Android device connected. Findings and exact commands are in [agent-review.md](../../poc-results/S00-01/agent-review.md). Gate decisions remain `PENDING`.
 9. **Owner direction (`2026-12-01`):** Keep S00-01 in `REVIEW`; delegate a targeted remediation round to `agy` before S00-02. Assignment is [agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md), focused on `IR-04` / Android quick-boot. Other unavailable environments remain blockers; no gate decision changed.
 10. **Remediation round (`2026-12-01T03:28+07:00`, `Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` on `Flutter_Medium_API_36` (quick-boot `default_boot` snapshot stalled >180s after APK install and `tcp:60002 -> tcp:34291` forward with `adb shell echo ping` unresponsive, while immediate cold-boot `-no-snapshot-load -no-snapshot-save` passed `1/1` in `18s`, exit `0`). Supports a cold-boot workaround; no repo defect was confirmed, and the cause remains `NOT_VERIFIED` (quick-boot remains an open limitation). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
+11. **IR-09 / IR-10 remediation round (`2026-12-01T04:53+07:00`, `Gemini 4 Hydrogen (Medium)`):** Updated `SETUP.md` (and 5 `#selected-windows-android-device-ldplayer-9` links) to describe LDPlayer 9 as the selected Windows Android development/test device while remaining outside CI/release requirements (`IR-09`), and fixed `metrics.json` `flutterVersionCheck.evidence` to `../../tools/check-flutter-version.mjs` (`IR-10`). Verified `python tools/validate_handoff.py`, `git diff --check`, and all 11 `metrics.json` evidence paths. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md); `IR-08` and independent re-review remain open.
 
 ## S00-01 Phase Checklist (Remediation Round)
 - [x] 1. Context recovery — branch, task, prerequisites, evidence and blockers inspected.
@@ -49,10 +50,10 @@
 - Cold-boot Android integration (`d1550c6` & `2026-12-01` recheck, `emulator-5554`): **PASS** (`1/1` in `22s` on `d1550c6`, `1/1` in `18s` on `2026-12-01`)
 
 ## LDPlayer Development Check
-- `2026-12-01`: Flutter recognized LDPlayer 9 instance 0 as `emulator-5554` (Android 9 / API 28, x64), and `integration_test/app_test.dart` passed `1/1` twice. The normal app installed via `flutter run` reopened after force-stop; the earlier test app reopen failure was an absent package (`Error type 3`). The owner enabled Windows Firewall; LDPlayer local ADB remains enabled. See [setup](../../SETUP.md#optional-windows-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt). This does not resolve the API 36 quick-boot blocker or change gate decisions.
+- `2026-12-01`: Flutter recognized LDPlayer 9 instance 0 as `emulator-5554` (Android 9 / API 28, x64), and `integration_test/app_test.dart` passed `1/1` twice. The normal app installed via `flutter run` reopened after force-stop; the earlier test app reopen failure was an absent package (`Error type 3`). The owner enabled Windows Firewall; LDPlayer local ADB remains enabled. See [setup](../../SETUP.md#selected-windows-android-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt). This does not resolve the API 36 quick-boot blocker or change gate decisions.
 
 ## Exact Next Action
-Resume the partial [independent review](../../poc-results/S00-01/agent-review.md) of `bb4cb34`, delegate `IR-09`/`IR-10` to `agy`, verify the handoff fix (`IR-08`), then complete review and present evidence to the owner. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked.
+Resume independent re-review in [agent-review.md](../../poc-results/S00-01/agent-review.md) to verify `IR-08`, `IR-09`, `IR-10`, and the `S00-01` closure evidence, then present finished evidence to the owner. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked.
 
 ## S00-01 Closure Phase Checklist
 - [x] 1. Context recovery — branch `chore/s00-01-foundation` at `eee323a`, two dirty review files, task/evidence/gates/blockers inspected.

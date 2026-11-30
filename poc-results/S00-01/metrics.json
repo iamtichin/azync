@@ -17,7 +17,7 @@
     "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "esm-smoke-summary.tap" },
     "linuxAmd64NodeChecks": { "passed": 9, "failed": 0, "firstFailureSmoke": 1, "unit": "tests", "evidence": "logs/linux-amd64-node-redacted.txt" },
     "postgres187ContainerCheck": { "passed": 1, "failed": 0, "unit": "runs", "evidence": "logs/postgres-18-7-redacted.txt" },
-    "flutterVersionCheck": { "positivePassed": 1, "negativeRejected": 1, "unit": "runs", "evidence": "tools/check-flutter-version.mjs" },
+    "flutterVersionCheck": { "positivePassed": 1, "negativeRejected": 1, "unit": "runs", "evidence": "../../tools/check-flutter-version.mjs" },
     "flutterWidget": { "passed": 1, "failed": 0, "unit": "tests", "evidence": "flutter-widget-summary.jsonl" },
     "androidIntegrationRemediation": { "passed": 2, "stalledAndCancelled": 2, "unit": "runs", "evidence": ["logs/android-integration-redacted.txt", "logs/android-cold-boot-redacted.txt", "logs/android-quick-boot-repro-redacted.txt"] },
     "ldplayerIntegration": { "passed": 2, "failed": 0, "unit": "runs", "evidence": "logs/ldplayer-connectivity-redacted.txt" }

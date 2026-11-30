@@ -19,9 +19,9 @@ flutter devices
 
 Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. Active development/CI targets are Windows x64 and Linux AMD64 (LDPlayer 9 is the selected Windows Android development/test device; macOS was permanently removed on 2026-12-01). No VPS needed initially.
 
-### Optional Windows device: LDPlayer 9
+### Selected Windows Android device: LDPlayer 9
 
-LDPlayer 9 can run the Android Flutter harness as a connected ADB device. On this host, LDPlayer `9.5.48.0` (Android 9 / API 28, x64) passed `integration_test/app_test.dart` (`1/1`) on 2026-12-01. It does not need to appear under `flutter emulators`; check `flutter devices` instead. This is a local development option, not a CI or release device requirement.
+LDPlayer 9 is the selected Windows Android development and test device for running the Android Flutter harness as a connected ADB device. On this host, LDPlayer `9.5.48.0` (Android 9 / API 28, x64) passed `integration_test/app_test.dart` (`1/1`) on 2026-12-01. It does not need to appear under `flutter emulators`; check `flutter devices` instead. It remains a local Windows development/test device and is not a CI or release device requirement.
 
 Before enabling ADB, keep Windows Firewall enabled for the active network profile with inbound traffic blocked by default, and ensure port `5555` has no inbound LAN allow rule. The tested LDPlayer build listened on `0.0.0.0:5555` even with its local ADB setting; leave ADB disabled when the host firewall is off. Do not select LDPlayer's remote ADB mode. LDPlayer's [ADB guide](https://jp.ldplayer.net/support/ldplayer-adb-command.html) and [settings guide](https://www.ldplayer.net/blog/introduction-to-version-4.0.37-and-3.102-features.html) describe the local connection setting.
 

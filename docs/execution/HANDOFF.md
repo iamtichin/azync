@@ -1,11 +1,11 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-12-01T04:46+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T04:53+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `agy` (`Gemini 4 Hydrogen (Medium)`) completed closure commit `bb4cb34` and `SELF_REVIEW`; partial independent review found `IR-08`..`IR-10`. Owner requested a handoff before final review. `S00-01` remains `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** `agy` (`Gemini 4 Hydrogen (Medium)`) remediated `IR-09` and `IR-10` on top of `f0c3498`, recorded `SELF_REVIEW` in `agy-review.md`, and stopped for independent re-review. `IR-08` and independent review remain open. `S00-01` remains `REVIEW` / `PENDING`.
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
@@ -35,10 +35,11 @@
 - **Owner-directed delegation policy (`2026-12-01`):** Updated `AGENTS.md`, `README.md`, `SETUP.md`, and `docs/engineering/{AGENT_WORKFLOW,HANDOFF_PROTOCOL,AGENT_PROMPTS}.md` with `agy` Gemini 4 Hydrogen Medium implementation, per-phase checklist, review files, and remediation loop for future tasks. S00-01 evidence remains historical.
 - **Post-remediation independent review (`2026-12-01`):** Reviewed the S00-01 source, tests, gates and evidence; reran relevant checks; recorded exact results and unresolved limits in [agent-review.md](../../poc-results/S00-01/agent-review.md). No newly confirmed code defect; the owner subsequently requested an `agy` round for `IR-04`.
 - **2026-12-01 `agy` remediation (`Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` quick-boot stall (>180s after APK install & `tcp:60002 -> tcp:34291`, `adb shell echo ping` hung >15s) vs cold-boot `-no-snapshot-load -no-snapshot-save` pass (`1/1` in `18s`, exit `0`) on `Flutter_Medium_API_36`, supporting a cold-boot workaround (no repo defect confirmed; cause remains `NOT_VERIFIED`; quick-boot remains an open limitation). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
-- **LDPlayer development setup (`2026-12-01`):** Enabled LDPlayer 9 local ADB after owner enabled Windows Firewall. `adb -s emulator-5554 shell echo ping`, `flutter devices`, and Flutter Android integration (`1/1` on two runs, both exit `0`) passed on Android 9 / API 28 x64. The package was absent after the integration test; `flutter run` installed the normal app, which reopened after force-stop with `MainActivity` resumed and focused. This does not resolve `B-03` on the separate API 36 quick-boot emulator. See [setup](../../SETUP.md#optional-windows-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
+- **LDPlayer development setup (`2026-12-01`):** Enabled LDPlayer 9 local ADB after owner enabled Windows Firewall. `adb -s emulator-5554 shell echo ping`, `flutter devices`, and Flutter Android integration (`1/1` on two runs, both exit `0`) passed on Android 9 / API 28 x64. The package was absent after the integration test; `flutter run` installed the normal app, which reopened after force-stop with `MainActivity` resumed and focused. This does not resolve `B-03` on the separate API 36 quick-boot emulator. See [setup](../../SETUP.md#selected-windows-android-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
+- **`IR-09` / `IR-10` remediation (`2026-12-01T04:53+07:00`, `Gemini 4 Hydrogen (Medium)`):** Updated `SETUP.md` (and 5 `#selected-windows-android-device-ldplayer-9` links) to describe LDPlayer 9 as the selected Windows Android development/test device while remaining outside CI/release requirements (`IR-09`), and fixed `poc-results/S00-01/metrics.json` `flutterVersionCheck.evidence` to `../../tools/check-flutter-version.mjs` (`IR-10`). Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 
 ## 5. Remaining Work
-- Resume [partial independent review](../../poc-results/S00-01/agent-review.md) of `bb4cb34` and close `IR-08`..`IR-10`: verify this corrected handoff and SHA references, align LDPlayer wording in `SETUP.md`, fix the `metrics.json` Flutter evidence path, then re-review the diff and gates. Delegate implementation fixes to `agy` as required by `AGENTS.md`.
+- Resume [partial independent review](../../poc-results/S00-01/agent-review.md) to verify `IR-08`, `IR-09`, `IR-10`, and `bb4cb34`/this remediation checkpoint, then present finished evidence to the owner.
 - Owner decision on `S00-01` acceptance / exceptions (`P09.1`, `P09.2`, `P10.1`, `P10.3`) and `O-02` candidate toolchain versions.
 - Linux AMD64 Flutter/Android CI (`S00-03`) and `pg`/Drizzle driver compatibility (`S00-02`). macOS ARM64 was permanently removed by owner decision on `2026-12-01`.
 
@@ -80,7 +81,7 @@ See [BLOCKERS.md](BLOCKERS.md): `B-01` (`P09.2` Linux Flutter/Android CI; macOS 
 - `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`PARTIAL`), `P10.1` (`COMPLETE`), `P10.3` (`PARTIAL`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, `tools/check-flutter-version.mjs`, `tools/smoke-built.mjs`, and the workflow standardization docs.
 
 ## 10. Exact Next Action
-Resume the partial independent review of `bb4cb34` from [agent-review.md](../../poc-results/S00-01/agent-review.md). Have `agy` address `IR-09`/`IR-10`, verify `IR-08` and all gate evidence, then present the finished S00-01 diff and remaining partial-gate limits to the owner. Do not mark S00-01 DONE or start S00-02 before owner acceptance.
+Resume independent re-review from [agent-review.md](../../poc-results/S00-01/agent-review.md) to verify `IR-08`, `IR-09`, `IR-10`, and all gate evidence, then present the finished S00-01 diff and remaining partial-gate limits to the owner. Do not mark S00-01 DONE or start S00-02 before owner acceptance.
 
 ## Review Status Separation
 - **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).
@@ -89,5 +90,6 @@ Resume the partial independent review of `bb4cb34` from [agent-review.md](../../
 - **Post-Remediation Independent Review:** `INDEPENDENT_REVIEW` completed in [agent-review.md](../../poc-results/S00-01/agent-review.md); another re-review is pending after the `2026-12-01` `agy` remediation round.
 - **2026-12-01 `agy` Remediation (`Gemini 4 Hydrogen (Medium)`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 - **2026-12-01 closure (`bb4cb34`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md); partial independent review in [agent-review.md](../../poc-results/S00-01/agent-review.md) with `IR-08`..`IR-10` open. Owner acceptance remains `PENDING`.
+- **2026-12-01 `IR-09` / `IR-10` remediation (`Gemini 4 Hydrogen (Medium)`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md); `IR-08` and independent re-review remain open. Owner acceptance remains `PENDING`.
 - **LDPlayer setup:** `SELF_REVIEW` recorded in [ldplayer-setup-review.md](../../poc-results/S00-01/ldplayer-setup-review.md); no independent gate acceptance is implied.
 - **Owner Acceptance:** `PENDING`.
