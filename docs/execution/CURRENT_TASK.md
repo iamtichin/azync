@@ -1,9 +1,9 @@
 # Current Task
 
-- **Updated:** `2026-12-01T03:28+07:00`
+- **Updated:** `2026-12-01T04:06+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `Remediation complete — awaiting independent re-review` (`agy` completed the `2026-12-01` remediation round on `Gemini 4 Hydrogen (Medium)`)
+- **Lifecycle Phase:** LDPlayer connectivity setup complete; `IR-06`/`IR-07` remediation remains paused and `S00-01` remains `REVIEW`.
 - **Branch:** `chore/s00-01-foundation`
 - **Tested Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
@@ -47,5 +47,8 @@
 - Quick-boot Android integration (`2026-12-01`, `Flutter_Medium_API_36`): **STALLED** (>180s after APK install & `tcp:60002 -> tcp:34291`, `adb shell echo ping` hung >15s; see [android-quick-boot-repro-redacted.txt](../../poc-results/S00-01/logs/android-quick-boot-repro-redacted.txt))
 - Cold-boot Android integration (`d1550c6` & `2026-12-01` recheck, `emulator-5554`): **PASS** (`1/1` in `22s` on `d1550c6`, `1/1` in `18s` on `2026-12-01`)
 
+## LDPlayer Development Check
+- `2026-12-01`: Flutter recognized LDPlayer 9 instance 0 as `emulator-5554` (Android 9 / API 28, x64), and `integration_test/app_test.dart` passed `1/1` twice. The normal app installed via `flutter run` reopened after force-stop; the earlier test app reopen failure was an absent package (`Error type 3`). The owner enabled Windows Firewall; LDPlayer local ADB remains enabled. See [setup](../../SETUP.md#optional-windows-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt). This does not resolve the API 36 quick-boot blocker or change gate decisions.
+
 ## Exact Next Action
-Independently re-review [agy-review.md](../../poc-results/S00-01/agy-review.md), [android-quick-boot-repro-redacted.txt](../../poc-results/S00-01/logs/android-quick-boot-repro-redacted.txt), and the local checkpoint on `chore/s00-01-foundation` before requesting owner acceptance. S00-02 and S00-03 remain blocked.
+Resume independent review of `IR-06`/`IR-07` only when the owner requests it; preserve the uncommitted [agent review](../../poc-results/S00-01/agent-review.md) and [agy draft](../../poc-results/S00-01/agy-review.md). S00-02 and S00-03 remain blocked on S00-01 owner acceptance.

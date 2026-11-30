@@ -40,14 +40,15 @@
     {
       "id": "P10.3.android_integration",
       "expected": "On a supported Android device, the integration test reaches the Azync assertion and exits 0.",
-      "actual": "API 36 x86_64 cold-boot emulator run reached starts the Android harness and finished +1 All tests passed, exit 0 (re-verified on 2026-12-01 in 18s after assembleDebug 60.0s and install 22.4s). Quick-boot (default_boot snapshot) consistently stalled in ADB transport after APK install and port forward (tcp:60002 -> tcp:34291), while cold-boot on the same host/AVD/commit passed.",
+      "actual": "API 36 x86_64 cold-boot emulator run reached starts the Android harness and finished +1 All tests passed, exit 0 (re-verified on 2026-12-01 in 18s after assembleDebug 60.0s and install 22.4s). LDPlayer 9 Android 9 API 28 x64 also passed 1/1 twice on 2026-12-01; the normal app installed with flutter run reopened after force-stop. Quick-boot (default_boot snapshot) consistently stalled in ADB transport after APK install and port forward (tcp:60002 -> tcp:34291), while cold-boot on the same host/AVD/commit passed.",
       "result": "PASS",
       "evidence": [
         "logs/android-cold-boot-redacted.txt",
         "logs/android-integration-redacted.txt",
         "prior-report.md",
         "logs/android-diagnostics-redacted.txt",
-        "logs/android-quick-boot-repro-redacted.txt"
+        "logs/android-quick-boot-repro-redacted.txt",
+        "logs/ldplayer-connectivity-redacted.txt"
       ]
     }
   ],
@@ -56,7 +57,8 @@
   },
   "limitations": [
     "2026-12-01 remediation reproduced the quick-boot vs cold-boot divergence on Flutter_Medium_API_36 and isolated it to emulator default_boot snapshot / guest adbd transport rather than repo code; internal emulator snapshot root cause remains NOT_VERIFIED.",
-    "Original full failure output was not archived in commit 885b1bc; prior-report.md preserves its recorded error."
+    "Original full failure output was not archived in commit 885b1bc; prior-report.md preserves its recorded error.",
+    "LDPlayer local ADB listens on 0.0.0.0:5555 on this host; Windows Firewall must remain enabled and inbound rules must be checked before use."
   ],
   "ownerApproval": null
 }

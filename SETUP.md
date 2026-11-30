@@ -19,6 +19,18 @@ flutter devices
 
 Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. On Mac M4 choose ARM64 tooling; production architecture TBD. No VPS needed initially.
 
+### Optional Windows device: LDPlayer 9
+
+LDPlayer 9 can run the Android Flutter harness as a connected ADB device. On this host, LDPlayer `9.5.48.0` (Android 9 / API 28, x64) passed `integration_test/app_test.dart` (`1/1`) on 2026-12-01. It does not need to appear under `flutter emulators`; check `flutter devices` instead. This is a local development option, not a CI or release device requirement.
+
+Before enabling ADB, keep Windows Firewall enabled for the active network profile with inbound traffic blocked by default, and ensure port `5555` has no inbound LAN allow rule. The tested LDPlayer build listened on `0.0.0.0:5555` even with its local ADB setting; leave ADB disabled when the host firewall is off. Do not select LDPlayer's remote ADB mode. LDPlayer's [ADB guide](https://jp.ldplayer.net/support/ldplayer-adb-command.html) and [settings guide](https://www.ldplayer.net/blog/introduction-to-version-4.0.37-and-3.102-features.html) describe the local connection setting.
+
+1. In LDPlayer, open **Settings > Other settings > ADB debugging**, choose **Open local connection**, save, and restart the instance. Root permission is not needed for this Flutter harness.
+2. In PowerShell, run `adb devices -l` and `flutter devices`. LDPlayer instance 0 normally appears as `emulator-5554`; use the ID actually shown by Flutter. If ADB does not list it, try `adb connect 127.0.0.1:5555` and check again. If both `127.0.0.1:5555` and `emulator-5554` name the same instance, run `adb disconnect 127.0.0.1:5555` and use the remaining ID.
+3. Verify the selected ID with `adb -s emulator-5554 shell echo ping`. From `apps/mobile`, run `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` to verify build, APK install, and the `Azync` assertion. For an app that stays installed and can be opened again from LDPlayer, run `flutter run -d emulator-5554 --no-pub` with the normal `lib/main.dart` target. Press `d` to detach while leaving the app running.
+
+If ADB is absent, check that the instance finished booting and that local ADB is enabled; port `5555` is closed when ADB is disabled. If the icon from an integration test fails to reopen, check `adb shell pm path com.azync.mobile`; after the test on this host, the package was absent. Run the normal app with `flutter run` before testing launcher behavior. LDPlayer regenerates its VirtualBox NAT rules, so editing those rules is not a durable connection setup. Disable ADB or close LDPlayer when the development session ends. The exact local run and limits are in [S00-01 LDPlayer evidence](poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
+
 ## 2. Create repository
 On GitHub create a **private**, empty repository `azync` (no auto README, license or gitignore). Review private-repo ruleset availability and agent authorization. From the extracted folder:
 

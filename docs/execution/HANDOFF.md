@@ -1,11 +1,11 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-12-01T03:28+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T04:06+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `Remediation complete — awaiting independent re-review` (`agy` completed the `2026-12-01` remediation round on `Gemini 4 Hydrogen (Medium)`)
+- **Lifecycle Phase:** LDPlayer setup complete; `IR-06`/`IR-07` remediation remains paused and `S00-01` remains `REVIEW`.
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
@@ -17,7 +17,7 @@
 - **Remediation assignment & self-review:** `poc-results/S00-01/agy-remediation-prompt.md` was executed on `Gemini 4 Hydrogen (Medium)`; `poc-results/S00-01/agy-review.md` (`SELF_REVIEW`) and `logs/android-quick-boot-repro-redacted.txt` are included in the latest local checkpoint (`git rev-parse HEAD`).
 
 ## 3. Working Tree and Uncommitted Changes
-- Clean tracked working tree after this local documentation checkpoint (`git status --short` empty).
+- The owner requested a pause at `2026-12-01T03:31+07:00`; the second `agy` process was stopped. Preserve uncommitted edits in `poc-results/S00-01/agent-review.md` (independent findings `IR-06`/`IR-07`) and `poc-results/S00-01/agy-review.md` (partial remediation draft). The draft claims other files and a new commit were updated, but neither was completed before interruption.
 - `Azync_Final_Handoff/` is kept locally in the workspace root for agent reading and excluded via `.gitignore` (never commit).
 - All prior uncommitted evidence from `d1550c6` was preserved and committed in `727c973`.
 
@@ -34,6 +34,7 @@
 - **Owner-directed delegation policy (`2026-12-01`):** Updated `AGENTS.md`, `README.md`, `SETUP.md`, and `docs/engineering/{AGENT_WORKFLOW,HANDOFF_PROTOCOL,AGENT_PROMPTS}.md` with `agy` Gemini 4 Hydrogen Medium implementation, per-phase checklist, review files, and remediation loop for future tasks. S00-01 evidence remains historical.
 - **Post-remediation independent review (`2026-12-01`):** Reviewed the S00-01 source, tests, gates and evidence; reran relevant checks; recorded exact results and unresolved limits in [agent-review.md](../../poc-results/S00-01/agent-review.md). No newly confirmed code defect; the owner subsequently requested an `agy` round for `IR-04`.
 - **2026-12-01 `agy` remediation (`Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` quick-boot stall (>180s after APK install & `tcp:60002 -> tcp:34291`, `adb shell echo ping` hung >15s) vs cold-boot `-no-snapshot-load -no-snapshot-save` pass (`1/1` in `18s`, exit `0`) on `Flutter_Medium_API_36`; isolated to emulator `default_boot` snapshot transport (not a repo defect; internal snapshot cause `NOT_VERIFIED`). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
+- **LDPlayer development setup (`2026-12-01`):** Enabled LDPlayer 9 local ADB after owner enabled Windows Firewall. `adb -s emulator-5554 shell echo ping`, `flutter devices`, and Flutter Android integration (`1/1` on two runs, both exit `0`) passed on Android 9 / API 28 x64. The package was absent after the integration test; `flutter run` installed the normal app, which reopened after force-stop with `MainActivity` resumed and focused. This does not resolve `B-03` on the separate API 36 quick-boot emulator. See [setup](../../SETUP.md#optional-windows-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
 
 ## 5. Remaining Work
 - Independent re-review of `poc-results/S00-01/agy-review.md`, `logs/android-quick-boot-repro-redacted.txt`, and this local checkpoint.
@@ -52,6 +53,7 @@
 - `pnpm test:mobile`: **PASS** (`+1: All tests passed!`, executed outside terminal sandbox)
 - `pnpm mobile:build:debug` (verified on `d1550c6`): **PASS** (`35.0s`, APK SHA-256 `75E9ED2CDC6C605B19CD4FA8761C0C0C117F1C0F3A07DBB1196C46387CC60C3E`, executed outside terminal sandbox)
 - `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` (from `d1550c6` evidence): **PASS** (`1/1`) on cold-boot emulator; prior quick-boot runs failed/stalled
+- `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` (LDPlayer 9, Android 9 API 28 x64, `2026-12-01`): **PASS** (`1/1` twice, both exit `0`); normal `flutter run` app reopened after force-stop. See [log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
 
 ## 7. Evidence File Paths
 - [poc-results/S00-01/report.md](../../poc-results/S00-01/report.md)
@@ -60,7 +62,7 @@
 - [poc-results/S00-01/metrics.json](../../poc-results/S00-01/metrics.json)
 - [poc-results/S00-01/results.json](../../poc-results/S00-01/results.json), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json), [results-P10.1.json](../../poc-results/S00-01/results-P10.1.json), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json)
 - [poc-results/S00-01/api-test-summary.xml](../../poc-results/S00-01/api-test-summary.xml), [worker-test-summary.xml](../../poc-results/S00-01/worker-test-summary.xml), [esm-smoke-summary.tap](../../poc-results/S00-01/esm-smoke-summary.tap), [flutter-widget-summary.jsonl](../../poc-results/S00-01/flutter-widget-summary.jsonl)
-- [poc-results/S00-01/logs/](../../poc-results/S00-01/logs/) (`android-cold-boot-redacted.txt`, `android-device-redacted.txt`, `android-diagnostics-redacted.txt`, `android-integration-redacted.txt`, `android-quick-boot-repro-redacted.txt`)
+- [poc-results/S00-01/logs/](../../poc-results/S00-01/logs/) (`android-cold-boot-redacted.txt`, `android-device-redacted.txt`, `android-diagnostics-redacted.txt`, `android-integration-redacted.txt`, `android-quick-boot-repro-redacted.txt`, `ldplayer-connectivity-redacted.txt`)
 - [poc-results/S00-01/S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md), [prior-report.md](../../poc-results/S00-01/prior-report.md)
 - [poc-results/S00-01/agent-review.md](../../poc-results/S00-01/agent-review.md) (`INDEPENDENT_REVIEW`, 2026-12-01)
 - [poc-results/S00-01/agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md) (owner-requested follow-up)
@@ -75,7 +77,7 @@ See [BLOCKERS.md](BLOCKERS.md): `B-01` (`P09.2` Linux/macOS `NOT_RUN`), `B-02` (
 - `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`PARTIAL`), `P10.1` (`COMPLETE`), `P10.3` (`PARTIAL`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, and the workflow standardization docs.
 
 ## 10. Exact Next Action
-Independently re-review [poc-results/S00-01/agy-review.md](../../poc-results/S00-01/agy-review.md), [android-quick-boot-repro-redacted.txt](../../poc-results/S00-01/logs/android-quick-boot-repro-redacted.txt), and the latest local checkpoint on `chore/s00-01-foundation`, then return `S00-01` to the owner for gate decisions. Do not start S00-02.
+LDPlayer setup is complete and documented. Resume independent review of `IR-06`/`IR-07` only when the owner requests it; preserve the uncommitted `agent-review.md` and `agy-review.md` edits. Do not start S00-02 before owner acceptance of S00-01.
 
 ## Review Status Separation
 - **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).
@@ -83,4 +85,5 @@ Independently re-review [poc-results/S00-01/agy-review.md](../../poc-results/S00
 - **Current workflow update:** documentation `SELF_REVIEW` completed via diff/validator inspection; no retroactive `agy-review.md` is claimed for S00-01.
 - **Post-Remediation Independent Review:** `INDEPENDENT_REVIEW` completed in [agent-review.md](../../poc-results/S00-01/agent-review.md); another re-review is pending after the `2026-12-01` `agy` remediation round.
 - **2026-12-01 `agy` Remediation (`Gemini 4 Hydrogen (Medium)`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md).
+- **LDPlayer setup:** `SELF_REVIEW` recorded in [ldplayer-setup-review.md](../../poc-results/S00-01/ldplayer-setup-review.md); no independent gate acceptance is implied.
 - **Owner Acceptance:** `PENDING`.

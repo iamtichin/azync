@@ -16,7 +16,8 @@
     "workerVitest": { "passed": 2, "failed": 0, "unit": "tests", "evidence": "worker-test-summary.xml" },
     "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "esm-smoke-summary.tap" },
     "flutterWidget": { "passed": 1, "failed": 0, "unit": "tests", "evidence": "flutter-widget-summary.jsonl" },
-    "androidIntegrationRemediation": { "passed": 2, "stalledAndCancelled": 2, "unit": "runs", "evidence": ["logs/android-integration-redacted.txt", "logs/android-cold-boot-redacted.txt", "logs/android-quick-boot-repro-redacted.txt"] }
+    "androidIntegrationRemediation": { "passed": 2, "stalledAndCancelled": 2, "unit": "runs", "evidence": ["logs/android-integration-redacted.txt", "logs/android-cold-boot-redacted.txt", "logs/android-quick-boot-repro-redacted.txt"] },
+    "ldplayerIntegration": { "passed": 2, "failed": 0, "unit": "runs", "evidence": "logs/ldplayer-connectivity-redacted.txt" }
   },
   "androidColdBootRun": {
     "gradleAssembleDebugSeconds": 75.0,

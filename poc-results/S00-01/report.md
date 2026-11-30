@@ -49,6 +49,12 @@ Evidence files: [results.json](results.json) (`P09.1`), [results-P09.2.json](res
 
 Takeover validation on `d1550c6` and the `2026-12-01` remediation round (`agy-review.md`) re-verified `python tools/validate_handoff.py`, `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` outside sandbox), `flutter --version`, `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), and cold-boot API 36 emulator integration (`1/1` in `18s`). Note: Flutter/ADB/clean-dist commands on Windows require host access outside the standard terminal sandbox (`D:\flutter\bin\cache\lockfile`, `%USERPROFILE%\.android`, `rmSync` on `dist/`).
 
+### LDPlayer local development check (2026-12-01)
+
+LDPlayer `9.5.48.0` instance 0 (Android 9 / API 28, x64) was connected through local ADB as `emulator-5554`. `adb shell echo ping` succeeded, `flutter devices` identified a supported Android device, and `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` passed `1/1` on two runs (both exit `0`). After the test, the app package was absent; launching its activity returned `Error type 3`, not a Flutter crash trace. `flutter run -d emulator-5554 --no-pub` installed the normal app, which reopened after force-stop with `MainActivity` resumed and focused. This is additional `P10.3.android_integration` evidence, not a change to its `PARTIAL` execution or `PENDING` decision. See [redacted connectivity log](logs/ldplayer-connectivity-redacted.txt) and [Windows setup](../../SETUP.md#optional-windows-device-ldplayer-9).
+
+LDPlayer's local ADB mode exposed TCP `5555` on `0.0.0.0` on this host. The owner enabled Windows Firewall; all profiles reported enabled, active Private/Public profiles reported `BlockInbound,AllowOutbound`, and no named inbound rule for this port or LDPlayer was found with `netsh`. A full effective firewall policy audit required administrator rights and was not run. The separate API 36 quick-boot stall remains open.
+
 ## Review finding resolution matrix
 
 Against [S00-01-antigravity-review.md](S00-01-antigravity-review.md):
