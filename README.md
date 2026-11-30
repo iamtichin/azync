@@ -2,7 +2,7 @@
 
 Date: 2026-11-29 | Input: Technology v0.13 / DC v0.1 / Lean MVP v2.0.
 
-**Documentation starter only.** No application, dependency lockfiles, live credentials, provider calls, VPS, GitHub configuration, or successful PoC is included. All tasks are NOT_STARTED; all gates NOT_RUN. Step 07 is unresolved. Proposed interfaces, tasks and durations are not approved production decisions.
+**Engineering handoff with an S00-01 foundation candidate.** The branch adds minimal Nest API/worker and Android Flutter harnesses with lockfiles; there are no product features, database, live credentials, provider calls, VPS, active CI, or accepted PoCs. S00-01 evidence is under `poc-results/S00-01/`; owner acceptance is pending. Step 07 is unresolved. Proposed interfaces, tasks and durations are not approved production decisions.
 
 ## Start here
 1. Read [AGENTS.md](AGENTS.md), [SETUP.md](SETUP.md), [baseline](docs/architecture/BASELINE.md) and [open decisions](docs/decisions/OPEN_DECISIONS.md).

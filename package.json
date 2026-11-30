@@ -1,0 +1,22 @@
+{
+  "name": "azync",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "engines": { "node": "24.18.0" },
+  "scripts": {
+    "setup": "pnpm install --frozen-lockfile && cd apps/mobile && flutter pub get",
+    "check": "pnpm check:ts && pnpm mobile:analyze",
+    "check:ts": "pnpm -r check",
+    "test:unit": "pnpm -r test:unit",
+    "build:ts": "pnpm -r build",
+    "mobile:analyze": "cd apps/mobile && flutter analyze",
+    "mobile:test": "cd apps/mobile && flutter test",
+    "test:mobile": "pnpm mobile:test",
+    "mobile:build:debug": "cd apps/mobile && flutter build apk --debug"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
