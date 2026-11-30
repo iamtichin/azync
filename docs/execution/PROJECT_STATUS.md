@@ -1,0 +1,25 @@
+# Project Status
+
+- **Baseline:** Azync Engineering Handoff AH v0.1 (`Technology v0.13` / `DC v0.1` / `Lean MVP v2.0`)
+- **Active Branch:** `chore/s00-01-foundation`
+- **Active Task:** `S00-01` (`REVIEW` / `PENDING`)
+- **Last Verified Implementation Commit:** `d1550c6113e18c61c190f896315436c1653d5415`
+- **Latest Evidence Commit:** `727c9737596681264a001c8d55fac9f9dafa8b92`
+
+## Sprint 00 Task Summary
+- `S00-01` (Monorepo and toolchain bootstrap): **REVIEW** (`Acceptance: PENDING`; local Windows checks pass including cold-boot Android integration; Linux/macOS and PostgreSQL pinning remain open)
+- `S00-02` through `S00-21`, `REL-01`: **NOT_STARTED** (all downstream work remains gated on `S00-01` owner acceptance and prerequisite approvals)
+
+## Gate Register Summary (`docs/poc/gate-register.json`)
+| Gate ID | Task(s) | Execution | Decision | Evidence |
+|---|---|---|---|---|
+| `P09.1` | `S00-01` | `PARTIAL` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results.json](../../poc-results/S00-01/results.json) |
+| `P09.2` | `S00-01` | `PARTIAL` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json) |
+| `P10.1` | `S00-01` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P10.1.json](../../poc-results/S00-01/results-P10.1.json) |
+| `P10.3` | `S00-01`, `S00-12` | `PARTIAL` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json) |
+| All other 88 gates | `S00-02`–`REL-01` | `NOT_RUN` | `PENDING` | — |
+
+## Open Owner Decisions (`docs/decisions/OPEN_DECISIONS.md`)
+- `O-01`–`O-14` remain open (`PENDING`).
+- `O-01` (Step 07 mobile architecture) blocks `S00-12`; no Step 07 dependencies exist in `apps/mobile`.
+- `O-02` (exact tested toolchain & PostgreSQL version pin) is tied directly to `S00-01` review and `S00-02` execution.

@@ -1,0 +1,9 @@
+# Blockers
+
+| ID | Affected Task / Gate | Summary | Status | Evidence / Notes | Unblock Condition |
+|---|---|---|---|---|---|
+| `B-01` | `S00-01` / `P09.2` | Linux AMD64 and macOS ARM64 toolchain compatibility not executed | `OPEN` (`NOT_RUN`) | Only Windows 11 x64 tested ([results-P09.2.json](../../poc-results/S00-01/results-P09.2.json)) | Run Linux AMD64 checks (`S00-03` CI) and macOS ARM64 host check, or record owner-approved exception |
+| `B-02` | `S00-01`, `S00-02` / `P09.1`, `O-02` | Docker Linux engine pipe unavailable on Windows host; PostgreSQL `18.7` and DB drivers unpinned/untested | `OPEN` (`BLOCKED`) | `docker info` returned `permission denied ... npipe:////./pipe/docker_engine` | Enable Docker engine and run `S00-02` real PG / Testcontainers verification after `S00-01` acceptance |
+| `B-03` | `S00-01` / `P10.3` | Android quick-boot emulator ADB/WebSocket stall root cause not isolated | `MITIGATED` (`PARTIAL`) | Cold-boot API 36 run passed `1/1` ([android-cold-boot-redacted.txt](../../poc-results/S00-01/logs/android-cold-boot-redacted.txt)); quick-boot diagnostics in [android-diagnostics-redacted.txt](../../poc-results/S00-01/logs/android-diagnostics-redacted.txt) | Owner accepts cold-boot `P10.3` partial result with `S00-12` follow-up, or requests quick-boot root-cause isolation |
+| `B-04` | `S00-01` / `P09.1` | Flutter SDK (`3.47.7`) recorded in `.metadata` rather than enforced cross-host | `OPEN` | [results.json](../../poc-results/S00-01/results.json#L34-L40) | Owner approves pinning strategy for CI (`S00-03`) and `O-02` |
+| `B-05` | `S00-02`, `S00-03` | Downstream Sprint 00 tasks gated on `S00-01` owner acceptance | `OPEN` | [DEPENDENCIES.md](../sprints/sprint-00/DEPENDENCIES.md), [S00-01.md](../sprints/sprint-00/tasks/S00-01.md) | Owner accepts `S00-01` (or records explicit exception) |

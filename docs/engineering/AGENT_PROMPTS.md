@@ -1,11 +1,22 @@
-# Prompts for Codex and Antigravity
-## First task — Codex or implementation agent
-Read AGENTS.md, README.md, SETUP.md, docs/architecture/BASELINE.md, docs/decisions/OPEN_DECISIONS.md and docs/sprints/sprint-00/tasks/S00-01.md. Inspect working tree and local prerequisite versions. Work only on S00-01 and its specified files. First propose plan, compatibility candidates and acceptance tests; request review for unresolved decisions. Then implement reproducible minimal monorepo foundation (not features), run actual tests, record outputs and blockers. No live provider calls, production secrets or automatic merge/deploy. Do not assume Step07 accepted. Return diff summary, commands/results, task/gate status, limitations and suggested PR. Stop after S00-01; wait for owner acceptance.
+# Platform-Independent Agent Prompts
 
-## Review agent — Antigravity or Codex
-Read AGENTS.md, assigned task, baseline, required gates, and implementation diff/evidence. Review only, do not modify code or run network/destructive operations. Find requirements drift, missing tests, unsafe secrets/permissions, race/recovery gaps, build failures, dependencies and fixture assumptions. Prioritize actionable findings with file/line/evidence. Distinguish observed failure from suspected risk. Do not self-approve or merge. If relevant checks can be safely run locally, request permission and report actual outcomes.
+Use these templates with any active coding-agent platform. No platform has a permanent implementation or review assignment. Always follow [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) and [HANDOFF_PROTOCOL.md](HANDOFF_PROTOCOL.md).
 
-## Later task (replace ID)
-Read AGENTS.md and task S00-XX; verify accepted prerequisites in backlog/decision evidence before editing. If blocked stop and report. Implement only this task, record actual PoC evidence using docs/poc/EVIDENCE.md, propose PR, no unapproved changes. Do not mark PASS based on mock or docs alone.
+## Active Implementation / Resume Agent
+Read `AGENTS.md`, `README.md`, `SETUP.md`, `docs/architecture/BASELINE.md`, `docs/decisions/OPEN_DECISIONS.md`, `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, `docs/execution/*`, and the assigned task card `docs/sprints/sprint-00/tasks/S00-XX.md`.
 
-Agents may alternate roles. Owner decides task assignment, approval and merge. Start one agent on foundation; independent worktrees only after harness and shared contracts reviewed. Never assign two agents to same migrations/lockfiles simultaneously.
+1. Recover context from `git status`, `git log`, `docs/execution/*`, and `poc-results/S00-XX/`. Preserve existing commits and uncommitted evidence.
+2. Verify prerequisites are owner-accepted in `docs/sprints/sprint-00/backlog.json` and `docs/poc/gate-register.json`; if blocked, record in `docs/execution/BLOCKERS.md` and stop.
+3. State your scoped plan and negative test cases in `docs/execution/CURRENT_TASK.md`. Ask the owner before resolving material `O-XX` decisions, making live/paid calls, or modifying shared schemas/lockfiles.
+4. Implement within task scope, run actual checks, perform a `SELF_REVIEW` (never classify it as independent review), remediate findings, validate `poc-results/S00-XX/` per `docs/poc/EVIDENCE.md`, and run `python tools/validate_handoff.py`.
+5. Update `docs/execution/*` at each milestone and prepare a local Git checkpoint and handoff summary. Keep `decision: PENDING`; do not self-approve, merge, push without authorization, or start dependent tasks.
+
+## Independent Review Agent (Optional Separate Read-Only Pass)
+Read `AGENTS.md`, `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, `docs/execution/*`, the assigned task card `docs/sprints/sprint-00/tasks/S00-XX.md`, `docs/architecture/BASELINE.md`, required gates, and the implementation diff and evidence under `poc-results/S00-XX/`.
+
+Review only—do not modify code, run network/destructive operations, self-approve, or merge. Identify requirements drift, architecture/security risks, missing negative tests, toolchain/dependency hazards, evidence schema gaps, and unverified assumptions with file/line references. Distinguish confirmed failures from unverified concerns. Report actionable findings so the active implementation agent or owner can resolve them.
+
+## Rules Across Platforms
+- One active coding agent operates at a time; platform switches rely solely on repository files in `docs/execution/`, `poc-results/`, and Git history.
+- Independent worktrees may be used only after `S00-01`–`S00-03` foundations are owner-accepted and shared contract/migration/lockfile edits are serialized.
+- Owner decides task assignment, gate acceptance, pushes, and merges.

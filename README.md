@@ -6,10 +6,11 @@ Date: 2026-11-29 | Input: Technology v0.13 / DC v0.1 / Lean MVP v2.0.
 
 ## Start here
 1. Read [AGENTS.md](AGENTS.md), [SETUP.md](SETUP.md), [baseline](docs/architecture/BASELINE.md) and [open decisions](docs/decisions/OPEN_DECISIONS.md).
-2. Owner initializes a private GitHub repository and chooses agent permission boundaries. No production secrets.
-3. First agent task: [S00-01](docs/sprints/sprint-00/tasks/S00-01.md). Do not scaffold all features. Read [backlog](docs/sprints/sprint-00/BACKLOG.md) and [dependencies](docs/sprints/sprint-00/DEPENDENCIES.md).
-4. Read only the task's required domain files and original Space sources; [SOURCE_MAP](docs/SOURCE_MAP.md) explains precedence. Local files are curated handoff specifications, not byte-for-byte exports of the Space. If exact requirements are absent, ask owner for the relevant source excerpt or open a decision issue. No invented defaults.
-5. Review PR and actual evidence before accepting tasks. Sprint 01 starts only for slices whose dependencies pass or have an approved fallback. Production/release gates remain separate.
+2. Read the platform-independent workflow in [AGENT_WORKFLOW.md](docs/engineering/AGENT_WORKFLOW.md), [HANDOFF_PROTOCOL.md](docs/engineering/HANDOFF_PROTOCOL.md), and live state under `docs/execution/`.
+3. Owner initializes a private GitHub repository and chooses agent permission boundaries. No production secrets.
+4. First agent task: [S00-01](docs/sprints/sprint-00/tasks/S00-01.md). Do not scaffold all features. Read [backlog](docs/sprints/sprint-00/BACKLOG.md) and [dependencies](docs/sprints/sprint-00/DEPENDENCIES.md).
+5. Read only the task's required domain files and original Space sources; [SOURCE_MAP](docs/SOURCE_MAP.md) explains precedence. Local files are curated handoff specifications, not byte-for-byte exports of the Space. If exact requirements are absent, ask owner for the relevant source excerpt or open a decision issue. No invented defaults.
+6. Review PR and actual evidence before accepting tasks. Sprint 01 starts only for slices whose dependencies pass or have an approved fallback. Production/release gates remain separate.
 
 ## Contents
 - Product and design: `docs/product/`, `docs/design/`.

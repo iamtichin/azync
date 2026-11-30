@@ -41,25 +41,25 @@ Create GitHub Project `Azync Development`; add Status (Backlog, Ready, In Progre
 Protect main from direct push, deletion/force push; PR and required CI checks when available. A solo author cannot approve their own PR with a required independent reviewer: use owner-controlled merge and checks, independent reviewer only if available. Verify plan support (public/private restrictions differ); if unavailable, keep agents local or use scoped write credentials, owner manually pushes/merges, never put production secrets in CI. Required checks only after S00-03 creates successful stable check names. Default workflow permissions read-only. Disable agent auto-merge and unrestricted terminal/network. No production deploy keys. See https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches .
 
 ## 4. First agent
-Codex: open repository root in Codex app/IDE or run `codex` in the folder if CLI already installed and authenticated. https://developers.openai.com/codex/ . Antigravity: open same repository root as workspace; verify loaded AGENTS.md rules, set workspace sandbox and review-required command policy. https://antigravity.google/docs/rules/ . Use prompts in docs/engineering/AGENT_PROMPTS.md. Start with Codex on S00-01, Antigravity read-only review. Before starting, owner runs:
+Open the repository root in your chosen coding-agent platform (any supported CLI/IDE agent). Verify loaded `AGENTS.md` rules, workspace sandbox, and command-approval policy, and follow [AGENT_WORKFLOW.md](docs/engineering/AGENT_WORKFLOW.md), [HANDOFF_PROTOCOL.md](docs/engineering/HANDOFF_PROTOCOL.md), and the prompts in [AGENT_PROMPTS.md](docs/engineering/AGENT_PROMPTS.md). Run one active agent at a time; platform switches use `docs/execution/*` as the single source of truth. Before starting a task, owner creates its branch (for `S00-01`):
 
 ```sh
 git switch -c chore/s00-01-foundation
 ```
 
-Review actual diffs and tests before allowing push. Agent may not self-approve. Don't assign multiple agents the same files.
+Review actual diffs, evidence, and tests before allowing push. An agent may perform `SELF_REVIEW` only and must never self-approve or classify self-review as independent review. Don't assign multiple agents the same files.
 
-## 5. Two agents after foundation
-Only after S00-01 and CI baseline are reviewed, use separate worktrees from clean main (fetch/update with owner review):
+## 5. Parallel worktrees after foundation (optional)
+Only after S00-01 and CI baseline are reviewed and owner-accepted, if the owner chooses to run separate task worktrees from clean `main` (fetch/update with owner review):
 
 ```sh
 git switch main
 git pull --ff-only
-git worktree add -b poc/s00-08-agent ../azync-codex main
-git worktree add -b poc/s00-10-pdf ../azync-antigravity main
+git worktree add -b poc/s00-08-agent ../azync-s00-08 main
+git worktree add -b poc/s00-10-pdf ../azync-s00-10 main
 ```
 
-Example only: these tasks are not ready until their prerequisites are accepted. Open one workspace per agent. Separate environment, ports, Compose project names, test DB and generated files; agent cannot read another worktree unless needed/authorized. Do not run `docker compose down -v` on shared/prod project. S00-02 defines isolation commands. Use `git worktree list`. Remove a worktree only after PR merge and clean state.
+Example only: these tasks are not ready until their prerequisites are accepted, and the default operating model runs one active coding agent at a time sequentially. If separate worktrees are used, keep one workspace per task with separate environment, ports, Compose project names, test DB, and generated files; never share volumes or run `docker compose down -v` on a shared/prod project. S00-02 defines isolation commands. Use `git worktree list`. Remove a worktree only after PR merge and clean state.
 
 ## 6. Secrets and provider setup — later
 No keys required for initial foundation. Owner creates scoped development/synthetic keys only when corresponding live PoC is approved, stores them outside source in ignored local environment or protected CI. No real personal data. Nghimmo synthetic-only. Firebase test project and email fake first. Exact budgets, source rights and production processors open. Do not purchase VPS until P09 benchmarks/cost and owner approval.
