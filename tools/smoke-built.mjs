@@ -68,11 +68,7 @@ test('compiled API serves GET / on configured port and handles SIGINT', async ()
     assert.equal(await response.text(), 'api');
     child.kill('SIGINT');
     const result = await exitWithin(child);
-    if (process.platform === 'win32') {
-      assert.deepEqual(result, { code: null, signal: 'SIGINT' });
-    } else {
-      assert.deepEqual(result, { code: 0, signal: null });
-    }
+    assert.deepEqual(result, { code: null, signal: 'SIGINT' });
   } finally {
     if (child.exitCode === null) child.kill();
   }

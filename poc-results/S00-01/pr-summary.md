@@ -9,21 +9,29 @@ P09.1 (`PARTIAL`), P09.2 (`PARTIAL`), P10.1 (`COMPLETE` locally), P10.3 (`PARTIA
 - Review remediation (`d1550c6`): removed explicit `@Inject` in favor of implicit NestJS constructor DI with `design:paramtypes` assertions, added Express Supertest HTTP test and worker negative DI test, added `clean-dist.mjs` and `pnpm test:smoke` (`tools/smoke-built.mjs`, `apps/api/smoke-built.mjs`) with configurable `PORT` and shutdown hooks, relaxed `engines.node` to `>=24.18.0 <25` (keeping `.node-version` at `24.18.0`), reduced Android Gradle JVM heap to `-Xmx2G -XX:MaxMetaspaceSize=1G`, and set Android app label to `Azync`.
 - Takeover completion: fixed `docs/poc/gate-register.json` formatting for `P09.1` (`PARTIAL`), documented `test:smoke` in `docs/engineering/CONVENTIONS.md`, updated `poc-results/S00-01/metrics.json`, `report.md`, and `pr-summary.md` to align with `d1550c6` and `docs/poc/EVIDENCE.md`.
 
+- `S00-01` closure (`2026-12-01`):
+  - Reconciled `IR-06`/`IR-07` wording and checklist, recorded owner's LDPlayer 9 selection and permanent macOS removal (`NOT_APPLICABLE_WITH_REASON`).
+  - Pinned Flutter `3.47.7` in `apps/mobile/pubspec.yaml` (`environment.flutter: "3.47.7"`) and added `tools/check-flutter-version.mjs` wired into `pnpm setup` and `pnpm check` (positive `3.47.7` PASS, negative `3.24.0` FAIL exit `1`).
+  - Verified Linux AMD64 (`node:24.18.0-bookworm-slim`) frozen install (`155` packages), `check:ts`, `test:unit` (`3/3` API, `2/2` Worker), and `test:smoke` (`4/4` after fixing POSIX `SIGINT` expectation in `tools/smoke-built.mjs:74`).
+  - Verified PostgreSQL `18.7` (`postgres:18.7`) server version, TCP readiness, `ROLLBACK` (`0` rows), and `COMMIT` (`1` row) in an isolated synthetic container (`pg`/Drizzle drivers deferred to `S00-02`).
+
 ## Tests actually executed
-On `d1550c6` (local clean clone + takeover validation on Windows 11 x64):
+On `d1550c6` and `2026-12-01` closure checks (Windows 11 x64, LDPlayer 9 API 28 x64, and isolated Linux AMD64 / PostgreSQL `18.7` Docker containers):
 - `python tools/validate_handoff.py`: PASS (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings).
-- `pnpm check:ts` (`tsc --noEmit`): PASS (`apps/api`, `apps/worker`).
-- `pnpm test:unit`: PASS (API `3/3`, Worker `2/2`, including `design:paramtypes` and Express `GET /`).
-- `pnpm test:smoke`: PASS (`4/4` compiled ESM TAP tests).
-- `pnpm mobile:analyze` and `pnpm test:mobile`: PASS (`No issues found!`, `1/1` widget test).
+- `pnpm mobile:check-version`: PASS (`3.47.7` positive, exit `0`; `3.24.0` negative shim rejected, exit `1`).
+- `pnpm check` (`check:ts` + `mobile:check-version` + `mobile:analyze`): PASS (`apps/api`, `apps/worker`, `No issues found!`).
+- `pnpm test:unit`: PASS (API `3/3`, Worker `2/2`, on both Windows x64 and Linux AMD64).
+- `pnpm test:smoke`: PASS (`4/4` compiled ESM TAP tests on both Windows x64 and Linux AMD64 after `tools/smoke-built.mjs:74` fix).
+- `pnpm test:mobile`: PASS (`1/1` widget test).
 - `pnpm mobile:build:debug`: PASS (`35.0s` during takeover; `75.0s` during cold-boot integration run).
-- `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded`: PASS (`1/1`) after cold-booting `emulator-5554` (`-no-snapshot-load -no-snapshot-save -no-window`); prior quick-boot attempts failed/stalled on ADB/WebSocket transport (see `logs/android-diagnostics-redacted.txt`).
+- `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded`: PASS (`1/1` on cold-boot API 36 emulator and `1/1` twice on LDPlayer 9 API 28 x64); prior quick-boot API 36 runs stalled (cause `NOT_VERIFIED`).
+- `postgres:18.7` synthetic container check: PASS (version, TCP readiness, `ROLLBACK`, `COMMIT`).
 
 ## Evidence / limitations / decisions
 See [report.md](report.md), [environment.json](environment.json), [metrics.json](metrics.json), [results.json](results.json), [results-P09.2.json](results-P09.2.json), [results-P10.1.json](results-P10.1.json), [results-P10.3.json](results-P10.3.json), and `poc-results/S00-01/logs/`.
-- `P09.2` Linux AMD64 and macOS ARM64 remain `NOT_RUN`.
-- PostgreSQL `18.7` and Docker runtime could not be verified (`docker_engine` pipe unavailable); deferred to `S00-02` (`O-02` pending).
-- Quick-boot Android emulator transport stall was not root-caused; only one cold-boot run succeeded.
+- `P09.2` macOS ARM64 is `NOT_APPLICABLE_WITH_REASON` (permanently removed by owner on `2026-12-01`); Linux AMD64 Node/TS/ESM passed, while Linux Flutter/Android CI remains for `S00-03`.
+- PostgreSQL `18.7` container behavior is verified; `pg`/Drizzle driver compatibility remains for `S00-02` (`O-02` pending).
+- Quick-boot API 36 emulator transport stall cause remains `NOT_VERIFIED`; LDPlayer 9 is selected for Windows Android development/testing.
 - `S00-02` and `S00-03` remain blocked until owner accepts `S00-01` (or an explicit exception).
 
 ## Security / data / rollback

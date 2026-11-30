@@ -69,7 +69,7 @@ Originally all NOT_RUN; S00-01 local execution is now recorded in `gate-register
 | P08.15 | provider rights/privacy before real data | REL-01 |
 | P08.16 | incident containment/recovery | S00-19, REL-01 |
 | P09.1 | clean bootstrap/pinned tooling | S00-01 |
-| P09.2 | Windows/macOS ARM64/Linux target compatibility | S00-01 |
+| P09.2 | Windows/Linux target compatibility (macOS removed 2026-12-01) | S00-01 |
 | P09.3 | Compose lifecycle/persistence/graceful shutdown | S00-02 |
 | P09.4 | private networks and browser/renderer egress | S00-09 |
 | P09.5 | worktree DB/ports/migration isolation | S00-02 |

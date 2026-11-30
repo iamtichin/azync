@@ -592,7 +592,7 @@
   },
   {
     "id": "P09.2",
-    "scope": "Windows/macOS ARM64/Linux target compatibility",
+    "scope": "Windows/Linux target compatibility (macOS removed 2026-12-01)",
     "tasks": [
       "S00-01"
     ],

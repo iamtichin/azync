@@ -1,11 +1,11 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-12-01T04:06+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T04:42+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** LDPlayer setup complete; `IR-06`/`IR-07` remediation remains paused and `S00-01` remains `REVIEW`.
+- **Lifecycle Phase:** `agy` (`Gemini 4 Hydrogen (Medium)`) completed S00-01 closure implementation, Linux AMD64 / PostgreSQL 18.7 / Flutter pin checks, and `SELF_REVIEW`; awaiting independent review. `S00-01` remains `REVIEW` / `PENDING`.
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
@@ -33,13 +33,13 @@
   - Created `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, and `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md`.
 - **Owner-directed delegation policy (`2026-12-01`):** Updated `AGENTS.md`, `README.md`, `SETUP.md`, and `docs/engineering/{AGENT_WORKFLOW,HANDOFF_PROTOCOL,AGENT_PROMPTS}.md` with `agy` Gemini 4 Hydrogen Medium implementation, per-phase checklist, review files, and remediation loop for future tasks. S00-01 evidence remains historical.
 - **Post-remediation independent review (`2026-12-01`):** Reviewed the S00-01 source, tests, gates and evidence; reran relevant checks; recorded exact results and unresolved limits in [agent-review.md](../../poc-results/S00-01/agent-review.md). No newly confirmed code defect; the owner subsequently requested an `agy` round for `IR-04`.
-- **2026-12-01 `agy` remediation (`Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` quick-boot stall (>180s after APK install & `tcp:60002 -> tcp:34291`, `adb shell echo ping` hung >15s) vs cold-boot `-no-snapshot-load -no-snapshot-save` pass (`1/1` in `18s`, exit `0`) on `Flutter_Medium_API_36`; isolated to emulator `default_boot` snapshot transport (not a repo defect; internal snapshot cause `NOT_VERIFIED`). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
+- **2026-12-01 `agy` remediation (`Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` quick-boot stall (>180s after APK install & `tcp:60002 -> tcp:34291`, `adb shell echo ping` hung >15s) vs cold-boot `-no-snapshot-load -no-snapshot-save` pass (`1/1` in `18s`, exit `0`) on `Flutter_Medium_API_36`, supporting a cold-boot workaround (no repo defect confirmed; cause remains `NOT_VERIFIED`; quick-boot remains an open limitation). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 - **LDPlayer development setup (`2026-12-01`):** Enabled LDPlayer 9 local ADB after owner enabled Windows Firewall. `adb -s emulator-5554 shell echo ping`, `flutter devices`, and Flutter Android integration (`1/1` on two runs, both exit `0`) passed on Android 9 / API 28 x64. The package was absent after the integration test; `flutter run` installed the normal app, which reopened after force-stop with `MainActivity` resumed and focused. This does not resolve `B-03` on the separate API 36 quick-boot emulator. See [setup](../../SETUP.md#optional-windows-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
 
 ## 5. Remaining Work
-- Independent re-review of `poc-results/S00-01/agy-review.md`, `logs/android-quick-boot-repro-redacted.txt`, and this local checkpoint.
+- Independent review of the S00-01 closure diff, `poc-results/S00-01/agy-review.md`, `logs/linux-amd64-node-redacted.txt`, and `logs/postgres-18-7-redacted.txt`.
 - Owner decision on `S00-01` acceptance / exceptions (`P09.1`, `P09.2`, `P10.1`, `P10.3`) and `O-02` candidate toolchain versions.
-- Cross-platform checks on Linux AMD64 (`S00-03` CI) and macOS ARM64 (`P09.2`), plus PostgreSQL `18.7` + Docker validation (`S00-02`).
+- Linux AMD64 Flutter/Android CI (`S00-03`) and `pg`/Drizzle driver compatibility (`S00-02`). macOS ARM64 was permanently removed by owner decision on `2026-12-01`.
 
 ## 6. Actual Test Results
 - `python tools/validate_handoff.py`: **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings)
@@ -70,14 +70,14 @@
 - [docs/poc/gate-register.json](../poc/gate-register.json)
 
 ## 8. Known Blockers
-See [BLOCKERS.md](BLOCKERS.md): `B-01` (`P09.2` Linux/macOS `NOT_RUN`), `B-02` (Docker/PostgreSQL `18.7` unavailable on host), `B-03` (Android quick-boot transport stall unisolated), `B-04` (Flutter SDK not version-managed across hosts), `B-05` (`S00-02`/`S00-03` gated on `S00-01` acceptance).
+See [BLOCKERS.md](BLOCKERS.md): `B-01` (`P09.2` Linux Flutter/Android CI; macOS permanently removed), `B-02` (`pg`/Drizzle drivers deferred to `S00-02`; `postgres:18.7` verified), `B-03` (Android quick-boot stall cause `NOT_VERIFIED`), `B-04` (Flutter `3.47.7` pinned locally, `O-02` & CI pending), `B-05` (`S00-02`/`S00-03` gated on `S00-01` acceptance).
 
 ## 9. Pending Decisions
 - `O-02`: Exact candidate toolchain and PostgreSQL version approval.
-- `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`PARTIAL`), `P10.1` (`COMPLETE`), `P10.3` (`PARTIAL`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, and the workflow standardization docs.
+- `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`PARTIAL`), `P10.1` (`COMPLETE`), `P10.3` (`PARTIAL`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, `tools/check-flutter-version.mjs`, `tools/smoke-built.mjs`, and the workflow standardization docs.
 
 ## 10. Exact Next Action
-LDPlayer setup is complete and documented. Resume independent review of `IR-06`/`IR-07` only when the owner requests it; preserve the uncommitted `agent-review.md` and `agy-review.md` edits. Do not start S00-02 before owner acceptance of S00-01.
+Independently review `poc-results/S00-01/agy-review.md`, the S00-01 closure diff, and the Linux AMD64 / PostgreSQL 18.7 / Flutter pin evidence on `chore/s00-01-foundation`, then return any findings or present to the owner for final acceptance. Do not mark S00-01 DONE or start S00-02 before owner acceptance.
 
 ## Review Status Separation
 - **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).

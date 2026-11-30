@@ -56,7 +56,7 @@
     "file": "metrics.json"
   },
   "limitations": [
-    "2026-12-01 remediation reproduced the quick-boot vs cold-boot divergence on Flutter_Medium_API_36 and isolated it to emulator default_boot snapshot / guest adbd transport rather than repo code; internal emulator snapshot root cause remains NOT_VERIFIED.",
+    "2026-12-01 remediation reproduced the quick-boot vs cold-boot divergence on Flutter_Medium_API_36, supporting a cold-boot workaround; no repo defect was confirmed, and the cause remains NOT_VERIFIED (host memory pressure, timing, or other environment differences were not ruled out). Quick-boot remains an open limitation.",
     "Original full failure output was not archived in commit 885b1bc; prior-report.md preserves its recorded error.",
     "LDPlayer local ADB listens on 0.0.0.0:5555 on this host; Windows Firewall must remain enabled and inbound rules must be checked before use."
   ],

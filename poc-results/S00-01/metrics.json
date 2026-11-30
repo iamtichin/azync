@@ -15,6 +15,9 @@
     "apiVitest": { "passed": 3, "failed": 0, "unit": "tests", "evidence": "api-test-summary.xml" },
     "workerVitest": { "passed": 2, "failed": 0, "unit": "tests", "evidence": "worker-test-summary.xml" },
     "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "esm-smoke-summary.tap" },
+    "linuxAmd64NodeChecks": { "passed": 9, "failed": 0, "firstFailureSmoke": 1, "unit": "tests", "evidence": "logs/linux-amd64-node-redacted.txt" },
+    "postgres187ContainerCheck": { "passed": 1, "failed": 0, "unit": "runs", "evidence": "logs/postgres-18-7-redacted.txt" },
+    "flutterVersionCheck": { "positivePassed": 1, "negativeRejected": 1, "unit": "runs", "evidence": "tools/check-flutter-version.mjs" },
     "flutterWidget": { "passed": 1, "failed": 0, "unit": "tests", "evidence": "flutter-widget-summary.jsonl" },
     "androidIntegrationRemediation": { "passed": 2, "stalledAndCancelled": 2, "unit": "runs", "evidence": ["logs/android-integration-redacted.txt", "logs/android-cold-boot-redacted.txt", "logs/android-quick-boot-repro-redacted.txt"] },
     "ldplayerIntegration": { "passed": 2, "failed": 0, "unit": "runs", "evidence": "logs/ldplayer-connectivity-redacted.txt" }
@@ -32,6 +35,6 @@
     "deviceApiLevel": 36,
     "architecture": "x86_64"
   },
-  "freshLocalClone": { "pnpmPackagesInstalled": 156, "windowsX64": true, "linuxAmd64": null, "macosArm64": null },
-  "unknowns": ["Original Android failure duration and full raw output", "Linux AMD64 and macOS ARM64 measurements", "Peak Gradle memory", "PostgreSQL and Docker runtime compatibility"]
+  "freshLocalClone": { "pnpmPackagesInstalled": 156, "linuxPnpmPackagesInstalled": 155, "windowsX64": true, "linuxAmd64": "node_only_pass", "macosArm64": "NOT_APPLICABLE_WITH_REASON" },
+  "unknowns": ["Original Android failure duration and full raw output", "Quick-boot stall root cause (NOT_VERIFIED)", "Linux Flutter/Android CI execution", "Peak Gradle memory", "pg and Drizzle driver compatibility (deferred to S00-02)"]
 }

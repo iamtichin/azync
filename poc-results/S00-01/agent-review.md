@@ -45,3 +45,14 @@ apps/api test:unit: Tests 3 passed (3); Duration 21.21s
 | `IR-05` | Decision / `UNRESOLVED` | Flutter SDK version is recorded, not enforced across hosts (`B-04`, `O-02`). |
 
 `IR-04` is assigned to `agy` with the scoped prompt in [agy-remediation-prompt.md](agy-remediation-prompt.md). `IR-01` remains an unconfirmed one-off unless it recurs. Keep `P09.1`, `P09.2`, `P10.1`, and `P10.3` decisions `PENDING`. Next action: `agy` investigates and updates evidence, then an independent agent re-reviews before another owner decision. S00-02/S00-03 remain blocked.
+
+## Re-review of `agy` remediation checkpoint `88c508a` (2026-12-01)
+
+**Classification:** `INDEPENDENT_REVIEW`; this section reviews the later `agy` remediation commit, not the original implementation. I inspected the full changed diff, `agy-review.md`, the new Android comparison log, gate result, report, metrics, and execution state. `python tools/validate_handoff.py` passed (22 task cards, 92 gates, 22 LV mappings); `git diff --check 4a07d15..HEAD` passed; the working tree was clean. No product code changed, so the documented Android test outcome is the primary new runtime evidence.
+
+| ID | Severity / status | Finding and required resolution |
+|---|---|---|
+| `IR-06` | Medium / `OPEN` | The quick-boot stall and immediate cold-boot pass on one AVD support a cold-boot workaround and suggest a snapshot or guest ADB transport problem. They do not establish the internal root cause or rule out host memory pressure, timing, and other environment differences. The log records free host RAM falling from 4.41 GiB to 1.12 GiB during the stalled run, without a comparable cold-boot measurement. Replace definitive phrases such as “isolated to emulator snapshot” and “not a repo defect” in `agy-review.md`, `results-P10.3.json`, `report.md`, `docs/execution/*`, and the blocker summary with the supported conclusion: no repo defect was confirmed; the cause remains `NOT_VERIFIED`. Keep quick-boot as an open limitation. Do not change the passing cold-boot result or gate decision. |
+| `IR-07` | Low / `OPEN` | `agy-review.md` leaves phase 8 (Git checkpoint) unchecked although commit `88c508a` exists and `CURRENT_TASK.md` marks phase 8 complete. Align the self-review checklist with the actual local checkpoint; do not mark owner acceptance complete. |
+
+**Disposition:** Changes requested from `agy` for `IR-06` and `IR-07`; S00-01 remains `REVIEW`, all gate decisions remain `PENDING`, and S00-02/S00-03 stay blocked. No further Android test is required for these evidence wording and checklist corrections.

@@ -1,9 +1,9 @@
-# Setup — Windows (PowerShell) and macOS
+# Setup — Windows (PowerShell) and Linux
 
 This handoff began as planning docs; S00-01 adds only toolchain harnesses, not a product application. Commands below initialize Git and verify installed prerequisites, not run Azync. Use a new empty folder; if existing repo, inspect and merge files without overwriting. Unzip so AGENTS.md is directly in repo root. Keep hidden `.github` and `.gitignore`.
 
 ## 1. Prerequisites
-Install Git https://git-scm.com/downloads, optional GitHub CLI https://cli.github.com/, Docker Desktop https://docs.docker.com/desktop/ (Windows WSL2 or macOS correct architecture; review license), Node.js supported 24 LTS candidate https://nodejs.org/, pnpm https://pnpm.io/installation (exact version chosen in S00-01), Flutter SDK https://docs.flutter.dev/install and Android Studio/SDK https://docs.flutter.dev/platform-integration/android/setup. Android emulator or real test device; accept Android licenses. iOS/Xcode deferred. Do not install random global packages or pin `latest` into CI. Confirm local environment before agent changes.
+Install Git https://git-scm.com/downloads, optional GitHub CLI https://cli.github.com/, Docker Desktop https://docs.docker.com/desktop/ (Windows WSL2 or Linux; review license), Node.js supported 24 LTS candidate https://nodejs.org/, pnpm https://pnpm.io/installation (exact version chosen in S00-01), Flutter SDK https://docs.flutter.dev/install and Android Studio/SDK https://docs.flutter.dev/platform-integration/android/setup. Android emulator or real test device; accept Android licenses. iOS/Xcode deferred; macOS was permanently removed from the active development/CI target matrix on 2026-12-01. Do not install random global packages or pin `latest` into CI. Confirm local environment before agent changes.
 
 ```sh
 git --version
@@ -17,7 +17,7 @@ flutter doctor --android-licenses
 flutter devices
 ```
 
-Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. On Mac M4 choose ARM64 tooling; production architecture TBD. No VPS needed initially.
+Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. Active development/CI targets are Windows x64 and Linux AMD64 (LDPlayer 9 is the selected Windows Android development/test device; macOS was permanently removed on 2026-12-01). No VPS needed initially.
 
 ### Optional Windows device: LDPlayer 9
 
@@ -45,7 +45,7 @@ git remote add origin https://github.com/YOUR_USERNAME/azync.git
 git push -u origin main
 ```
 
-Replace YOUR_USERNAME; configure Git user.name/email and authenticate with browser/Git Credential Manager or `gh auth login` if using CLI. Inspect staged contents, no keys. If repository exists, don't run `git init` or blindly replace remote. Never force push. On macOS do the same in Terminal. Optional `gh repo view` to verify.
+Replace YOUR_USERNAME; configure Git user.name/email and authenticate with browser/Git Credential Manager or `gh auth login` if using CLI. Inspect staged contents, no keys. If repository exists, don't run `git init` or blindly replace remote. Never force push. Optional `gh repo view` to verify.
 
 ## 3. GitHub settings and Project
 Create GitHub Project `Azync Development`; add Status (Backlog, Ready, In Progress, Review, Blocked, Done), Sprint, Gate IDs, Assignee, Priority. Use backlog.json or task cards as source. Create one issue per task, not all product code in one issue. Import CSV manually or via authorized script only after reviewing repository. Use issue labels `sprint-00`, `poc`, `foundation`, `security`, `blocked`, `release-gate`.

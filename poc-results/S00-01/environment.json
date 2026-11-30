@@ -8,15 +8,15 @@
   "nestjs": "12.6.3",
   "typescript": "6.0.3",
   "vitest": "5.1.2",
-  "flutter": "3.47.7 stable (revision abaf9c5237; candidate, not managed across hosts)",
+  "flutter": "3.47.7 stable (revision abaf9c5237; pinned in apps/mobile/pubspec.yaml and checked by tools/check-flutter-version.mjs)",
   "dart": "3.13.5",
   "androidSdk": "36.1.0",
   "jdk": "17.0.20",
   "androidGradlePlugin": "9.1.0",
   "gradle": "9.3.1",
-  "emulator": "Android API 36 x86_64 (emulator-5554); successful run used -no-snapshot-load -no-snapshot-save -no-window",
+  "emulator": "Android API 36 x86_64 (emulator-5554, cold-boot); LDPlayer 9.5.48.0 Android 9 API 28 x64 (emulator-5554, owner-selected Windows device)",
   "gradleJvmArgs": "-Xmx2G -XX:MaxMetaspaceSize=1G -XX:ReservedCodeCacheSize=512m",
-  "docker": "client 29.9.3, Compose 5.7.0, engine unavailable",
+  "docker": "29.9.3, Compose 5.7.0 (Linux AMD64 containers verified: node:24.18.0-bookworm-slim, postgres:18.7)",
   "fixture": "synthetic bootstrap labels only",
   "liveProviderCalls": 0
 }

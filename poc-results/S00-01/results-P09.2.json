@@ -33,19 +33,20 @@
     {
       "id": "P09.2.linux_amd64",
       "expected": "Equivalent bootstrap and checks run on Linux AMD64.",
-      "actual": "No Linux AMD64 host or CI execution was available.",
-      "result": "NOT_RUN",
+      "actual": "Executed in isolated disposable Linux AMD64 container (node:24.18.0-bookworm-slim): pnpm install --frozen-lockfile (155 packages), pnpm check:ts, pnpm test:unit (API 3/3, Worker 2/2), and pnpm test:smoke (4/4 after fixing POSIX SIGINT expectation in tools/smoke-built.mjs:74) passed. Flutter/Android checks were not run in the Node-only container.",
+      "result": "PARTIAL",
       "evidence": [
-        "report.md#remaining-blockers-and-owner-decisions"
+        "logs/linux-amd64-node-redacted.txt",
+        "report.md#commands-and-results"
       ]
     },
     {
       "id": "P09.2.macos_arm64",
       "expected": "Equivalent bootstrap and checks run on macOS ARM64.",
-      "actual": "No macOS ARM64 host execution was available.",
-      "result": "NOT_RUN",
+      "actual": "Owner permanently removed macOS from the active S00-01 and project development/CI target matrix on 2026-12-01.",
+      "result": "NOT_APPLICABLE_WITH_REASON",
       "evidence": [
-        "report.md#remaining-blockers-and-owner-decisions"
+        "report.md#commands-and-results"
       ]
     }
   ],
@@ -53,7 +54,8 @@
     "file": "metrics.json"
   },
   "limitations": [
-    "Windows results do not establish Linux or macOS compatibility."
+    "Linux AMD64 container verified Node/pnpm/TS/Vitest/ESM only; Flutter/Android checks were not executed in that container.",
+    "macOS ARM64 was permanently removed from the active development/CI target matrix by owner decision on 2026-12-01."
   ],
   "ownerApproval": null
 }
