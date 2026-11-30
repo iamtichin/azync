@@ -1,18 +1,51 @@
 {
-  "taskId": "S00-01",
+  "gateId": "P09.1",
   "execution": "PARTIAL",
-  "technicalResult": "BLOCKED_FOR_ACCEPTANCE",
   "decision": "PENDING",
-  "sourceCommit": "99c2c03eeb49f4479d36e61bf9503bcf6174dca1",
+  "commitSha": "d1550c6113e18c61c190f896315436c1653d5415",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "labels": [
+      "api",
+      "worker",
+      "Azync"
+    ],
+    "seed": null
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "local checks and package downloads only"
+  },
   "criteria": [
-    { "id": "P09.1", "result": "PASS_LOCAL", "evidence": "report.md#reproduction-and-actual-results" },
-    { "id": "P09.2.windows_x64", "result": "PASS", "evidence": "report.md#reproduction-and-actual-results" },
-    { "id": "P09.2.macos_arm64", "result": "NOT_RUN", "evidence": "report.md#gate-mapping-limits-and-review" },
-    { "id": "P09.2.linux_amd64", "result": "NOT_RUN", "evidence": "report.md#gate-mapping-limits-and-review" },
-    { "id": "P10.1", "result": "PASS", "evidence": "report.md#reproduction-and-actual-results" },
-    { "id": "P10.3.widget_analyze_build", "result": "PASS", "evidence": "report.md#reproduction-and-actual-results" },
-    { "id": "P10.3.android_integration", "result": "FAIL", "evidence": "report.md#reproduction-and-actual-results" }
+    {
+      "id": "P09.1.windows_fresh_clone",
+      "expected": "Frozen pnpm install and Flutter dependency resolution succeed from a clean local clone on Windows x64.",
+      "actual": "Local clone of d1550c6 completed pnpm setup with 156 packages and Flutter pub get; check, unit tests, compiled smoke, and widget test passed.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#commands-and-results",
+        "environment.json"
+      ]
+    },
+    {
+      "id": "P09.1.cross_host_pins",
+      "expected": "Exact candidate toolchain can be reproduced on target hosts with approved pins.",
+      "actual": "Node and pnpm are pinned; Flutter version is recorded but not managed across hosts. PostgreSQL and Linux CI remain unverified and unapproved.",
+      "result": "BLOCKED",
+      "evidence": [
+        "report.md#remaining-blockers-and-owner-decisions"
+      ]
+    }
   ],
-  "cost": "local package downloads only; no paid provider calls",
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Local clone is not a remote or Linux CI clone.",
+    "O-02 exact toolchain approval is pending."
+  ],
   "ownerApproval": null
 }

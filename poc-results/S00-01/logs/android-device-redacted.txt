@@ -1,0 +1,40 @@
+--------- beginning of main
+11-30 09:06:28.014 I/om.azync.mobile( 3560): Late-enabling -Xcheck:jni
+11-30 09:06:28.119 I/om.azync.mobile( 3560): Using CollectorTypeCMC GC.
+11-30 09:06:28.123 W/om.azync.mobile( 3560): Unexpected CPU variant for x86: x86_64.
+11-30 09:06:28.123 W/om.azync.mobile( 3560): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+11-30 09:06:28.201 D/nativeloader( 3560): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-30 09:06:29.231 D/ApplicationLoaders( 3560): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-30 09:06:29.231 D/ApplicationLoaders( 3560): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-30 09:06:29.837 D/nativeloader( 3560): Configuring clns-9 for other apk /data/app/~~cl6tORojfxmQDJd82X-lZw==/com.azync.mobile-jmy6KfZ0hC4sLwx9yy0x6A==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~cl6tORojfxmQDJd82X-lZw==/com.azync.mobile-jmy6KfZ0hC4sLwx9yy0x6A==/lib/x86_64:/data/app/~~cl6tORojfxmQDJd82X-lZw==/com.azync.mobile-jmy6KfZ0hC4sLwx9yy0x6A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.azync.mobile
+11-30 09:06:29.849 I/om.azync.mobile( 3560): AssetManager2(0x777c7ba2c938) locale list changing from [] to [en-US]
+11-30 09:06:29.879 V/GraphicsEnvironment( 3560): Currently set values for:
+11-30 09:06:29.879 V/GraphicsEnvironment( 3560):   angle_gl_driver_selection_pkgs=[]
+11-30 09:06:29.880 V/GraphicsEnvironment( 3560):   angle_gl_driver_selection_values=[]
+11-30 09:06:29.880 V/GraphicsEnvironment( 3560): com.azync.mobile is not listed in per-application setting
+11-30 09:06:29.880 V/GraphicsEnvironment( 3560): ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+11-30 09:06:29.881 V/GraphicsEnvironment( 3560): com.azync.mobile is not listed in ANGLE allowlist or settings, returning default
+11-30 09:06:29.882 V/GraphicsEnvironment( 3560): Neither updatable production driver nor prerelease driver is supported.
+11-30 09:06:30.970 I/Choreographer( 3560): Skipped 60 frames!  The application may be doing too much work on its main thread.
+--------- beginning of system
+11-30 09:06:31.001 I/DisplayManager( 3560): Choreographer implicitly registered for the refresh rate.
+11-30 09:06:31.193 I/om.azync.mobile( 3560): AssetManager2(0x777c7ba3a718) locale list changing from [] to [en-US]
+11-30 09:06:31.342 I/EGL_emulation( 3560): Opening libGLESv1_CM_emulation.so
+11-30 09:06:31.351 I/EGL_emulation( 3560): Opening libGLESv2_emulation.so
+11-30 09:06:31.415 W/HWUI    ( 3560): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-30 09:06:31.853 E/ashmem  ( 3560): Pinning is deprecated since Android Q. Please use trim or other methods.
+11-30 09:06:31.943 I/FlutterActivityAndFragmentDelegate( 3560): If you are attempting to set --enable-dart-profiling via Intent extras to launch a Flutter component outside of using the Flutter CLI, note that support for setting engine flags on Android via Intent will soon be dropped; see https://github.com/flutter/flutter/issues/180686 for more information on this breaking change. To migrate, set --enable-dart-profiling or any other flags specified via Intent extras on the command line instead or see https://github.com/flutter/flutter/blob/main/docs/engine/Flutter-Android-Engine-Flags.md for alternative methods.
+11-30 09:06:32.152 I/ResourceExtractor( 3560): Found extracted resources res_timestamp-1-1796003928412
+11-30 09:06:32.153 I/ResourceExtractor( 3560): Resource version mismatch res_timestamp-1-1796004385288
+11-30 09:06:32.182 D/FlutterJNI( 3560): Beginning load of flutter...
+11-30 09:06:32.990 D/nativeloader( 3560): Load /data/app/~~cl6tORojfxmQDJd82X-lZw==/com.azync.mobile-jmy6KfZ0hC4sLwx9yy0x6A==/base.apk!/lib/x86_64/libflutter.so using class loader ns clns-9 (caller=/data/app/~~cl6tORojfxmQDJd82X-lZw==/com.azync.mobile-jmy6KfZ0hC4sLwx9yy0x6A==/base.apk): ok
+11-30 09:06:33.008 D/FlutterJNI( 3560): flutter (null) was loaded normally!
+11-30 09:06:33.099 D/skia    ( 3560): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+11-30 09:06:35.842 I/ResourceExtractor( 3560): Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+11-30 09:06:35.847 I/ResourceExtractor( 3560): Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+11-30 09:06:36.258 I/ResourceExtractor( 3560): Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+11-30 09:06:36.346 I/om.azync.mobile( 3560): AssetManager2(0x777c7ba35f38) locale list changing from [] to [en-US]
+11-30 09:06:36.534 W/om.azync.mobile( 3560): type=1400 audit(0.0:13): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=29946 scontext=u:r:untrusted_app:s0:c222,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.azync.mobile
+11-30 09:06:36.834 D/DesktopModeFlags( 3560): Toggle override initialized to: OVERRIDE_UNSET
+11-30 09:06:37.314 I/flutter ( 3560): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+11-30 09:06:38.191 I/flutter ( 3560): The Dart VM service is listening on http://127.0.0.1:41649/[redacted]/

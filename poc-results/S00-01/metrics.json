@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "d1550c6113e18c61c190f896315436c1653d5415",
+  "fixtureSeed": null,
+  "paidProviderCalls": 0,
+  "sha256": {
+    "pnpmLock": "E9C4BA0BF00F0B8943D291D93A7C0DE79DBD77928DB41F0FCFC54387002E6C2D",
+    "flutterLock": "9D47C1BDFB2F21E34194A3B2B3157A218368928114E65951F73DE6A0E6F50F83",
+    "apiSpec": "B134328D04DE911B987296984FF1A8C184369E0DEC873587E89A2A1F082379E5",
+    "workerSpec": "BEA86D9957A07AFA82B7A3E53CCFB8CDBDFF6001FCDFB20C803C283AB4AC018F",
+    "flutterWidget": "4DB2BECE21C34C1ACDBCDFDEFB304F3A94526D19714A16A7C0B1D6222DAF5954",
+    "androidIntegrationFixture": "5B7F0C00A6D665547BC9CDB991A57414865DB2C47044593DB559B094BC8A5645",
+    "freshCloneDebugApk": "A8612556DC4159705BA20D29E26CED31A4583138F934716235E0E18D69A93DE3"
+  },
+  "selectedExecutedChecks": {
+    "apiVitest": { "passed": 3, "failed": 0, "unit": "tests", "evidence": "api-test-summary.xml" },
+    "workerVitest": { "passed": 2, "failed": 0, "unit": "tests", "evidence": "worker-test-summary.xml" },
+    "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "esm-smoke-summary.tap" },
+    "flutterWidget": { "passed": 1, "failed": 0, "unit": "tests", "evidence": "flutter-widget-summary.jsonl" },
+    "androidIntegrationRemediation": { "passed": 1, "stalledAndCancelled": 1, "unit": "runs", "evidence": ["logs/android-integration-redacted.txt", "logs/android-cold-boot-redacted.txt"] }
+  },
+  "androidColdBootRun": {
+    "gradleAssembleDebugSeconds": 75.0,
+    "apkInstallSeconds": 21.3,
+    "testCompletionSecondsAfterStart": 22,
+    "deviceApiLevel": 36,
+    "architecture": "x86_64"
+  },
+  "freshLocalClone": { "pnpmPackagesInstalled": 156, "windowsX64": true, "linuxAmd64": null, "macosArm64": null },
+  "unknowns": ["Original Android failure duration and full raw output", "Linux AMD64 and macOS ARM64 measurements", "Peak Gradle memory", "PostgreSQL and Docker runtime compatibility"]
+}

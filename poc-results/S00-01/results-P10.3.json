@@ -1,0 +1,61 @@
+{
+  "gateId": "P10.3",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "commitSha": "d1550c6113e18c61c190f896315436c1653d5415",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "labels": [
+      "Azync"
+    ],
+    "seed": null
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "local checks and package downloads only"
+  },
+  "criteria": [
+    {
+      "id": "P10.3.flutter_analyze_widget",
+      "expected": "Flutter analysis and widget test pass.",
+      "actual": "Fresh local clone pnpm check found no Flutter issues; pnpm test:mobile passed 1/1 widget test.",
+      "result": "PASS",
+      "evidence": [
+        "flutter-widget-summary.jsonl",
+        "report.md#commands-and-results"
+      ]
+    },
+    {
+      "id": "P10.3.android_debug_build",
+      "expected": "Android debug APK builds with reduced Gradle memory settings.",
+      "actual": "Cold-boot integration run built app-debug.apk; Gradle assembleDebug completed in 75.0 seconds.",
+      "result": "PASS",
+      "evidence": [
+        "logs/android-cold-boot-redacted.txt"
+      ]
+    },
+    {
+      "id": "P10.3.android_integration",
+      "expected": "On a supported Android device, the integration test reaches the Azync assertion and exits 0.",
+      "actual": "API 36 x86_64 cold-boot emulator run reached starts the Android harness and finished +1 All tests passed, exit 0. Earlier quick-boot execution failed its debug WebSocket and a remediation rerun stalled in ADB before assertion.",
+      "result": "PASS",
+      "evidence": [
+        "logs/android-cold-boot-redacted.txt",
+        "logs/android-integration-redacted.txt",
+        "prior-report.md",
+        "logs/android-diagnostics-redacted.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Underlying cause of the earlier emulator transport failure was not isolated; only one cold-boot device run succeeded.",
+    "Original full failure output was not archived in commit 885b1bc; prior-report.md preserves its recorded error."
+  ],
+  "ownerApproval": null
+}

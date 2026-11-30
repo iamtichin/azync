@@ -1,0 +1,59 @@
+{
+  "gateId": "P09.2",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "commitSha": "d1550c6113e18c61c190f896315436c1653d5415",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "labels": [
+      "api",
+      "worker",
+      "Azync"
+    ],
+    "seed": null
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "local checks and package downloads only"
+  },
+  "criteria": [
+    {
+      "id": "P09.2.windows_x64",
+      "expected": "Bootstrap, typecheck, tests, compiled smoke, and Android debug artifact run on Windows x64.",
+      "actual": "Executed on Windows 11 x64; local clean clone checks passed and current checkout built a debug APK during the device run.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#commands-and-results",
+        "logs/android-cold-boot-redacted.txt"
+      ]
+    },
+    {
+      "id": "P09.2.linux_amd64",
+      "expected": "Equivalent bootstrap and checks run on Linux AMD64.",
+      "actual": "No Linux AMD64 host or CI execution was available.",
+      "result": "NOT_RUN",
+      "evidence": [
+        "report.md#remaining-blockers-and-owner-decisions"
+      ]
+    },
+    {
+      "id": "P09.2.macos_arm64",
+      "expected": "Equivalent bootstrap and checks run on macOS ARM64.",
+      "actual": "No macOS ARM64 host execution was available.",
+      "result": "NOT_RUN",
+      "evidence": [
+        "report.md#remaining-blockers-and-owner-decisions"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Windows results do not establish Linux or macOS compatibility."
+  ],
+  "ownerApproval": null
+}
