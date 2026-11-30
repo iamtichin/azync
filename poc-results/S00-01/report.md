@@ -4,7 +4,7 @@
 - **Decision:** PENDING. Owner acceptance is required; this is not an accepted PoC.
 - **Hypothesis / scope:** Verify host tooling and primary docs; choose tested candidate versions (Node 24 LTS, Flutter stable, supported PostgreSQL candidate); scaffold minimal pnpm workspace Nest API/worker and Android-only Flutter SDK harness without Step 07 dependencies, database, CI, or product features; prove implicit Nest DI/decorator metadata, ESM builds/runtime lifecycle, widget test, and Android device harness.
 - **Prerequisite evidence:** Initial docs commit `c0e9146`, initial foundation commit `99c2c03`, initial evidence commit `885b1bc` (preserved in `prior-report.md`), and independent review [S00-01-antigravity-review.md](S00-01-antigravity-review.md). Source criteria: `docs/poc/GATES.md`, `docs/sprints/sprint-00/tasks/S00-01.md`.
-- **Commit SHA / artifact digest:** Tested implementation commit `d1550c6113e18c61c190f896315436c1653d5415` on `chore/s00-01-foundation` (follow-up evidence/doc commit contains no runtime code changes). SHA-256 digests:
+- **Commit SHA / artifact digest:** Tested implementation commit `d1550c6113e18c61c190f896315436c1653d5415`; follow-up evidence commit `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` on `chore/s00-01-foundation` (no application runtime code changes). SHA-256 digests:
   - `pnpm-lock.yaml`: `E9C4BA0BF00F0B8943D291D93A7C0DE79DBD77928DB41F0FCFC54387002E6C2D`
   - `apps/mobile/pubspec.lock`: `9D47C1BDFB2F21E34194A3B2B3157A218368928114E65951F73DE6A0E6F50F83`
   - `apps/api/src/app.spec.ts`: `B134328D04DE911B987296984FF1A8C184369E0DEC873587E89A2A1F082379E5`

@@ -1,11 +1,11 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-12-01T05:30+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T05:31+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** Owner-directed follow-up verification, self-review and evidence validation complete; Linux AMD64 Flutter/Android build and pg/Drizzle runtime smoke added, API 36 quick-boot excluded from active S00-01 acceptance scope. Local checkpoint and owner acceptance pending. `S00-01` stays `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** Owner-directed follow-up verification, self-review, evidence validation and local evidence checkpoint complete; Linux AMD64 Flutter/Android build and pg/Drizzle runtime smoke added, API 36 quick-boot excluded from active S00-01 acceptance scope. Owner acceptance pending. `S00-01` stays `REVIEW` / `PENDING`.
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
@@ -13,13 +13,14 @@
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
 - **Latest `agy` Closure Commit SHA:** `bb4cb34b8a33d2000d1a09ffb6ba33e5a0f07d76`
 - **Latest `agy` Remediation Commit SHA:** `8e01717c90b60c93cfd88f435912804642835253`
+- **Follow-up Evidence Commit SHA:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` (metadata checkpoint may follow; use `git rev-parse HEAD` for current HEAD)
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (verify latest commit via `git rev-parse HEAD`)
 - **Current workflow update:** owner-directed `agy` delegation and phase/checklist review policy is documented in this local checkpoint; verify its SHA with `git rev-parse HEAD`. S00-01 implementation/evidence SHAs above remain unchanged.
 - **Independent review checkpoint:** `poc-results/S00-01/agent-review.md` and this handoff are committed in the latest local checkpoint; inspect `git rev-parse HEAD` for its SHA.
 - **Remediation assignment & self-review:** `poc-results/S00-01/agy-remediation-prompt.md` was executed on `Gemini 4 Hydrogen (Medium)`; `poc-results/S00-01/agy-review.md` (`SELF_REVIEW`) and `logs/android-quick-boot-repro-redacted.txt` are included in the latest local checkpoint (`git rev-parse HEAD`).
 
 ## 3. Working Tree and Uncommitted Changes
-- No user changes were present at follow-up start (`68287f8`, clean). The scoped follow-up diff updates S00-01 evidence, gate execution, and execution documents; no source/lockfile changes. Verify `git status --short` and `git log -2` after the local checkpoint.
+- No user changes were present at follow-up start (`68287f8`, clean). Follow-up evidence committed in `8bf3aa8`; working tree clean after that commit. No application source/lockfile changes. Verify `git status --short` and `git log -2` when resuming.
 - `Azync_Final_Handoff/` is kept locally in the workspace root for agent reading and excluded via `.gitignore` (never commit).
 - All prior uncommitted evidence from `d1550c6` was preserved and committed in `727c973`.
 

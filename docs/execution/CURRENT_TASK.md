@@ -14,18 +14,19 @@
 - [x] 5. Self-review — checked test script, diff, first failures, scope and gate outcomes.
 - [x] 6. Remediation and re-review — tightened rollback assertion and reran smoke on a fresh synthetic DB; no unresolved finding in this follow-up.
 - [x] 7. Evidence validation — 29 criterion evidence paths resolve; `python tools/validate_handoff.py` passed.
-- [ ] 8. Git checkpoint — local checkpoint only, no push/merge.
+- [x] 8. Git checkpoint — local evidence commit `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2`; no push/merge.
 - [ ] 9. Owner acceptance — owner only.
 
-- **Updated:** `2026-12-01T05:30+07:00`
+- **Updated:** `2026-12-01T05:31+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** Owner-directed follow-up verification, self-review and evidence validation complete; local checkpoint and owner acceptance pending. API 36 quick-boot excluded from S00-01 active scope. `S00-01` stays `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** Owner-directed follow-up verification, self-review, evidence validation and local checkpoint complete; owner acceptance pending. API 36 quick-boot excluded from S00-01 active scope. `S00-01` stays `REVIEW` / `PENDING`.
 - **Branch:** `chore/s00-01-foundation`
 - **Tested Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
 - **Latest agy Closure Commit SHA:** `bb4cb34b8a33d2000d1a09ffb6ba33e5a0f07d76`
 - **Latest agy Remediation Commit SHA:** `8e01717c90b60c93cfd88f435912804642835253`
+- **Follow-up Evidence Commit SHA:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2`
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (followed by iterative review/gitignore refinement)
 
 ## Scope & Target Gates

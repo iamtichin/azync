@@ -5,6 +5,7 @@
 - **Active Task:** `S00-01` (`REVIEW` / `PENDING`)
 - **Last Verified Implementation Commit:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Latest `agy` Evidence Commit:** `8e01717c90b60c93cfd88f435912804642835253` (independent review checkpoint follows)
+- **Follow-up Evidence Commit:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` (Linux Flutter/Android and pg/Drizzle smoke)
 - **Workflow direction (`2026-12-01`, Asia/Saigon):** Future tasks use a receiving agent for intake/independent review and `agy` Gemini 4 Hydrogen Medium for implementation/remediation, with a nine-phase checklist and task review files. S00-01 status and gate decisions are unchanged.
 - **Post-remediation review (`2026-12-01`):** [S00-01 agent review](../../poc-results/S00-01/agent-review.md) found no new confirmed code defect; owner requested a targeted `agy` round for `IR-04`.
 - **Remediation round (`2026-12-01T03:28+07:00`):** `agy` (`Gemini 4 Hydrogen (Medium)`) reproduced the quick-boot stall vs cold-boot pass on `Flutter_Medium_API_36`, supporting a cold-boot workaround (no repo defect confirmed; cause remains `NOT_VERIFIED`; quick-boot remains an open limitation), re-verified local checks, and recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md). Independent re-review and owner acceptance remain `PENDING`.
