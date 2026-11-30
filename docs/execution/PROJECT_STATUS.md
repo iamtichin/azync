@@ -5,6 +5,7 @@
 - **Active Task:** `S00-01` (`REVIEW` / `PENDING`)
 - **Last Verified Implementation Commit:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Latest Evidence Commit:** `727c9737596681264a001c8d55fac9f9dafa8b92`
+- **Workflow direction (`2026-12-01`, Asia/Saigon):** Future tasks use a receiving agent for intake/independent review and `agy` Gemini 4 Hydrogen Medium for implementation/remediation, with a nine-phase checklist and task review files. S00-01 status and gate decisions are unchanged.
 
 ## Sprint 00 Task Summary
 - `S00-01` (Monorepo and toolchain bootstrap): **REVIEW** (`Acceptance: PENDING`; local Windows checks pass including cold-boot Android integration; Linux/macOS and PostgreSQL pinning remain open)

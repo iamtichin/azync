@@ -1,6 +1,6 @@
 # Current Task
 
-- **Updated:** `2026-11-30T10:40+07:00`
+- **Updated:** `2026-12-01T02:55+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
 - **Lifecycle Phase:** `Owner acceptance` (remediation, evidence validation, iterative self-review loop, and local Git checkpoints completed; awaiting owner acceptance and/or optional post-remediation independent review)
@@ -19,6 +19,8 @@
 3. **Remediation (`d1550c6`):** Fixed implicit Nest DI, added Express Supertest + worker negative DI + compiled ESM smoke tests (`pnpm test:smoke`), relaxed `engines.node` to `>=24.18.0 <25`, lowered Gradle JVM heap to `-Xmx2G -XX:MaxMetaspaceSize=1G`, set Android label `Azync`, and passed cold-boot API 36 emulator integration (`1/1`).
 4. **Evidence Recovery & Validation (`727c973`):** Preserved and verified all uncommitted evidence (`api-test-summary.xml`, `worker-test-summary.xml`, `esm-smoke-summary.tap`, `flutter-widget-summary.jsonl`, `metrics.json`, `results*.json`, `logs/*.txt`), fixed `gate-register.json` indentation, updated `report.md` and `pr-summary.md`, and re-ran validation checks (`SELF_REVIEW`).
 5. **Workflow Standardization (Current Milestone):** Replaced fixed platform-specific agent roles with the platform-independent sequential workflow in `AGENTS.md`, `docs/engineering/{AGENT_WORKFLOW,HANDOFF_PROTOCOL,AGENT_PROMPTS}.md`, `SETUP.md`, `README.md`, `docs/sprints/sprint-00/`, and `docs/execution/`.
+6. **Workflow delegation update (`2026-12-01`, owner direction):** Future task intake/review agents delegate implementation and remediation to Antigravity CLI on Gemini 4 Hydrogen Medium, use a phase checklist and `agy-review.md`/`agent-review.md`, and may exit after durable handoff. `cmd /c agy --version` reported `1.5.20`; `cmd /c agy models` listed `gemini-4-hydrogen-medium`. This changes future workflow only; S00-01 remains at owner acceptance and is not retroactively represented as an `agy` task.
+7. **Workflow documentation self-review:** `git diff --check` found no whitespace errors and `python tools/validate_handoff.py` passed (22 task cards, acyclic graph, 92 gate records, 22 LV mappings). These checks cover documentation integrity only; no S00-01 product tests were rerun for this change.
 
 ## Actual Verification Summary (Post-`d1550c6` / Current Session)
 - `python tools/validate_handoff.py`: **PASS** (22 task cards, acyclic graph, 92 gate records, 22 LV mappings)

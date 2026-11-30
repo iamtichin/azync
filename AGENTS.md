@@ -1,13 +1,15 @@
 # Azync repository instructions
 
 ## Operating model
-Azync uses a **platform-independent, sequential, single-active-agent workflow**. No coding-agent platform (such as Codex, Antigravity, or any other tool) holds permanent implementation or review roles. The owner runs one active coding agent at a time and may switch platforms between milestones or sessions. The repository is the single source of truth; agents must never rely on another agent's conversation history.
+Azync uses a **platform-independent intake/review workflow with one active implementer**. Whichever coding agent receives a task recovers the repository state, reads the task card, and delegates implementation to Antigravity CLI (`agy`) using **Gemini 4 Hydrogen (Medium)** for the whole task and each remediation round. The receiving agent may end its own process after recording a durable handoff; it does not need to monitor `agy`. After `agy` finishes, the receiving agent (or a new agent on any platform) independently reviews its task review file, diff, and test evidence, then sends findings back to `agy` until no actionable issues remain. The repository is the single source of truth; agents must never rely on another agent's conversation history. See [AGENT_WORKFLOW.md](docs/engineering/AGENT_WORKFLOW.md) and [AGENT_PROMPTS.md](docs/engineering/AGENT_PROMPTS.md).
 
 On startup, every agent must read:
 1. `AGENTS.md`, `README.md`, [baseline](docs/architecture/BASELINE.md), and [open decisions](docs/decisions/OPEN_DECISIONS.md).
 2. [AGENT_WORKFLOW.md](docs/engineering/AGENT_WORKFLOW.md) and [HANDOFF_PROTOCOL.md](docs/engineering/HANDOFF_PROTOCOL.md).
 3. Live execution state in `docs/execution/CURRENT_TASK.md`, `docs/execution/PROJECT_STATUS.md`, `docs/execution/HANDOFF.md`, and `docs/execution/BLOCKERS.md`.
 4. The assigned task card in `docs/sprints/sprint-00/tasks/` and relevant domain docs.
+
+For each task, copy the phase checklist from [AGENT_WORKFLOW.md](docs/engineering/AGENT_WORKFLOW.md) into `docs/execution/CURRENT_TASK.md` and update it as phases complete. `agy` must write `poc-results/<task-id>/agy-review.md` before claiming implementation complete; the reviewer records findings separately and rechecks each remediation. Neither file is owner acceptance.
 
 ## Authority
 Consult [SOURCE_MAP.md](docs/SOURCE_MAP.md) and the relevant product, design, contracts, security, testing, and PoC documents. Latest explicitly approved decision and Lean scope govern. Historical research does not override them. Paths, versions, and policies marked candidate/TBD are not locked. If material facts conflict or are unavailable, record a blocker in `docs/execution/BLOCKERS.md` and request an owner decision. Do not browse private Space with guessed credentials.

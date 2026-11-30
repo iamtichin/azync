@@ -1,22 +1,35 @@
-# Platform-Independent Agent Prompts
+# Task Delegation and Review Prompts
 
-Use these templates with any active coding-agent platform. No platform has a permanent implementation or review assignment. Always follow [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) and [HANDOFF_PROTOCOL.md](HANDOFF_PROTOCOL.md).
+Use these prompts from any receiving-agent platform. The implementation CLI is `agy`; the receiving/review platform may change between phases. Follow [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) and [HANDOFF_PROTOCOL.md](HANDOFF_PROTOCOL.md). Never put secrets or private data in prompts.
 
-## Active Implementation / Resume Agent
-Read `AGENTS.md`, `README.md`, `SETUP.md`, `docs/architecture/BASELINE.md`, `docs/decisions/OPEN_DECISIONS.md`, `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, `docs/execution/*`, and the assigned task card `docs/sprints/sprint-00/tasks/S00-XX.md`.
+## Receiving Agent: Start or Resume a Task
 
-1. Recover context from `git status`, `git log`, `docs/execution/*`, and `poc-results/S00-XX/`. Preserve existing commits and uncommitted evidence.
-2. Verify prerequisites are owner-accepted in `docs/sprints/sprint-00/backlog.json` and `docs/poc/gate-register.json`; if blocked, record in `docs/execution/BLOCKERS.md` and stop.
-3. State your scoped plan and negative test cases in `docs/execution/CURRENT_TASK.md`. Ask the owner before resolving material `O-XX` decisions, making live/paid calls, or modifying shared schemas/lockfiles.
-4. Implement within task scope, run actual checks, perform a `SELF_REVIEW` (never classify it as independent review), remediate findings, validate `poc-results/S00-XX/` per `docs/poc/EVIDENCE.md`, and run `python tools/validate_handoff.py`.
-5. Update `docs/execution/*` at each milestone and prepare a local Git checkpoint and handoff summary. Keep `decision: PENDING`; do not self-approve, merge, push without authorization, or start dependent tasks.
+Read `AGENTS.md`, `README.md`, baseline, open decisions, workflow, handoff protocol, `docs/execution/*`, the assigned task card, relevant domain docs, and existing task evidence. Check Git state and accepted prerequisites. Copy the nine-phase checklist from `AGENT_WORKFLOW.md` into `CURRENT_TASK.md`; record scope, negative cases, gates, budget, branch/worktree, blockers, and the exact next action. If a prerequisite or material decision is unresolved, record the blocker and stop before implementation.
 
-## Independent Review Agent (Optional Separate Read-Only Pass)
-Read `AGENTS.md`, `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, `docs/execution/*`, the assigned task card `docs/sprints/sprint-00/tasks/S00-XX.md`, `docs/architecture/BASELINE.md`, required gates, and the implementation diff and evidence under `poc-results/S00-XX/`.
+Verify `agy` is available and `agy models` lists `gemini-4-hydrogen-medium`. In the assigned worktree, open a visible terminal (Windows: `cmd`) and run:
 
-Review only—do not modify code, run network/destructive operations, self-approve, or merge. Identify requirements drift, architecture/security risks, missing negative tests, toolchain/dependency hazards, evidence schema gaps, and unverified assumptions with file/line references. Distinguish confirmed failures from unverified concerns. Report actionable findings so the active implementation agent or owner can resolve them.
+```text
+agy --model gemini-4-hydrogen-medium
+```
+
+On Windows, run `cmd /c where agy` from the task worktree if another shell cannot find the executable. Keep the separate `cmd` window open for the interactive session. The receiving agent may exit only after verifying that `agy` keeps running independently and the repository handoff is written; otherwise it stays until delegation completes. Confirm `/model` shows Gemini 4 Hydrogen (Medium) at the start and after resume.
+
+Give `agy` the implementation prompt below with the actual task ID and paths. Record the CLI/model and delegation in `CURRENT_TASK.md` and `HANDOFF.md`. The receiving agent may then exit; it need not poll the CLI. On return, use Git and the review files to recover state. Do not use an unverified model, a different implementer, or `--dangerously-skip-permissions` as a fallback.
+
+## Prompt to Give `agy`
+
+```text
+Implement task <TASK-ID> on the assigned branch/worktree. Read AGENTS.md, the task card, docs/execution/*, relevant domain docs, AGENT_WORKFLOW.md, HANDOFF_PROTOCOL.md, and the current phase checklist. Keep Gemini 4 Hydrogen (Medium) active throughout this task and every remediation round. Follow the task's gates, safety rules, and approved scope. Do not push, merge, deploy, self-approve, or start dependent tasks.
+
+Update the checklist and docs/execution/* at milestones. Run task-specific positive and negative checks; preserve first failures and record exact commands, exit codes, and limitations. After implementation, write poc-results/<TASK-ID>/agy-review.md with SELF_REVIEW, the model observed at start/end, changed paths, tested commit/diff, findings and their status, evidence paths, and the exact next action. Prepare the evidence for independent review; after findings are closed, finalize the evidence and local checkpoint. Leave owner decisions PENDING. If blocked, record the blocker and stop; never report completion without the review file.
+```
+
+## Receiving Agent: Review and Return Findings
+
+After `agy` finishes, read the task card, `agy-review.md`, Git diff/commit and evidence. Independently run applicable tests and inspect acceptance, security, data loss, and negative cases. Write `poc-results/<TASK-ID>/agent-review.md` using the review contract in `HANDOFF_PROTOCOL.md`. If findings remain, start or resume `agy` with `--model gemini-4-hydrogen-medium` and send the exact finding IDs, reproduction, requested correction, and checks to rerun. Repeat review after each remediation; preserve earlier findings and evidence. When no actionable findings remain, validate evidence/handoff and leave owner acceptance pending.
 
 ## Rules Across Platforms
-- One active coding agent operates at a time; platform switches rely solely on repository files in `docs/execution/`, `poc-results/`, and Git history.
-- Independent worktrees may be used only after `S00-01`–`S00-03` foundations are owner-accepted and shared contract/migration/lockfile edits are serialized.
-- Owner decides task assignment, gate acceptance, pushes, and merges.
+
+- One implementer works in the task worktree at a time; the receiving agent may stop between delegation and review.
+- Repo files and Git history are the handoff. A chat transcript or a live CLI session is never the only progress record.
+- `agy` review is `SELF_REVIEW`; an independently performed review is `INDEPENDENT_REVIEW`; only the owner accepts gates and merges.

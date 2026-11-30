@@ -6,6 +6,8 @@ Any supported coding-agent platform must be able to take over an in-progress or 
 - `docs/execution/PROJECT_STATUS.md` — Sprint 00 task/gate overview and open owner decisions.
 - `docs/execution/HANDOFF.md` — structured checkpoint for incoming agents and owner review.
 - `docs/execution/BLOCKERS.md` — active technical, environment, dependency, and decision blockers.
+- `poc-results/<task-id>/agy-review.md` — implementer's `SELF_REVIEW` and test handoff for the receiving agent.
+- `poc-results/<task-id>/agent-review.md` — independent reviewer findings and remediation status.
 
 ---
 
@@ -23,6 +25,8 @@ Every checkpoint in `docs/execution/HANDOFF.md` (and `CURRENT_TASK.md` where app
 8. **Known blockers** (references to `docs/execution/BLOCKERS.md` IDs).
 9. **Pending decisions** (open `O-XX` IDs in `docs/decisions/OPEN_DECISIONS.md`, gate acceptance, or doc/spec approvals).
 10. **Exact next action** (one concrete, actionable next step for the next agent or human owner).
+
+For `agy` handoffs, also record the CLI/model (`agy --model gemini-4-hydrogen-medium`), task worktree, whether its process is running or finished, the phase checklist state, review-file paths, and how to resume the same task. Never store credentials, raw prompts, or session tokens.
 
 Additionally, `HANDOFF.md` must explicitly record **Review Status**, separating:
 - `SELF_REVIEW` (performed by the active implementer/takeover agent, including each `Review -> Remediate -> Re-review` cycle)
@@ -43,13 +47,20 @@ When starting or resuming on any platform:
    - If the prior agent stopped mid-command, inspect lingering background processes, open ports, and lockfiles on safe dev/test targets before retrying; never kill unrelated host processes.
    - Reconcile any gap between the last commit, uncommitted files, and `docs/execution/*` before starting new edits.
    - Update `docs/execution/CURRENT_TASK.md` to record context recovery and the planned next milestone.
+6. If `agy` was delegated, inspect the phase checklist and Git state. A completed `agy` process without `poc-results/<task-id>/agy-review.md` is an incomplete handoff. If it is still running, the receiving agent may stop its own process after recording the exact next action; no live monitoring is required.
+
+## 4. Task Review Files
+
+`agy` writes `poc-results/<task-id>/agy-review.md` after implementation and updates it after each remediation. Include task ID, branch/commit or exact dirty diff, timestamp/timezone, `SELF_REVIEW`, model observed at start/end, checklist status, changed paths, acceptance criteria, positive/negative tests with exact commands and exit codes, first failures, findings with ID/severity/file/line/status, limitations/blockers, and one next action. Do not mark a blocked or unrun check as passed.
+
+The receiving agent writes `poc-results/<task-id>/agent-review.md` after independently reading the task card, `agy-review.md`, diff, and evidence and rerunning relevant checks. Include timestamp/timezone, reviewer platform/session, `INDEPENDENT_REVIEW` only when truly separate from implementation, exact reviewed commit/diff, commands/results, and each actionable finding with ID, severity, reproduction, file/line, requested change, and resolution (`UNRESOLVED`, `PARTIALLY_RESOLVED`, `RESOLVED`, `NOT_VERIFIED`). Append re-review rounds to the same file. A new agent may resume from these files and `docs/execution/*` without a prior conversation.
 
 ---
 
-## 4. Outgoing Agent Stop / Checkpoint Procedure
+## 5. Outgoing Agent Stop / Checkpoint Procedure
 
-Before stopping (whether finishing a phase, hitting an unresolved blocker, or pausing for a platform/quota switch):
-1. Verify all modified files and run relevant checks after the final edit (`validate_handoff.py`, typecheck/tests/builds as applicable to the changes made).
+Before stopping (whether finishing a phase, handing off to an independently running `agy`, hitting an unresolved blocker, or pausing for a platform/quota switch):
+1. Verify files changed so far and run checks applicable to those edits (`validate_handoff.py`, typecheck/tests/builds as relevant). Do not claim delegated implementation checks before `agy` finishes.
 2. Never discard uncommitted evidence; either commit a clean checkpoint on the task branch (if within phase/scope) or explicitly document every uncommitted file in `docs/execution/HANDOFF.md`.
 3. Update `docs/execution/CURRENT_TASK.md`, `docs/execution/PROJECT_STATUS.md`, `docs/execution/BLOCKERS.md`, and `docs/execution/HANDOFF.md` with all 10 mandatory fields.
 4. Confirm task status (`NOT_STARTED`, `REVIEW`, `BLOCKED`, `DONE`) and gate statuses (`execution` and `decision: PENDING` unless owner acted) match `docs/sprints/sprint-00/backlog.json`, `backlog.csv`, and `docs/poc/gate-register.json`.
@@ -57,7 +68,7 @@ Before stopping (whether finishing a phase, hitting an unresolved blocker, or pa
 
 ---
 
-## 5. Status Alignment Reference
+## 6. Status Alignment Reference
 
 | Artifact | Allowed values | Who sets final acceptance |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-11-30T10:40+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T02:55+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
@@ -12,9 +12,10 @@
 - **Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (verify latest commit via `git rev-parse HEAD`)
+- **Current workflow update:** owner-directed `agy` delegation and phase/checklist review policy is documented in this local checkpoint; verify its SHA with `git rev-parse HEAD`. S00-01 implementation/evidence SHAs above remain unchanged.
 
 ## 3. Working Tree and Uncommitted Changes
-- Clean tracked working tree upon committing this refinement (`git status --short` empty).
+- Clean tracked working tree after this local documentation checkpoint (`git status --short` empty).
 - `Azync_Final_Handoff/` is kept locally in the workspace root for agent reading and excluded via `.gitignore` (never commit).
 - All prior uncommitted evidence from `d1550c6` was preserved and committed in `727c973`.
 
@@ -28,6 +29,7 @@
 - **Platform-Independent Workflow Standardization:**
   - Removed fixed platform-specific agent roles from `AGENTS.md`, `SETUP.md`, `docs/engineering/AGENT_PROMPTS.md`, `docs/sprints/sprint-00/backlog.{json,csv}`, and `docs/sprints/sprint-00/tasks/S00-01.md`..`S00-21.md`.
   - Created `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, and `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md`.
+- **Owner-directed delegation policy (`2026-12-01`):** Updated `AGENTS.md`, `README.md`, `SETUP.md`, and `docs/engineering/{AGENT_WORKFLOW,HANDOFF_PROTOCOL,AGENT_PROMPTS}.md` with `agy` Gemini 4 Hydrogen Medium implementation, per-phase checklist, review files, and remediation loop for future tasks. S00-01 evidence remains historical.
 
 ## 5. Remaining Work
 - Owner decision on `S00-01` acceptance / exceptions (`P09.1`, `P09.2`, `P10.1`, `P10.3`) and `O-02` candidate toolchain versions.
@@ -36,6 +38,8 @@
 
 ## 6. Actual Test Results
 - `python tools/validate_handoff.py`: **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings)
+- `git diff --check` (2026-12-01 workflow docs): **PASS** (no whitespace errors; Git warned only about future LF-to-CRLF conversion).
+- `python tools/validate_handoff.py` (2026-12-01 workflow docs): **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings; documentation integrity only).
 - `pnpm check:ts`: **PASS** (`apps/api`, `apps/worker` `tsc --noEmit`)
 - `pnpm test:unit`: **PASS** (`apps/api` `3/3`, `apps/worker` `2/2` via Vitest `5.1.2`)
 - `pnpm test:smoke`: **PASS** (`4/4` compiled ESM TAP tests)
@@ -68,5 +72,6 @@ Human owner reviews `chore/s00-01-foundation` (and optionally runs a read-only `
 ## Review Status Separation
 - **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).
 - **Remediation & Takeover Validation (`d1550c6`, `727c973`, workflow docs):** `SELF_REVIEW` only (must NOT be classified as independent review).
+- **Current workflow update:** documentation `SELF_REVIEW` completed via diff/validator inspection; no retroactive `agy-review.md` or `agent-review.md` is claimed for S00-01.
 - **Post-Remediation Independent Review:** `NOT_RUN` / `PENDING` (optional per owner).
 - **Owner Acceptance:** `PENDING`.
