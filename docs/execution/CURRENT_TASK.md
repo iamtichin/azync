@@ -1,12 +1,13 @@
 # Current Task
 
+- **Updated:** `2026-11-30T10:40+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `Owner acceptance` (remediation, evidence validation, and local Git checkpoint completed; awaiting owner acceptance and/or optional post-remediation independent review)
+- **Lifecycle Phase:** `Owner acceptance` (remediation, evidence validation, iterative self-review loop, and local Git checkpoints completed; awaiting owner acceptance and/or optional post-remediation independent review)
 - **Branch:** `chore/s00-01-foundation`
 - **Tested Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
-- **Workflow Standardization Checkpoint:** Committed directly on top of `727c973` (verify exact SHA with `git rev-parse HEAD`)
+- **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (followed by iterative review/gitignore refinement)
 
 ## Scope & Target Gates
 - **Gates:** `P09.1` (`PARTIAL` / `PENDING`), `P09.2` (`PARTIAL` / `PENDING`), `P10.1` (`COMPLETE` locally / `PENDING`), `P10.3` (`PARTIAL` / `PENDING`)

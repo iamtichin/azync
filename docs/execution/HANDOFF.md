@@ -1,18 +1,21 @@
 # Active Agent Handoff
 
+- **Checkpoint Timestamp:** `2026-11-30T10:40+07:00`
+
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `Owner acceptance` (following `Remediation`, `Evidence validation`, `Self-review`, and workflow standardization)
+- **Lifecycle Phase:** `Owner acceptance` (following `Remediation`, `Evidence validation`, workflow standardization, and iterative `Review -> Remediate -> Re-review` self-review loop)
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
 - **Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
-- **Latest Checkpoint:** Workflow standardization commit directly on top of `727c973` (verify exact SHA with `git rev-parse HEAD`)
+- **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (verify latest commit via `git rev-parse HEAD`)
 
 ## 3. Working Tree and Uncommitted Changes
-- Clean working tree upon committing this workflow standardization checkpoint (`git status --short` empty).
+- Clean tracked working tree upon committing this refinement (`git status --short` empty).
+- `Azync_Final_Handoff/` is kept locally in the workspace root for agent reading and excluded via `.gitignore` (never commit).
 - All prior uncommitted evidence from `d1550c6` was preserved and committed in `727c973`.
 
 ## 4. Completed Work

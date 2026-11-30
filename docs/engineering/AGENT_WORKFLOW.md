@@ -34,14 +34,17 @@ Every task executes through the following sequential lifecycle. Phases may loop 
 - **Exit criterion:** All runnable task checks executed and raw outputs/summaries captured for sanitization.
 
 ### Phase 5 — Self-Review
-- **Actions:** Perform a structured audit of the diff, negative tests, security boundaries, architecture rules, acceptance criteria, and limitations.
-- **Rules:** Always classify this step as `SELF_REVIEW`. **Never classify self-review as independent review.** Explicitly record any unverified conditions or edge cases.
-- **Exit criterion:** Self-review findings logged; proceed to `Remediation` if issues exist, or `Evidence validation` if clean.
+- **Actions:** Perform a structured audit of the diff, negative tests, security boundaries, architecture rules, acceptance criteria, and limitations. Record findings with ID, file/line reference, severity, and disposition.
+- **Rules:** Always classify this step as `SELF_REVIEW`. **Never classify self-review as independent review.** A different platform that merely repeats the prior agent's claims without independent verification also does not qualify as `INDEPENDENT_REVIEW`.
+- **Exit criterion:** Self-review findings logged; enter the `Review -> Remediate -> Re-review` loop if any issue or evidence gap exists, or proceed to `Evidence validation` when clean.
 
-### Phase 6 — Remediation
-- **Actions:** Resolve findings raised by `SELF_REVIEW` or an `INDEPENDENT_REVIEW` without restarting the task from scratch. Track each finding as `RESOLVED`, `PARTIALLY_RESOLVED`, `UNRESOLVED`, or `NOT_VERIFIED` with supporting files and commands.
-- **Rules:** Re-run affected verification after remediation edits. Update `docs/execution/CURRENT_TASK.md`, `docs/execution/HANDOFF.md`, and `docs/execution/BLOCKERS.md`.
-- **Exit criterion:** All actionable findings addressed or explicitly documented as blockers/limitations.
+### Phase 6 — Remediation & Iterative Re-Review Loop
+- **Mandatory loop:** Throughout review, follow the iterative cycle:
+  `Review (Self-review or Independent review) -> Remediate if anything is incomplete, inaccurate, or unsafe -> Re-verify -> Re-review`
+  Repeat until all actionable findings are resolved or explicitly recorded as accepted limitations/blockers.
+- **Actions:** Resolve findings without restarting the task from scratch or weakening assertions. Track each finding as `RESOLVED`, `PARTIALLY_RESOLVED`, `UNRESOLVED`, or `NOT_VERIFIED` with supporting files and commands.
+- **Rules:** Re-run affected verification after remediation edits, then perform another review pass over the updated diff and evidence before moving on. Update `docs/execution/CURRENT_TASK.md`, `docs/execution/HANDOFF.md`, and `docs/execution/BLOCKERS.md`.
+- **Exit criterion:** A clean re-review confirms all actionable findings are addressed or explicitly documented as blockers/limitations.
 
 ### Phase 7 — Evidence Validation
 - **Actions:** Populate and validate `poc-results/<task-or-gate>/` deliverables per `docs/poc/EVIDENCE.md` and templates (`report.md`, `environment.json`, `results*.json`, `metrics.json`, `pr-summary.md`, machine-readable test summaries, redacted logs). Reconcile `docs/poc/gate-register.json`, `docs/sprints/sprint-00/backlog.json`, `backlog.csv`, and task card status (`REVIEW` / `PENDING`). Run `python tools/validate_handoff.py` and verify JSON validity and anchor links.

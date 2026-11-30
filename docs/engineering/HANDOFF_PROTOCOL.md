@@ -11,11 +11,11 @@ Any supported coding-agent platform must be able to take over an in-progress or 
 
 ## 2. Mandatory Checkpoint & Handoff Fields
 
-Every checkpoint in `docs/execution/HANDOFF.md` (and `CURRENT_TASK.md` where applicable) must include all 10 fields:
+Every checkpoint in `docs/execution/HANDOFF.md` (and `CURRENT_TASK.md` where applicable) must include timestamp/timezone plus all 10 fields:
 
 1. **Current task ID and lifecycle phase** (e.g., `S00-01` — `Owner acceptance`, plus backlog status `REVIEW` / `PENDING`).
-2. **Branch and commit SHA** (current branch name, tested implementation commit SHA, and latest checkpoint/evidence commit SHA).
-3. **Working tree and uncommitted changes** (`clean` or exact `git status --short` list and purpose of any uncommitted files).
+2. **Branch and commit SHA** (current branch name, tested implementation commit SHA, and latest checkpoint/evidence commit SHA — never invent a self-referential commit SHA before a commit exists).
+3. **Working tree and uncommitted changes** (`clean` or exact `git status --short` list and purpose of any uncommitted files; note local ignored reference directories like `Azync_Final_Handoff/` must never be committed).
 4. **Completed work** (concise bullet list mapped to commits/files).
 5. **Remaining work** (what is still unexecuted, deferred, or awaiting review/acceptance).
 6. **Actual test results** (exact commands run, exit status, pass/fail counts, environment/sandbox notes, and date; never inferred or extrapolated).
@@ -25,7 +25,7 @@ Every checkpoint in `docs/execution/HANDOFF.md` (and `CURRENT_TASK.md` where app
 10. **Exact next action** (one concrete, actionable next step for the next agent or human owner).
 
 Additionally, `HANDOFF.md` must explicitly record **Review Status**, separating:
-- `SELF_REVIEW` (performed by the active implementer/takeover agent)
+- `SELF_REVIEW` (performed by the active implementer/takeover agent, including each `Review -> Remediate -> Re-review` cycle)
 - `INDEPENDENT_REVIEW` (if and when performed by a separate read-only review pass or human owner; `PENDING` or `NOT_RUN` otherwise)
 - `OWNER_ACCEPTANCE` (`PENDING` / `ACCEPTED` / `REJECTED`)
 
@@ -36,10 +36,11 @@ Additionally, `HANDOFF.md` must explicitly record **Review Status**, separating:
 When starting or resuming on any platform:
 1. Read `AGENTS.md`, `README.md`, `docs/architecture/BASELINE.md`, `docs/decisions/OPEN_DECISIONS.md`, `docs/engineering/AGENT_WORKFLOW.md`, and `docs/engineering/HANDOFF_PROTOCOL.md`.
 2. Read `docs/execution/CURRENT_TASK.md`, `docs/execution/PROJECT_STATUS.md`, `docs/execution/HANDOFF.md`, and `docs/execution/BLOCKERS.md`.
-3. Inspect live repository state with `git status --short` and `git log -n 10 --oneline`.
+3. Inspect live repository state with read-only checks (`git status --short --branch`, `git log -n 10 --oneline`, `git diff --stat`, `git diff --cached --stat`).
 4. Read the assigned task card (`docs/sprints/sprint-00/tasks/<TASK-ID>.md`) and any existing evidence under `poc-results/<TASK-ID>/`.
 5. **Handle interrupted sessions safely:**
    - If uncommitted changes or untracked evidence files exist, inspect them (`git diff`, read untracked files) and **preserve them** unless explicitly invalid/corrupt and documented.
+   - If the prior agent stopped mid-command, inspect lingering background processes, open ports, and lockfiles on safe dev/test targets before retrying; never kill unrelated host processes.
    - Reconcile any gap between the last commit, uncommitted files, and `docs/execution/*` before starting new edits.
    - Update `docs/execution/CURRENT_TASK.md` to record context recovery and the planned next milestone.
 
