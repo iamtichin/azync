@@ -6,7 +6,8 @@
 - **Last Verified Implementation Commit:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Latest Evidence Commit:** `727c9737596681264a001c8d55fac9f9dafa8b92`
 - **Workflow direction (`2026-12-01`, Asia/Saigon):** Future tasks use a receiving agent for intake/independent review and `agy` Gemini 4 Hydrogen Medium for implementation/remediation, with a nine-phase checklist and task review files. S00-01 status and gate decisions are unchanged.
-- **Post-remediation review (`2026-12-01`):** [S00-01 agent review](../../poc-results/S00-01/agent-review.md) found no new confirmed code defect; TypeScript/Flutter checks passed on Windows. Owner chose to keep S00-01 `REVIEW` / `PENDING` and requested a targeted `agy` remediation round before S00-02.
+- **Post-remediation review (`2026-12-01`):** [S00-01 agent review](../../poc-results/S00-01/agent-review.md) found no new confirmed code defect; owner requested a targeted `agy` round for `IR-04`.
+- **Remediation round (`2026-12-01T03:28+07:00`):** `agy` (`Gemini 4 Hydrogen (Medium)`) reproduced the quick-boot stall vs cold-boot pass on `Flutter_Medium_API_36`, isolated it to emulator `default_boot` snapshot transport rather than repo code, re-verified local checks, and recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md). Independent re-review and owner acceptance remain `PENDING`.
 
 ## Sprint 00 Task Summary
 - `S00-01` (Monorepo and toolchain bootstrap): **REVIEW** (`Acceptance: PENDING`; local Windows checks pass including cold-boot Android integration; Linux/macOS and PostgreSQL pinning remain open)

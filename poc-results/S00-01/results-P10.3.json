@@ -40,13 +40,14 @@
     {
       "id": "P10.3.android_integration",
       "expected": "On a supported Android device, the integration test reaches the Azync assertion and exits 0.",
-      "actual": "API 36 x86_64 cold-boot emulator run reached starts the Android harness and finished +1 All tests passed, exit 0. Earlier quick-boot execution failed its debug WebSocket and a remediation rerun stalled in ADB before assertion.",
+      "actual": "API 36 x86_64 cold-boot emulator run reached starts the Android harness and finished +1 All tests passed, exit 0 (re-verified on 2026-12-01 in 18s after assembleDebug 60.0s and install 22.4s). Quick-boot (default_boot snapshot) consistently stalled in ADB transport after APK install and port forward (tcp:60002 -> tcp:34291), while cold-boot on the same host/AVD/commit passed.",
       "result": "PASS",
       "evidence": [
         "logs/android-cold-boot-redacted.txt",
         "logs/android-integration-redacted.txt",
         "prior-report.md",
-        "logs/android-diagnostics-redacted.txt"
+        "logs/android-diagnostics-redacted.txt",
+        "logs/android-quick-boot-repro-redacted.txt"
       ]
     }
   ],
@@ -54,7 +55,7 @@
     "file": "metrics.json"
   },
   "limitations": [
-    "Underlying cause of the earlier emulator transport failure was not isolated; only one cold-boot device run succeeded.",
+    "2026-12-01 remediation reproduced the quick-boot vs cold-boot divergence on Flutter_Medium_API_36 and isolated it to emulator default_boot snapshot / guest adbd transport rather than repo code; internal emulator snapshot root cause remains NOT_VERIFIED.",
     "Original full failure output was not archived in commit 885b1bc; prior-report.md preserves its recorded error."
   ],
   "ownerApproval": null

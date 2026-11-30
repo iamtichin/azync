@@ -1,9 +1,9 @@
 # Current Task
 
-- **Updated:** `2026-12-01T03:09+07:00`
+- **Updated:** `2026-12-01T03:28+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `Remediation` (owner kept S00-01 in `REVIEW` on `2026-12-01` and requested another `agy` round before S00-02)
+- **Lifecycle Phase:** `Remediation complete — awaiting independent re-review` (`agy` completed the `2026-12-01` remediation round on `Gemini 4 Hydrogen (Medium)`)
 - **Branch:** `chore/s00-01-foundation`
 - **Tested Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
@@ -23,27 +23,29 @@
 7. **Workflow documentation self-review:** `git diff --check` found no whitespace errors and `python tools/validate_handoff.py` passed (22 task cards, acyclic graph, 92 gate records, 22 LV mappings). These checks cover documentation integrity only; no S00-01 product tests were rerun for this change.
 8. **Post-remediation independent review (`2026-12-01`):** Reviewed S00-01 implementation/evidence and reran TypeScript, smoke, Flutter analyze/widget/debug build checks. No newly confirmed code defect; first concurrent worker test run timed out, but isolated and repeated concurrent runs passed. Docker engine unavailable and no Android device connected. Findings and exact commands are in [agent-review.md](../../poc-results/S00-01/agent-review.md). Gate decisions remain `PENDING`.
 9. **Owner direction (`2026-12-01`):** Keep S00-01 in `REVIEW`; delegate a targeted remediation round to `agy` before S00-02. Assignment is [agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md), focused on `IR-04` / Android quick-boot. Other unavailable environments remain blockers; no gate decision changed.
+10. **Remediation round (`2026-12-01T03:28+07:00`, `Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` on `Flutter_Medium_API_36` (quick-boot `default_boot` snapshot stalled >180s after APK install and `tcp:60002 -> tcp:34291` forward with `adb shell echo ping` unresponsive, while immediate cold-boot `-no-snapshot-load -no-snapshot-save` passed `1/1` in `18s`, exit `0`). Isolated to emulator snapshot/guest `adbd` transport rather than repo code; internal snapshot root cause remains `NOT_VERIFIED`. Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 
-## S00-01 Phase Checklist (historical task, before `agy` delegation policy)
+## S00-01 Phase Checklist (Remediation Round)
 - [x] 1. Context recovery — branch, task, prerequisites, evidence and blockers inspected.
-- [x] 2. Planning — S00-01 scope and gates recorded under the prior workflow; `agy` delegation was not required retroactively.
-- [x] 3. Implementation — foundation and remediation committed at `d1550c6`.
-- [x] 4. Testing — runnable checks executed; missing platforms and Docker recorded as blockers.
-- [x] 5. Self-review — prior implementation self-review recorded; not independent review.
-- [ ] 6. Independent review and remediation — current review recorded in `agent-review.md`; owner requested a new `agy` round and re-review remains.
-- [ ] 7. Evidence validation — prior evidence passed validation; final evidence needs revalidation after `agy` remediation.
-- [ ] 8. Git checkpoint — review assignment will be locally checkpointed; final remediation checkpoint remains.
+- [x] 2. Planning — scoped `IR-04` / `B-03` reproduction and `IR-01` / `B-01` / `B-02` / `B-04` rechecks.
+- [x] 3. Implementation — no repo code changes needed; `IR-04` isolated to emulator `default_boot` snapshot.
+- [x] 4. Testing — quick-boot vs cold-boot comparison and affected checks executed; missing platforms/PG remain blocked.
+- [x] 5. Self-review — `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md).
+- [ ] 6. Independent review and remediation — independent re-review of `agy-review.md` and `logs/android-quick-boot-repro-redacted.txt` remains.
+- [x] 7. Evidence validation — `poc-results/S00-01/*` and `docs/execution/*` updated; `python tools/validate_handoff.py` passed.
+- [x] 8. Git checkpoint — local checkpoint committed on `chore/s00-01-foundation` (no push/merge).
 - [ ] 9. Owner acceptance — S00-01 and gate decisions are still `PENDING`.
 
-## Actual Verification Summary (Post-`d1550c6` / Current Session)
+## Actual Verification Summary (Post-`d1550c6` / 2026-12-01 Remediation)
 - `python tools/validate_handoff.py`: **PASS** (22 task cards, acyclic graph, 92 gate records, 22 LV mappings)
 - `pnpm check:ts` (`tsc --noEmit`): **PASS** (`apps/api`, `apps/worker`)
 - `pnpm test:unit`: **PASS** (`apps/api` 3/3, `apps/worker` 2/2)
-- `pnpm test:smoke`: **PASS** (`4/4` compiled ESM TAP tests)
+- `pnpm test:smoke`: **PASS** (`4/4` compiled ESM TAP tests, unsandboxed; sandbox `rmSync` on `dist/` hits `EPERM`)
 - `pnpm mobile:analyze` (unsandboxed): **PASS** (`No issues found!`)
 - `pnpm test:mobile` (unsandboxed): **PASS** (`1/1` widget test)
 - `pnpm mobile:build:debug` (unsandboxed on `d1550c6`): **PASS** (`35.0s`, APK SHA-256 `75E9ED2CDC6C605B19CD4FA8761C0C0C117F1C0F3A07DBB1196C46387CC60C3E`)
-- Cold-boot Android integration (`d1550c6`, `emulator-5554`): **PASS** (`1/1` in `poc-results/S00-01/logs/android-cold-boot-redacted.txt`; prior quick-boot runs failed/stalled)
+- Quick-boot Android integration (`2026-12-01`, `Flutter_Medium_API_36`): **STALLED** (>180s after APK install & `tcp:60002 -> tcp:34291`, `adb shell echo ping` hung >15s; see [android-quick-boot-repro-redacted.txt](../../poc-results/S00-01/logs/android-quick-boot-repro-redacted.txt))
+- Cold-boot Android integration (`d1550c6` & `2026-12-01` recheck, `emulator-5554`): **PASS** (`1/1` in `22s` on `d1550c6`, `1/1` in `18s` on `2026-12-01`)
 
 ## Exact Next Action
-Launch `agy` on Gemini 4 Hydrogen Medium with [agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md); after it writes `agy-review.md` and a local checkpoint, independently re-review `IR-04` and affected tests before asking the owner again. S00-02 and S00-03 remain blocked.
+Independently re-review [agy-review.md](../../poc-results/S00-01/agy-review.md), [android-quick-boot-repro-redacted.txt](../../poc-results/S00-01/logs/android-quick-boot-repro-redacted.txt), and the local checkpoint on `chore/s00-01-foundation` before requesting owner acceptance. S00-02 and S00-03 remain blocked.

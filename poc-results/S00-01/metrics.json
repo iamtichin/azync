@@ -16,12 +16,18 @@
     "workerVitest": { "passed": 2, "failed": 0, "unit": "tests", "evidence": "worker-test-summary.xml" },
     "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "esm-smoke-summary.tap" },
     "flutterWidget": { "passed": 1, "failed": 0, "unit": "tests", "evidence": "flutter-widget-summary.jsonl" },
-    "androidIntegrationRemediation": { "passed": 1, "stalledAndCancelled": 1, "unit": "runs", "evidence": ["logs/android-integration-redacted.txt", "logs/android-cold-boot-redacted.txt"] }
+    "androidIntegrationRemediation": { "passed": 2, "stalledAndCancelled": 2, "unit": "runs", "evidence": ["logs/android-integration-redacted.txt", "logs/android-cold-boot-redacted.txt", "logs/android-quick-boot-repro-redacted.txt"] }
   },
   "androidColdBootRun": {
     "gradleAssembleDebugSeconds": 75.0,
     "apkInstallSeconds": 21.3,
     "testCompletionSecondsAfterStart": 22,
+    "recheck20261201": {
+      "gradleAssembleDebugSeconds": 60.0,
+      "apkInstallSeconds": 22.4,
+      "testCompletionSecondsAfterStart": 18,
+      "quickBootReproStalledAfterSeconds": 180
+    },
     "deviceApiLevel": 36,
     "architecture": "x86_64"
   },

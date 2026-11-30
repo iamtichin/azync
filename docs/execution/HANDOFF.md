@@ -1,11 +1,11 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-12-01T03:09+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T03:28+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** `Remediation` (owner retained `REVIEW` and requested `agy` follow-up before S00-02)
+- **Lifecycle Phase:** `Remediation complete — awaiting independent re-review` (`agy` completed the `2026-12-01` remediation round on `Gemini 4 Hydrogen (Medium)`)
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
@@ -14,7 +14,7 @@
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (verify latest commit via `git rev-parse HEAD`)
 - **Current workflow update:** owner-directed `agy` delegation and phase/checklist review policy is documented in this local checkpoint; verify its SHA with `git rev-parse HEAD`. S00-01 implementation/evidence SHAs above remain unchanged.
 - **Independent review checkpoint:** `poc-results/S00-01/agent-review.md` and this handoff are committed in the latest local checkpoint; inspect `git rev-parse HEAD` for its SHA.
-- **Remediation assignment:** `poc-results/S00-01/agy-remediation-prompt.md` is in the latest local checkpoint. Run `agy --model gemini-4-hydrogen-medium` in this worktree; no `agy` process has been launched yet at this checkpoint.
+- **Remediation assignment & self-review:** `poc-results/S00-01/agy-remediation-prompt.md` was executed on `Gemini 4 Hydrogen (Medium)`; `poc-results/S00-01/agy-review.md` (`SELF_REVIEW`) and `logs/android-quick-boot-repro-redacted.txt` are included in the latest local checkpoint (`git rev-parse HEAD`).
 
 ## 3. Working Tree and Uncommitted Changes
 - Clean tracked working tree after this local documentation checkpoint (`git status --short` empty).
@@ -33,18 +33,18 @@
   - Created `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, and `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md`.
 - **Owner-directed delegation policy (`2026-12-01`):** Updated `AGENTS.md`, `README.md`, `SETUP.md`, and `docs/engineering/{AGENT_WORKFLOW,HANDOFF_PROTOCOL,AGENT_PROMPTS}.md` with `agy` Gemini 4 Hydrogen Medium implementation, per-phase checklist, review files, and remediation loop for future tasks. S00-01 evidence remains historical.
 - **Post-remediation independent review (`2026-12-01`):** Reviewed the S00-01 source, tests, gates and evidence; reran relevant checks; recorded exact results and unresolved limits in [agent-review.md](../../poc-results/S00-01/agent-review.md). No newly confirmed code defect; the owner subsequently requested an `agy` round for `IR-04`.
-- **Owner direction (`2026-12-01`):** Keep S00-01 in `REVIEW` and request `agy` investigation of `IR-04` before S00-02; scoped assignment is [agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md).
+- **2026-12-01 `agy` remediation (`Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` quick-boot stall (>180s after APK install & `tcp:60002 -> tcp:34291`, `adb shell echo ping` hung >15s) vs cold-boot `-no-snapshot-load -no-snapshot-save` pass (`1/1` in `18s`, exit `0`) on `Flutter_Medium_API_36`; isolated to emulator `default_boot` snapshot transport (not a repo defect; internal snapshot cause `NOT_VERIFIED`). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 
 ## 5. Remaining Work
+- Independent re-review of `poc-results/S00-01/agy-review.md`, `logs/android-quick-boot-repro-redacted.txt`, and this local checkpoint.
 - Owner decision on `S00-01` acceptance / exceptions (`P09.1`, `P09.2`, `P10.1`, `P10.3`) and `O-02` candidate toolchain versions.
-- `agy` remediation of `IR-04`, followed by independent re-review and owner decision.
 - Cross-platform checks on Linux AMD64 (`S00-03` CI) and macOS ARM64 (`P09.2`), plus PostgreSQL `18.7` + Docker validation (`S00-02`).
 
 ## 6. Actual Test Results
 - `python tools/validate_handoff.py`: **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings)
 - `git diff --check` (2026-12-01 workflow docs): **PASS** (no whitespace errors; Git warned only about future LF-to-CRLF conversion).
 - `python tools/validate_handoff.py` (2026-12-01 workflow docs): **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings; documentation integrity only).
-- `2026-12-01` independent review: `pnpm check:ts` **PASS**; `pnpm test:unit` first concurrent run **FAIL** (worker timeout `1/2`, API `3/3`), isolated worker **PASS** (`2/2`), standalone and repeated concurrent root unit runs **PASS** (API `3/3`, worker `2/2`); `pnpm test:smoke` **PASS** (`4/4`); `pnpm mobile:analyze` **PASS**; `pnpm test:mobile` **PASS** (`1/1`); `pnpm mobile:build:debug` **PASS** (`154.3s` Gradle); `docker info` **BLOCKED** (engine pipe absent). See `agent-review.md` for commands and limitations.
+- `2026-12-01` remediation round (`Gemini 4 Hydrogen (Medium)`): `pnpm check:ts` **PASS**; `pnpm test:unit` **PASS** (API `3/3`, Worker `2/2`); `pnpm test:smoke` **PASS** (`4/4` unsandboxed; sandbox `rmSync` `EPERM` on `dist/`); `pnpm mobile:analyze` **PASS**; `pnpm test:mobile` **PASS** (`1/1`); quick-boot `Flutter_Medium_API_36` **STALLED** (>180s after APK install & `tcp:60002 -> tcp:34291`); cold-boot `Flutter_Medium_API_36` **PASS** (`1/1` in `18s`); `docker info --format '{{.ServerVersion}}'` **PASS** (`29.9.3` unsandboxed); `python tools/validate_handoff.py` **PASS**. See [agy-review.md](../../poc-results/S00-01/agy-review.md).
 - `pnpm check:ts`: **PASS** (`apps/api`, `apps/worker` `tsc --noEmit`)
 - `pnpm test:unit`: **PASS** (`apps/api` `3/3`, `apps/worker` `2/2` via Vitest `5.1.2`)
 - `pnpm test:smoke`: **PASS** (`4/4` compiled ESM TAP tests)
@@ -60,10 +60,11 @@
 - [poc-results/S00-01/metrics.json](../../poc-results/S00-01/metrics.json)
 - [poc-results/S00-01/results.json](../../poc-results/S00-01/results.json), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json), [results-P10.1.json](../../poc-results/S00-01/results-P10.1.json), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json)
 - [poc-results/S00-01/api-test-summary.xml](../../poc-results/S00-01/api-test-summary.xml), [worker-test-summary.xml](../../poc-results/S00-01/worker-test-summary.xml), [esm-smoke-summary.tap](../../poc-results/S00-01/esm-smoke-summary.tap), [flutter-widget-summary.jsonl](../../poc-results/S00-01/flutter-widget-summary.jsonl)
-- [poc-results/S00-01/logs/](../../poc-results/S00-01/logs/) (`android-cold-boot-redacted.txt`, `android-device-redacted.txt`, `android-diagnostics-redacted.txt`, `android-integration-redacted.txt`)
+- [poc-results/S00-01/logs/](../../poc-results/S00-01/logs/) (`android-cold-boot-redacted.txt`, `android-device-redacted.txt`, `android-diagnostics-redacted.txt`, `android-integration-redacted.txt`, `android-quick-boot-repro-redacted.txt`)
 - [poc-results/S00-01/S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md), [prior-report.md](../../poc-results/S00-01/prior-report.md)
 - [poc-results/S00-01/agent-review.md](../../poc-results/S00-01/agent-review.md) (`INDEPENDENT_REVIEW`, 2026-12-01)
 - [poc-results/S00-01/agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md) (owner-requested follow-up)
+- [poc-results/S00-01/agy-review.md](../../poc-results/S00-01/agy-review.md) (`SELF_REVIEW`, 2026-12-01 remediation)
 - [docs/poc/gate-register.json](../poc/gate-register.json)
 
 ## 8. Known Blockers
@@ -74,11 +75,12 @@ See [BLOCKERS.md](BLOCKERS.md): `B-01` (`P09.2` Linux/macOS `NOT_RUN`), `B-02` (
 - `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`PARTIAL`), `P10.1` (`COMPLETE`), `P10.3` (`PARTIAL`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, and the workflow standardization docs.
 
 ## 10. Exact Next Action
-Launch `agy --model gemini-4-hydrogen-medium` in `D:\azync`, give it `poc-results/S00-01/agy-remediation-prompt.md`, and wait for `agy-review.md` plus updated evidence; then independently re-review before returning to the owner. Do not start S00-02.
+Independently re-review [poc-results/S00-01/agy-review.md](../../poc-results/S00-01/agy-review.md), [android-quick-boot-repro-redacted.txt](../../poc-results/S00-01/logs/android-quick-boot-repro-redacted.txt), and the latest local checkpoint on `chore/s00-01-foundation`, then return `S00-01` to the owner for gate decisions. Do not start S00-02.
 
 ## Review Status Separation
 - **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).
 - **Remediation & Takeover Validation (`d1550c6`, `727c973`, workflow docs):** `SELF_REVIEW` only (must NOT be classified as independent review).
 - **Current workflow update:** documentation `SELF_REVIEW` completed via diff/validator inspection; no retroactive `agy-review.md` is claimed for S00-01.
-- **Post-Remediation Independent Review:** `INDEPENDENT_REVIEW` completed in [agent-review.md](../../poc-results/S00-01/agent-review.md); another re-review is pending after the owner-requested `agy` round.
+- **Post-Remediation Independent Review:** `INDEPENDENT_REVIEW` completed in [agent-review.md](../../poc-results/S00-01/agent-review.md); another re-review is pending after the `2026-12-01` `agy` remediation round.
+- **2026-12-01 `agy` Remediation (`Gemini 4 Hydrogen (Medium)`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 - **Owner Acceptance:** `PENDING`.
