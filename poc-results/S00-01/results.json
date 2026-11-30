@@ -2,7 +2,8 @@
   "gateId": "P09.1",
   "execution": "PARTIAL",
   "decision": "PENDING",
-  "commitSha": "d1550c6113e18c61c190f896315436c1653d5415",
+  "commitSha": "8bf3aa8e78651ec44ba4367603f5b8d045dc82d2",
+  "initialCommitSha": "d1550c6113e18c61c190f896315436c1653d5415",
   "environment": {
     "file": "environment.json"
   },
@@ -36,7 +37,7 @@
       "actual": "Node 24.18.0 and pnpm 11.7.0 are pinned and verified on Windows x64 and Linux AMD64. Flutter 3.47.7 is pinned and checked; Linux AMD64 Flutter pub get, analyze, widget test and debug APK build passed. PostgreSQL 18.7 passed server/readiness and synthetic pg@8.23.1 + drizzle-orm@0.45.4 connect, rollback, commit and typed read checks. S00-02 migration/roles and S00-03 CI remain future scope; O-02 owner approval is pending.",
       "result": "PARTIAL",
       "evidence": [
-        "report.md#remaining-blockers-and-owner-decisions",
+        "report.md#transferred-scope-and-owner-decisions",
         "logs/linux-amd64-node-redacted.txt",
         "logs/postgres-18-7-redacted.txt",
         "logs/pg-drizzle-smoke-redacted.txt",

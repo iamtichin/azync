@@ -7,3 +7,12 @@ Actual: first run npm added 15 packages in 54s, script exited 0. After strengthe
 Negative case: tx.rollback() threw an error containing "Rollback" and the post-rollback Drizzle SELECT returned []. Positive case: committed row was exactly {id: 2, label: 'commit'}.
 Limitations: Runtime smoke only. No Drizzle Kit migration, role isolation, SSL, concurrency, persistence, Compose or Testcontainers verification; those remain S00-02 scope. Exact package versions are candidates pending O-02 owner approval.
 Paid provider calls: 0. Production credentials/data: none.
+
+Reproduction rerun — 2026-12-01 Asia/Saigon, source snapshot 8bf3aa8:
+Exact host command: powershell -NoProfile -ExecutionPolicy Bypass -File poc-results/S00-01/reproduce-pg-drizzle.ps1
+Exact container creation, private network, readiness loop, npm install and smoke commands: ../reproduce-pg-drizzle.ps1. The script creates a unique disposable network and PostgreSQL 18.7 container, generates a synthetic password in process memory, passes it by environment variable, publishes no port, and removes its own container/network in finally.
+Observed output excerpt (new run, exit 0):
+  added 15 packages in 22s
+  PASS PostgreSQL 18.7 + pg + Drizzle: connect, rollback, commit, typed read
+  RESULT: exit 0
+The smoke script asserts PostgreSQL 18.7, rollback error and zero rows, then one committed typed row. No production DB or credentials were used.

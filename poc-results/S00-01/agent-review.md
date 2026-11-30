@@ -85,3 +85,16 @@ apps/api test:unit: Tests 3 passed (3); Duration 21.21s
 **Fresh checks on Windows x64:** `python tools/validate_handoff.py` exit `0` (22 task cards, 92 gates, 22 LV mappings); `pnpm mobile:check-version` exit `0` (`3.47.7`); `pnpm test:smoke` exit `0` (build plus 4/4 TAP tests); `git show --check --oneline 8e01717` exit `0`; evidence-path Python check exit `0` (11 paths, none missing); gate-register check confirmed `P09.1` and `P09.2` `PARTIAL`, `P10.1` `COMPLETE`, `P10.3` `PARTIAL`, all decisions `PENDING`. The Linux AMD64 Node and PostgreSQL 18.7 experiments were reviewed through the preserved `agy` logs and were not independently rerun in this review round.
 
 **Disposition for owner:** S00-01 is ready for the owner's final review of the partial gates and candidate versions (`O-02`). `B-01` Linux Flutter/Android CI, `B-02` pg/Drizzle compatibility, `B-03` API 36 quick-boot cause, and `B-04` CI Flutter installation remain scoped follow-ups or owner decisions. `IR-01`'s one-off concurrent test timeout did not recur but its cause is unverified. Keep S00-01 `REVIEW`, all gate decisions `PENDING`, and dependent tasks blocked until the owner records acceptance.
+
+## Independent review of follow-up evidence — 2026-12-01 (paused)
+
+**Classification:** `INDEPENDENT_REVIEW` findings from a separate read-only reviewer on branch `chore/s00-01-foundation` at `7408408` plus the uncommitted closure-preparation diff. The reviewer inspected the S00-01 card, gate/results files, Linux Flutter and pg/Drizzle logs, smoke script, prior review and current diff; `python tools/validate_handoff.py` passed. No application code defect was found. The owner asked to stop after the Linux build, so remediation has not received independent re-review.
+
+| ID | Severity / current status | Finding and checkpoint action |
+|---|---|---|
+| `IR-11` | Medium / `REMEDIATED_NOT_REVIEWED` | `results.json` referenced an old report anchor; changed it to `#transferred-scope-and-owner-decisions`. Recheck anchor validation on resume. |
+| `IR-12` | Medium / `REMEDIATED_NOT_REVIEWED` | Linux Flutter and pg/Drizzle logs lacked exact reproducible container commands and direct successful output. Added `reproduce-linux-flutter.ps1`, `reproduce-pg-drizzle.ps1` and successful rerun excerpts; Linux Android debug build exited `0` after `313.7s`, pg/Drizzle smoke exited `0`. Reviewer must inspect scripts/logs and scope limits on resume. |
+| `IR-13` | Medium / `REMEDIATED_NOT_REVIEWED` | Machine-readable evidence used the initial `d1550c6` SHA for later source checks. Results, metrics, environment and report now distinguish initial source SHA from latest tested source snapshot `8bf3aa8`. Reviewer must verify every per-run SHA on resume. |
+| `IR-14` | Low / `REMEDIATED_NOT_REVIEWED` | A blank line at EOF made `git diff --check` fail; removed it. Rerun diff check on resume. |
+
+**Pause disposition:** `S00-01` remains `REVIEW`; `P09.1` execution `PARTIAL`, `P09.2`/`P10.1`/`P10.3` execution `COMPLETE`, all gate decisions `PENDING`. No owner acceptance recommendation until independent re-review of these four remediations. Prior findings `IR-01`..`IR-10` retain their recorded historical status.

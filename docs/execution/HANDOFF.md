@@ -1,11 +1,11 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-12-01T05:31+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T06:02+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** Owner-directed follow-up verification, self-review, evidence validation and local evidence checkpoint complete; Linux AMD64 Flutter/Android build and pg/Drizzle runtime smoke added, API 36 quick-boot excluded from active S00-01 acceptance scope. Owner acceptance pending. `S00-01` stays `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** Owner-requested pause after successful Linux build and progress checkpoint. Closure decision matrix and reproducibility scripts/logs are prepared; independent reviewer findings `IR-11`..`IR-14` have remediation but await re-review. API 36 quick-boot remains excluded from active S00-01 scope. Owner acceptance pending. `S00-01` stays `REVIEW` / `PENDING`.
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
@@ -13,14 +13,14 @@
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
 - **Latest `agy` Closure Commit SHA:** `bb4cb34b8a33d2000d1a09ffb6ba33e5a0f07d76`
 - **Latest `agy` Remediation Commit SHA:** `8e01717c90b60c93cfd88f435912804642835253`
-- **Follow-up Evidence Commit SHA:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` (metadata checkpoint may follow; use `git rev-parse HEAD` for current HEAD)
+- **Follow-up Evidence Commit SHA:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2`; latest pre-closure checkpoint `740840873f14292a66cb1e6d7c077eb091d0b794` (use `git rev-parse HEAD` for the closure documentation checkpoint)
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (verify latest commit via `git rev-parse HEAD`)
 - **Current workflow update:** owner-directed `agy` delegation and phase/checklist review policy is documented in this local checkpoint; verify its SHA with `git rev-parse HEAD`. S00-01 implementation/evidence SHAs above remain unchanged.
 - **Independent review checkpoint:** `poc-results/S00-01/agent-review.md` and this handoff are committed in the latest local checkpoint; inspect `git rev-parse HEAD` for its SHA.
 - **Remediation assignment & self-review:** `poc-results/S00-01/agy-remediation-prompt.md` was executed on `Gemini 4 Hydrogen (Medium)`; `poc-results/S00-01/agy-review.md` (`SELF_REVIEW`) and `logs/android-quick-boot-repro-redacted.txt` are included in the latest local checkpoint (`git rev-parse HEAD`).
 
 ## 3. Working Tree and Uncommitted Changes
-- No user changes were present at follow-up start (`68287f8`, clean). Follow-up evidence committed in `8bf3aa8`; working tree clean after that commit. No application source/lockfile changes. Verify `git status --short` and `git log -2` when resuming.
+- No user changes were present at owner closure preparation start (`7408408`, clean). This pass changes S00-01 review/report/results/logs/reproduction scripts, task-card wording and execution handoff files; no application source, lockfile, gate decision, or backlog status changed. This local checkpoint commits the listed changes; verify `git status --short` and `git log -2` when resuming.
 - `Azync_Final_Handoff/` is kept locally in the workspace root for agent reading and excluded via `.gitignore` (never commit).
 - All prior uncommitted evidence from `d1550c6` was preserved and committed in `727c973`.
 
@@ -42,12 +42,13 @@
 - **Owner follow-up (`2026-12-01`):** Owner excluded API 36 quick-boot from S00-01 active scope. Linux AMD64 Flutter 3.47.7 pub get/analyze/widget `1/1`/Android debug build (`540.0s`) passed in a disposable image; candidate `pg@8.23.1` + `drizzle-orm@0.45.4` runtime smoke passed twice on synthetic PostgreSQL 18.7. No source, dependency or lockfile changes. [Linux log](../../poc-results/S00-01/logs/linux-amd64-flutter-android-redacted.txt), [pg/Drizzle log](../../poc-results/S00-01/logs/pg-drizzle-smoke-redacted.txt), [test script](../../poc-results/S00-01/pg-drizzle-smoke.mjs).
 
 ## 5. Remaining Work
-- Owner acceptance of the completed [independent review](../../poc-results/S00-01/agent-review.md), [agy self-review](../../poc-results/S00-01/agy-review.md), and [S00-01 report](../../poc-results/S00-01/report.md). `IR-06`..`IR-10` are resolved; partial gate limits remain for owner decision.
+- Independent re-review of `IR-11`..`IR-14` in [agent-review.md](../../poc-results/S00-01/agent-review.md), then owner acceptance of the review, [agy self-review](../../poc-results/S00-01/agy-review.md), and [S00-01 report](../../poc-results/S00-01/report.md). `IR-06`..`IR-10` remain resolved; partial gate limits remain for owner decision.
 - Owner decision on `S00-01` acceptance / exceptions (`P09.1`, `P09.2`, `P10.1`, `P10.3`) and `O-02` candidate toolchain versions.
-- GitHub Linux CI workflow and Linux Android device runtime (`S00-03`); Drizzle Kit migrations, roles and persistence (`S00-02`). Candidate versions await owner `O-02` approval; macOS permanently removed.
+- GitHub Linux CI workflow (`S00-03`); Drizzle Kit migrations, roles and persistence (`S00-02`). Linux Android device runtime was not run and is not required by the current S00-03 card. Candidate versions await owner `O-02` approval; macOS permanently removed.
 
 ## 6. Actual Test Results
 - Follow-up (`2026-12-01`): `flutter pub get`, `flutter analyze` (No issues), `flutter test` (`1/1`) and `flutter build apk --debug` (`540.0s`, exit `0`) passed in Linux AMD64 Flutter 3.47.7 image. Initial `sh -lc` failed before Flutter due PATH reset; `sh -c` rerun passed. Candidate `pg@8.23.1` / `drizzle-orm@0.45.4` runtime smoke passed `2/2` with PostgreSQL 18.7, including rollback and commit. See follow-up logs. No Linux device integration or GitHub CI workflow run.
+- Reproducibility rerun (`2026-12-01`, HEAD `7408408` with evidence/docs dirty, runtime source matching `8bf3aa8`): `powershell -NoProfile -ExecutionPolicy Bypass -File poc-results/S00-01/reproduce-linux-flutter.ps1` exit `0`, Flutter analyze no issues, widget `1/1`, Android debug APK built in `313.7s`; `powershell -NoProfile -ExecutionPolicy Bypass -File poc-results/S00-01/reproduce-pg-drizzle.ps1` exit `0`, PostgreSQL 18.7 + pg/Drizzle rollback/commit/typed-read smoke passed. New scripts and output excerpts are in the S00-01 evidence folder. These reruns have not received independent re-review.
 - Independent re-review (`2026-12-01T04:56+07:00`): `python tools/validate_handoff.py` **PASS** (22 task cards, 92 gates, 22 LV mappings); `pnpm mobile:check-version` **PASS** (`3.47.7`); `pnpm test:smoke` **PASS** (`4/4`); 11 metrics evidence paths resolve; all four S00-01 gate decisions remain `PENDING`. Linux AMD64 Node and PostgreSQL 18.7 container checks were reviewed through preserved logs, not independently rerun in this review round.
 - `bb4cb34` closure: Linux AMD64 `node:24.18.0-bookworm-slim` frozen install, TypeScript checks, API `3/3` and worker `2/2` unit tests, and ESM smoke `4/4` passed after a corrected POSIX `SIGINT` expectation; `postgres:18.7` synthetic container passed version/readiness/rollback/commit; Flutter `3.47.7` version check passed and a `3.24.0` shim failed as expected; Windows `pnpm check`, unit, smoke, and mobile widget checks passed. Exact commands, first failures, and limits: [agy-review.md](../../poc-results/S00-01/agy-review.md), [Linux log](../../poc-results/S00-01/logs/linux-amd64-node-redacted.txt), [PostgreSQL log](../../poc-results/S00-01/logs/postgres-18-7-redacted.txt). These results have not received final independent review.
 - `python tools/validate_handoff.py`: **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings)
@@ -77,17 +78,18 @@
 - [poc-results/S00-01/agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md) (owner-requested follow-up)
 - [poc-results/S00-01/agy-review.md](../../poc-results/S00-01/agy-review.md) (`SELF_REVIEW`, 2026-12-01 remediation)
 - [Linux Flutter/Android log](../../poc-results/S00-01/logs/linux-amd64-flutter-android-redacted.txt), [pg/Drizzle log](../../poc-results/S00-01/logs/pg-drizzle-smoke-redacted.txt), [smoke script](../../poc-results/S00-01/pg-drizzle-smoke.mjs)
+- [Linux Flutter reproduction](../../poc-results/S00-01/reproduce-linux-flutter.ps1), [pg/Drizzle reproduction](../../poc-results/S00-01/reproduce-pg-drizzle.ps1)
 - [docs/poc/gate-register.json](../poc/gate-register.json)
 
 ## 8. Known Blockers
-See [BLOCKERS.md](BLOCKERS.md): `B-01`/`B-02` closed for S00-01 by follow-up tests; `B-03` closed by owner scope exclusion (historical cause `NOT_VERIFIED`); `B-04` O-02 approval remains open; `B-05` downstream tasks await S00-01 owner acceptance.
+See [BLOCKERS.md](BLOCKERS.md): `B-01`/`B-02` closed for S00-01 by follow-up tests; `B-03` closed by owner scope exclusion (historical cause `NOT_VERIFIED`); `B-04` O-02 approval remains open; `B-05` downstream tasks await S00-01 owner acceptance; `B-06` independent re-review of the latest evidence is open.
 
 ## 9. Pending Decisions
 - `O-02`: Exact candidate toolchain and PostgreSQL version approval.
 - `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`COMPLETE`), `P10.1` (`COMPLETE`), `P10.3` (`COMPLETE`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, `tools/check-flutter-version.mjs`, `tools/smoke-built.mjs`, and the workflow standardization docs.
 
 ## 10. Exact Next Action
-Present the finished S00-01 diff, [report](../../poc-results/S00-01/report.md), [independent review](../../poc-results/S00-01/agent-review.md), and follow-up evidence to the owner. The owner decides acceptance and `O-02`; do not mark S00-01 DONE or start S00-02 before that decision.
+Resume with read-only independent re-review of `IR-11`..`IR-14`, especially new Linux/pg scripts/logs, changed source SHAs and anchor links. After that review is closed, present the [S00-01 owner closure matrix](../../poc-results/S00-01/report.md#owner-closure-decision-prepared-2026-12-01-asiasaigon), review, PR summary and diff to the owner for gate/O-02 decisions. Do not start S00-02 before owner acceptance.
 
 ## Review Status Separation
 - **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).
@@ -101,3 +103,5 @@ Present the finished S00-01 diff, [report](../../poc-results/S00-01/report.md), 
 - **LDPlayer setup:** `SELF_REVIEW` recorded in [ldplayer-setup-review.md](../../poc-results/S00-01/ldplayer-setup-review.md); no independent gate acceptance is implied.
 - **Owner Acceptance:** `PENDING`.
 - **2026-12-01 follow-up:** Current agent's evidence reconciliation is `SELF_REVIEW` only; previous `agent-review.md` remains the prior independent review and is not represented as review of these new tests. Owner acceptance `PENDING`.
+- **2026-12-01 owner closure preparation:** Fresh Windows `pnpm check`, `test:unit`, `test:smoke`, and `test:mobile` passed sequentially. This documentation reconciliation and evidence inspection are `SELF_REVIEW`; separate review of `8bf3aa8`/`7408408` is pending. Owner acceptance remains `PENDING`.
+- **2026-12-01 pause:** Separate read-only reviewer recorded `IR-11`..`IR-14`; the current agent remediated evidence and reran Linux Flutter/Android and synthetic pg/Drizzle, but independent re-review has not occurred. No gate or task acceptance is implied.

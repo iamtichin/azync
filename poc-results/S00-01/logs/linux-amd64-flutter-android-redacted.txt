@@ -7,3 +7,16 @@ Rerun results: flutter pub get PASS; flutter analyze PASS (No issues found, 23.9
 Build warning: Android SDK XML version 4 was encountered by a tool understanding up to version 3. Build still exited 0; keep toolchain compatibility under observation for S00-03 CI.
 Limitations: Linux Android device integration was not run; this container proved Android APK build, not runtime on a device. Windows LDPlayer 9 device integration remains separately evidenced in ldplayer-connectivity-redacted.txt. No GitHub CI workflow, release signing or production APK was tested. Container APK was not retained; this log records the build output.
 Paid provider calls: 0. Production credentials/data: none.
+
+Reproduction rerun — 2026-12-01 Asia/Saigon, source snapshot 8bf3aa8:
+Exact host command: powershell -NoProfile -ExecutionPolicy Bypass -File poc-results/S00-01/reproduce-linux-flutter.ps1
+Exact Docker mount, generated-file exclusion, and inner Flutter commands: ../reproduce-linux-flutter.ps1. Source apps/mobile was mounted read-only and copied to disposable /tmp/azync-mobile; the container was removed after exit.
+Observed output excerpt (new run):
+  Flutter 3.47.7 / Dart 3.13.5 / framework revision abaf9c5237
+  No issues found! (ran in 12.9s)
+  00:00 +1: All tests passed!
+  Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered.
+  Running Gradle task 'assembleDebug'... 313.7s
+  Built build/app/outputs/flutter-apk/app-debug.apk
+  RESULT: exit 0
+No Linux Android device integration was run. The APK remained inside the disposable container and was not retained.

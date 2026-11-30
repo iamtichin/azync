@@ -1,5 +1,24 @@
 # Current Task
 
+## Owner closure preparation — paused 2026-12-01T06:02+07:00
+
+- **Recovered state:** `chore/s00-01-foundation` at `740840873f14292a66cb1e6d7c077eb091d0b794`, clean before this documentation review; tested implementation remains `d1550c6`. Scope is documentation/evidence reconciliation for owner acceptance; no product source, lockfile, or gate decision changes.
+- **Plan and affected files:** Inspect the S00-01 card, results/register, prior review and follow-up logs; run relevant fresh Windows checks; write a concise owner decision matrix in `poc-results/S00-01/report.md`, add an independent follow-up review, and align task/execution handoff wording. Negative case: do not turn `P09.1` `PARTIAL` or any `PENDING` decision into a pass/acceptance without owner evidence.
+- **Required gates:** `P09.1` (`PARTIAL`), `P09.2`/`P10.1`/`P10.3` (`COMPLETE`); all decisions `PENDING`. `O-02` and S00-01 owner acceptance remain open.
+- [x] 1. Context recovery — task, prior evidence, branch and status inspected.
+- [x] 2. Planning — scope, affected files, checks and owner boundary recorded.
+- [x] 3. Implementation — owner review summary and status wording only.
+- [x] 4. Testing — `pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:mobile` passed sequentially on Windows.
+- [x] 5. Self-review — diff and status alignment inspected; no runtime code changed.
+- [ ] 6. Independent review — a separate reviewer must assess the follow-up evidence; this agent's checks are `SELF_REVIEW`.
+- [x] 7. Evidence validation — handoff validator, six JSON parses, anchor reference, and diff check passed; independent content re-review remains phase 6.
+- [x] 8. Git checkpoint — this local evidence/status checkpoint; no push/merge.
+- [ ] 9. Owner acceptance — owner alone decides gates, O-02 and `DONE`.
+
+**Pause checkpoint:** Owner requested progress update and task stop after Linux build. `reproduce-linux-flutter.ps1` completed `flutter analyze`, widget `1/1`, and Android debug APK build (`313.7s`, exit `0`) in disposable Linux AMD64 container. `reproduce-pg-drizzle.ps1` completed synthetic PostgreSQL 18.7 runtime smoke (exit `0`). The temporary Flutter Docker image was removed after the run. Independent reviewer raised `IR-11`..`IR-14`; remediation was recorded in [agent-review.md](../../poc-results/S00-01/agent-review.md), but re-review is pending. No runtime source or lockfile changed. S00-01 report/results/logs/scripts, task card and execution status are included in this local checkpoint.
+
+**Exact next action on resume:** Independently re-review `IR-11`..`IR-14`, verify evidence links/source SHA and `git diff --check`, then present the [closure decision matrix](../../poc-results/S00-01/report.md#owner-closure-decision-prepared-2026-12-01-asiasaigon) for owner gate/O-02 decisions. Keep S00-01 `REVIEW` and dependent tasks blocked meanwhile.
+
 ## Follow-up verification — 2026-12-01
 
 - **Owner direction:** Exclude API 36 quick-boot from the active S00-01 acceptance scope; retain its historical failure evidence. Verify Flutter/Android checks on Linux AMD64 and `pg`/Drizzle compatibility against isolated synthetic PostgreSQL 18.7. This is evidence work for S00-01, not implementation of S00-02 or S00-03.

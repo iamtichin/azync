@@ -2,9 +2,10 @@
 
 - **Execution (updated 2026-12-01):** `P09.1` PARTIAL; `P09.2`, `P10.1`, and `P10.3` COMPLETE. All gate decisions remain PENDING.
 - **Decision:** PENDING. Owner acceptance is required; this is not an accepted PoC.
+
 - **Hypothesis / scope:** Verify host tooling and primary docs; choose tested candidate versions (Node 24 LTS, Flutter stable, supported PostgreSQL candidate); scaffold minimal pnpm workspace Nest API/worker and Android-only Flutter SDK harness without Step 07 dependencies, database, CI, or product features; prove implicit Nest DI/decorator metadata, ESM builds/runtime lifecycle, widget test, and Android device harness.
 - **Prerequisite evidence:** Initial docs commit `c0e9146`, initial foundation commit `99c2c03`, initial evidence commit `885b1bc` (preserved in `prior-report.md`), and independent review [S00-01-antigravity-review.md](S00-01-antigravity-review.md). Source criteria: `docs/poc/GATES.md`, `docs/sprints/sprint-00/tasks/S00-01.md`.
-- **Commit SHA / artifact digest:** Tested implementation commit `d1550c6113e18c61c190f896315436c1653d5415`; follow-up evidence commit `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` on `chore/s00-01-foundation` (no application runtime code changes). SHA-256 digests:
+- **Commit SHA / artifact digest:** Initial Windows/device implementation commit `d1550c6113e18c61c190f896315436c1653d5415`; latest tested source snapshot `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` on `chore/s00-01-foundation`. Linux Node/ESM checks ran after `bb4cb34`; Linux Flutter and pg/Drizzle checks ran against source matching `8bf3aa8`. The 2026-12-01 reproducibility reruns used HEAD `7408408` with dirty documentation/evidence only; `apps/`, `tools/smoke-built.mjs`, and `pg-drizzle-smoke.mjs` were unchanged from `8bf3aa8`. SHA-256 digests:
   - `pnpm-lock.yaml`: `E9C4BA0BF00F0B8943D291D93A7C0DE79DBD77928DB41F0FCFC54387002E6C2D`
   - `apps/mobile/pubspec.lock`: `9D47C1BDFB2F21E34194A3B2B3157A218368928114E65951F73DE6A0E6F50F83`
   - `apps/api/src/app.spec.ts`: `B134328D04DE911B987296984FF1A8C184369E0DEC873587E89A2A1F082379E5`
@@ -15,6 +16,21 @@
 - **Environment / versions / architecture:** Original Windows 11 25H2 x64 (`10.0.26200`) fingerprint: Node `24.18.0`, pnpm `11.7.0`, Nest `12.6.3`, TypeScript `6.0.3`, Vitest `5.1.2`, Supertest `7.3.2`, Flutter `3.47.7` (`abaf9c5237`), Dart `3.13.5`, Android SDK `36.1.0`, JDK `17.0.20`, AGP `9.1.0`, Gradle `9.3.1`, Android API 36 emulator. Docker engine was unavailable when [environment.json](environment.json) was captured; it ran Linux x86_64 engine `29.9.3` during the later PostgreSQL and Flutter checks. Image and tool fingerprints are in their redacted logs.
 - **Fixture version/hash/seed and rights:** Synthetic labels `api`, `worker`, `Azync` only; `seed: null`; no real user profiles, secrets, or external service rights required.
 - **Approved budget / workload / thresholds:** `paidProviderCalls: 0`; local package downloads and local host/emulator execution only.
+
+## Owner closure decision (prepared 2026-12-01, Asia/Saigon)
+
+The implementation and S00-01-specific checks have evidence for owner review, but the independent review of the latest evidence is still open. This draft records decisions needed to move the task from `REVIEW` to `DONE`; it is not an agent approval.
+
+| Item | Verified S00-01 outcome | Owner action |
+|---|---|---|
+| `P09.2` | Windows x64 and Linux AMD64 checks passed; macOS was removed from the target matrix by owner direction. | Accept or record a specific objection. |
+| `P10.1` | Nest DI, HTTP, compiled ESM and negative checks passed. | Accept or record a specific objection. |
+| `P10.3` | Flutter analyze/widget/debug build passed; Android integration passed on Windows LDPlayer 9 and cold-boot API 36. | Accept the selected LDPlayer device coverage or record a specific objection. |
+| `P09.1` / `O-02` | Clean Windows bootstrap and cross-host candidate checks passed. Gate execution stays `PARTIAL` because exact candidate toolchain/PG package approval is pending. Real CI belongs to S00-03. | Explicitly approve candidate versions and assess whether the gate can be accepted, or accept S00-01 conditionally with `P09.1`/`O-02` carried into S00-02/S00-03. Do not relabel this partial execution as complete without new evidence. |
+
+After the open independent-review findings are rechecked, the owner reviews [the independent review](agent-review.md), [PR summary](pr-summary.md), and source/doc diff before recording task and gate decisions. If conditional closure is chosen, record its exact conditions in the gate register and owner decision record, then set the task card and both backlog files to `DONE` together. Until that record exists, all decisions remain `PENDING` and S00-02/S00-03 remain blocked.
+
+Scope already settled by owner: API 36 quick-boot is excluded from S00-01 (historical stall retained); macOS is removed from the active project matrix. CI workflow belongs to S00-03; Drizzle Kit migrations, database roles and persistence belong to S00-02. Linux S00-01 built an Android APK without a Linux emulator; S00-03 does not require a Linux Android emulator unless its CI plan adds device integration tests.
 
 ## Candidate versions and compatibility evidence
 
@@ -74,9 +90,9 @@ Against [S00-01-antigravity-review.md](S00-01-antigravity-review.md):
 | Concern #6: Flutter CLI in sandbox | `RESOLVED` | Re-verified Flutter analyze, widget test, and APK build outside sandbox; sandbox hangs only due to host SDK lockfile/ADB paths outside workspace. |
 | Concern #7: `CONVENTIONS.md` / `validate_handoff.py` doc updates | `PARTIALLY_RESOLVED` | Updated `CONVENTIONS.md` during takeover to include `test:smoke`; owner PR review of `885b1bc` and takeover doc edits remains required. |
 
-## Remaining blockers and owner decisions
+## Transferred scope and owner decisions
 
-1. **Cross-platform verification (`P09.2`):** Linux AMD64 Node/pnpm/TS/Vitest/ESM and Flutter `3.47.7` analyze/widget/Android debug build passed in separate disposable containers. GitHub CI and Linux Android device runtime remain for `S00-03`; macOS ARM64 was permanently removed on `2026-12-01`.
+1. **Cross-platform verification (`P09.2`):** Linux AMD64 Node/pnpm/TS/Vitest/ESM and Flutter `3.47.7` analyze/widget/Android debug build passed in separate disposable containers. GitHub CI belongs to `S00-03`; Linux Android device runtime was not run and is not a required S00-03 gate unless its CI plan adds device integration tests. macOS ARM64 was permanently removed on `2026-12-01`.
 2. **Android quick-boot reliability (`P10.3`):** Owner excluded API 36 quick-boot from active S00-01 scope. Cold-boot API 36 (`1/1`) and selected Windows LDPlayer 9 (`2/2`) integration passed. Historical quick-boot stall cause remains `NOT_VERIFIED` in evidence.
 3. **Owner decision `O-02` (toolchain and PostgreSQL pin):** Candidate Node/pnpm/Nest/TypeScript/Vitest/Flutter/Android versions, `postgres:18.7`, `pg@8.23.1` and `drizzle-orm@0.45.4` runtime behavior are tested; owner approval remains pending. Drizzle Kit migration/roles remain S00-02.
 4. **Linux `SIGTERM` & lint/CI gating (`S00-03`):** `SIGINT` shutdown hook behavior is verified on Linux AMD64 (`{ code: null, signal: 'SIGINT' }`), while `SIGTERM` and ESLint/formatting/CI workflows belong to `S00-03`.

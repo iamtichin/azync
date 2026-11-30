@@ -2,7 +2,8 @@
   "gateId": "P10.1",
   "execution": "COMPLETE",
   "decision": "PENDING",
-  "commitSha": "d1550c6113e18c61c190f896315436c1653d5415",
+  "commitSha": "8bf3aa8e78651ec44ba4367603f5b8d045dc82d2",
+  "initialCommitSha": "d1550c6113e18c61c190f896315436c1653d5415",
   "environment": {
     "file": "environment.json"
   },
