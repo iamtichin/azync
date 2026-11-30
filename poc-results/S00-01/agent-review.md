@@ -56,3 +56,16 @@ apps/api test:unit: Tests 3 passed (3); Duration 21.21s
 | `IR-07` | Low / `OPEN` | `agy-review.md` leaves phase 8 (Git checkpoint) unchecked although commit `88c508a` exists and `CURRENT_TASK.md` marks phase 8 complete. Align the self-review checklist with the actual local checkpoint; do not mark owner acceptance complete. |
 
 **Disposition:** Changes requested from `agy` for `IR-06` and `IR-07`; S00-01 remains `REVIEW`, all gate decisions remain `PENDING`, and S00-02/S00-03 stay blocked. No further Android test is required for these evidence wording and checklist corrections.
+
+## Partial independent review of closure commit `bb4cb34` (2026-12-01)
+
+**Classification:** `INDEPENDENT_REVIEW_IN_PROGRESS`. The owner requested a handoff before this review was complete. I inspected the closure diff, Linux/PostgreSQL logs, Flutter pin script, and live execution documents. The Linux smoke failure is real: installed NestJS `enableShutdownHooks()` re-raises `SIGINT` after shutdown, matching the corrected assertion. No final acceptance recommendation is recorded.
+
+| ID | Severity / status | Finding for the next agent |
+|---|---|---|
+| `IR-06` / `IR-07` | Low / `REMEDIATED`, re-review pending | `bb4cb34` replaces the unsupported root-cause claim with `NOT_VERIFIED` and aligns the old checkpoint checklist. Confirm all active evidence before closing these IDs. |
+| `IR-08` | Medium / `OPEN` | `docs/execution/HANDOFF.md` still described the prior paused `agy` process and uncommitted review files after `bb4cb34` committed them. `CURRENT_TASK.md` and `PROJECT_STATUS.md` also cited the old evidence SHA as the latest checkpoint. This handoff update corrects the live state; next agent should verify SHA references after its next commit. |
+| `IR-09` | Low / `OPEN` | `SETUP.md` still calls LDPlayer an optional Windows device/local option although the owner selected it for Windows Android development and testing. Align the heading and wording while keeping it outside CI/release requirements. |
+| `IR-10` | Low / `OPEN` | `metrics.json` uses `tools/check-flutter-version.mjs` as an evidence path relative to `poc-results/S00-01/`; it does not resolve there. Point it to `../../tools/check-flutter-version.mjs` or a sanitized test log, then rerun evidence validation. |
+
+**Handoff disposition:** Stop here per owner request. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` stay blocked. The next agent should resume the independent review, delegate actionable fixes to `agy` under the repository workflow, verify the resulting diff/tests, and present the finished evidence to the owner for acceptance.
