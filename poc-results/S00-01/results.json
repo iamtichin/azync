@@ -33,12 +33,14 @@
     {
       "id": "P09.1.cross_host_pins",
       "expected": "Exact candidate toolchain can be reproduced on target hosts with approved pins.",
-      "actual": "Node 24.18.0 and pnpm 11.7.0 are pinned and verified on Windows x64 and Linux AMD64. Flutter 3.47.7 is pinned in apps/mobile/pubspec.yaml and enforced by tools/check-flutter-version.mjs (positive 3.47.7 PASS, negative 3.24.0 FAIL). PostgreSQL 18.7 official image verified server version, readiness, connection, and transaction/rollback in an isolated container; pg/Drizzle driver compatibility and Linux CI remain for S00-02/S00-03, and O-02 owner approval is pending.",
+      "actual": "Node 24.18.0 and pnpm 11.7.0 are pinned and verified on Windows x64 and Linux AMD64. Flutter 3.47.7 is pinned and checked; Linux AMD64 Flutter pub get, analyze, widget test and debug APK build passed. PostgreSQL 18.7 passed server/readiness and synthetic pg@8.23.1 + drizzle-orm@0.45.4 connect, rollback, commit and typed read checks. S00-02 migration/roles and S00-03 CI remain future scope; O-02 owner approval is pending.",
       "result": "PARTIAL",
       "evidence": [
         "report.md#remaining-blockers-and-owner-decisions",
         "logs/linux-amd64-node-redacted.txt",
-        "logs/postgres-18-7-redacted.txt"
+        "logs/postgres-18-7-redacted.txt",
+        "logs/pg-drizzle-smoke-redacted.txt",
+        "logs/linux-amd64-flutter-android-redacted.txt"
       ]
     }
   ],

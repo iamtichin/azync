@@ -1,9 +1,26 @@
 # Current Task
 
-- **Updated:** `2026-12-01T04:56+07:00`
+## Follow-up verification — 2026-12-01
+
+- **Owner direction:** Exclude API 36 quick-boot from the active S00-01 acceptance scope; retain its historical failure evidence. Verify Flutter/Android checks on Linux AMD64 and `pg`/Drizzle compatibility against isolated synthetic PostgreSQL 18.7. This is evidence work for S00-01, not implementation of S00-02 or S00-03.
+- **Branch / recovered state:** `chore/s00-01-foundation` at `68287f8`; working tree clean before this update. S00-01 `REVIEW`, gate decisions `PENDING`, O-02 `PENDING`.
+- **Plan:** (1) Run pinned Flutter 3.47.7 analyze, widget test and Android debug build in disposable Linux AMD64 environment; capture version, exact commands, first failures and image fingerprint. (2) Run candidate pinned `pg`/Drizzle query, insert, transaction rollback and commit against a fresh synthetic PostgreSQL 18.7 container; no shared DB, migration, lockfile or production credential. (3) Reconcile report/results/metrics/gates/blockers with actual evidence, validate handoff, review diff. Negative cases: incompatible Flutter version must fail the version check; rollback must leave no row.
+- **Affected files:** `poc-results/S00-01/` evidence, `docs/execution/` status, `docs/poc/gate-register.json` only if execution status changes. No source code, lockfiles or migrations expected.
+- **Gates:** P09.1, P09.2, P10.3; owner decisions remain pending. Android device integration remains evidenced by the earlier Windows LDPlayer 9 pass; Linux CI device integration is not implied by a Linux APK build.
+- [x] 1. Context recovery — startup docs, S00-01 card, git state and evidence inspected.
+- [x] 2. Planning — narrow checks, negative cases, affected files and gate limits recorded.
+- [x] 3. Implementation — disposable test environment and evidence only; no application source or lockfile changed.
+- [x] 4. Testing — Linux Flutter/Android checks and pg/Drizzle smoke passed; first container PATH failure retained.
+- [x] 5. Self-review — checked test script, diff, first failures, scope and gate outcomes.
+- [x] 6. Remediation and re-review — tightened rollback assertion and reran smoke on a fresh synthetic DB; no unresolved finding in this follow-up.
+- [x] 7. Evidence validation — 29 criterion evidence paths resolve; `python tools/validate_handoff.py` passed.
+- [ ] 8. Git checkpoint — local checkpoint only, no push/merge.
+- [ ] 9. Owner acceptance — owner only.
+
+- **Updated:** `2026-12-01T05:30+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** Independent re-review of `bb4cb34` and `8e01717` completed; `IR-06`..`IR-10` resolved in `agent-review.md`. Owner acceptance remains pending. `S00-01` stays `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** Owner-directed follow-up verification, self-review and evidence validation complete; local checkpoint and owner acceptance pending. API 36 quick-boot excluded from S00-01 active scope. `S00-01` stays `REVIEW` / `PENDING`.
 - **Branch:** `chore/s00-01-foundation`
 - **Tested Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
@@ -12,7 +29,7 @@
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (followed by iterative review/gitignore refinement)
 
 ## Scope & Target Gates
-- **Gates:** `P09.1` (`PARTIAL` / `PENDING`), `P09.2` (`PARTIAL` / `PENDING`), `P10.1` (`COMPLETE` locally / `PENDING`), `P10.3` (`PARTIAL` / `PENDING`)
+- **Gates:** `P09.1` (`PARTIAL` / `PENDING`), `P09.2` (`COMPLETE` / `PENDING`), `P10.1` (`COMPLETE` / `PENDING`), `P10.3` (`COMPLETE` / `PENDING`)
 - **Open Decisions:** `O-02` (candidate toolchain versions & PostgreSQL `18.7` pin deferred to `S00-02`)
 
 ## Milestone Log
@@ -27,6 +44,7 @@
 9. **Owner direction (`2026-12-01`):** Keep S00-01 in `REVIEW`; delegate a targeted remediation round to `agy` before S00-02. Assignment is [agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md), focused on `IR-04` / Android quick-boot. Other unavailable environments remain blockers; no gate decision changed.
 10. **Remediation round (`2026-12-01T03:28+07:00`, `Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` on `Flutter_Medium_API_36` (quick-boot `default_boot` snapshot stalled >180s after APK install and `tcp:60002 -> tcp:34291` forward with `adb shell echo ping` unresponsive, while immediate cold-boot `-no-snapshot-load -no-snapshot-save` passed `1/1` in `18s`, exit `0`). Supports a cold-boot workaround; no repo defect was confirmed, and the cause remains `NOT_VERIFIED` (quick-boot remains an open limitation). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 11. **IR-09 / IR-10 remediation round (`2026-12-01T04:53+07:00`, `Gemini 4 Hydrogen (Medium)`):** Updated `SETUP.md` (and 5 `#selected-windows-android-device-ldplayer-9` links) to describe LDPlayer 9 as the selected Windows Android development/test device while remaining outside CI/release requirements (`IR-09`), and fixed `metrics.json` `flutterVersionCheck.evidence` to `../../tools/check-flutter-version.mjs` (`IR-10`). Verified `python tools/validate_handoff.py`, `git diff --check`, and all 11 `metrics.json` evidence paths. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md); `IR-08` and independent re-review remain open.
+12. **Owner follow-up verification (`2026-12-01`):** Owner excluded API 36 quick-boot from S00-01 acceptance scope. Linux AMD64 Flutter 3.47.7 pub get, analyze, widget `1/1`, Android debug APK build (`540.0s`) passed; pg 8.23.1 / drizzle-orm 0.45.4 runtime smoke passed `2/2` against synthetic PostgreSQL 18.7. First Flutter container attempt used `sh -lc` and failed due PATH reset; rerun with `sh -c` passed. Evidence in [Linux log](../../poc-results/S00-01/logs/linux-amd64-flutter-android-redacted.txt) and [pg/Drizzle log](../../poc-results/S00-01/logs/pg-drizzle-smoke-redacted.txt). No product dependencies, migrations or CI workflow added.
 
 ## S00-01 Phase Checklist (Remediation Round)
 - [x] 1. Context recovery — branch, task, prerequisites, evidence and blockers inspected.
@@ -54,7 +72,7 @@
 - `2026-12-01`: Flutter recognized LDPlayer 9 instance 0 as `emulator-5554` (Android 9 / API 28, x64), and `integration_test/app_test.dart` passed `1/1` twice. The normal app installed via `flutter run` reopened after force-stop; the earlier test app reopen failure was an absent package (`Error type 3`). The owner enabled Windows Firewall; LDPlayer local ADB remains enabled. See [setup](../../SETUP.md#selected-windows-android-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt). This does not resolve the API 36 quick-boot blocker or change gate decisions.
 
 ## Exact Next Action
-Present the completed [independent review](../../poc-results/S00-01/agent-review.md), [agy self-review](../../poc-results/S00-01/agy-review.md), and [S00-01 report](../../poc-results/S00-01/report.md) to the owner for acceptance of partial gates and `O-02` candidate versions. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked until the owner's decision.
+Validate this follow-up evidence and diff, then present the completed [S00-01 report](../../poc-results/S00-01/report.md) and [independent review](../../poc-results/S00-01/agent-review.md) to the owner for acceptance and `O-02` candidate versions. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked until the owner's decision.
 
 ## S00-01 Closure Phase Checklist
 - [x] 1. Context recovery — branch `chore/s00-01-foundation` at `eee323a`, two dirty review files, task/evidence/gates/blockers inspected.

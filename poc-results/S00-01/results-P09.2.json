@@ -1,6 +1,6 @@
 {
   "gateId": "P09.2",
-  "execution": "PARTIAL",
+  "execution": "COMPLETE",
   "decision": "PENDING",
   "commitSha": "d1550c6113e18c61c190f896315436c1653d5415",
   "environment": {
@@ -33,10 +33,11 @@
     {
       "id": "P09.2.linux_amd64",
       "expected": "Equivalent bootstrap and checks run on Linux AMD64.",
-      "actual": "Executed in isolated disposable Linux AMD64 container (node:24.18.0-bookworm-slim): pnpm install --frozen-lockfile (155 packages), pnpm check:ts, pnpm test:unit (API 3/3, Worker 2/2), and pnpm test:smoke (4/4 after fixing POSIX SIGINT expectation in tools/smoke-built.mjs:74) passed. Flutter/Android checks were not run in the Node-only container.",
-      "result": "PARTIAL",
+      "actual": "Executed in isolated Linux AMD64 containers: node:24.18.0-bookworm-slim passed pnpm install --frozen-lockfile (155 packages), check:ts, test:unit (API 3/3, Worker 2/2), and test:smoke (4/4 after POSIX SIGINT fix); ghcr.io/gmeligio/flutter-android:3.47.7 passed flutter pub get, analyze, widget test (1/1), and Android debug APK build (540.0s). No Linux Android device runtime or GitHub CI workflow was run; those are later task scope.",
+      "result": "PASS",
       "evidence": [
         "logs/linux-amd64-node-redacted.txt",
+        "logs/linux-amd64-flutter-android-redacted.txt",
         "report.md#commands-and-results"
       ]
     },
@@ -54,7 +55,7 @@
     "file": "metrics.json"
   },
   "limitations": [
-    "Linux AMD64 container verified Node/pnpm/TS/Vitest/ESM only; Flutter/Android checks were not executed in that container.",
+    "Linux AMD64 checks used separate Node and Flutter/Android containers; no Linux device integration or GitHub CI workflow was run (S00-03).",
     "macOS ARM64 was permanently removed from the active development/CI target matrix by owner decision on 2026-12-01."
   ],
   "ownerApproval": null

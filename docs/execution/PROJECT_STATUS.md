@@ -16,18 +16,19 @@
 - **Handoff (`2026-12-01T04:46+07:00`):** Owner requested another agent take over. Partial independent review of `bb4cb34` found `IR-08`..`IR-10` ([agent-review.md](../../poc-results/S00-01/agent-review.md)); final review and owner acceptance remain `PENDING`. No agent process remains active.
 - **IR-09 / IR-10 remediation (`2026-12-01T04:53+07:00`, `Gemini 4 Hydrogen (Medium)`):** Remediated `IR-09` (`SETUP.md` LDPlayer 9 selected Windows device wording and anchor links) and `IR-10` (`metrics.json` Flutter evidence path `../../tools/check-flutter-version.mjs`), validated handoff/JSON paths, and recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md). `IR-08`, independent re-review, and owner acceptance remain `PENDING`.
 - **Independent re-review (`2026-12-01T04:56+07:00`):** Reviewed `bb4cb34` and `8e01717`, closed `IR-06`..`IR-10` in [agent-review.md](../../poc-results/S00-01/agent-review.md), and reran handoff validation, Flutter version check, ESM smoke `4/4`, evidence-path and pending-gate checks. Owner acceptance remains `PENDING`.
+- **Owner follow-up (`2026-12-01`, Asia/Saigon):** API 36 quick-boot excluded from active S00-01 acceptance scope. Linux AMD64 Flutter 3.47.7 pub get/analyze/widget `1/1`/Android debug APK build passed in disposable Docker image; candidate pg 8.23.1 + drizzle-orm 0.45.4 runtime smoke passed `2/2` against synthetic PostgreSQL 18.7. P09.2 and P10.3 execution are `COMPLETE`; all decisions remain `PENDING`. Real CI, Linux device runtime, migrations and owner O-02 approval remain outstanding.
 
 ## Sprint 00 Task Summary
-- `S00-01` (Monorepo and toolchain bootstrap): **REVIEW** (`Acceptance: PENDING`; Windows x64, LDPlayer 9, Linux AMD64 Node/ESM, PostgreSQL `18.7` container, and Flutter `3.47.7` pin verified; Linux Flutter/Android CI and `pg`/Drizzle drivers deferred to `S00-02`/`S00-03`; macOS permanently removed)
+- `S00-01` (Monorepo and toolchain bootstrap): **REVIEW** (`Acceptance: PENDING`; Windows x64/LDPlayer 9, Linux AMD64 Node and Flutter/Android debug build, PostgreSQL 18.7 plus pg/Drizzle runtime smoke verified; actual CI and migrations remain later tasks; macOS removed; API 36 quick-boot excluded by owner)
 - `S00-02` through `S00-21`, `REL-01`: **NOT_STARTED** (all downstream work remains gated on `S00-01` owner acceptance and prerequisite approvals)
 
 ## Gate Register Summary (`docs/poc/gate-register.json`)
 | Gate ID | Task(s) | Execution | Decision | Evidence |
 |---|---|---|---|---|
 | `P09.1` | `S00-01` | `PARTIAL` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results.json](../../poc-results/S00-01/results.json) |
-| `P09.2` | `S00-01` | `PARTIAL` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json) |
+| `P09.2` | `S00-01` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json) |
 | `P10.1` | `S00-01` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P10.1.json](../../poc-results/S00-01/results-P10.1.json) |
-| `P10.3` | `S00-01`, `S00-12` | `PARTIAL` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json) |
+| `P10.3` | `S00-01`, `S00-12` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json) |
 | All other 88 gates | `S00-02`–`REL-01` | `NOT_RUN` | `PENDING` | — |
 
 ## Open Owner Decisions (`docs/decisions/OPEN_DECISIONS.md`)

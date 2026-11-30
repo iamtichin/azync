@@ -1,0 +1,9 @@
+S00-01 Linux AMD64 Flutter/Android verification — 2026-12-01 Asia/Saigon
+Host: Windows 11 x64; Docker Linux x86_64 engine 29.9.3. Image: ghcr.io/gmeligio/flutter-android:3.47.7, pulled digest sha256:87e288b42e81845d9f86ea37a42b6a793897214e01415dfc4e67dc17312190e9 (third-party CI image; not added to project config).
+Flutter: 3.47.7, framework abaf9c5237; Dart: 3.13.5. Source: apps/mobile mounted read-only at /source, copied to /tmp/azync-mobile excluding generated .dart_tool and build directories. Container removed after check; Windows Flutter SDK and project source were not modified.
+Commands: flutter --version; flutter pub get; flutter analyze; flutter test; flutter build apk --debug.
+First attempt: `sh -lc` reset the image PATH; `flutter: not found`, exit 1 before running any Flutter check. Rerun with `sh -c` retained image PATH.
+Rerun results: flutter pub get PASS; flutter analyze PASS (No issues found, 23.9s); flutter test PASS (1/1, "shows the bootstrap label"); flutter build apk --debug PASS (Gradle assembleDebug 540.0s, app-debug.apk built, container exit 0).
+Build warning: Android SDK XML version 4 was encountered by a tool understanding up to version 3. Build still exited 0; keep toolchain compatibility under observation for S00-03 CI.
+Limitations: Linux Android device integration was not run; this container proved Android APK build, not runtime on a device. Windows LDPlayer 9 device integration remains separately evidenced in ldplayer-connectivity-redacted.txt. No GitHub CI workflow, release signing or production APK was tested. Container APK was not retained; this log records the build output.
+Paid provider calls: 0. Production credentials/data: none.

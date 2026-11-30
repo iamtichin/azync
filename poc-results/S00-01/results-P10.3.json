@@ -1,6 +1,6 @@
 {
   "gateId": "P10.3",
-  "execution": "PARTIAL",
+  "execution": "COMPLETE",
   "decision": "PENDING",
   "commitSha": "d1550c6113e18c61c190f896315436c1653d5415",
   "environment": {
@@ -31,10 +31,11 @@
     {
       "id": "P10.3.android_debug_build",
       "expected": "Android debug APK builds with reduced Gradle memory settings.",
-      "actual": "Cold-boot integration run built app-debug.apk; Gradle assembleDebug completed in 75.0 seconds.",
+      "actual": "Cold-boot Windows integration built app-debug.apk (Gradle assembleDebug 75.0s); Linux AMD64 Flutter 3.47.7 container also built app-debug.apk (540.0s).",
       "result": "PASS",
       "evidence": [
-        "logs/android-cold-boot-redacted.txt"
+        "logs/android-cold-boot-redacted.txt",
+        "logs/linux-amd64-flutter-android-redacted.txt"
       ]
     },
     {
@@ -56,7 +57,7 @@
     "file": "metrics.json"
   },
   "limitations": [
-    "2026-12-01 remediation reproduced the quick-boot vs cold-boot divergence on Flutter_Medium_API_36, supporting a cold-boot workaround; no repo defect was confirmed, and the cause remains NOT_VERIFIED (host memory pressure, timing, or other environment differences were not ruled out). Quick-boot remains an open limitation.",
+    "Owner excluded API 36 quick-boot reliability from active S00-01 acceptance scope on 2026-12-01. Historical stall evidence and unverified cause remain recorded; LDPlayer 9 is the selected Windows Android development/test device.",
     "Original full failure output was not archived in commit 885b1bc; prior-report.md preserves its recorded error.",
     "LDPlayer local ADB listens on 0.0.0.0:5555 on this host; Windows Firewall must remain enabled and inbound rules must be checked before use."
   ],

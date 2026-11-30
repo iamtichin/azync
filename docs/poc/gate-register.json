@@ -596,7 +596,7 @@
     "tasks": [
       "S00-01"
     ],
-    "execution": "PARTIAL",
+    "execution": "COMPLETE",
     "evidence": "poc-results/S00-01/report.md",
     "decision": "PENDING"
   },
@@ -735,7 +735,7 @@
       "S00-01",
       "S00-12"
     ],
-    "execution": "PARTIAL",
+    "execution": "COMPLETE",
     "evidence": "poc-results/S00-01/report.md",
     "decision": "PENDING"
   },

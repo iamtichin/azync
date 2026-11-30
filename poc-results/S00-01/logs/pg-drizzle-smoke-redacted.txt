@@ -1,0 +1,9 @@
+S00-01 pg/Drizzle runtime compatibility smoke — 2026-12-01 Asia/Saigon
+Environment: Windows host, Docker Linux x86_64 engine 29.9.3, node:24.18.0-bookworm-slim, postgres:18.7 (fresh disposable container, synthetic database azync_s00_01, no published port or volume).
+Candidate packages: pg@8.23.1, drizzle-orm@0.45.4. Installed with npm --no-save --ignore-scripts --no-audit --no-fund inside the disposable Node container; no repository dependency/lockfile changed.
+Command (credentials omitted): node pg-drizzle-smoke.mjs; source: ../pg-drizzle-smoke.mjs.
+Expected: PG server version 18.7; pg Pool connection; Drizzle table insert in a rolled-back transaction leaves zero rows; committed insert returns exactly one typed row.
+Actual: first run npm added 15 packages in 54s, script exited 0. After strengthening the rollback assertion to require /Rollback/, the same script was rerun on a fresh synthetic DB: npm added 15 packages in 24s, script exited 0 and printed "PASS PostgreSQL 18.7 + pg + Drizzle: connect, rollback, commit, typed read". PostgreSQL readiness reported accepting connections before both runs. Both test DB containers were stopped and removed.
+Negative case: tx.rollback() threw an error containing "Rollback" and the post-rollback Drizzle SELECT returned []. Positive case: committed row was exactly {id: 2, label: 'commit'}.
+Limitations: Runtime smoke only. No Drizzle Kit migration, role isolation, SSL, concurrency, persistence, Compose or Testcontainers verification; those remain S00-02 scope. Exact package versions are candidates pending O-02 owner approval.
+Paid provider calls: 0. Production credentials/data: none.
