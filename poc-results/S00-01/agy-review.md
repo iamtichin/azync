@@ -244,3 +244,51 @@ Independent reviewer inspects the uncommitted diff, `poc-results/S00-01/agy-revi
 
 ## Exact Next Action
 Independent reviewer verifies `IR-15`/`IR-16` remediation in the uncommitted diff, alongside `IR-11`..`IR-14`, before presenting `S00-01` for owner gate/task acceptance. Leave diff uncommitted; do not push, merge, deploy, or start `S00-02`/`S00-03`.
+
+
+---
+
+# S00-01 Owner-Readiness Remediation Self-Review (`IR-17` / `IR-18`) — 2026-12-01 (Asia/Saigon)
+
+- **Classification:** `SELF_REVIEW` (does not constitute `INDEPENDENT_REVIEW` or owner acceptance)
+- **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
+- **Branch:** `chore/s00-01-foundation`
+- **Base Commit Reviewed:** `b4b60f3477514b31d3168482ec8421f43595dacc` (plus receiving agent's uncommitted `CURRENT_TASK.md` intake, `agent-review.md` re-review, and `agy-owner-readiness-prompt.md` preserved)
+- **Timestamp:** `2026-12-01T14:28+07:00`
+- **Model Observed (Start / End):** `Gemini 4 Hydrogen (Medium)` / `Gemini 4 Hydrogen (Medium)`
+- **Task & Gate Status:** `P09.1`, `P09.2`, `P10.1`, `P10.3` execution `COMPLETE`; **all gate `decision` fields remain `PENDING`**, `ownerApproval: null`, and `S00-01` remains `REVIEW` (`Acceptance: PENDING`) for the human owner. `O-02` dev/synthetic version selection remains `ACCEPTED` (`2026-12-01`, with explicit limits). `S00-02` and `S00-03` remain blocked.
+
+## Findings Remediated
+| ID | Status | Summary of Fix |
+|---|---|---|
+| `IR-17` | `REMEDIATED` (re-review pending) | Updated `poc-results/S00-01/metrics.json` `sha256.flutterLock` from the initial `d1550c6` digest (`9D47C1BDFB2F21E34194A3B2B3157A218368928114E65951F73DE6A0E6F50F83`, when `sdks.flutter` was `">=3.18.0-18.0.pre.54"`) to `FCF55A71E3970811F05607AC65466ECD05675E85759394C0E20E226F4CCA2AA5` (matching `8bf3aa8` and `HEAD` after `bb4cb34` pinned `sdks.flutter: "3.47.7"`). Recorded `sha256Notes.flutterLock` in `metrics.json` and updated `poc-results/S00-01/report.md` line 10 to show both digests accurately. Verified all 6 source SHA-256 hashes (`pnpmLock`, `flutterLock`, `apiSpec`, `workerSpec`, `flutterWidget`, `androidIntegrationFixture`) match `HEAD`. |
+| `IR-18` | `REMEDIATED` (re-review pending) | Reconciled `P09.1` against its original `S00-01` scope (`clean bootstrap/pinned tooling` in `docs/poc/GATES.md`, `docs/poc/gate-register.json`, and `docs/sprints/sprint-00/tasks/S00-01.md`) and actual evidence (Windows fresh clone, Linux AMD64 Node & Flutter `3.47.7` pins/checks, synthetic `postgres:18.7` + `pg@8.23.1`/`drizzle-orm@0.45.4` smoke, and `O-02` acceptance on `2026-12-01`). Updated `poc-results/S00-01/results.json` (`execution: "COMPLETE"`, `P09.1.cross_host_pins.result: "PASS"`, `decision: "PENDING"`, `ownerApproval: null`), `docs/poc/gate-register.json` (`P09.1.execution: "COMPLETE"`, `decision: "PENDING"`), `poc-results/S00-01/report.md`, `poc-results/S00-01/pr-summary.md`, `docs/sprints/sprint-00/tasks/S00-01.md`, `docs/decisions/OPEN_DECISIONS.md`, and `docs/execution/{BLOCKERS,PROJECT_STATUS,HANDOFF,CURRENT_TASK}.md` (`B-04` `CLOSED_FOR_S00-01`). `S00-02`/`P10.2` (Drizzle Kit/migrations/roles) and `S00-03`/`P09.6` (real GitHub CI) remain clearly documented as separate downstream gates. |
+
+## Validation Commands & Exit Codes
+| Command | Exit | Result |
+|---|---|---|
+| `python tools/validate_handoff.py` | `0` | `PASS: 22 task cards, acyclic graph, 92 gate records, 22 LV mappings. Documentation integrity only; gate outcomes require owner review.` |
+| JSON parse check (6 `poc-results/S00-01/*.json` + `docs/poc/gate-register.json`) | `0` | `JSON_OK: 7 files` |
+| SHA-256 verification (6 source files vs `metrics.json`) | `0` | All 6 (`pnpmLock`, `flutterLock`, `apiSpec`, `workerSpec`, `flutterWidget`, `androidIntegrationFixture`) matched `HEAD`. |
+| `results.json` / `report.md` anchor & path check | `0` | `RESULTS_ANCHORS_OK: 7 paths`; `execution == "COMPLETE"`, `decision == "PENDING"`, `ownerApproval is None`. |
+| `git diff --check` | `0` | No whitespace errors (LF-to-CRLF warnings only). |
+
+## Changed Files in This Remediation Pass (Uncommitted)
+- `poc-results/S00-01/metrics.json`
+- `poc-results/S00-01/results.json`
+- `poc-results/S00-01/report.md`
+- `poc-results/S00-01/pr-summary.md`
+- `poc-results/S00-01/agy-review.md`
+- `docs/poc/gate-register.json`
+- `docs/sprints/sprint-00/tasks/S00-01.md`
+- `docs/decisions/OPEN_DECISIONS.md`
+- `docs/execution/BLOCKERS.md`
+- `docs/execution/PROJECT_STATUS.md`
+- `docs/execution/HANDOFF.md`
+- `docs/execution/CURRENT_TASK.md` *(receiving agent's top intake preserved; `Updated`, `Scope & Target Gates`, and `Milestone Log` updated)*
+
+*(Preserved untouched from receiving agent: `poc-results/S00-01/agent-review.md`, `poc-results/S00-01/agy-owner-readiness-prompt.md`, and receiving agent's top intake section in `docs/execution/CURRENT_TASK.md`.)*
+
+## Limits & Next Owner Decision
+- **Limits:** No product code, dependency, lockfile, architecture, service, or credential was changed. Linux Flutter rerun by the receiving agent was not duplicated here. This is `SELF_REVIEW` only.
+- **Exact Next Action:** Independent reviewer inspects the dirty diff and `agy-review.md` (alongside the Linux Flutter rerun) to close `IR-17` and `IR-18`, then presents `S00-01` (`P09.1`, `P09.2`, `P10.1`, `P10.3` execution `COMPLETE`, all decisions `PENDING`) to the human owner for gate/task acceptance. Do not commit, push, merge, or start `S00-02`/`S00-03`.

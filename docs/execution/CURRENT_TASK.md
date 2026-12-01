@@ -1,5 +1,23 @@
 # Current Task
 
+## S00-01 independent closure re-review — 2026-12-01T14:08+07:00
+
+- **Recovered state:** Clean `chore/s00-01-foundation` at `b4b60f3477514b31d3168482ec8421f43595dacc`; O-02 tested versions accepted. `IR-11`..`IR-14` have recorded remediation but no independent re-review. S00-01 `REVIEW`, acceptance and all four PoC gate decisions `PENDING`.
+- **Plan:** Verify the four remediations against actual files and source SHAs; inspect reproduction scripts and first-failure/success logs; run task-specific checks; compare P09.1 with its own criterion and the later CI/migration gates. Record findings in `agent-review.md`; send actionable fixes to `agy` Gemini 4 Hydrogen Medium, then re-review until no blocker remains. Prepare an owner-ready recommendation without setting `DONE` or accepting gates.
+- **Expected/negative cases:** Evidence links resolve; reproduced commands use isolated synthetic targets; current source snapshots match stated SHAs; `git diff --check` passes; Windows/Linux checks are reported only when run. No macOS or API 36 quick-boot requirement, no production/Step 07 approval, no gate decision change by an agent.
+- **Affected files/gates:** Review `poc-results/S00-01/{report.md,results*.json,metrics.json,environment.json,logs/,reproduce-*.ps1,agent-review.md,agy-review.md}`, `docs/execution/*`, `docs/poc/gate-register.json`, `pr-summary.md`; `P09.1`, `P09.2`, `P10.1`, `P10.3`. Update only evidence/status documentation as findings require; no product feature work.
+- [x] 1. Context recovery — startup docs, task card, current evidence and clean Git state inspected.
+- [x] 2. Planning — review scope, negative cases and gates recorded.
+- [x] 3. Implementation/remediation — `agy` Gemini 4 Hydrogen Medium corrected `IR-17`/`IR-18`; no product source or lockfile changed.
+- [x] 4. Testing — fresh Windows checks, current-HEAD clean bootstrap and synthetic PostgreSQL/Drizzle smoke verified; earlier Linux builds inspected. Extra Linux rerun stopped during image download before Flutter ran.
+- [x] 5. Self-review — `agy-review.md` records `SELF_REVIEW` for the remediation.
+- [x] 6. Independent review loop — `agent-review.md` independently closed `IR-11`..`IR-18` with limitations disclosed.
+- [x] 7. Evidence validation — four result files, paths, hashes, `git diff --check`, and `python tools/validate_handoff.py` checked.
+- [x] 8. Git checkpoint — owner-ready evidence/review committed locally; no push/merge.
+- [ ] 9. Owner acceptance — owner alone decides gate acceptance and S00-01 `DONE`.
+
+**Exact next action:** Owner reviews [the S00-01 report](../../poc-results/S00-01/report.md), [independent review](../../poc-results/S00-01/agent-review.md), [agy self-review](../../poc-results/S00-01/agy-review.md), PR summary and local diff, then records gate/task decisions. Keep S00-01 `REVIEW` and dependent tasks blocked until that owner decision.
+
 ## Owner technology approval intake — 2026-12-01T13:42+07:00
 
 - **Recovered state:** `chore/s00-01-foundation` at `12b5fe89ae34a666f319db41f6dc903c9b3681a1`, clean before this intake. S00-01 remains `REVIEW`; `IR-11`..`IR-14` await independent re-review. The owner explicitly approved technologies already tested in S00-01.
@@ -54,10 +72,10 @@
 - [x] 8. Git checkpoint — local evidence commit `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2`; no push/merge.
 - [ ] 9. Owner acceptance — owner only.
 
-- **Updated:** `2026-12-01T05:31+07:00`
+- **Updated:** `2026-12-01T14:40+07:00`
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap ([task card](../sprints/sprint-00/tasks/S00-01.md))
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** Owner-directed follow-up verification, self-review, evidence validation and local checkpoint complete; owner acceptance pending. API 36 quick-boot excluded from S00-01 active scope. `S00-01` stays `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** `IR-11`..`IR-18` closed after `agy` remediation and separate independent re-review in [agent-review.md](../../poc-results/S00-01/agent-review.md). Four S00-01 gate executions are `COMPLETE`; all decisions and task acceptance remain `PENDING` for the owner. Extra Linux Flutter rerun stopped during image download; prior successful Linux runs remain evidence. API 36 quick-boot excluded from active scope. `S00-01` stays `REVIEW` / `PENDING`.
 - **Branch:** `chore/s00-01-foundation`
 - **Tested Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
@@ -67,7 +85,7 @@
 - **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (followed by iterative review/gitignore refinement)
 
 ## Scope & Target Gates
-- **Gates:** `P09.1` (`PARTIAL` / `PENDING`), `P09.2` (`COMPLETE` / `PENDING`), `P10.1` (`COMPLETE` / `PENDING`), `P10.3` (`COMPLETE` / `PENDING`)
+- **Gates:** `P09.1` (`COMPLETE` / `PENDING`), `P09.2` (`COMPLETE` / `PENDING`), `P10.1` (`COMPLETE` / `PENDING`), `P10.3` (`COMPLETE` / `PENDING`)
 - **Open Decisions:** `O-02` (`ACCEPTED` 2026-12-01 for exact tested dev/synthetic versions with explicit limits; see [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md#o-02--tested-developmentsynthetic-toolchain-and-package-versions)); `O-01`, `O-03`–`O-14` remain `PENDING`.
 
 ## Milestone Log
@@ -83,6 +101,7 @@
 10. **Remediation round (`2026-12-01T03:28+07:00`, `Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` on `Flutter_Medium_API_36` (quick-boot `default_boot` snapshot stalled >180s after APK install and `tcp:60002 -> tcp:34291` forward with `adb shell echo ping` unresponsive, while immediate cold-boot `-no-snapshot-load -no-snapshot-save` passed `1/1` in `18s`, exit `0`). Supports a cold-boot workaround; no repo defect was confirmed, and the cause remains `NOT_VERIFIED` (quick-boot remains an open limitation). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
 11. **IR-09 / IR-10 remediation round (`2026-12-01T04:53+07:00`, `Gemini 4 Hydrogen (Medium)`):** Updated `SETUP.md` (and 5 `#selected-windows-android-device-ldplayer-9` links) to describe LDPlayer 9 as the selected Windows Android development/test device while remaining outside CI/release requirements (`IR-09`), and fixed `metrics.json` `flutterVersionCheck.evidence` to `../../tools/check-flutter-version.mjs` (`IR-10`). Verified `python tools/validate_handoff.py`, `git diff --check`, and all 11 `metrics.json` evidence paths. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md); `IR-08` and independent re-review remain open.
 12. **Owner follow-up verification (`2026-12-01`):** Owner excluded API 36 quick-boot from S00-01 acceptance scope. Linux AMD64 Flutter 3.47.7 pub get, analyze, widget `1/1`, Android debug APK build (`540.0s`) passed; pg 8.23.1 / drizzle-orm 0.45.4 runtime smoke passed `2/2` against synthetic PostgreSQL 18.7. First Flutter container attempt used `sh -lc` and failed due PATH reset; rerun with `sh -c` passed. Evidence in [Linux log](../../poc-results/S00-01/logs/linux-amd64-flutter-android-redacted.txt) and [pg/Drizzle log](../../poc-results/S00-01/logs/pg-drizzle-smoke-redacted.txt). No product dependencies, migrations or CI workflow added.
+13. **Owner-readiness remediation (`2026-12-01T14:26+07:00`, `Gemini 4 Hydrogen (Medium)`):** Remediated `IR-17` (`metrics.json` `sha256.flutterLock` updated to `8bf3aa8`/HEAD `FCF55A…2AA5` with `d1550c6` historical digest `9D47C1…50F83` explained) and `IR-18` (reconciled `P09.1` execution to `COMPLETE` under `S00-01` clean bootstrap/pinned tooling scope following `O-02` acceptance; `S00-02`/`P10.2` and `S00-03`/`P09.6` remain separate downstream gates). Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md); independent re-review and owner acceptance remain `PENDING`.
 
 ## S00-01 Phase Checklist (Remediation Round)
 - [x] 1. Context recovery — branch, task, prerequisites, evidence and blockers inspected.

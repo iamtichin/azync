@@ -2,7 +2,7 @@
 S00-01 — Monorepo and toolchain bootstrap. Branch `chore/s00-01-foundation`; local commits only (tested implementation `d1550c6` plus evidence/doc updates).
 
 ## Linked requirements and gates
-P09.1 (`PARTIAL`), P09.2 (`COMPLETE`), P10.1 (`COMPLETE`), P10.3 (`COMPLETE`). All PoC gate decisions and `S00-01` acceptance remain `PENDING` (`O-02` dev/synthetic versions `ACCEPTED` 2026-12-01 with explicit exclusions; not gate or task acceptance). S00-01 is in `REVIEW`.
+P09.1 (`COMPLETE`), P09.2 (`COMPLETE`), P10.1 (`COMPLETE`), P10.3 (`COMPLETE`). All PoC gate decisions and `S00-01` acceptance remain `PENDING` (`O-02` dev/synthetic versions `ACCEPTED` 2026-12-01 with explicit exclusions; not gate or task acceptance). S00-01 is in `REVIEW`.
 
 ## Changes and rationale
 - Initial bootstrap (`99c2c03`, `885b1bc`): pinned Node/pnpm and exact TS/Nest/Vitest dependencies, scaffolded minimal Nest API/worker and Android-only Flutter SDK harnesses, added root scripts and lockfiles.
@@ -15,6 +15,8 @@ P09.1 (`PARTIAL`), P09.2 (`COMPLETE`), P10.1 (`COMPLETE`), P10.3 (`COMPLETE`). A
   - Verified Linux AMD64 (`node:24.18.0-bookworm-slim`) frozen install (`155` packages), `check:ts`, `test:unit` (`3/3` API, `2/2` Worker), and `test:smoke` (`4/4` after fixing POSIX `SIGINT` expectation in `tools/smoke-built.mjs:74`).
   - Verified PostgreSQL `18.7` (`postgres:18.7`) server version, TCP readiness, `ROLLBACK` (`0` rows), and `COMMIT` (`1` row) in an isolated synthetic container (`pg`/Drizzle drivers deferred to `S00-02`).
 - Owner follow-up (`2026-12-01`): excluded API 36 quick-boot from active S00-01 scope; verified Linux AMD64 Flutter 3.47.7 analyze, widget `1/1`, Android debug APK build (`540.0s`); verified candidate `pg@8.23.1` + `drizzle-orm@0.45.4` runtime smoke `2/2` against synthetic PostgreSQL 18.7. No product package or lockfile changes.
+- Owner-readiness reconciliation (`2026-12-01`): updated `metrics.json` `sha256.flutterLock` to the `8bf3aa8`/HEAD digest `FCF55A71E3970811F05607AC65466ECD05675E85759394C0E20E226F4CCA2AA5` (documenting the historical `d1550c6` digest `9D47C1BDFB2F21E34194A3B2B3157A218368928114E65951F73DE6A0E6F50F83` before `bb4cb34` pinned `sdks.flutter: "3.47.7"`), and reconciled `P09.1` execution to `COMPLETE` (`decision: PENDING`) under its `S00-01` clean bootstrap/pinned tooling scope (`S00-02`/`P10.2` and `S00-03`/`P09.6` remain downstream scope).
+- Independent owner-readiness re-review (`2026-12-01`): closed `IR-11`..`IR-18`; current-HEAD clean Windows clone passed frozen pnpm install (156 packages) and Flutter pub get with a clean Git tree, while fresh Windows checks and synthetic PostgreSQL/Drizzle smoke passed. Extra Linux Flutter rerun stopped during image download before Flutter commands; two earlier Linux APK builds remain the Linux evidence. First concurrent Worker DI unit-test timeout remains disclosed; the isolated rerun passed 5/5. No agent accepted any gate or changed S00-01 to `DONE`.
 
 ## Tests actually executed
 On `d1550c6` and `2026-12-01` closure checks (Windows 11 x64, LDPlayer 9 API 28 x64, and isolated Linux AMD64 / PostgreSQL `18.7` Docker containers):

@@ -59,7 +59,7 @@ The exact combination above passed Windows x64 and Linux AMD64 workspace/NestJS/
 - [LDPlayer 9 log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt) and [Android cold-boot log](../../poc-results/S00-01/logs/android-cold-boot-redacted.txt)
 
 ### Scope & Explicit Limits
-1. **Not PoC gate or task acceptance:** `P09.1` execution remains `PARTIAL`; `P09.2`, `P10.1`, and `P10.3` execution remain `COMPLETE`; **all PoC gate decisions remain `PENDING`**; `S00-01` remains `REVIEW` (`Acceptance: PENDING`), `IR-11`..`IR-14` await independent re-review, and `S00-02`/`S00-03` remain blocked on `S00-01` owner acceptance.
+1. **Not PoC gate or task acceptance:** `P09.1`, `P09.2`, `P10.1`, and `P10.3` execution are `COMPLETE` under `S00-01` scope; **all PoC gate decisions remain `PENDING`**; `S00-01` remains `REVIEW` (`Acceptance: PENDING`), `IR-11`..`IR-18` were closed by independent review, and `S00-02`/`S00-03` remain blocked on `S00-01` owner acceptance.
 2. **No Drizzle Kit migration validation:** `drizzle-kit` schema generation/migration execution has not been tested (`S00-02` scope).
 3. **No production database/auth/SSL/roles/persistence approval:** Synthetic single-container smoke only; production DB roles, SSL, pooling, backup/persistence, and auth are not approved (`S00-02` / later tasks).
 4. **No real CI approval:** GitHub Linux CI workflows and action SHAs are not yet created or tested (`S00-03` scope). No Linux Android device/emulator runtime was tested.
