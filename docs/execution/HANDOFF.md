@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## DEV-BLUESTACKS local checkpoint — 2026-12-02T02:52+07:00
+
+- **Task/phase/status:** `DEV-BLUESTACKS` phases 1–8 complete; `SELF_REVIEW` by `agy` Gemini 4 Hydrogen (Medium) and separate `INDEPENDENT_REVIEW` are recorded, with `IR-DEV-01` resolved. `OWNER_ACCEPTANCE` is pending for the new BlueStacks selection. No Sprint 00 gate changed; S00-01 stays `DONE`/accepted and S00-02 stays `NOT_STARTED`/unblocked.
+- **Branch/commit/tree:** `chore/bluestacks-windows-device`; implementation/review commit `dc5cce0c9b215c4fb6b7e0322b1eff58ef0ad1e6` (nine scoped files). This follow-up status checkpoint records that SHA. The only unrelated untracked file is `poc-results/S00-01/bluestacks-check.png`, preserved outside the commits; ignored `Azync_Final_Handoff/` remains untouched. No push/merge.
+- **Completed work/evidence:** BlueStacks 5 replaces LDPlayer in the active README/SETUP Windows Flutter device instructions. Host checks: restart persistence, loopback ADB, integration `1/1`, normal run/hot reload/relaunch and zero Azync crash-buffer matches. Historical S00-01 LDPlayer evidence remains unchanged; a historical heading keeps four old anchors valid. Independent final pre-commit checks found 200 local Markdown link paths with none missing, both device headings present, `python tools/validate_handoff.py` exit `0`, and `git diff --check` exit `0`.
+- **Limits/blockers/decisions:** Active Wi-Fi Public firewall remained enabled; no full firewall-off test, Windows reboot, long soak or LDPlayer performance comparison. No new technical blocker or `O-XX` decision. Owner reviews the replacement choice; no auto-approval.
+- **Exact next action:** Owner reviews `SETUP.md`, `poc-results/DEV-BLUESTACKS/host-check.md` and the independent review before accepting the new device selection. If accepted, S00-02 remains the next unblocked Sprint 00 task.
+
 ## DEV-BLUESTACKS independent review checkpoint — 2026-12-02T02:51+07:00
 
 - **Task/phase/status:** `DEV-BLUESTACKS`, phases 1–7 complete; local checkpoint pending. Review status: `SELF_REVIEW` recorded by `agy` Gemini 4 Hydrogen (Medium); `INDEPENDENT_REVIEW` completed in [agent-review.md](../../poc-results/DEV-BLUESTACKS/agent-review.md), closing `IR-DEV-01`; `OWNER_ACCEPTANCE` pending for the device-selection documentation. `S00-01` remains `DONE`/accepted and `S00-02` remains `NOT_STARTED`/unblocked.

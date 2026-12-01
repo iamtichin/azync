@@ -20,3 +20,7 @@
 - **Limitations:** Active Wi-Fi Public firewall remained enabled; full firewall-off behavior, Windows reboot, a long soak and performance comparison with LDPlayer were not tested. The pre-existing untracked S00-01 screenshot is excluded from this task.
 
 **Next action:** Validate the staged file list, create a scoped local checkpoint without the unrelated screenshot, then present the BlueStacks selection and limits for owner review. No Sprint 00 gate or S00-01 acceptance change is proposed.
+
+## Local checkpoint — 2026-12-02T02:52+07:00
+
+Implementation and review were committed as `dc5cce0c9b215c4fb6b7e0322b1eff58ef0ad1e6` with nine scoped files. Final pre-commit checks found 200 local Markdown link paths present, both device headings, `validate_handoff.py` exit `0`, and `git diff --check` exit `0`. The pre-existing S00-01 screenshot was excluded. This reviewer record and execution status are included in a follow-up local checkpoint; owner acceptance remains pending.

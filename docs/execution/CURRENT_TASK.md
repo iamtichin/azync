@@ -14,10 +14,10 @@
 - [x] 5. Self-review — `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/DEV-BLUESTACKS/agy-review.md).
 - [x] 6. Independent review/remediation — Round 1 raised `IR-DEV-01` ([agent-review.md](../../poc-results/DEV-BLUESTACKS/agent-review.md)); `agy` (`Gemini 4 Hydrogen (Medium)`) restored the historical `#### Selected Windows Android device: LDPlayer 9` anchor in `SETUP.md` (marked superseded by BlueStacks 5). Round 2 independently closed the finding; no actionable issue remains.
 - [x] 7. Evidence validation — 196 local Markdown link paths checked with zero missing; both device headings/anchors present; `python tools/validate_handoff.py` passed (22 task cards, 92 gates); `git diff --check` passed; Sprint 00 gate/backlog files unchanged.
-- [ ] 8. Git checkpoint — scoped local commit only after clean review; no push/merge.
+- [x] 8. Git checkpoint — scoped implementation/review commit `dc5cce0c9b215c4fb6b7e0322b1eff58ef0ad1e6` contains nine task files; this status update is the follow-up local checkpoint. No push/merge; the unrelated S00-01 screenshot remains untracked.
 - [ ] 9. Owner acceptance — pending review of BlueStacks as selected Windows development device.
 
-**Next action:** Create a scoped local checkpoint on `chore/bluestacks-windows-device`, excluding the pre-existing untracked screenshot, then present the BlueStacks selection for owner review.
+**Next action:** Owner reviews the BlueStacks selection in `SETUP.md`, the host check and independent review. Keep S00-02 `NOT_STARTED` until its own work begins; no S00-01 gate change is needed.
 
 ## DOC-HANDOFF archive documentation normalization — 2026-12-01
 
