@@ -1,5 +1,24 @@
 # Current Task
 
+## DEV-BLUESTACKS Windows device replacement — 2026-12-02T02:32+07:00
+
+- **Owner request:** Check BlueStacks as the replacement for LDPlayer in Windows Flutter development. This is development-environment documentation outside the Sprint 00 backlog; accepted S00-01 evidence/gates remain historical and unchanged.
+- **Branch/base:** `chore/bluestacks-windows-device` from `0777031e1c382d2a96392d19eed7c7d6a8842de5`; no push/merge. The pre-existing untracked `poc-results/S00-01/bluestacks-check.png` is preserved and excluded from this task.
+- **Scope/plan:** Evaluate restart persistence, ADB loopback exposure, Flutter discovery/integration, normal run/hot reload/relaunch, and crash logs; then delegate only active setup/README documentation to `agy` Gemini 4 Hydrogen (Medium). Keep historical LDPlayer S00-01 records, task/gates, app code, software installs, and firewall settings unchanged. Negative cases: early-boot ADB `offline/error: closed`, duplicate `emulator-5554` alias, and unsupported full firewall-off claim.
+- **Evidence:** [host check](../../poc-results/DEV-BLUESTACKS/host-check.md). BlueStacks 5.22.296.1002 Pie64 Android 9 x86_64; after graceful restart and ~20-second boot, ADB ping/boot-completed passed on `127.0.0.1:5555`, integration `1/1` exit `0`, normal run/hot reload/relaunch passed, crash-buffer matches `0`, TCP 5555 bound to `127.0.0.1` only. Active Wi-Fi Public firewall remained enabled; no full firewall-off test.
+- **Expected docs:** `SETUP.md`, `README.md`, `docs/execution/*`, and `poc-results/DEV-BLUESTACKS/`; no Sprint 00 gate/status edits. Owner reviews the device-selection documentation after independent review.
+- [x] 1. Context recovery — repo state, accepted S00-01, current device and active setup read.
+- [x] 2. Planning — host criteria, negative cases, affected files, limits and `agy` prompt recorded.
+- [x] 3. Implementation — `agy` (`Gemini 4 Hydrogen (Medium)`) updated `SETUP.md` and `README.md` to select BlueStacks 5 as the active Windows development/test device while preserving historical `S00-01` LDPlayer evidence.
+- [x] 4. Testing — receiving agent performed host/device checks in `host-check.md`; `agy` ran `python tools/validate_handoff.py`, `git diff --check`, and a local-link check on changed Markdown files after edits.
+- [x] 5. Self-review — `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/DEV-BLUESTACKS/agy-review.md).
+- [x] 6. Independent review/remediation — Round 1 raised `IR-DEV-01` ([agent-review.md](../../poc-results/DEV-BLUESTACKS/agent-review.md)); `agy` (`Gemini 4 Hydrogen (Medium)`) restored the historical `#### Selected Windows Android device: LDPlayer 9` anchor in `SETUP.md` (marked superseded by BlueStacks 5). Round 2 independently closed the finding; no actionable issue remains.
+- [x] 7. Evidence validation — 196 local Markdown link paths checked with zero missing; both device headings/anchors present; `python tools/validate_handoff.py` passed (22 task cards, 92 gates); `git diff --check` passed; Sprint 00 gate/backlog files unchanged.
+- [ ] 8. Git checkpoint — scoped local commit only after clean review; no push/merge.
+- [ ] 9. Owner acceptance — pending review of BlueStacks as selected Windows development device.
+
+**Next action:** Create a scoped local checkpoint on `chore/bluestacks-windows-device`, excluding the pre-existing untracked screenshot, then present the BlueStacks selection for owner review.
+
 ## DOC-HANDOFF archive documentation normalization — 2026-12-01
 
 - **Owner request:** Read all of the local `Azync_Final_Handoff/` and normalize live documentation. This is documentation maintenance outside the Sprint 00 backlog; it does not reopen S00-01 or begin S00-02.

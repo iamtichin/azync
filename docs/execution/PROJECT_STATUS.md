@@ -1,8 +1,9 @@
 # Project Status
 
 - **Baseline:** Azync Engineering Handoff AH v0.1 (`Technology v0.13` / `DC v0.1` / `Lean MVP v2.0`)
-- **Active Branch:** `docs/handoff-archive-normalization` (from `a7fdeabb69c51c7a2bd22774a72bd91af6a1461d`; `S00-01` foundation was on `chore/s00-01-foundation`)
-- **Active Task:** `DOC-HANDOFF` documentation maintenance (phases 1–8 complete, independent review recorded, awaiting owner review; no Sprint 00 gate); `S00-01` remains `DONE` / `ACCEPTED`; `S00-02` is the next unblocked sprint task (`NOT_STARTED`).
+- **Active Branch:** `chore/bluestacks-windows-device` (from `0777031e1c382d2a96392d19eed7c7d6a8842de5`; `S00-01` foundation was on `chore/s00-01-foundation`, `DOC-HANDOFF` was on `docs/handoff-archive-normalization`)
+- **Active Task:** `DEV-BLUESTACKS` Windows device documentation update (`agy` Gemini 4 Hydrogen (Medium) implementation and `SELF_REVIEW` complete, independent review closed `IR-DEV-01`, awaiting local checkpoint and owner acceptance; no Sprint 00 gate); `S00-01` remains `DONE` / `ACCEPTED`; `S00-02` is the next unblocked sprint task (`NOT_STARTED`).
+- **DEV-BLUESTACKS milestone (`2026-12-02T02:37+07:00`):** `agy` (`Gemini 4 Hydrogen (Medium)`) updated `SETUP.md` and `README.md` to select BlueStacks 5 (`5.22.296.1002`, Pie64) as the active Windows Android development/test device (not CI/release), documenting the one-time ADB toggle, boot wait, explicit `127.0.0.1:5555` ID, `flutter test`/`flutter run` detach workflow, loopback TCP `5555` check, official guide link, and active Public Windows Firewall limitation (no full firewall-off test). Host device checks are attributed to the receiving agent in [host-check.md](../../poc-results/DEV-BLUESTACKS/host-check.md); historical `S00-01` LDPlayer evidence and Sprint 00 gates are unchanged.
 - **Last Verified Implementation Commit:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Latest `agy` Evidence Commit:** `8e01717c90b60c93cfd88f435912804642835253` (independent review checkpoint follows)
 - **Follow-up Evidence Commit:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` (Linux Flutter/Android and pg/Drizzle smoke)

@@ -17,19 +17,35 @@ flutter doctor --android-licenses
 flutter devices
 ```
 
-Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. Active development/CI targets are Windows x64 and Linux AMD64 (LDPlayer 9 is the selected Windows Android development/test device; macOS was permanently removed on 2026-12-01). No VPS needed initially.
+Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. Active development/CI targets are Windows x64 and Linux AMD64 (BlueStacks 5 is the selected Windows Android development/test device; macOS was permanently removed on 2026-12-01). No VPS needed initially.
 
-### Selected Windows Android device: LDPlayer 9
+### Selected Windows Android device: BlueStacks 5
 
-LDPlayer 9 is the selected Windows Android development and test device for running the Android Flutter harness as a connected ADB device. On this host, LDPlayer `9.5.48.0` (Android 9 / API 28, x64) passed `integration_test/app_test.dart` (`1/1`) on 2026-12-01. It does not need to appear under `flutter emulators`; check `flutter devices` instead. It remains a local Windows development/test device and is not a CI or release device requirement.
+BlueStacks 5 (Pie64 instance, Android 9 / API 28, `x86_64`) is the selected Windows Android development and test device for running the Android Flutter harness as a connected ADB device, replacing LDPlayer 9 for active Windows development. On this host, BlueStacks `5.22.296.1002` passed `integration_test/app_test.dart` (`1/1`) after a graceful restart on 2026-12-02. It does not need to appear under `flutter emulators`; check `flutter devices` instead. It remains a local Windows development/test device and is not a CI or release device requirement.
 
-Before enabling ADB, keep Windows Firewall enabled for the active network profile with inbound traffic blocked by default, and ensure port `5555` has no inbound LAN allow rule. The tested LDPlayer build listened on `0.0.0.0:5555` even with its local ADB setting; leave ADB disabled when the host firewall is off. Do not select LDPlayer's remote ADB mode. LDPlayer's [ADB guide](https://jp.ldplayer.net/support/ldplayer-adb-command.html) and [settings guide](https://www.ldplayer.net/blog/introduction-to-version-4.0.37-and-3.102-features.html) describe the local connection setting.
+Keep Windows Firewall enabled for the active network profile with inbound traffic blocked by default, and ensure port `5555` has no inbound LAN allow rule. On the checked host, the active Wi-Fi **Public** Windows Firewall remained **on** (enabled); a full firewall-off security test was not performed, and loopback binding is not guaranteed across future BlueStacks releases. Verify that TCP `5555` is bound only to `127.0.0.1` in PowerShell:
 
-1. In LDPlayer, open **Settings > Other settings > ADB debugging**, choose **Open local connection**, save, and restart the instance. Root permission is not needed for this Flutter harness.
-2. In PowerShell, run `adb devices -l` and `flutter devices`. LDPlayer instance 0 normally appears as `emulator-5554`; use the ID actually shown by Flutter. If ADB does not list it, try `adb connect 127.0.0.1:5555` and check again. If both `127.0.0.1:5555` and `emulator-5554` name the same instance, run `adb disconnect 127.0.0.1:5555` and use the remaining ID.
-3. Verify the selected ID with `adb -s emulator-5554 shell echo ping`. From `apps/mobile`, run `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` to verify build, APK install, and the `Azync` assertion. For an app that stays installed and can be opened again from LDPlayer, run `flutter run -d emulator-5554 --no-pub` with the normal `lib/main.dart` target. Press `d` to detach while leaving the app running.
+```powershell
+Get-NetTCPConnection -LocalPort 5555 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
+```
 
-If ADB is absent, check that the instance finished booting and that local ADB is enabled; port `5555` is closed when ADB is disabled. If the icon from an integration test fails to reopen, check `adb shell pm path com.azync.mobile`; after the test on this host, the package was absent. Run the normal app with `flutter run` before testing launcher behavior. LDPlayer regenerates its VirtualBox NAT rules, so editing those rules is not a durable connection setup. Disable ADB or close LDPlayer when the development session ends. The exact local run and limits are in [S00-01 LDPlayer evidence](poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
+See the official [BlueStacks 5 ADB guide](https://support.bluestacks.com/hc/en-us/articles/23925869130381-How-to-enable-Android-Debug-Bridge-on-BlueStacks-5) for UI details.
+
+1. **One-time ADB toggle:** In BlueStacks 5, open **Settings > Advanced**, enable **Android Debug Bridge**, and click **Save changes**. On the checked build, this setting persisted across graceful restarts without needing to be re-enabled.
+2. **Wait for boot completion:** Immediately after launching BlueStacks, `adb shell` may return `error: closed` or `offline` while Android boots (~20 seconds). Wait until boot completes, then verify connectivity using the explicit loopback ID:
+   ```powershell
+   adb -s 127.0.0.1:5555 shell echo ping
+   adb -s 127.0.0.1:5555 shell getprop sys.boot_completed
+   ```
+   Expect `ping` and `1`. If `127.0.0.1:5555` is not listed, run `adb connect 127.0.0.1:5555` and recheck `flutter devices`.
+3. **Use the explicit `127.0.0.1:5555` device ID:** `flutter devices` may list both `127.0.0.1:5555` and an `emulator-5554` alias for the same instance (and `emulator-5554` returned `error: closed` in initial checks). Always pass `-d 127.0.0.1:5555`.
+4. **Flutter integration test and normal `flutter run` workflow:** From `apps/mobile`, run `flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded` to verify build, APK install, and the `Azync` assertion (the test exits and may remove/close its test app). For an app that stays installed and can be reopened from the launcher, run `flutter run -d 127.0.0.1:5555 --no-pub` (normal `lib/main.dart` target; supports hot reload `r`). Press `d` to detach while leaving the app running.
+
+Disable ADB or close BlueStacks when the development session ends. The exact host check and limits are in [DEV-BLUESTACKS host check](poc-results/DEV-BLUESTACKS/host-check.md); accepted `S00-01` LDPlayer 9 evidence remains historical.
+
+#### Selected Windows Android device: LDPlayer 9
+
+Historical `S00-01` reference only (superseded on 2026-12-02 by [BlueStacks 5](#selected-windows-android-device-bluestacks-5) for active Windows development). On 2026-12-01, LDPlayer `9.5.48.0` (Android 9 / API 28, x64) passed `integration_test/app_test.dart` (`1/1`) as a local Windows development/test device with Windows Firewall enabled (`0.0.0.0:5555` listener warning on that build). See [S00-01 LDPlayer evidence](poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt) for the accepted historical run.
 
 ## 2. Create repository
 On GitHub create a **private**, empty repository `azync` (no auto README, license or gitignore). Review private-repo ruleset availability and agent authorization. From the extracted folder:
