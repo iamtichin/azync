@@ -1,8 +1,8 @@
 # Project Status
 
 - **Baseline:** Azync Engineering Handoff AH v0.1 (`Technology v0.13` / `DC v0.1` / `Lean MVP v2.0`)
-- **Active Branch:** `chore/s00-01-foundation`
-- **Active Task:** None. `S00-01` is `DONE` / `ACCEPTED`; `S00-02` is the next unblocked task (`NOT_STARTED`).
+- **Active Branch:** `docs/handoff-archive-normalization` (from `a7fdeabb69c51c7a2bd22774a72bd91af6a1461d`; `S00-01` foundation was on `chore/s00-01-foundation`)
+- **Active Task:** `DOC-HANDOFF` documentation maintenance (phases 1–8 complete, independent review recorded, awaiting owner review; no Sprint 00 gate); `S00-01` remains `DONE` / `ACCEPTED`; `S00-02` is the next unblocked sprint task (`NOT_STARTED`).
 - **Last Verified Implementation Commit:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Latest `agy` Evidence Commit:** `8e01717c90b60c93cfd88f435912804642835253` (independent review checkpoint follows)
 - **Follow-up Evidence Commit:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` (Linux Flutter/Android and pg/Drizzle smoke)

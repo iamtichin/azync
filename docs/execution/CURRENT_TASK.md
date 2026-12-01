@@ -1,5 +1,22 @@
 # Current Task
 
+## DOC-HANDOFF archive documentation normalization — 2026-12-01
+
+- **Owner request:** Read all of the local `Azync_Final_Handoff/` and normalize live documentation. This is documentation maintenance outside the Sprint 00 backlog; it does not reopen S00-01 or begin S00-02.
+- **Recovered state:** Clean branch `docs/handoff-archive-normalization` from `a7fdeabb69c51c7a2bd22774a72bd91af6a1461d`; S00-01 `DONE` with four accepted gates, S00-02 `NOT_STARTED` and unblocked.
+- **Archive audit:** 87 local files including 56 AH-v0.1 ZIP entries and 8 workflow-update ZIP entries; unpacked bytes match both ZIPs; 86 SHA manifest entries match; 44 Space index entries agree between JSON/CSV. Images and wireframes inspected. Archive is ignored by Git and dated before S00-01 acceptance.
+- **Plan:** [documentation plan](../superpowers/plans/2026-12-01-handoff-archive-normalization.md); clarify archive authority and current-state links in README/SOURCE_MAP, make HANDOFF_STATUS historical, update execution checkpoint. Negative cases: no archive overwrite, stale status import, gate/owner decision change, product code or dependency change.
+- **Delegation:** [agy prompt](../../poc-results/DOC-HANDOFF/agy-prompt.md); use `gemini-4-hydrogen-medium`, then independent review of `agy-review.md`, diff and checks.
+- [x] 1. Context recovery — current Git, source precedence, archive inventory/ZIP/hash/index, visual references and live status inspected.
+- [x] 2. Planning — scope, affected files, negative cases and checks recorded.
+- [x] 3. Implementation — `agy` (`Gemini 4 Hydrogen (Medium)`) updated `HANDOFF_STATUS.md`, `README.md`, `docs/SOURCE_MAP.md`, and `docs/execution/*` without touching `Azync_Final_Handoff/`, `AGENTS.md`, gates, or code.
+- [x] 4. Testing — `python tools/validate_handoff.py` (exit `0`) and `git diff --check` (exit `0`) passed; inline `python -c` link-check script failed (`TypeError`/`KeyError` then stopped per receiving agent instruction) and is left for independent review.
+- [x] 5. Self-review — `agy` wrote `SELF_REVIEW` in [agy-review.md](../../poc-results/DOC-HANDOFF/agy-review.md).
+- [x] 6. Independent review/remediation — corrected the AH v0.1 chronology in one `agy` remediation round; [independent review](../../poc-results/DOC-HANDOFF/agent-review.md) found no remaining actionable issue.
+- [x] 7. Evidence validation — 136 local links resolved, 4 accepted/88 pending gates and Sprint 00 task states checked, documentation validator passed.
+- [x] 8. Git checkpoint — scoped local commit on the documentation branch; no push/merge.
+- [ ] 9. Owner acceptance — documentation awaits owner review; no new task/gate acceptance is implied.
+
 ## S00-01 owner acceptance — 2026-12-01T14:47+07:00
 
 - **Owner decision:** The owner explicitly confirmed `S00-01` → `DONE` in this session. [Decision record](../../poc-results/S00-01/owner-acceptance.md).

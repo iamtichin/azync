@@ -16,3 +16,11 @@ Local documents are curated planning derivatives, not full exports. Owner must s
 | [09 Architecture](https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4), [11 Decisions](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9), [10 Roadmap](https://chatgpt.com/space/page_3a99cdd5ec248191afe03e14cb25190d) | Current vs historical status, delivery |
 
 Precedence: Lean product and exact LV/LF/LS IDs > historical full MVP; latest explicit user decisions > candidate proposals; technical fallback only after evidence and approval. Security and privacy non-negotiable. Conflict: block affected task and ask owner. No new decisions made by copying this pack.
+
+## Local ignored archive (`Azync_Final_Handoff/`, optional, dated 2026-11-30)
+If present locally in the workspace root (ignored by Git), `Azync_Final_Handoff/` is a read-only historical transfer snapshot:
+- `01-original-packages/` & `06-unpacked-reference-docs/` — original AH v0.1 and workflow-update packages; historical baseline only.
+- `02-space-index/` — 44-Page link catalogue and reading order, **not** exported Page bodies.
+- `03-design-assets/` — visual/layout references and synthetic wireframe HTMLs, not production assets or verified runtime behavior.
+- `05-research-references/` — historical provider, product-vision, and brand-inspiration screenshots; not Lean scope, approved providers, or brand assets.
+- `04-execution/` — pre-acceptance 2026-11-30 state (`REVIEW`/`PENDING`, `NOT_RUN` gates, fixed platform assignments, macOS target), superseded by live state in [PROJECT_STATUS.md](execution/PROJECT_STATUS.md), [HANDOFF.md](execution/HANDOFF.md), [gate-register.json](poc/gate-register.json), [OPEN_DECISIONS.md](decisions/OPEN_DECISIONS.md), and [owner-acceptance.md](../poc-results/S00-01/owner-acceptance.md).

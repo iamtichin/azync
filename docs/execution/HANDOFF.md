@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## Latest documentation maintenance checkpoint — 2026-12-01T16:21+07:00
+
+- **Task/phase:** `DOC-HANDOFF`, phases 1–8 complete with [independent review](../../poc-results/DOC-HANDOFF/agent-review.md); documentation awaits owner review. S00-01 remains `DONE`/`ACCEPTED`, S00-02 remains `NOT_STARTED` and unblocked.
+- **Branch/base:** `docs/handoff-archive-normalization` from `a7fdeabb69c51c7a2bd22774a72bd91af6a1461d`; local checkpoint only, no push or merge.
+- **Changed paths:** Plan `docs/superpowers/plans/2026-12-01-handoff-archive-normalization.md`, `poc-results/DOC-HANDOFF/{agy-prompt.md,agy-review.md,agent-review.md}`, and edited `HANDOFF_STATUS.md`, `README.md`, `docs/SOURCE_MAP.md`, `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF}.md`. `Azync_Final_Handoff/` untouched and ignored.
+- **Archive evidence:** `Azync_Final_Handoff/` ignored and read-only; 86 SHA manifest entries verified, two ZIPs CRC checked and matching unpacked 56 + 8 files, 44 Space index entries checked, images/wireframes inspected. The archive is dated 2026-11-30; its S00-01 `REVIEW/PENDING` snapshot is superseded by the [owner acceptance](../../poc-results/S00-01/owner-acceptance.md).
+- **Checks:** `python tools/validate_handoff.py` PASS (22 task cards, 92 gates, 22 LV mappings); `git diff --check` PASS; independent local-link check found 136/136 paths present; gate register remains 4 `COMPLETE/ACCEPTED` and 88 `NOT_RUN/PENDING`; backlog keeps S00-01 `DONE` and S00-02 `NOT_STARTED`. The failed ad-hoc `agy` Python checks are documented in [agy-review.md](../../poc-results/DOC-HANDOFF/agy-review.md) and superseded by the independent link/status checks.
+- **Next action:** Owner reviews this documentation diff. S00-02 is the next unblocked Sprint 00 task. No gate or owner decision changed here.
+
 - **Checkpoint Timestamp:** `2026-12-01T14:55+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase

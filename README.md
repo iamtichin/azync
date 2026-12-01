@@ -20,5 +20,7 @@ Date: 2026-11-29 | Input: Technology v0.13 / DC v0.1 / Lean MVP v2.0.
 - Experiment specs and evidence: `docs/poc/`.
 - Sprint 00 task cards, machine-readable backlog, feature sequence: `docs/sprints/`.
 - GitHub issue/PR templates and workflow specifications; **no active deployment workflow**. S00-03 creates executable CI after tools and exact action SHAs are validated.
+- Live readiness summary: [HANDOFF_STATUS.md](HANDOFF_STATUS.md).
+- **Local ignored archive (`Azync_Final_Handoff/`, optional, dated 2026-11-30):** If present in the workspace root, treat it strictly as a read-only historical transfer snapshot predating `S00-01` acceptance and `O-02` approval. Never overwrite live files from it or treat its old `REVIEW`/`PENDING`/`NOT_RUN` status, fixed platform assignments, macOS target, provider screenshots, or reference images/wireframes as current requirements or production assets; see [SOURCE_MAP](docs/SOURCE_MAP.md) for folder limits.
 
 Use English for code/identifiers/contracts; Vietnamese user-facing strings. Report in Vietnamese or English. Do not expose private sources in a public repo.
