@@ -1,0 +1,24 @@
+{
+  "baseCommit": "72785cebd4ed6a882c9310813e81b10b34cb797b",
+  "branch": "feat/s00-02-pg-harness",
+  "fixtureSeed": 20261202,
+  "paidProviderCalls": 0,
+  "sha256": {
+    "pnpmLock": "455D7157197E74BC032B5A46A9A14C9BDF81DEC058BF965AB832571EC3CF7A6A",
+    "syntheticAccountsFixtureV1": "771E37A802EAE8461506DCF8CF8BBF4D9DE97114438AC7EBCE672FECA5FFE3E0",
+    "initialDrizzleMigration": "1EE87193ED474B251D6D3868E1044F526FE03B5BAB82DC721222BABFA84545CF",
+    "databaseSchema": "C07A1B60C7A591EEB7E6B44E1665C0A0689A1771BFAD5FDD3D11D6D793C98AD8"
+  },
+  "executedChecks": {
+    "workspaceTypecheck": { "passed": 4, "failed": 0, "unit": "projects (api, worker, database, tests)", "evidence": "report.md#commands-and-results" },
+    "workspaceUnitTests": { "passed": 7, "failed": 0, "unit": "tests (api 3, worker 2, database 2)", "evidence": "report.md#commands-and-results" },
+    "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "report.md#commands-and-results" },
+    "securityEnvAndCanaryTests": { "passed": 5, "failed": 0, "unit": "tests", "evidence": "security-test-summary.xml" },
+    "testcontainersIntegrationTests": { "passed": 4, "failed": 0, "firstFailureAttempts": 2, "unit": "tests", "evidence": "integration-test-summary.xml" },
+    "composeLifecycleAndWorktreeIsolation": { "passed": 2, "failed": 0, "unit": "suites (P09.3, P09.5)", "evidence": "compose-isolation-summary.json" }
+  },
+  "unknowns": [
+    "Owner acceptance of new O-02 package pins (drizzle-kit@0.31.11, @types/pg@8.23.1, zod@4.6.7, testcontainers@12.2.2, @testcontainers/postgresql@12.2.2)",
+    "GitHub Actions Linux CI execution (S00-03 / P09.6)"
+  ]
+}

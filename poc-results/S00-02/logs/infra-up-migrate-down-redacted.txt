@@ -1,0 +1,26 @@
+# S00-02 Compose infra:up -> db:migrate -> infra:down (Redacted)
+Executed At: 2026-12-01T20:52:31.361Z (2026-12-02T03:52+07:00, Asia/Saigon)
+Executed By: Independent reviewer Round 2 verification (task-279), post-edit run of `node tools/verify-compose-isolation.mjs`
+Source Summary: poc-results/S00-02/compose-isolation-summary.json
+Command: node tools/verify-compose-isolation.mjs (covering `pnpm infra:up` -> `pnpm db:migrate` x2 -> `pnpm infra:down`)
+Exit code: 0 (non-blocking Node 24 DEP0190 warning on verify-compose-isolation.mjs:259 `shell: true` with args; `docker ps -a` showed zero stray containers afterward)
+
+## Environment (Redacted)
+- mode: dev
+- worktreeDir: D:\azync
+- worktreeId: azync_e2d896c8
+- composeProject: azync_dev_e2d896c8
+- pgBindHost: 127.0.0.1
+- pgPort: 20624
+- pgDb: azync_dev_e2d896c8
+- pgVolume: azync_dev_e2d896c8_pgdata
+- networkName: azync_dev_e2d896c8_net
+- bootstrapUser: azync_bootstrap
+- credentials: [REDACTED]
+
+## Execution Steps & Results
+- result: PASS
+- infra:up: Provisioned scoped roles (`migrator`, `api_runtime`, `worker_runtime`) and `drizzle` schema (`AUTHORIZATION migrator`) during Compose startup.
+- migrateFirst (`pnpm db:migrate`): Migrations applied successfully to azync_dev_e2d896c8 as migrator
+- migrateSecond (`pnpm db:migrate` idempotency check): Migrations applied successfully to azync_dev_e2d896c8 as migrator
+- infra:down: Scoped Compose project `azync_dev_e2d896c8` torn down cleanly with zero stray containers.

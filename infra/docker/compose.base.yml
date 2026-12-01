@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:18.7
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    stop_grace_period: 30s
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-azync_bootstrap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${AZYNC_PG_DB:?AZYNC_PG_DB is required}
+      PGDATA: /var/lib/postgresql/18/docker
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-azync_bootstrap} -d ${AZYNC_PG_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
+    networks:
+      - azync_private
+
+volumes:
+  pgdata:
+    name: ${AZYNC_PG_VOLUME:?AZYNC_PG_VOLUME is required}
+
+networks:
+  azync_private:
+    name: ${AZYNC_NETWORK_NAME:?AZYNC_NETWORK_NAME is required}
+    driver: bridge

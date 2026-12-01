@@ -1,0 +1,8 @@
+services:
+  postgres:
+    restart: "no"
+    ports:
+      - "${AZYNC_PG_BIND_HOST:-127.0.0.1}:${AZYNC_PG_PORT:?AZYNC_PG_PORT is required}:5432"
+    labels:
+      com.azync.worktree: "${AZYNC_WORKTREE_ID:-local}"
+      com.azync.mode: "test"

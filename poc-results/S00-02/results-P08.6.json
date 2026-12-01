@@ -1,0 +1,28 @@
+{
+  "gateId": "P08.6",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "72785cebd4ed6a882c9310813e81b10b34cb797b",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "labels": ["syn_canary_secret_9f8e7d6c5b4a"], "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "env validation guards, .env.example placeholders, secret canary tests" },
+  "criteria": [
+    {
+      "id": "P08.6.fail_closed_env_guards",
+      "expected": "Runtime env guard rejects missing, placeholder, prod-like (in dev/test), and superuser/migrator URLs.",
+      "actual": "5/5 security tests and 2/2 database unit tests passed, verifying fail-closed rejection and role matching.",
+      "result": "PASS",
+      "evidence": ["security-test-summary.xml", "report.md#p086-secrets-and-env-guards"]
+    },
+    {
+      "id": "P08.6.secret_canary_zero_leak",
+      "expected": "Synthetic canary secret never appears in redacted URLs, sanitized errors, or .env.example.",
+      "actual": "redactDatabaseUrl, sanitizeErrorMessage, and .env.example checks passed with zero canary leaks.",
+      "result": "PASS",
+      "evidence": ["security-test-summary.xml"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["GitHub Actions CI secret scoping is S00-03 scope (P09.6 / P08.14)."],
+  "ownerApproval": null
+}

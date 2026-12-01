@@ -458,8 +458,9 @@
     "tasks": [
       "S00-02"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-02/results-P08.3.json"
   },
   {
     "id": "P08.4",
@@ -485,8 +486,9 @@
     "tasks": [
       "S00-02"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-02/results-P08.6.json"
   },
   {
     "id": "P08.7",
@@ -606,8 +608,9 @@
     "tasks": [
       "S00-02"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-02/results-P09.3.json"
   },
   {
     "id": "P09.4",
@@ -624,8 +627,9 @@
     "tasks": [
       "S00-02"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-02/results-P09.5.json"
   },
   {
     "id": "P09.6",
@@ -725,8 +729,9 @@
     "tasks": [
       "S00-02"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-02/results-P10.2.json"
   },
   {
     "id": "P10.3",
@@ -764,8 +769,9 @@
     "tasks": [
       "S00-02"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-02/results-P10.6.json"
   },
   {
     "id": "P10.7",

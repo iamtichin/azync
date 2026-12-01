@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "seed": 20261202,
+  "accounts": [
+    {
+      "id": "acct_alpha",
+      "slug": "alpha-synthetic",
+      "displayName": "Synthetic Alpha Candidate",
+      "email": "alpha.synthetic@example.invalid",
+      "status": "active",
+      "items": [
+        {
+          "id": "item_alpha_001",
+          "sequence": 1,
+          "label": "Alpha synthetic profile v1"
+        },
+        {
+          "id": "item_alpha_002",
+          "sequence": 2,
+          "label": "Alpha synthetic target role v1"
+        }
+      ]
+    },
+    {
+      "id": "acct_beta",
+      "slug": "beta-synthetic",
+      "displayName": "Synthetic Beta Candidate",
+      "email": "beta.synthetic@example.invalid",
+      "status": "active",
+      "items": [
+        {
+          "id": "item_beta_001",
+          "sequence": 1,
+          "label": "Beta synthetic profile v1"
+        },
+        {
+          "id": "item_beta_002",
+          "sequence": 2,
+          "label": "Beta synthetic target role v1"
+        }
+      ]
+    }
+  ]
+}

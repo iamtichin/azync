@@ -6,7 +6,7 @@
   "scripts": {
     "setup": "pnpm mobile:check-version && pnpm install --frozen-lockfile && cd apps/mobile && flutter pub get",
     "check": "pnpm check:ts && pnpm mobile:check-version && pnpm mobile:analyze",
-    "check:ts": "pnpm -r check",
+    "check:ts": "pnpm -r check && pnpm exec tsc -p tests/tsconfig.json --noEmit",
     "test:unit": "pnpm -r test:unit",
     "build:ts": "pnpm -r build",
     "test:smoke": "pnpm build:ts && node --test tools/smoke-built.mjs",
@@ -14,11 +14,27 @@
     "mobile:analyze": "cd apps/mobile && flutter analyze",
     "mobile:test": "cd apps/mobile && flutter test",
     "test:mobile": "pnpm mobile:test",
-    "mobile:build:debug": "cd apps/mobile && flutter build apk --debug"
+    "mobile:build:debug": "cd apps/mobile && flutter build apk --debug",
+    "infra:up": "node infra/scripts/compose-ctl.mjs up",
+    "infra:stop": "node infra/scripts/compose-ctl.mjs stop",
+    "infra:down": "node infra/scripts/compose-ctl.mjs down",
+    "infra:env": "node infra/scripts/compose-ctl.mjs print-env",
+    "db:generate": "pnpm --filter @azync/database db:generate",
+    "db:migrate": "pnpm --filter @azync/database db:migrate",
+    "db:bootstrap-roles": "node infra/scripts/compose-ctl.mjs bootstrap-roles",
+    "test:integration": "pnpm --filter @azync/database build && vitest run tests/integration",
+    "test:security": "pnpm --filter @azync/database build && vitest run tests/security"
   },
   "devDependencies": {
+    "@azync/database": "workspace:*",
+    "@testcontainers/postgresql": "12.2.2",
     "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "testcontainers": "12.2.2",
     "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
   }
 }

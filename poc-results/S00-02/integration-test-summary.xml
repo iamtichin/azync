@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="0" errors="0" time="9.4580887">
+    <testsuite name="tests/integration/pg-testcontainers.spec.ts" timestamp="2026-12-01T20:20:28.621Z" hostname="Tichin" tests="4" failures="0" errors="0" skipped="0" time="9.4580887">
+        <testcase classname="tests/integration/pg-testcontainers.spec.ts" name="PostgreSQL 18.7 Testcontainers harness (P10.2, P10.6, P08.3) &gt; runs PostgreSQL 18.7 and applies Drizzle Kit migrations idempotently" time="0.1045659">
+        </testcase>
+        <testcase classname="tests/integration/pg-testcontainers.spec.ts" name="PostgreSQL 18.7 Testcontainers harness (P10.2, P10.6, P08.3) &gt; seeds versioned two-account synthetic fixtures idempotently with a controlled clock" time="0.0998164">
+        </testcase>
+        <testcase classname="tests/integration/pg-testcontainers.spec.ts" name="PostgreSQL 18.7 Testcontainers harness (P10.2, P10.6, P08.3) &gt; persists zero rows on transaction rollback using non-owner runtime role" time="0.0166604">
+        </testcase>
+        <testcase classname="tests/integration/pg-testcontainers.spec.ts" name="PostgreSQL 18.7 Testcontainers harness (P10.2, P10.6, P08.3) &gt; enforces database role isolation: migrator owns tables, runtime roles allow DML and deny DDL/escalation" time="0.2781854">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,3 +1,10 @@
 packages:
   - apps/api
   - apps/worker
+  - packages/database
+
+allowBuilds:
+  esbuild: true
+  cpu-features: false
+  protobufjs: false
+  ssh2: false

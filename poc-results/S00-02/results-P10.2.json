@@ -1,0 +1,28 @@
+{
+  "gateId": "P10.2",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "72785cebd4ed6a882c9310813e81b10b34cb797b",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "labels": ["acct_alpha", "acct_beta"], "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "Testcontainers postgres:18.7 + Drizzle Kit 0.31.11" },
+  "criteria": [
+    {
+      "id": "P10.2.testcontainers_migration_smoke",
+      "expected": "Testcontainers postgres:18.7 runs Drizzle Kit SQL migrations idempotently as migrator.",
+      "actual": "Applied 0000_parched_the_call.sql via migrator and verified idempotent re-run in Testcontainers (after resolving initial pg_ prefix and drizzle schema permission failures).",
+      "result": "PASS",
+      "evidence": ["integration-test-summary.xml", "report.md#p102-testcontainers-and-migrations"]
+    },
+    {
+      "id": "P10.2.transaction_rollback_non_owner",
+      "expected": "Rolled-back transaction under non-owner api_runtime role persists zero rows.",
+      "actual": "Inserted acct_rollback_only inside db.transaction, called tx.rollback(), and verified 0 rows persisted.",
+      "result": "PASS",
+      "evidence": ["integration-test-summary.xml"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Separate from Compose lifecycle evidence (P09.3/P09.5); Linux CI execution is S00-03 scope."],
+  "ownerApproval": null
+}
