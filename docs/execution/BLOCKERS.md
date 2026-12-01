@@ -1,6 +1,6 @@
 # Blockers
 
-Updated: `2026-12-02T03:56+07:00` (Asia/Saigon). `S00-01` is `DONE`; `P09.1`, `P09.2`, `P10.1`, and `P10.3` are `ACCEPTED` within the reported scope ([owner decision](../../poc-results/S00-01/owner-acceptance.md)). The owner also accepted BlueStacks as the Windows development/test device ([decision](../../poc-results/DEV-BLUESTACKS/owner-acceptance.md)). `S00-02` Round 1 remediation code/tests passed independent verification on `feat/s00-02-pg-harness`, and the remaining `IR-S02-04` documentation updates (`compose-lifecycle-and-isolation-redacted.txt`, `infra-up-migrate-down-redacted.txt`, `agy-review.md`) are now written (`B-08` `CLOSED_FOR_S00-02` with headless limitation noted), ready for final Phase 6/7 validation and Phase 8 local commit.
+Updated: `2026-12-02T04:00+07:00` (Asia/Saigon). `S00-01` (`2026-12-01`) and `S00-02` (`2026-12-02T04:00+07:00`) are `DONE` with accepted gates ([S00-01 decision](../../poc-results/S00-01/owner-acceptance.md), [S00-02 decision](../../poc-results/S00-02/owner-acceptance.md)). The owner also accepted BlueStacks as the Windows development/test device ([decision](../../poc-results/DEV-BLUESTACKS/owner-acceptance.md)). `S00-03` is now unblocked (`NOT_STARTED`; not started yet per owner direction), with no open technical blocker for `S00-03` intake.
 
 | ID | Task / Gate | Status | Evidence and next action |
 |---|---|---|---|

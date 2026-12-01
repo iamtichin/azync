@@ -2,8 +2,8 @@
 
 - **Baseline:** Azync Engineering Handoff AH v0.1 (`Technology v0.13` / `DC v0.1` / `Lean MVP v2.0`)
 - **Active Branch:** `feat/s00-02-pg-harness` (from `chore/bluestacks-windows-device` `72785ce`; prior branches: `chore/s00-01-foundation`, `docs/handoff-archive-normalization`, `chore/bluestacks-windows-device`)
-- **Active Task:** `S00-02` (PostgreSQL and isolated test harness) — Phases 1–8 complete (`2026-12-02T03:58+07:00`); `IR-S02-01`..`05` closed in [agent-review.md](../../poc-results/S00-02/agent-review.md), `B-08` closed for `S00-02`, local checkpoint committed on `feat/s00-02-pg-harness`; awaiting Phase 9 owner acceptance. `backlog.json` is `REVIEW`, all six gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`) are `COMPLETE` / `PENDING` owner decision. `S00-01` remains `DONE` / `ACCEPTED`; `DEV-BLUESTACKS` remains `ACCEPTED`; `S00-03` remains blocked awaiting `S00-02` acceptance.
-- **S00-02 Phase 6–8 closure (`2026-12-02T03:58+07:00`):** `agy` (`Gemini 4 Hydrogen (Medium)`) implemented `S00-02` and remediated `IR-S02-01`..`05`; independent reviewer verified all checks (`pnpm check`, `test:unit` `7/7`, `test:smoke` `4/4`, `test:security` `5/5`, `test:integration` `4/4`, `verify-compose-isolation.mjs`, `validate_handoff.py`, `git diff --check`, and `20/20` result links) and closed `IR-S02-04` after reviewing the two new redacted logs and updated [agy-review.md](../../poc-results/S00-02/agy-review.md). Local checkpoint committed on `feat/s00-02-pg-harness` (no push/merge). Owner review is next.
+- **Active Task:** `S00-02` (PostgreSQL and isolated test harness) — **DONE / ACCEPTED** (`2026-12-02T04:00+07:00`, [owner decision](../../poc-results/S00-02/owner-acceptance.md)). All six `S00-02` gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`) are `COMPLETE` / `ACCEPTED`, and `O-02` follow-up dev/synthetic pins are `ACCEPTED`. `S00-01` remains `DONE` / `ACCEPTED`; `DEV-BLUESTACKS` remains `ACCEPTED`. **`S00-03` is now unblocked and ready (`NOT_STARTED`; not executed yet per owner instruction).**
+- **S00-02 Phase 9 owner acceptance (`2026-12-02T04:00+07:00`):** Owner accepted `S00-02` (`56cac24` on `feat/s00-02-pg-harness`) and transitioned the project to ready-for-`S00-03` state without starting `S00-03` immediately. GitHub Linux CI execution (`S00-03`), selective RLS (`S00-15`), production readiness, and Step 07 (`O-01`) remain downstream.
 - **DEV-BLUESTACKS local checkpoint (`2026-12-02T02:52+07:00`):** Implementation/review commit `dc5cce0c9b215c4fb6b7e0322b1eff58ef0ad1e6` contains nine scoped files; a follow-up status checkpoint records its SHA. No push or merge; the unrelated S00-01 screenshot remains untracked. Final pre-commit checks found 200 local Markdown link paths present, both device anchors, validator pass and no whitespace errors.
 - **DEV-BLUESTACKS milestone (`2026-12-02T02:37+07:00`):** `agy` (`Gemini 4 Hydrogen (Medium)`) updated `SETUP.md` and `README.md` to select BlueStacks 5 (`5.22.296.1002`, Pie64) as the active Windows Android development/test device (not CI/release), documenting the one-time ADB toggle, boot wait, explicit `127.0.0.1:5555` ID, `flutter test`/`flutter run` detach workflow, loopback TCP `5555` check, official guide link, and active Public Windows Firewall limitation (no full firewall-off test). Host device checks are attributed to the receiving agent in [host-check.md](../../poc-results/DEV-BLUESTACKS/host-check.md); historical `S00-01` LDPlayer evidence and Sprint 00 gates are unchanged.
 - **Last Verified Implementation Commit:** `d1550c6113e18c61c190f896315436c1653d5415`
@@ -31,7 +31,8 @@
 
 ## Sprint 00 Task Summary
 - `S00-01` (Monorepo and toolchain bootstrap): **DONE** (`Acceptance: ACCEPTED` by owner; Windows x64/LDPlayer 9, Linux AMD64 Node and Flutter/Android debug build, PostgreSQL 18.7 plus pg/Drizzle runtime smoke verified; actual CI and migrations remain later tasks; macOS removed; API 36 quick-boot excluded by owner)
-- `S00-02` through `S00-21`, `REL-01`: **NOT_STARTED** (`S00-02` is unblocked by S00-01 acceptance; later tasks still follow their own prerequisites)
+- `S00-02` (PostgreSQL and isolated test harness): **DONE** (`Acceptance: ACCEPTED` by owner on `2026-12-02T04:00+07:00`; Windows 11 + Docker Desktop `29.9.3` Compose/Testcontainers `postgres:18.7`, Drizzle Kit `0.31.11`, role isolation, synthetic fixtures/clock, and env/secret guards verified)
+- `S00-03` through `S00-21`, `REL-01`: **NOT_STARTED** (`S00-03` is unblocked by `S00-01` + `S00-02` acceptance and ready for intake when owner directs; later tasks still follow their own prerequisites)
 
 ## Gate Register Summary (`docs/poc/gate-register.json`)
 | Gate ID | Task(s) | Execution | Decision | Evidence |
@@ -40,10 +41,10 @@
 | `P09.2` | `S00-01` | `COMPLETE` | `ACCEPTED` | [report.md](../../poc-results/S00-01/report.md), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json) |
 | `P10.1` | `S00-01` | `COMPLETE` | `ACCEPTED` | [report.md](../../poc-results/S00-01/report.md), [results-P10.1.json](../../poc-results/S00-01/results-P10.1.json) |
 | `P10.3` | `S00-01`, `S00-12` | `COMPLETE` | `ACCEPTED` for S00-01 scope | [report.md](../../poc-results/S00-01/report.md), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json) |
-| `P08.3`, `P08.6`, `P09.3`, `P09.5`, `P10.2`, `P10.6` | `S00-02` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-02/report.md), [results-P09.3.json](../../poc-results/S00-02/results-P09.3.json) |
+| `P08.3`, `P08.6`, `P09.3`, `P09.5`, `P10.2`, `P10.6` | `S00-02` | `COMPLETE` | `ACCEPTED` | [report.md](../../poc-results/S00-02/report.md), [owner-acceptance.md](../../poc-results/S00-02/owner-acceptance.md) |
 | All other 82 gates | `S00-03`–`REL-01` | `NOT_RUN` | `PENDING` | — |
 
 ## Open Owner Decisions (`docs/decisions/OPEN_DECISIONS.md`)
-- `O-02` (exact tested development/synthetic toolchain & PostgreSQL/pg/Drizzle versions): **ACCEPTED** (`2026-12-01`, dev/synthetic scope only; see [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md#o-02--tested-developmentsynthetic-toolchain-and-package-versions)).
+- `O-02` (exact tested development/synthetic toolchain, PostgreSQL/pg/Drizzle, and `S00-02` DB/test package versions): **ACCEPTED** (`2026-12-01` + `2026-12-02` addendum, dev/synthetic scope only; see [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md#o-02--tested-developmentsynthetic-toolchain-and-package-versions)).
 - `O-01`, `O-03`–`O-14` remain open (`PENDING`).
 - `O-01` (Step 07 mobile architecture) blocks `S00-12`; no Step 07 dependencies exist in `apps/mobile`.

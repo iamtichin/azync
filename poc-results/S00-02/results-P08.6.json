@@ -1,7 +1,7 @@
 {
   "gateId": "P08.6",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "72785cebd4ed6a882c9310813e81b10b34cb797b",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "labels": ["syn_canary_secret_9f8e7d6c5b4a"], "seed": 20261202 },
@@ -24,5 +24,5 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": ["GitHub Actions CI secret scoping is S00-03 scope (P09.6 / P08.14)."],
-  "ownerApproval": null
+  "ownerApproval": { "status": "ACCEPTED", "date": "2026-12-02T04:00+07:00", "record": "owner-acceptance.md" }
 }

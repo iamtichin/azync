@@ -1,0 +1,10 @@
+# S00-02 owner acceptance
+
+- **Owner decision:** `ACCEPTED` — `S00-02` is `DONE`.
+- **Recorded:** `2026-12-02T04:00+07:00` (Asia/Saigon).
+- **Owner statement in this session:** “okay tôi xác nhận tiến trình hoàn thành và chuyển sang trạng thái sẵn sàng cho S00-03, chưa thực hiện S00-03 ngay”.
+- **Accepted gates:** `P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6` (`execution: COMPLETE`, `decision: ACCEPTED`) within the `S00-02` scope and evidence in [report.md](report.md), [agy self-review](agy-review.md), [independent review](agent-review.md), and [PR summary](pr-summary.md).
+- **O-02 follow-up pins accepted (dev/synthetic scope):** `drizzle-kit@0.31.11`, `@types/pg@8.23.1`, `zod@4.6.7`, `testcontainers@12.2.2`, and `@testcontainers/postgresql@12.2.2` alongside previously accepted `postgres:18.7`, `pg@8.23.1`, and `drizzle-orm@0.45.4` ([OPEN_DECISIONS.md](../../docs/decisions/OPEN_DECISIONS.md#o-02--tested-developmentsynthetic-toolchain-and-package-versions)).
+- **Scope:** Windows 11 x64 + Docker Desktop `29.9.3` / Compose `v5.7.0` (`postgres:18.7`): Compose lifecycle/restart persistence/graceful `SIGTERM` shutdown, concurrent detached worktree DB/port/volume/migration isolation, Testcontainers `postgres:18.7` + Drizzle Kit migrations + rollback, versioned synthetic two-account fixtures (`acct_alpha`/`acct_beta`) with `ControlledClock`, `migrator` vs non-superuser `api_runtime`/`worker_runtime` role isolation, and fail-closed env guards with secret-canary redaction.
+- **Limits carried forward:** GitHub Actions Linux CI execution (`S00-03` / `P09.6`, `P10.11`, `P08.14`), selective RLS (`S00-15` / `P08.4`), production database/SSL/backup readiness, and Step 07 mobile architecture (`O-01`) remain separate pending decisions/gates and are not approved by this record.
+- **Dependency effect:** `S00-03` (`CI, agent workflow and evidence baseline`) is now unblocked (`NOT_STARTED`, ready for intake when the owner directs). Per owner direction, `S00-03` execution is **not** started in this checkpoint. No push, merge, or deployment is authorized by this record.

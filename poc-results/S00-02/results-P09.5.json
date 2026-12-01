@@ -1,7 +1,7 @@
 {
   "gateId": "P09.5",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "72785cebd4ed6a882c9310813e81b10b34cb797b",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "labels": ["item_wt_alpha_only", "item_wt_beta_only"], "seed": 20261202 },
@@ -24,5 +24,5 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": ["Tested with two detached temporary git worktrees on Windows 11 Docker Desktop 29.9.3."],
-  "ownerApproval": null
+  "ownerApproval": { "status": "ACCEPTED", "date": "2026-12-02T04:00+07:00", "record": "owner-acceptance.md" }
 }

@@ -76,3 +76,4 @@ Revert the `O-02` approval record in `docs/decisions/OPEN_DECISIONS.md` and alig
 
 ### Owner Approval
 - **Approved by:** Owner (`2026-12-01`, Asia/Saigon) — exact tested development/synthetic technologies and versions only, subject to all explicit limits above.
+- **S00-02 Follow-Up Addendum (`2026-12-02T04:00+07:00`, Asia/Saigon):** Following owner acceptance of `S00-02` ([owner-acceptance.md](../../poc-results/S00-02/owner-acceptance.md)), the exact-pinned `S00-02` database/test dependencies (`drizzle-kit@0.31.11`, `@types/pg@8.23.1`, `zod@4.6.7`, `testcontainers@12.2.2`, `@testcontainers/postgresql@12.2.2` alongside `postgres:18.7`, `pg@8.23.1`, `drizzle-orm@0.45.4` in `pnpm-lock.yaml`) are **ACCEPTED** for development/synthetic scope on Windows 11 x64 + Docker Desktop `29.9.3` / Compose `v5.7.0`. GitHub Linux CI execution (`S00-03`), selective RLS (`S00-15`), production DB/SSL/backup readiness, and Step 07 (`O-01`) remain separate pending approvals.

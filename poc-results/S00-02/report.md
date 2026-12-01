@@ -4,7 +4,7 @@
 - **Branch:** `feat/s00-02-pg-harness` (branched from `72785cebd4ed6a882c9310813e81b10b34cb797b`)
 - **Date:** `2026-12-02` (Asia/Saigon)
 - **Model:** Gemini 4 Hydrogen (Medium)
-- **Target Gates:** `P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6` (all `COMPLETE` / `PENDING` owner decision)
+- **Target Gates:** `P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6` (all `COMPLETE` / `ACCEPTED` on `2026-12-02T04:00+07:00`; see [owner acceptance](owner-acceptance.md))
 - **Paid Provider Calls:** `0`
 
 ## Summary of Implemented Scope
@@ -76,15 +76,15 @@
 - `packages/database/src/schema.ts`: `C07A1B60C7A591EEB7E6B44E1665C0A0689A1771BFAD5FDD3D11D6D793C98AD8`
 - `pnpm-lock.yaml`: `455D7157197E74BC032B5A46A9A14C9BDF81DEC058BF965AB832571EC3CF7A6A`
 
-## O-02 Follow-Up Proposal (For Owner Review)
-`O-02` already covers `postgres:18.7`, `pg@8.23.1`, and `drizzle-orm@0.45.4`. `S00-02` proposes adding the following exact-pinned packages tested in this task to `O-02`:
+## O-02 Follow-Up Acceptance (Dev / Synthetic Scope)
+`O-02` already covered `postgres:18.7`, `pg@8.23.1`, and `drizzle-orm@0.45.4`. With owner acceptance of `S00-02` on `2026-12-02T04:00+07:00`, the following exact-pinned packages verified in `S00-02` are accepted under `O-02` (dev/synthetic scope):
 - `drizzle-kit@0.31.11`
 - `@types/pg@8.23.1`
 - `zod@4.6.7`
 - `testcontainers@12.2.2`
 - `@testcontainers/postgresql@12.2.2`
 
-## Limitations & Pending Decisions
+## Limitations & Owner Acceptance
 - Executed on Windows 11 x64 with Docker Desktop `29.9.3` / Compose `v5.7.0`. GitHub Linux CI execution remains `S00-03` (`P09.6`, `P10.11`, `P08.14`).
 - Selective RLS (`P08.4`) belongs to `S00-15`.
-- All six `S00-02` gate decisions remain `PENDING` for independent review and owner acceptance.
+- **Human acceptance / date:** `ACCEPTED` (`S00-02` `DONE`; `P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6` `ACCEPTED`), `2026-12-02T04:00+07:00` (Asia/Saigon), [owner decision](owner-acceptance.md). `S00-03` is unblocked (`NOT_STARTED`).

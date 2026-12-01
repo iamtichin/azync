@@ -1,7 +1,7 @@
 # PR Summary — S00-02 PostgreSQL and Isolated Test Harness
 
-- **Task:** `S00-02` (`feat/s00-02-pg-harness` from `72785ce`)
-- **Gates Executed (`COMPLETE`, Decisions `PENDING`):** `P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`
+- **Task:** `S00-02` (`feat/s00-02-pg-harness` from `72785ce`, local checkpoint `56cac24`)
+- **Gates Executed (`COMPLETE`, Decisions `ACCEPTED` on `2026-12-02T04:00+07:00`):** `P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6` ([owner acceptance](owner-acceptance.md))
 - **Hard Boundaries Verified:** `apps/mobile` untouched (`O-01` `PENDING`), no `.github/workflows/*.yml` (`S00-03` blocked), `paidProviderCalls: 0`, synthetic data only, `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved.
 
 ## Changes
