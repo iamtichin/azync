@@ -1,6 +1,6 @@
 # Blockers
 
-Updated: `2026-12-01T14:47+07:00` (Asia/Saigon). `S00-01` is `DONE`; `P09.1`, `P09.2`, `P10.1`, and `P10.3` are `ACCEPTED` within the reported scope ([owner decision](../../poc-results/S00-01/owner-acceptance.md)).
+Updated: `2026-12-02T02:56+07:00` (Asia/Saigon). `S00-01` is `DONE`; `P09.1`, `P09.2`, `P10.1`, and `P10.3` are `ACCEPTED` within the reported scope ([owner decision](../../poc-results/S00-01/owner-acceptance.md)). The owner also accepted BlueStacks as the Windows development/test device ([decision](../../poc-results/DEV-BLUESTACKS/owner-acceptance.md)); no new blocker was found for S00-02 intake.
 
 | ID | Task / Gate | Status | Evidence and next action |
 |---|---|---|---|

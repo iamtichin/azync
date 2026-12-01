@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## DEV-BLUESTACKS owner acceptance and S00-02 preparation — 2026-12-02T02:56+07:00 (Asia/Saigon)
+
+- **Task/phase/status:** `DEV-BLUESTACKS` phase 9 complete, `OWNER_ACCEPTANCE: ACCEPTED` for the Windows development/test device ([owner record](../../poc-results/DEV-BLUESTACKS/owner-acceptance.md)). `S00-01` remains `DONE` with four accepted gates; `S00-02` is unblocked and `NOT_STARTED`; `S00-03` awaits S00-02 acceptance.
+- **Branch/commit/tree:** `chore/bluestacks-windows-device`; implementation/review commit `dc5cce0c9b215c4fb6b7e0322b1eff58ef0ad1e6`, latest pre-decision checkpoint `80340e0`. This owner-decision record is scoped to a local documentation checkpoint. `?? poc-results/S00-01/bluestacks-check.png` remains untracked and excluded; automatic command approval blocked its removal without a stated reason. No push/merge.
+- **Completed work/evidence:** BlueStacks 5 was selected in `README.md`/`SETUP.md`; [host check](../../poc-results/DEV-BLUESTACKS/host-check.md) records ADB restart recovery, Flutter integration `1/1`, run/hot reload/relaunch, and loopback TCP 5555. `agy` [self-review](../../poc-results/DEV-BLUESTACKS/agy-review.md) and separate [independent review](../../poc-results/DEV-BLUESTACKS/agent-review.md) closed `IR-DEV-01`; owner accepted the tested selection. Historical S00-01 evidence and gate decisions are unchanged.
+- **Remaining work/limits:** Active Public Windows Firewall was enabled during the checks; full firewall-off behavior, Windows reboot, long soak and LDPlayer performance comparison were not verified. S00-02 PostgreSQL/Compose/Testcontainers, roles, migration and isolation checks are still `NOT_RUN`; S00-03 remains downstream. No product implementation started in this checkpoint.
+- **Actual checks:** Prior BlueStacks host checks passed as linked above; prior documentation check found 200 local Markdown link paths present and both device anchors. On this decision update, `python tools/validate_handoff.py` exited `0` (22 task cards, 92 gates, 22 LV mappings), and `git diff --check` exited `0`. No Flutter test was rerun for the decision record.
+- **Blockers/decisions:** No new technical blocker; see [BLOCKERS.md](BLOCKERS.md). `O-02` accepted for exact dev/synthetic versions; `O-01` and other later owner decisions remain pending. BlueStacks acceptance changes no PoC gate or CI/release approval.
+- **Exact next action:** Intake [S00-02](../sprints/sprint-00/tasks/S00-02.md) on a dedicated branch/worktree, copy the nine-phase checklist, plan gates `P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6` with isolated synthetic resources, and delegate implementation to `agy` Gemini 4 Hydrogen (Medium).
+
 ## DEV-BLUESTACKS local checkpoint — 2026-12-02T02:52+07:00
 
 - **Task/phase/status:** `DEV-BLUESTACKS` phases 1–8 complete; `SELF_REVIEW` by `agy` Gemini 4 Hydrogen (Medium) and separate `INDEPENDENT_REVIEW` are recorded, with `IR-DEV-01` resolved. `OWNER_ACCEPTANCE` is pending for the new BlueStacks selection. No Sprint 00 gate changed; S00-01 stays `DONE`/accepted and S00-02 stays `NOT_STARTED`/unblocked.
