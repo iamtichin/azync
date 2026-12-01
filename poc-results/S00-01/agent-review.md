@@ -98,3 +98,20 @@ apps/api test:unit: Tests 3 passed (3); Duration 21.21s
 | `IR-14` | Low / `REMEDIATED_NOT_REVIEWED` | A blank line at EOF made `git diff --check` fail; removed it. Rerun diff check on resume. |
 
 **Pause disposition:** `S00-01` remains `REVIEW`; `P09.1` execution `PARTIAL`, `P09.2`/`P10.1`/`P10.3` execution `COMPLETE`, all gate decisions `PENDING`. No owner acceptance recommendation until independent re-review of these four remediations. Prior findings `IR-01`..`IR-10` retain their recorded historical status.
+
+## Independent review of O-02 approval recording — 2026-12-01
+
+**Classification:** `INDEPENDENT_REVIEW` of the uncommitted O-02 decision diff against base `12b5fe8`, separate from `agy`'s `SELF_REVIEW`. The owner approved technologies that have been tested. The decision record correctly limits that approval to tested development/synthetic versions, and the PoC gates and S00-01 acceptance remain pending. Historical logs and dated milestones retain their original at-the-time wording.
+
+| ID | Severity / status | Finding and required resolution |
+|---|---|---|
+| `IR-15` | Medium / `OPEN` | Current owner-facing `poc-results/S00-01/pr-summary.md` still says O-02 approval is `PENDING` (lines 5 and 36). Align the current PR summary with the scoped O-02 approval and explicit exclusions; leave all PoC gate decisions and S00-01 acceptance `PENDING`. |
+| `IR-16` | Low / `OPEN` | `docs/execution/HANDOFF.md` lists accepted O-02 under “Pending Decisions”, and the new `CURRENT_TASK.md` intake says gate result files stay unchanged although `results.json` wording changed. Move O-02 to a separate accepted-decision statement or rename the section, and make the intake file list match the actual diff. |
+
+**Disposition:** Return `IR-15`/`IR-16` to `agy` Gemini 4 Hydrogen Medium for documentation-only remediation. Recheck the resulting diff and `git diff --check`/handoff validator. `IR-11`..`IR-14` remain a separate pending independent re-review; this O-02 review does not close them or approve any gate.
+
+### Re-review of O-02 documentation remediation
+
+**Classification:** `INDEPENDENT_REVIEW`. I inspected the complete O-02 decision/status diff and `agy`'s second `SELF_REVIEW`. `IR-15` is `RESOLVED`: the current PR summary records scoped O-02 acceptance and keeps gate/task acceptance pending. `IR-16` is `RESOLVED`: handoff separates accepted O-02 from pending gate decisions, and the current-task affected-file list matches the diff. The decision's listed evidence files exist; `results.json` remains `P09.1` `PARTIAL` / `PENDING` with `ownerApproval: null`, and the four S00-01 gate-register decisions remain `PENDING`.
+
+Fresh reviewer checks: `git diff --check` exit `0`; `python tools/validate_handoff.py` exit `0` (22 task cards, 92 gate records, 22 LV mappings); JSON gate/status inspection exit `0`; all nine O-02 evidence paths exist. No product source or dependency changed, so no runtime build was rerun for this decision-record update. No actionable finding remains in the O-02 documentation pass. `IR-11`..`IR-14` remain `REMEDIATED_NOT_REVIEWED`; S00-01 stays `REVIEW` with gate/task acceptance `PENDING`.

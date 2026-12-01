@@ -2,7 +2,7 @@
 S00-01 — Monorepo and toolchain bootstrap. Branch `chore/s00-01-foundation`; local commits only (tested implementation `d1550c6` plus evidence/doc updates).
 
 ## Linked requirements and gates
-P09.1 (`PARTIAL`), P09.2 (`COMPLETE`), P10.1 (`COMPLETE`), P10.3 (`COMPLETE`). All gate decisions, `O-02`, and `S00-01` acceptance remain `PENDING`. S00-01 is in `REVIEW`.
+P09.1 (`PARTIAL`), P09.2 (`COMPLETE`), P10.1 (`COMPLETE`), P10.3 (`COMPLETE`). All PoC gate decisions and `S00-01` acceptance remain `PENDING` (`O-02` dev/synthetic versions `ACCEPTED` 2026-12-01 with explicit exclusions; not gate or task acceptance). S00-01 is in `REVIEW`.
 
 ## Changes and rationale
 - Initial bootstrap (`99c2c03`, `885b1bc`): pinned Node/pnpm and exact TS/Nest/Vitest dependencies, scaffolded minimal Nest API/worker and Android-only Flutter SDK harnesses, added root scripts and lockfiles.
@@ -33,7 +33,7 @@ On `d1550c6` and `2026-12-01` closure checks (Windows 11 x64, LDPlayer 9 API 28 
 ## Evidence / limitations / decisions
 See [report.md](report.md), [environment.json](environment.json), [metrics.json](metrics.json), [results.json](results.json), [results-P09.2.json](results-P09.2.json), [results-P10.1.json](results-P10.1.json), [results-P10.3.json](results-P10.3.json), and `poc-results/S00-01/logs/`.
 - `P09.2` macOS ARM64 is `NOT_APPLICABLE_WITH_REASON` (permanently removed by owner); Linux AMD64 Node and Flutter/Android build checks passed. Real GitHub CI and Linux device runtime remain `S00-03` scope.
-- PostgreSQL `18.7` and candidate pg/Drizzle runtime smoke passed; Drizzle Kit migrations/roles remain `S00-02`, and `O-02` owner approval is pending.
+- PostgreSQL `18.7` and `pg@8.23.1`/`drizzle-orm@0.45.4` runtime smoke passed; `O-02` exact tested dev/synthetic versions are `ACCEPTED` (`2026-12-01`) with explicit exclusions (no Drizzle Kit migration validation, no production DB/auth/SSL/roles/persistence approval, no real CI approval, no Step 07 mobile architecture approval). Drizzle Kit migrations/roles remain `S00-02`.
 - Quick-boot API 36 emulator stall cause remains historical `NOT_VERIFIED` evidence, excluded from active S00-01 acceptance scope by owner; LDPlayer 9 is selected for Windows Android development/testing.
 - `S00-02` and `S00-03` remain blocked until owner accepts `S00-01` (or an explicit exception).
 

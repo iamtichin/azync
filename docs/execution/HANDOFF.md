@@ -1,11 +1,11 @@
 # Active Agent Handoff
 
-- **Checkpoint Timestamp:** `2026-12-01T06:02+07:00`
+- **Checkpoint Timestamp:** `2026-12-01T13:57+07:00`
 
 ## 1. Current Task ID and Lifecycle Phase
 - **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
 - **Backlog Status:** `REVIEW` (`Acceptance: PENDING`)
-- **Lifecycle Phase:** Owner-requested pause after successful Linux build and progress checkpoint. Closure decision matrix and reproducibility scripts/logs are prepared; independent reviewer findings `IR-11`..`IR-14` have remediation but await re-review. API 36 quick-boot remains excluded from active S00-01 scope. Owner acceptance pending. `S00-01` stays `REVIEW` / `PENDING`.
+- **Lifecycle Phase:** Owner recorded `O-02` approval (`2026-12-01`) for the exact tested development/synthetic toolchain and package versions (with explicit limits). The O-02 documentation diff received independent review; `IR-15`/`IR-16` were remediated by `agy` and closed by the reviewer. Earlier `IR-11`..`IR-14` await independent re-review. `P09.1` remains `PARTIAL`, all PoC gate decisions remain `PENDING`, `S00-01` remains `REVIEW` / `PENDING`, and `S00-02`/`S00-03` remain blocked.
 
 ## 2. Branch and Commit SHA
 - **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
@@ -18,8 +18,10 @@
 - **Current workflow update:** owner-directed `agy` delegation and phase/checklist review policy is documented in this local checkpoint; verify its SHA with `git rev-parse HEAD`. S00-01 implementation/evidence SHAs above remain unchanged.
 - **Independent review checkpoint:** `poc-results/S00-01/agent-review.md` and this handoff are committed in the latest local checkpoint; inspect `git rev-parse HEAD` for its SHA.
 - **Remediation assignment & self-review:** `poc-results/S00-01/agy-remediation-prompt.md` was executed on `Gemini 4 Hydrogen (Medium)`; `poc-results/S00-01/agy-review.md` (`SELF_REVIEW`) and `logs/android-quick-boot-repro-redacted.txt` are included in the latest local checkpoint (`git rev-parse HEAD`).
+- **O-02 decision/review checkpoint:** This local commit records the owner's scoped approval, `agy` self-review, and separate `IR-15`/`IR-16` independent review. Resolve its SHA with `git rev-parse HEAD`; no push or merge was authorized.
 
 ## 3. Working Tree and Uncommitted Changes
+- O-02 approval/review documentation was committed locally after independent review; run `git status --short` on takeover. No application source, lockfile, PoC gate decision, or backlog status changed in this checkpoint.
 - No user changes were present at owner closure preparation start (`7408408`, clean). This pass changes S00-01 review/report/results/logs/reproduction scripts, task-card wording and execution handoff files; no application source, lockfile, gate decision, or backlog status changed. This local checkpoint commits the listed changes; verify `git status --short` and `git log -2` when resuming.
 - `Azync_Final_Handoff/` is kept locally in the workspace root for agent reading and excluded via `.gitignore` (never commit).
 - All prior uncommitted evidence from `d1550c6` was preserved and committed in `727c973`.
@@ -43,8 +45,8 @@
 
 ## 5. Remaining Work
 - Independent re-review of `IR-11`..`IR-14` in [agent-review.md](../../poc-results/S00-01/agent-review.md), then owner acceptance of the review, [agy self-review](../../poc-results/S00-01/agy-review.md), and [S00-01 report](../../poc-results/S00-01/report.md). `IR-06`..`IR-10` remain resolved; partial gate limits remain for owner decision.
-- Owner decision on `S00-01` acceptance / exceptions (`P09.1`, `P09.2`, `P10.1`, `P10.3`) and `O-02` candidate toolchain versions.
-- GitHub Linux CI workflow (`S00-03`); Drizzle Kit migrations, roles and persistence (`S00-02`). Linux Android device runtime was not run and is not required by the current S00-03 card. Candidate versions await owner `O-02` approval; macOS permanently removed.
+- Owner decision on `S00-01` acceptance / exceptions (`P09.1` `PARTIAL`, `P09.2` `COMPLETE`, `P10.1` `COMPLETE`, `P10.3` `COMPLETE`). (`O-02` dev/synthetic versions are `ACCEPTED` as of `2026-12-01`.)
+- GitHub Linux CI workflow (`S00-03`); Drizzle Kit migrations, roles and persistence (`S00-02`). Linux Android device runtime was not run and is not required by the current S00-03 card. macOS permanently removed.
 
 ## 6. Actual Test Results
 - Follow-up (`2026-12-01`): `flutter pub get`, `flutter analyze` (No issues), `flutter test` (`1/1`) and `flutter build apk --debug` (`540.0s`, exit `0`) passed in Linux AMD64 Flutter 3.47.7 image. Initial `sh -lc` failed before Flutter due PATH reset; `sh -c` rerun passed. Candidate `pg@8.23.1` / `drizzle-orm@0.45.4` runtime smoke passed `2/2` with PostgreSQL 18.7, including rollback and commit. See follow-up logs. No Linux device integration or GitHub CI workflow run.
@@ -82,14 +84,14 @@
 - [docs/poc/gate-register.json](../poc/gate-register.json)
 
 ## 8. Known Blockers
-See [BLOCKERS.md](BLOCKERS.md): `B-01`/`B-02` closed for S00-01 by follow-up tests; `B-03` closed by owner scope exclusion (historical cause `NOT_VERIFIED`); `B-04` O-02 approval remains open; `B-05` downstream tasks await S00-01 owner acceptance; `B-06` independent re-review of the latest evidence is open.
+See [BLOCKERS.md](BLOCKERS.md): `B-01`/`B-02` closed for S00-01 by follow-up tests; `B-03` closed by owner scope exclusion (historical cause `NOT_VERIFIED`); `B-04` `P09.1` remains `PARTIAL` (`O-02` dev/synthetic versions `ACCEPTED` 2026-12-01; `S00-02` Drizzle Kit/roles and `S00-03` real CI remain open); `B-05` downstream tasks await S00-01 owner acceptance; `B-06` independent re-review of `IR-11`..`IR-14` remains open (`IR-15`/`IR-16` closed).
 
-## 9. Pending Decisions
-- `O-02`: Exact candidate toolchain and PostgreSQL version approval.
-- `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`COMPLETE`), `P10.1` (`COMPLETE`), `P10.3` (`COMPLETE`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, `tools/check-flutter-version.mjs`, `tools/smoke-built.mjs`, and the workflow standardization docs.
+## 9. Accepted & Pending Decisions
+- **Accepted (scoped):** `O-02` (`ACCEPTED` `2026-12-01`, exact tested dev/synthetic toolchain/package versions only; explicit exclusions recorded in [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md#o-02--tested-developmentsynthetic-toolchain-and-package-versions)).
+- **Pending:** `S00-01` owner acceptance of `P09.1` (`PARTIAL`), `P09.2` (`COMPLETE`), `P10.1` (`COMPLETE`), `P10.3` (`COMPLETE`), plus PR review of `CONVENTIONS.md`, `validate_handoff.py`, `tools/check-flutter-version.mjs`, `tools/smoke-built.mjs`, and the workflow standardization docs.
 
 ## 10. Exact Next Action
-Resume with read-only independent re-review of `IR-11`..`IR-14`, especially new Linux/pg scripts/logs, changed source SHAs and anchor links. After that review is closed, present the [S00-01 owner closure matrix](../../poc-results/S00-01/report.md#owner-closure-decision-prepared-2026-12-01-asiasaigon), review, PR summary and diff to the owner for gate/O-02 decisions. Do not start S00-02 before owner acceptance.
+Resume with read-only independent re-review of `IR-11`..`IR-14` in the earlier Linux/pg evidence round. The O-02 documentation review is closed (`IR-15`/`IR-16`). After the remaining review is closed, present the [S00-01 owner closure matrix](../../poc-results/S00-01/report.md#owner-closure-decision-prepared-2026-12-01-asiasaigon), review, PR summary and diff to the owner for separate `S00-01` gate/task acceptance. Do not start `S00-02` before owner acceptance.
 
 ## Review Status Separation
 - **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).

@@ -34,7 +34,7 @@
     {
       "id": "P09.1.cross_host_pins",
       "expected": "Exact candidate toolchain can be reproduced on target hosts with approved pins.",
-      "actual": "Node 24.18.0 and pnpm 11.7.0 are pinned and verified on Windows x64 and Linux AMD64. Flutter 3.47.7 is pinned and checked; Linux AMD64 Flutter pub get, analyze, widget test and debug APK build passed. PostgreSQL 18.7 passed server/readiness and synthetic pg@8.23.1 + drizzle-orm@0.45.4 connect, rollback, commit and typed read checks. S00-02 migration/roles and S00-03 CI remain future scope; O-02 owner approval is pending.",
+      "actual": "Node 24.18.0 and pnpm 11.7.0 are pinned and verified on Windows x64 and Linux AMD64. Flutter 3.47.7 is pinned and checked; Linux AMD64 Flutter pub get, analyze, widget test and debug APK build passed. PostgreSQL 18.7 passed server/readiness and synthetic pg@8.23.1 + drizzle-orm@0.45.4 connect, rollback, commit and typed read checks in Linux Docker. Owner accepted O-02 dev/synthetic versions on 2026-12-01; S00-02 Drizzle Kit/migrations/roles, S00-03 real CI, and P09.1 gate decision remain pending.",
       "result": "PARTIAL",
       "evidence": [
         "report.md#transferred-scope-and-owner-decisions",
@@ -50,7 +50,7 @@
   },
   "limitations": [
     "Local clone is not a remote or Linux CI clone.",
-    "O-02 exact toolchain approval is pending."
+    "O-02 covers exact tested dev/synthetic versions only (2026-12-01); no Drizzle Kit migration, prod DB/auth/SSL/roles/persistence, real CI, or Step 07 approval. P09.1 gate acceptance remains PENDING."
   ],
   "ownerApproval": null
 }

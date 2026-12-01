@@ -2,7 +2,7 @@
 | O | Question / resolution point |
 |---|---|
 | O-01 | Explicit Step07 choice before dependent mobile implementation. Candidate A Riverpod + GoRouter + Dio + selective MVVM; BLoC/Cubit fallback. Native harness first allowed. |
-| O-02 | Exact toolchain and package versions from tested combination, not guessed latest |
+| O-02 | Exact toolchain and package versions from tested combination, not guessed latest — **ACCEPTED (dev/synthetic scope, 2026-12-01)** |
 | O-03 | Permitted source rights, fields, coverage, search budget before live discovery |
 | O-04 | Production LLM/provider privacy/rights, identity/capability; Nghimmo always synthetic-only |
 | O-05 | Freshness/dedup/matching rubric/corpus and thresholds before measured tests |
@@ -17,3 +17,62 @@
 | O-14 | Sprint effort, capacity and 3–4 month feasibility; proposed plan, review after foundation |
 
 Record decision ID, options, owner, date, rationale, evidence, consequences, linked task and update affected specs. Status PENDING/CONDITIONAL/ACCEPTED/REJECTED/DEFERRED. No automatic approval. ADR template: context; constraints; options; decision/status; compatibility evidence; rollback; impacted contracts/tests; owner approval. Candidate not approved until documented human decision. O-01 may be resolved by accepting conditional candidate, then F tests; no need to pretend PoC succeeded.
+
+---
+
+## O-02 — Tested Development/Synthetic Toolchain and Package Versions
+
+- **Decision ID:** `O-02`
+- **Owner:** Human Owner (`"những công nghệ đã qua kiểm tra tôi duyệt nhé"` — approving technologies that have been tested)
+- **Date:** `2026-12-01` (Asia/Saigon)
+- **Status:** `ACCEPTED` (development/synthetic toolchain & package version selection only; **not** PoC gate acceptance or `S00-01` `DONE`)
+- **Linked Task:** [`S00-01`](../sprints/sprint-00/tasks/S00-01.md) (with follow-up implementation in `S00-02` for Drizzle Kit/DB roles/persistence and `S00-03` for GitHub Linux CI)
+
+### Context & Constraints
+- `S00-01` bootstrapped a minimal `pnpm` monorepo (`apps/api`, `apps/worker`) and Android-only Flutter SDK harness (`apps/mobile`) without Step 07 architecture dependencies, database migrations, or active CI.
+- Prior owner directions (`2026-12-01`) selected **LDPlayer 9** as the Windows Android development/test device, permanently removed **macOS ARM64** from the active project target matrix, and excluded **API 36 quick-boot** from active `S00-01` scope (retaining historical stall logs without turning them into a pass).
+
+### Options
+1. **Option A (Selected):** Accept the exact tested development/synthetic toolchain and package versions verified in `S00-01` across their respective tested hosts.
+2. **Option B:** Defer `O-02` until `S00-02` (Drizzle Kit migrations/roles) and `S00-03` (GitHub Linux CI) are completed.
+3. **Option C:** Adopt unpinned/latest versions or switch to a Jest fallback (unnecessary because Vitest `5.1.2` passed implicit NestJS DI and metadata checks).
+
+### Decision & Approved Versions (Development / Synthetic Scope Only)
+| Layer | Exact Tested Versions | Tested Hosts / Scope |
+|---|---|---|
+| Node.js / pnpm | Node `24.18.0` LTS (`.node-version` `24.18.0`, `engines.node` `>=24.18.0 <25`), `pnpm@11.7.0` (`packageManager`) | Windows 11 x64 (`10.0.26200`), Linux AMD64 (`node:24.18.0-bookworm-slim`) |
+| TypeScript / Unit & HTTP Test | `typescript@6.0.3`, `vitest@5.1.2`, `@types/node@24.19.4`, `supertest@7.3.2`, `@types/supertest@7.2.1` | Windows 11 x64, Linux AMD64 (`node:24.18.0-bookworm-slim`) |
+| NestJS Runtime | `@nestjs/common@12.6.3`, `@nestjs/core@12.6.3`, `@nestjs/platform-express@12.6.3`, `@nestjs/testing@12.6.3`, `reflect-metadata@0.2.2`, `rxjs@7.8.2` | Windows 11 x64, Linux AMD64 (`node:24.18.0-bookworm-slim`) |
+| Flutter / Dart / Lints | Flutter `3.47.7` stable (`abaf9c5237`, pinned in `apps/mobile/pubspec.yaml`, checked by `tools/check-flutter-version.mjs`), Dart `^3.13.5` (`3.13.5` tested), `flutter_lints@6.0.0` | Windows 11 x64 (version check, analyze, widget, debug APK, device integration); Linux AMD64 disposable container (`pub get`, analyze, widget `1/1`, debug APK build only) |
+| Android Build & Windows Device | Android SDK `36.1.0`, JDK `17.0.20`, AGP `9.1.0`, Gradle `9.3.1` (`-Xmx2G -XX:MaxMetaspaceSize=1G -XX:ReservedCodeCacheSize=512m`), **LDPlayer 9** (`9.5.48.0`, Android 9 / API 28 x64, selected Windows Android device), cold-boot API 36 `x86_64` emulator | Windows 11 x64 only (no Linux Android device/emulator integration tested) |
+| PostgreSQL / Driver / ORM | `postgres:18.7` (`Debian 18.7-1.pgdg13+5`), `pg@8.23.1`, `drizzle-orm@0.45.4` | Linux AMD64 Docker (`29.9.3`) disposable synthetic containers only; `pg` and `drizzle-orm` are not yet added to workspace `package.json`/`pnpm-lock.yaml` |
+
+### Rationale
+The exact combination above passed Windows x64 and Linux AMD64 workspace/NestJS/ESM/Flutter build checks, Windows LDPlayer 9 and cold-boot API 36 Android integration, and synthetic `postgres:18.7` + `pg@8.23.1` + `drizzle-orm@0.45.4` runtime connect/rollback/commit/typed-read smoke without requiring a Jest fallback.
+
+### Compatibility Evidence
+- [S00-01 foundation report](../../poc-results/S00-01/report.md)
+- [Environment fingerprint](../../poc-results/S00-01/environment.json) and [metrics](../../poc-results/S00-01/metrics.json)
+- [Linux AMD64 Node/ESM log](../../poc-results/S00-01/logs/linux-amd64-node-redacted.txt)
+- [Linux AMD64 Flutter/Android build log](../../poc-results/S00-01/logs/linux-amd64-flutter-android-redacted.txt)
+- [PostgreSQL 18.7 container log](../../poc-results/S00-01/logs/postgres-18-7-redacted.txt) and [pg/Drizzle smoke log](../../poc-results/S00-01/logs/pg-drizzle-smoke-redacted.txt)
+- [LDPlayer 9 log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt) and [Android cold-boot log](../../poc-results/S00-01/logs/android-cold-boot-redacted.txt)
+
+### Scope & Explicit Limits
+1. **Not PoC gate or task acceptance:** `P09.1` execution remains `PARTIAL`; `P09.2`, `P10.1`, and `P10.3` execution remain `COMPLETE`; **all PoC gate decisions remain `PENDING`**; `S00-01` remains `REVIEW` (`Acceptance: PENDING`), `IR-11`..`IR-14` await independent re-review, and `S00-02`/`S00-03` remain blocked on `S00-01` owner acceptance.
+2. **No Drizzle Kit migration validation:** `drizzle-kit` schema generation/migration execution has not been tested (`S00-02` scope).
+3. **No production database/auth/SSL/roles/persistence approval:** Synthetic single-container smoke only; production DB roles, SSL, pooling, backup/persistence, and auth are not approved (`S00-02` / later tasks).
+4. **No real CI approval:** GitHub Linux CI workflows and action SHAs are not yet created or tested (`S00-03` scope). No Linux Android device/emulator runtime was tested.
+5. **No Step 07 mobile architecture approval:** `O-01` remains `PENDING`; `apps/mobile` contains no Step 07 packages.
+6. **Host coverage & historical failures:** Packages tested on a single host/environment are not claimed cross-platform tested (e.g., `pg`/`drizzle-orm` tested in Linux Docker only; Android device integration tested on Windows LDPlayer 9 and cold-boot API 36 only). Historical failed evidence (including API 36 quick-boot stall) remains preserved and is not converted to a pass.
+
+### Consequences & Impacted Specs / Contracts / Tests
+- Unblocks version selection for `S00-01` closure review.
+- `S00-02` will add `pg@8.23.1`, `drizzle-orm@0.45.4`, and tested `drizzle-kit` into workspace manifests/lockfile when implementing migrations, roles, and persistence.
+- `S00-03` will install these exact pinned versions in GitHub Linux CI.
+
+### Rollback
+Revert the `O-02` approval record in `docs/decisions/OPEN_DECISIONS.md` and aligned wording in `poc-results/S00-01/{report.md,results.json}` and `docs/execution/*`, or supersede with a new decision record if `S00-02`/`S00-03` uncovers an incompatibility.
+
+### Owner Approval
+- **Approved by:** Owner (`2026-12-01`, Asia/Saigon) — exact tested development/synthetic technologies and versions only, subject to all explicit limits above.

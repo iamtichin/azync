@@ -1,5 +1,23 @@
 # Current Task
 
+## Owner technology approval intake — 2026-12-01T13:42+07:00
+
+- **Recovered state:** `chore/s00-01-foundation` at `12b5fe89ae34a666f319db41f6dc903c9b3681a1`, clean before this intake. S00-01 remains `REVIEW`; `IR-11`..`IR-14` await independent re-review. The owner explicitly approved technologies already tested in S00-01.
+- **Plan:** Record O-02 approval for the exact tested development/synthetic versions in the report and decision register, with evidence and limits; align current execution/handoff/blocker wording. Negative cases: do not approve untested Drizzle Kit migrations, production readiness, Step 07 mobile architecture, any PoC gate, or S00-01 `DONE`. No source, lockfile, dependency or CI changes.
+- **Affected files:** `docs/decisions/OPEN_DECISIONS.md`, `poc-results/S00-01/{agy-o02-approval-prompt.md,agy-review.md,agent-review.md,report.md,pr-summary.md,results.json}`, `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md`. `results.json` aligns `O-02` wording only while preserving `P09.1` `PARTIAL` and `decision: PENDING`; all other gate result files and `gate-register.json` remain unchanged pending re-review.
+- **Gates:** `P09.1` execution `PARTIAL`; `P09.2`, `P10.1`, `P10.3` execution `COMPLETE`; all gate decisions `PENDING`. O-02 is a separate owner technology decision.
+- [x] 1. Context recovery — required docs, Git state, card and evidence read.
+- [x] 2. Planning — exact approval scope, exclusions and files recorded; `agy models` confirmed `gemini-4-hydrogen-medium`.
+- [x] 3. Implementation — `agy` (Gemini 4 Hydrogen Medium) recorded `O-02` `ACCEPTED` (dev/synthetic scope) in `OPEN_DECISIONS.md` and aligned `report.md`, `results.json`, and `docs/execution/*`.
+- [x] 4. Testing — `git diff --check`, `python tools/validate_handoff.py`, `results.json` parse, and version/evidence links validated.
+- [x] 5. Self-review — `agy-review.md` records the `SELF_REVIEW` for this pass.
+- [x] 6. Independent review — receiving agent reviewed the O-02 diff, returned `IR-15`/`IR-16` to `agy`, then independently closed both in `agent-review.md`; `IR-11`..`IR-14` remain a separate pending review.
+- [x] 7. Evidence validation — `python tools/validate_handoff.py` passed.
+- [x] 8. Git checkpoint — local O-02 approval/review checkpoint on `chore/s00-01-foundation`; no push/merge.
+- [ ] 9. Owner acceptance of S00-01 gates/task — still separate from `O-02` technology approval.
+
+**Exact next action:** Independently re-review `IR-11`..`IR-14` from the prior S00-01 evidence round, then present S00-01 gates/task to the owner for separate acceptance. O-02 documentation review is closed (`IR-15`/`IR-16` resolved). Keep `S00-01` in `REVIEW`, all gate decisions `PENDING`, and `S00-02`/`S00-03` blocked until owner accepts `S00-01`.
+
 ## Owner closure preparation — paused 2026-12-01T06:02+07:00
 
 - **Recovered state:** `chore/s00-01-foundation` at `740840873f14292a66cb1e6d7c077eb091d0b794`, clean before this documentation review; tested implementation remains `d1550c6`. Scope is documentation/evidence reconciliation for owner acceptance; no product source, lockfile, or gate decision changes.
@@ -50,7 +68,7 @@
 
 ## Scope & Target Gates
 - **Gates:** `P09.1` (`PARTIAL` / `PENDING`), `P09.2` (`COMPLETE` / `PENDING`), `P10.1` (`COMPLETE` / `PENDING`), `P10.3` (`COMPLETE` / `PENDING`)
-- **Open Decisions:** `O-02` (candidate toolchain versions & PostgreSQL `18.7` pin deferred to `S00-02`)
+- **Open Decisions:** `O-02` (`ACCEPTED` 2026-12-01 for exact tested dev/synthetic versions with explicit limits; see [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md#o-02--tested-developmentsynthetic-toolchain-and-package-versions)); `O-01`, `O-03`–`O-14` remain `PENDING`.
 
 ## Milestone Log
 1. **Initial Foundation (`99c2c03`, `885b1bc`):** Bootstrapped pnpm monorepo (`apps/api`, `apps/worker`), Android-only Flutter SDK harness (`apps/mobile`), and initial evidence; `P10.3` Android emulator integration failed on debug WebSocket.
@@ -92,7 +110,7 @@
 - `2026-12-01`: Flutter recognized LDPlayer 9 instance 0 as `emulator-5554` (Android 9 / API 28, x64), and `integration_test/app_test.dart` passed `1/1` twice. The normal app installed via `flutter run` reopened after force-stop; the earlier test app reopen failure was an absent package (`Error type 3`). The owner enabled Windows Firewall; LDPlayer local ADB remains enabled. See [setup](../../SETUP.md#selected-windows-android-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt). This does not resolve the API 36 quick-boot blocker or change gate decisions.
 
 ## Exact Next Action
-Validate this follow-up evidence and diff, then present the completed [S00-01 report](../../poc-results/S00-01/report.md) and [independent review](../../poc-results/S00-01/agent-review.md) to the owner for acceptance and `O-02` candidate versions. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked until the owner's decision.
+Independently review `IR-11`..`IR-14` and the uncommitted `O-02` approval documentation diff, then present the [S00-01 report](../../poc-results/S00-01/report.md) and [independent review](../../poc-results/S00-01/agent-review.md) to the owner for `S00-01` gate/task acceptance. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked until the owner's acceptance decision.
 
 ## S00-01 Closure Phase Checklist
 - [x] 1. Context recovery — branch `chore/s00-01-foundation` at `eee323a`, two dirty review files, task/evidence/gates/blockers inspected.

@@ -157,3 +157,90 @@
 
 ## Exact Next Action
 Stop for independent re-review of `IR-08`, `IR-09`, `IR-10`, and the `S00-01` closure checkpoint before requesting owner acceptance.
+
+
+---
+
+# S00-01 O-02 Owner Technology Approval Self-Review — 2026-12-01 (Asia/Saigon)
+
+- **Classification:** `SELF_REVIEW` (does not constitute `INDEPENDENT_REVIEW` or owner acceptance)
+- **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
+- **Branch:** `chore/s00-01-foundation`
+- **Base Commit Reviewed:** `12b5fe89ae34a666f319db41f6dc903c9b3681a1` (with preserved uncommitted intake in `docs/execution/CURRENT_TASK.md` and `poc-results/S00-01/agy-o02-approval-prompt.md`)
+- **Timestamp:** `2026-12-01T13:51+07:00`
+- **Model Observed (Start / End):** `Gemini 4 Hydrogen (Medium)` / `Gemini 4 Hydrogen (Medium)`
+- **Task & Gate Status:** `O-02` `ACCEPTED` (development/synthetic scope only, `2026-12-01`). `S00-01` remains `REVIEW` (`Acceptance: PENDING`); `P09.1` (`PARTIAL`), `P09.2` (`COMPLETE`), `P10.1` (`COMPLETE`), `P10.3` (`COMPLETE`) all remain `PENDING`; `IR-11`..`IR-14` remain pending independent re-review; `S00-02`/`S00-03` remain blocked.
+
+## Phase Checklist Status (O-02 Recording Pass)
+- [x] **1. Context recovery:** Read `AGENTS.md`, `README.md`, `docs/decisions/OPEN_DECISIONS.md`, `docs/execution/*`, `docs/sprints/sprint-00/tasks/S00-01.md`, `poc-results/S00-01/{agy-o02-approval-prompt.md,report.md,results.json,environment.json,agy-review.md}`, and package manifests (`package.json`, `apps/api/package.json`, `apps/worker/package.json`, `apps/mobile/pubspec.yaml`); preserved the uncommitted intake entry in `CURRENT_TASK.md`.
+- [x] **2. Planning:** Scoped strictly to recording `O-02` owner approval for exact tested dev/synthetic versions and aligning `report.md`, `results.json`, and `docs/execution/*`, with no source/dependency/lockfile/CI changes.
+- [x] **3. Implementation:**
+  - Recorded `O-02` `ACCEPTED` (`2026-12-01`) in `docs/decisions/OPEN_DECISIONS.md` with owner, date, status, linked task, options, exact tested versions & host scope, rationale, compatibility evidence links, explicit limits, consequences, and rollback.
+  - Aligned `O-02` wording in `poc-results/S00-01/report.md`, `poc-results/S00-01/results.json` (lines `37` and `53`), and `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md` while preserving `P09.1` `PARTIAL`, all gate decisions `PENDING`, `S00-01` `REVIEW`, `IR-11`..`IR-14` pending re-review, and `S00-02`/`S00-03` blocked.
+- [x] **4. Testing / Validation:** Ran `git diff --check`, `python tools/validate_handoff.py`, `results.json` & `gate-register.json` consistency checks, and verified all 9 `O-02` evidence paths exist. No application source, lockfile, or CI changed, so runtime tests were not rerun.
+- [x] **5. Self-review:** Recorded in this `SELF_REVIEW` section.
+- [ ] **6. Independent review:** Pending independent review of this uncommitted diff and `IR-11`..`IR-14`.
+- [x] **7. Evidence validation:** `python tools/validate_handoff.py` and `git diff --check` passed.
+- [ ] **8. Git checkpoint:** Diff intentionally left uncommitted on `chore/s00-01-foundation` for independent review (no commit, push, or merge).
+- [ ] **9. Owner acceptance:** `S00-01` gate and task acceptance remain `PENDING`.
+
+## Findings & Limits
+- **Scope & Limits:** `O-02` approval covers only the exact tested development/synthetic toolchain and package versions (`Node 24.18.0`, `pnpm 11.7.0`, `NestJS 12.6.3`, `TypeScript 6.0.3`, `Vitest 5.1.2`, `Supertest 7.3.2`, `Flutter 3.47.7`, `Dart 3.13.5`, `Android SDK 36.1.0`/`JDK 17.0.20`/`AGP 9.1.0`/`Gradle 9.3.1`, `postgres:18.7`, `pg@8.23.1`, `drizzle-orm@0.45.4`, with Windows LDPlayer 9 selected and macOS / API 36 quick-boot excluded by prior owner direction).
+- **Explicit exclusions preserved:** No Drizzle Kit migration validation; no production database/auth/SSL/roles/persistence approval; no real CI approval; no Step 07 mobile architecture approval (`O-01` `PENDING`); no cross-platform claim where evidence is single-host (`pg`/`drizzle-orm` Linux Docker only; Android device integration Windows only); historical API 36 quick-boot stall retained as historical evidence; no PoC gate or `S00-01` acceptance.
+
+## Validation Commands & Exit Codes
+
+| Command | Exit | Result |
+|---|---|---|
+| `git diff --check` | `0` | No whitespace errors (LF-to-CRLF warnings only). |
+| `python tools/validate_handoff.py` | `0` | `PASS: 22 task cards, acyclic graph, 92 gate records, 22 LV mappings. Documentation integrity only; gate outcomes require owner review.` |
+| `python -c "import json, pathlib; r=json.loads(pathlib.Path('poc-results/S00-01/results.json').read_text(encoding='utf-8')); assert r['execution']=='PARTIAL' and r['decision']=='PENDING' and r['ownerApproval'] is None; print('results.json OK:', r['gateId'], r['execution'], r['decision'])"` | `0` | `results.json OK: P09.1 PARTIAL PENDING` |
+| `python -c "import json, pathlib; g=[x for x in json.loads(pathlib.Path('docs/poc/gate-register.json').read_text(encoding='utf-8')) if x['id'] in {'P09.1','P09.2','P10.1','P10.3'}]; print([(x['id'], x['execution'], x['decision']) for x in g])"` | `0` | `[('P09.1', 'PARTIAL', 'PENDING'), ('P09.2', 'COMPLETE', 'PENDING'), ('P10.1', 'COMPLETE', 'PENDING'), ('P10.3', 'COMPLETE', 'PENDING')]` |
+| `python -c "import pathlib; ..."` (9 `O-02` evidence paths) | `0` | `Evidence links OK: 9` |
+
+## Changed Files (Uncommitted for Independent Review)
+- `docs/decisions/OPEN_DECISIONS.md`
+- `poc-results/S00-01/report.md`
+- `poc-results/S00-01/results.json`
+- `poc-results/S00-01/agy-review.md`
+- `docs/execution/CURRENT_TASK.md`
+- `docs/execution/PROJECT_STATUS.md`
+- `docs/execution/HANDOFF.md`
+- `docs/execution/BLOCKERS.md`
+
+## Exact Next Action
+Independent reviewer inspects the uncommitted diff, `poc-results/S00-01/agy-review.md`, and `IR-11`..`IR-14`, then presents `S00-01` for owner gate/task acceptance. Do not push, merge, deploy, or start `S00-02`/`S00-03`.
+
+
+---
+
+# S00-01 IR-15 / IR-16 Remediation Self-Review — 2026-12-01 (Asia/Saigon)
+
+- **Classification:** `SELF_REVIEW` (does not constitute `INDEPENDENT_REVIEW` or owner acceptance)
+- **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
+- **Branch:** `chore/s00-01-foundation`
+- **Base Commit Reviewed:** `12b5fe89ae34a666f319db41f6dc903c9b3681a1` (plus uncommitted `O-02` recording diff)
+- **Timestamp:** `2026-12-01T13:55+07:00`
+- **Model Observed (Start / End):** `Gemini 4 Hydrogen (Medium)` / `Gemini 4 Hydrogen (Medium)`
+- **Task & Gate Status:** `O-02` `ACCEPTED` (dev/synthetic scope only, `2026-12-01`); `S00-01` remains `REVIEW` (`Acceptance: PENDING`); `P09.1` (`PARTIAL`), `P09.2` (`COMPLETE`), `P10.1` (`COMPLETE`), `P10.3` (`COMPLETE`) all remain `PENDING`; `IR-11`..`IR-14` remain pending independent re-review; `S00-02`/`S00-03` remain blocked.
+
+## Findings Remediated
+| ID | Status | Summary of Fix |
+|---|---|---|
+| `IR-15` | `REMEDIATED` (re-review pending) | Updated `poc-results/S00-01/pr-summary.md` (lines `5` and `36`) to reflect `O-02` `ACCEPTED` (`2026-12-01`, dev/synthetic scope only) with explicit exclusions while keeping all PoC gate decisions and `S00-01` acceptance `PENDING` and historical logs/milestones preserved. |
+| `IR-16` | `REMEDIATED` (re-review pending) | Renamed `docs/execution/HANDOFF.md` section `## 9. Pending Decisions` to `## 9. Accepted & Pending Decisions` separating `O-02` (`Accepted (scoped)`) from `Pending` (`S00-01` gate/PR acceptance) and added `pr-summary.md` to `## 10. Exact Next Action`. Updated `docs/execution/CURRENT_TASK.md` `Affected files` (line `7`) to explicitly list `pr-summary.md` and `results.json` (`O-02` wording alignment only, preserving `P09.1` `PARTIAL` and `decision: PENDING`). |
+
+## Validation Commands & Exit Codes
+| Command | Exit | Result |
+|---|---|---|
+| `git diff --check` | `0` | No whitespace errors (LF-to-CRLF warnings only). |
+| `python tools/validate_handoff.py` | `0` | `PASS: 22 task cards, acyclic graph, 92 gate records, 22 LV mappings. Documentation integrity only; gate outcomes require owner review.` |
+
+## Changed Files in This Remediation Pass (Uncommitted)
+- `poc-results/S00-01/pr-summary.md`
+- `docs/execution/HANDOFF.md`
+- `docs/execution/CURRENT_TASK.md`
+- `poc-results/S00-01/agy-review.md`
+
+## Exact Next Action
+Independent reviewer verifies `IR-15`/`IR-16` remediation in the uncommitted diff, alongside `IR-11`..`IR-14`, before presenting `S00-01` for owner gate/task acceptance. Leave diff uncommitted; do not push, merge, deploy, or start `S00-02`/`S00-03`.
