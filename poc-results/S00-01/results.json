@@ -1,7 +1,7 @@
 {
   "gateId": "P09.1",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "commitSha": "8bf3aa8e78651ec44ba4367603f5b8d045dc82d2",
   "initialCommitSha": "d1550c6113e18c61c190f896315436c1653d5415",
   "environment": {
@@ -35,7 +35,7 @@
     {
       "id": "P09.1.cross_host_pins",
       "expected": "Exact candidate toolchain can be reproduced on target hosts with approved pins.",
-      "actual": "Node 24.18.0 and pnpm 11.7.0 are pinned and verified on Windows x64 and Linux AMD64. Flutter 3.47.7 is pinned and checked; Linux AMD64 Flutter pub get, analyze, widget test and debug APK build passed. PostgreSQL 18.7 passed server/readiness and synthetic pg@8.23.1 + drizzle-orm@0.45.4 connect, rollback, commit and typed read checks in Linux Docker. Owner accepted O-02 dev/synthetic versions on 2026-12-01. Under P09.1's S00-01 clean bootstrap/pinned tooling scope, cross-host pins are verified; Drizzle Kit/migrations/roles (S00-02/P10.2), real GitHub CI (S00-03/P09.6), and P09.1 gate decision remain separate/pending.",
+      "actual": "Node 24.18.0 and pnpm 11.7.0 are pinned and verified on Windows x64 and Linux AMD64. Flutter 3.47.7 is pinned and checked; Linux AMD64 Flutter pub get, analyze, widget test and debug APK build passed. PostgreSQL 18.7 passed server/readiness and synthetic pg@8.23.1 + drizzle-orm@0.45.4 connect, rollback, commit and typed read checks in Linux Docker. Owner accepted O-02 dev/synthetic versions on 2026-12-01. Under P09.1's S00-01 clean bootstrap/pinned tooling scope, cross-host pins are verified; Drizzle Kit/migrations/roles (S00-02/P10.2) and real GitHub CI (S00-03/P09.6) remain separate downstream gates. The owner accepted P09.1 on 2026-12-01.",
       "result": "PASS",
       "evidence": [
         "report.md#transferred-scope-and-owner-decisions",
@@ -51,7 +51,7 @@
   },
   "limitations": [
     "Local clone is not a remote or Linux CI clone.",
-    "O-02 covers exact tested dev/synthetic versions only (2026-12-01); no Drizzle Kit migration, prod DB/auth/SSL/roles/persistence, real CI, or Step 07 approval. P09.1 gate acceptance remains PENDING."
+    "O-02 covers exact tested dev/synthetic versions only (2026-12-01); no Drizzle Kit migration, prod DB/auth/SSL/roles/persistence, real CI, or Step 07 approval. P09.1 gate acceptance was recorded separately on 2026-12-01."
   ],
-  "ownerApproval": null
+  "ownerApproval": { "by": "Human Owner", "date": "2026-12-01T14:47+07:00", "evidence": "owner-acceptance.md" }
 }

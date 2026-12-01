@@ -2,7 +2,7 @@
 S00-01 — Monorepo and toolchain bootstrap. Branch `chore/s00-01-foundation`; local commits only (tested implementation `d1550c6` plus evidence/doc updates).
 
 ## Linked requirements and gates
-P09.1 (`COMPLETE`), P09.2 (`COMPLETE`), P10.1 (`COMPLETE`), P10.3 (`COMPLETE`). All PoC gate decisions and `S00-01` acceptance remain `PENDING` (`O-02` dev/synthetic versions `ACCEPTED` 2026-12-01 with explicit exclusions; not gate or task acceptance). S00-01 is in `REVIEW`.
+P09.1, P09.2, P10.1, and P10.3 have `execution: COMPLETE` and `decision: ACCEPTED` for the S00-01 scope. The owner marked `S00-01` `DONE` on 2026-12-01 ([decision record](owner-acceptance.md)). `O-02` remains a separate scoped dev/synthetic version decision.
 
 ## Changes and rationale
 - Initial bootstrap (`99c2c03`, `885b1bc`): pinned Node/pnpm and exact TS/Nest/Vitest dependencies, scaffolded minimal Nest API/worker and Android-only Flutter SDK harnesses, added root scripts and lockfiles.
@@ -37,7 +37,7 @@ See [report.md](report.md), [environment.json](environment.json), [metrics.json]
 - `P09.2` macOS ARM64 is `NOT_APPLICABLE_WITH_REASON` (permanently removed by owner); Linux AMD64 Node and Flutter/Android build checks passed. Real GitHub CI and Linux device runtime remain `S00-03` scope.
 - PostgreSQL `18.7` and `pg@8.23.1`/`drizzle-orm@0.45.4` runtime smoke passed; `O-02` exact tested dev/synthetic versions are `ACCEPTED` (`2026-12-01`) with explicit exclusions (no Drizzle Kit migration validation, no production DB/auth/SSL/roles/persistence approval, no real CI approval, no Step 07 mobile architecture approval). Drizzle Kit migrations/roles remain `S00-02`.
 - Quick-boot API 36 emulator stall cause remains historical `NOT_VERIFIED` evidence, excluded from active S00-01 acceptance scope by owner; LDPlayer 9 is selected for Windows Android development/testing.
-- `S00-02` and `S00-03` remain blocked until owner accepts `S00-01` (or an explicit exception).
+- `S00-02` is unblocked by S00-01 acceptance; `S00-03` still requires S00-02 acceptance.
 
 ## Security / data / rollback
-Synthetic labels only (`api`, `worker`, `Azync`). The pg/Drizzle smoke created one table only inside a disposable synthetic DB container; no application schema, migration, real credentials, profiles, production access, or deployment. Revert the `chore/s00-01-foundation` commits to roll back; no persistent data state exists. Do not merge or proceed to dependent work without owner review.
+Synthetic labels only (`api`, `worker`, `Azync`). The pg/Drizzle smoke created one table only inside a disposable synthetic DB container; no application schema, migration, real credentials, profiles, production access, or deployment. Revert the `chore/s00-01-foundation` commits to roll back; no persistent data state exists. Task acceptance does not authorize push, merge, or deployment.

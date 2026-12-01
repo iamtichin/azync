@@ -1,6 +1,6 @@
 # Master PoC execution index
 
-Originally all NOT_RUN; S00-01 local execution is now recorded in `gate-register.json` and `poc-results/S00-01/`, pending owner decision. These are compact experiment specifications derived from Page08 and Page42, not verbatim full original criteria. Before run, owner freezes actual criterion IDs, test fixtures, budgets and thresholds; consult source or ask owner to supply exact details if inaccessible. Optional/release criteria remain separate. Use task card and EVIDENCE.md.
+Originally all NOT_RUN; S00-01 local execution and owner acceptance are recorded in `gate-register.json` and `poc-results/S00-01/`. These are compact experiment specifications derived from Page08 and Page42, not verbatim full original criteria. Before run, owner freezes actual criterion IDs, test fixtures, budgets and thresholds; consult source or ask owner to supply exact details if inaccessible. Optional/release criteria remain separate. Use task card and EVIDENCE.md.
 
 | Gate | Experiment / verification scope | Task |
 |---|---|---|

@@ -25,7 +25,7 @@ Record decision ID, options, owner, date, rationale, evidence, consequences, lin
 - **Decision ID:** `O-02`
 - **Owner:** Human Owner (`"những công nghệ đã qua kiểm tra tôi duyệt nhé"` — approving technologies that have been tested)
 - **Date:** `2026-12-01` (Asia/Saigon)
-- **Status:** `ACCEPTED` (development/synthetic toolchain & package version selection only; **not** PoC gate acceptance or `S00-01` `DONE`)
+- **Status:** `ACCEPTED` (development/synthetic toolchain & package version selection only; S00-01 gate/task acceptance was recorded separately later on 2026-12-01 in [owner-acceptance.md](../../poc-results/S00-01/owner-acceptance.md))
 - **Linked Task:** [`S00-01`](../sprints/sprint-00/tasks/S00-01.md) (with follow-up implementation in `S00-02` for Drizzle Kit/DB roles/persistence and `S00-03` for GitHub Linux CI)
 
 ### Context & Constraints
@@ -59,7 +59,7 @@ The exact combination above passed Windows x64 and Linux AMD64 workspace/NestJS/
 - [LDPlayer 9 log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt) and [Android cold-boot log](../../poc-results/S00-01/logs/android-cold-boot-redacted.txt)
 
 ### Scope & Explicit Limits
-1. **Not PoC gate or task acceptance:** `P09.1`, `P09.2`, `P10.1`, and `P10.3` execution are `COMPLETE` under `S00-01` scope; **all PoC gate decisions remain `PENDING`**; `S00-01` remains `REVIEW` (`Acceptance: PENDING`), `IR-11`..`IR-18` were closed by independent review, and `S00-02`/`S00-03` remain blocked on `S00-01` owner acceptance.
+1. **Separate decision:** O-02 approved versions only. The owner subsequently accepted `P09.1`, `P09.2`, `P10.1`, `P10.3` and marked `S00-01` `DONE` on 2026-12-01 ([owner decision](../../poc-results/S00-01/owner-acceptance.md)); `S00-02` is unblocked, while `S00-03` still requires S00-02 acceptance.
 2. **No Drizzle Kit migration validation:** `drizzle-kit` schema generation/migration execution has not been tested (`S00-02` scope).
 3. **No production database/auth/SSL/roles/persistence approval:** Synthetic single-container smoke only; production DB roles, SSL, pooling, backup/persistence, and auth are not approved (`S00-02` / later tasks).
 4. **No real CI approval:** GitHub Linux CI workflows and action SHAs are not yet created or tested (`S00-03` scope). No Linux Android device/emulator runtime was tested.

@@ -1,7 +1,7 @@
 {
   "gateId": "P09.2",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "commitSha": "8bf3aa8e78651ec44ba4367603f5b8d045dc82d2",
   "initialCommitSha": "d1550c6113e18c61c190f896315436c1653d5415",
   "environment": {
@@ -59,5 +59,5 @@
     "Linux AMD64 checks used separate Node and Flutter/Android containers; no Linux device integration or GitHub CI workflow was run (S00-03).",
     "macOS ARM64 was permanently removed from the active development/CI target matrix by owner decision on 2026-12-01."
   ],
-  "ownerApproval": null
+  "ownerApproval": { "by": "Human Owner", "date": "2026-12-01T14:47+07:00", "evidence": "owner-acceptance.md" }
 }

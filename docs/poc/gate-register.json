@@ -588,7 +588,7 @@
     ],
     "execution": "COMPLETE",
     "evidence": "poc-results/S00-01/report.md",
-    "decision": "PENDING"
+    "decision": "ACCEPTED"
   },
   {
     "id": "P09.2",
@@ -598,7 +598,7 @@
     ],
     "execution": "COMPLETE",
     "evidence": "poc-results/S00-01/report.md",
-    "decision": "PENDING"
+    "decision": "ACCEPTED"
   },
   {
     "id": "P09.3",
@@ -717,7 +717,7 @@
     ],
     "execution": "COMPLETE",
     "evidence": "poc-results/S00-01/report.md",
-    "decision": "PENDING"
+    "decision": "ACCEPTED"
   },
   {
     "id": "P10.2",
@@ -737,7 +737,7 @@
     ],
     "execution": "COMPLETE",
     "evidence": "poc-results/S00-01/report.md",
-    "decision": "PENDING"
+    "decision": "ACCEPTED"
   },
   {
     "id": "P10.4",

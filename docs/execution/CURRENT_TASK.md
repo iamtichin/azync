@@ -1,5 +1,14 @@
 # Current Task
 
+## S00-01 owner acceptance — 2026-12-01T14:47+07:00
+
+- **Owner decision:** The owner explicitly confirmed `S00-01` → `DONE` in this session. [Decision record](../../poc-results/S00-01/owner-acceptance.md).
+- **Accepted gates:** `P09.1`, `P09.2`, `P10.1`, `P10.3` (`execution: COMPLETE`, `decision: ACCEPTED`) within the scope and limits in the [report](../../poc-results/S00-01/report.md). `O-01` and downstream gates remain pending.
+- **Dependency state:** `S00-02` is `NOT_STARTED` and unblocked by S00-01; `S00-03` remains `NOT_STARTED` and depends on S00-02 acceptance. No dependent implementation started in this acceptance pass.
+- **Files:** Task card, JSON/CSV/Markdown backlogs, gate register, four result files, owner decision record, report, PR summary, decision index, README/EVIDENCE, and execution handoff/status/blockers.
+- **Checks passed:** Four gate register/result pairs and task/backlog statuses match; `python tools/validate_handoff.py` passed (22 task cards, 92 gates); `git diff --check` passed. Existing runtime evidence is preserved.
+- [x] 9. Owner acceptance — explicit owner confirmation recorded; task `DONE`, four gates `ACCEPTED`.
+
 ## S00-01 independent closure re-review — 2026-12-01T14:08+07:00
 
 - **Recovered state:** Clean `chore/s00-01-foundation` at `b4b60f3477514b31d3168482ec8421f43595dacc`; O-02 tested versions accepted. `IR-11`..`IR-14` have recorded remediation but no independent re-review. S00-01 `REVIEW`, acceptance and all four PoC gate decisions `PENDING`.
@@ -112,7 +121,7 @@
 - [x] 6. Independent review and remediation — `IR-06`/`IR-07` re-reviewed and resolved; quick-boot cause remains a documented limitation for owner decision.
 - [x] 7. Evidence validation — `poc-results/S00-01/*` and `docs/execution/*` updated; `python tools/validate_handoff.py` passed.
 - [x] 8. Git checkpoint — local checkpoint committed on `chore/s00-01-foundation` (no push/merge).
-- [ ] 9. Owner acceptance — S00-01 and gate decisions are still `PENDING`.
+- [x] 9. Owner acceptance — recorded on 2026-12-01 in [owner-acceptance.md](../../poc-results/S00-01/owner-acceptance.md).
 
 ## Actual Verification Summary (Post-`d1550c6` / 2026-12-01 Remediation)
 - `python tools/validate_handoff.py`: **PASS** (22 task cards, acyclic graph, 92 gate records, 22 LV mappings)
@@ -129,7 +138,7 @@
 - `2026-12-01`: Flutter recognized LDPlayer 9 instance 0 as `emulator-5554` (Android 9 / API 28, x64), and `integration_test/app_test.dart` passed `1/1` twice. The normal app installed via `flutter run` reopened after force-stop; the earlier test app reopen failure was an absent package (`Error type 3`). The owner enabled Windows Firewall; LDPlayer local ADB remains enabled. See [setup](../../SETUP.md#selected-windows-android-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt). This does not resolve the API 36 quick-boot blocker or change gate decisions.
 
 ## Exact Next Action
-Independently review `IR-11`..`IR-14` and the uncommitted `O-02` approval documentation diff, then present the [S00-01 report](../../poc-results/S00-01/report.md) and [independent review](../../poc-results/S00-01/agent-review.md) to the owner for `S00-01` gate/task acceptance. `S00-01` remains `REVIEW`, all gate decisions remain `PENDING`, and `S00-02`/`S00-03` remain blocked until the owner's acceptance decision.
+Historical next action from the earlier review round: the owner has since accepted S00-01 and its four gates. Current state and next dependency are recorded at the top of this file.
 
 ## S00-01 Closure Phase Checklist
 - [x] 1. Context recovery — branch `chore/s00-01-foundation` at `eee323a`, two dirty review files, task/evidence/gates/blockers inspected.
@@ -140,4 +149,4 @@ Independently review `IR-11`..`IR-14` and the uncommitted `O-02` approval docume
 - [x] 6. Independent review/remediation — `IR-06`..`IR-10` resolved in `agent-review.md`; remaining gate limits are recorded for owner decision.
 - [x] 7. Evidence validation — `validate_handoff.py`, JSON, links, `git diff --check`, and gate statuses reconciled.
 - [x] 8. Git checkpoint — scoped local commit recorded; no push/merge.
-- [ ] 9. Owner acceptance — pending owner's explicit final review.
+- [x] 9. Owner acceptance — explicit final owner decision recorded on 2026-12-01.

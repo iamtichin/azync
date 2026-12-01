@@ -2,7 +2,7 @@
 
 - **Baseline:** Azync Engineering Handoff AH v0.1 (`Technology v0.13` / `DC v0.1` / `Lean MVP v2.0`)
 - **Active Branch:** `chore/s00-01-foundation`
-- **Active Task:** `S00-01` (`REVIEW` / `PENDING`)
+- **Active Task:** None. `S00-01` is `DONE` / `ACCEPTED`; `S00-02` is the next unblocked task (`NOT_STARTED`).
 - **Last Verified Implementation Commit:** `d1550c6113e18c61c190f896315436c1653d5415`
 - **Latest `agy` Evidence Commit:** `8e01717c90b60c93cfd88f435912804642835253` (independent review checkpoint follows)
 - **Follow-up Evidence Commit:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2` (Linux Flutter/Android and pg/Drizzle smoke)
@@ -24,18 +24,19 @@
 - **O-02 independent documentation review (`2026-12-01`, Asia/Saigon):** [Agent review](../../poc-results/S00-01/agent-review.md) returned `IR-15`/`IR-16` to `agy` and closed them after remediation. `git diff --check` and handoff validation passed; the O-02 evidence paths exist. Earlier `IR-11`..`IR-14` were subsequently closed in the owner-readiness re-review, which opened `IR-17` and `IR-18`. No gate or task acceptance changed; this is a local checkpoint only.
 - **Owner-readiness remediation (`2026-12-01T14:26+07:00`, `Gemini 4 Hydrogen (Medium)`):** Remediated `IR-17` (`metrics.json` `sha256.flutterLock` updated to `8bf3aa8`/HEAD digest `FCF55A…2AA5` with `d1550c6` historical digest `9D47C1…50F83` explained) and `IR-18` (reconciled `P09.1` execution to `COMPLETE` under its `S00-01` clean bootstrap/pinned tooling scope; `S00-02`/`P10.2` and `S00-03`/`P09.6` remain separate downstream gates). Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md); independent re-review and owner acceptance remain `PENDING`.
 - **Final independent review (`2026-12-01T14:40+07:00`, Asia/Saigon):** [Agent review](../../poc-results/S00-01/agent-review.md) closed `IR-11`..`IR-18` after hash/status rechecks, current-HEAD clean Windows bootstrap, task-specific tests and synthetic PostgreSQL/Drizzle rerun. Extra Linux Flutter rerun stopped during image download before Flutter ran; two prior successful Linux builds remain the evidence. Four gate executions are `COMPLETE`, decisions `PENDING`; S00-01 is ready for owner review and remains `REVIEW` until the owner records acceptance.
+- **Owner acceptance (`2026-12-01T14:47+07:00`, Asia/Saigon):** Owner confirmed `S00-01` `DONE`; gate decisions `P09.1`, `P09.2`, `P10.1`, `P10.3` are `ACCEPTED` for the reported scope ([decision record](../../poc-results/S00-01/owner-acceptance.md)). `S00-02` is unblocked but `NOT_STARTED`; `S00-03` still waits for S00-02 acceptance.
 
 ## Sprint 00 Task Summary
-- `S00-01` (Monorepo and toolchain bootstrap): **REVIEW** (`Acceptance: PENDING`; Windows x64/LDPlayer 9, Linux AMD64 Node and Flutter/Android debug build, PostgreSQL 18.7 plus pg/Drizzle runtime smoke verified; actual CI and migrations remain later tasks; macOS removed; API 36 quick-boot excluded by owner)
-- `S00-02` through `S00-21`, `REL-01`: **NOT_STARTED** (all downstream work remains gated on `S00-01` owner acceptance and prerequisite approvals)
+- `S00-01` (Monorepo and toolchain bootstrap): **DONE** (`Acceptance: ACCEPTED` by owner; Windows x64/LDPlayer 9, Linux AMD64 Node and Flutter/Android debug build, PostgreSQL 18.7 plus pg/Drizzle runtime smoke verified; actual CI and migrations remain later tasks; macOS removed; API 36 quick-boot excluded by owner)
+- `S00-02` through `S00-21`, `REL-01`: **NOT_STARTED** (`S00-02` is unblocked by S00-01 acceptance; later tasks still follow their own prerequisites)
 
 ## Gate Register Summary (`docs/poc/gate-register.json`)
 | Gate ID | Task(s) | Execution | Decision | Evidence |
 |---|---|---|---|---|
-| `P09.1` | `S00-01` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results.json](../../poc-results/S00-01/results.json) |
-| `P09.2` | `S00-01` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json) |
-| `P10.1` | `S00-01` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P10.1.json](../../poc-results/S00-01/results-P10.1.json) |
-| `P10.3` | `S00-01`, `S00-12` | `COMPLETE` | `PENDING` | [report.md](../../poc-results/S00-01/report.md), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json) |
+| `P09.1` | `S00-01` | `COMPLETE` | `ACCEPTED` | [report.md](../../poc-results/S00-01/report.md), [results.json](../../poc-results/S00-01/results.json) |
+| `P09.2` | `S00-01` | `COMPLETE` | `ACCEPTED` | [report.md](../../poc-results/S00-01/report.md), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json) |
+| `P10.1` | `S00-01` | `COMPLETE` | `ACCEPTED` | [report.md](../../poc-results/S00-01/report.md), [results-P10.1.json](../../poc-results/S00-01/results-P10.1.json) |
+| `P10.3` | `S00-01`, `S00-12` | `COMPLETE` | `ACCEPTED` for S00-01 scope | [report.md](../../poc-results/S00-01/report.md), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json) |
 | All other 88 gates | `S00-02`–`REL-01` | `NOT_RUN` | `PENDING` | — |
 
 ## Open Owner Decisions (`docs/decisions/OPEN_DECISIONS.md`)
