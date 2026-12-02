@@ -1,0 +1,35 @@
+{
+  "gateId": "SAMPLE-NOT-RUN",
+  "execution": "NOT_RUN",
+  "decision": "PENDING",
+  "commitSha": null,
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": null
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "template only; no execution"
+  },
+  "criteria": [
+    {
+      "id": "SAMPLE.not_run_baseline",
+      "expected": "Gate criteria remain NOT_RUN until executed against a real isolated environment.",
+      "actual": "Not run",
+      "result": "NOT_RUN",
+      "evidence": [
+        "report.md#per-criterion-matrix"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Sample NOT_RUN bundle template; no checks have been executed."
+  ],
+  "ownerApproval": null
+}

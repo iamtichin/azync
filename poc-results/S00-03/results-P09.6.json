@@ -1,0 +1,28 @@
+{
+  "gateId": "P09.6",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "local CI checks + pending remote PR pass/fail run" },
+  "criteria": [
+    {
+      "id": "P09.6.local_ci_checks",
+      "expected": "Local lint, TypeScript check, unit tests, and ESM smoke tests pass.",
+      "actual": "pnpm lint, pnpm check:ts, pnpm test:unit (12/12), and pnpm test:smoke (4/4) all exited 0.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "metrics.json"]
+    },
+    {
+      "id": "P09.6.remote_pr_pass_fail",
+      "expected": "GitHub Actions PR on iamtichin/azync demonstrates meaningful pass and fail CI runs.",
+      "actual": "Not yet executed remotely; awaiting Phase 6 authorized PR push.",
+      "result": "NOT_RUN",
+      "evidence": ["report.md#limitations-and-remote-verification"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Remote GitHub Actions PR pass/fail verification pending Phase 6 authorized PR push."],
+  "ownerApproval": null
+}

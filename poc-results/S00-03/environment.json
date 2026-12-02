@@ -1,0 +1,20 @@
+{
+  "baseCommit": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
+  "branch": "feat/s00-03-ci-evidence",
+  "dateLocal": "2026-12-02",
+  "os": "Windows 11 x64",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "python": "3.10.6",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "flutter": "3.47.7",
+  "lintPackages": {
+    "eslint": "10.16.0",
+    "@eslint/js": "10.0.1",
+    "typescript-eslint": "8.74.0",
+    "globals": "17.14.0"
+  },
+  "githubRepo": "iamtichin/azync (Private GitHub Free, O-12 fallback accepted)",
+  "paidProviderCalls": 0
+}

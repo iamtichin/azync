@@ -1,0 +1,28 @@
+{
+  "gateId": "P08.14",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "workflow supply-chain controls + pending remote scanners" },
+  "criteria": [
+    {
+      "id": "P08.14.workflow_pinning_and_least_privilege",
+      "expected": "All workflows declare permissions: contents: read, 40-char SHA pins, persist-credentials: false, zero pull_request_target/deploy/prod secrets.",
+      "actual": "python tools/validate_handoff.py verified all 4 workflows locally (exit 0).",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "../../tools/validate_handoff.py"]
+    },
+    {
+      "id": "P08.14.remote_security_scanners",
+      "expected": "Gitleaks, OSV-Scanner, and Trivy run cleanly on PR in GitHub Actions.",
+      "actual": "Not yet executed remotely; awaiting Phase 6 authorized PR push.",
+      "result": "NOT_RUN",
+      "evidence": ["report.md#limitations-and-remote-verification"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Remote Gitleaks/OSV/Trivy GitHub Actions execution pending Phase 6 authorized PR push; O-12 Private Free lacks protected main."],
+  "ownerApproval": null
+}

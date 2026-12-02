@@ -1,0 +1,18 @@
+{
+  "baseCommit": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
+  "branch": "feat/s00-03-ci-evidence",
+  "paidProviderCalls": 0,
+  "executedChecks": {
+    "lint": { "passed": 1, "failed": 0, "unit": "workspace eslint run", "evidence": "report.md#local-verification-results" },
+    "typecheck": { "passed": 4, "failed": 0, "unit": "projects (api, worker, database, tests)", "evidence": "report.md#local-verification-results" },
+    "unitTests": { "passed": 12, "failed": 0, "unit": "tests (api 3, worker 2, database 2, unit 5)", "evidence": "report.md#local-verification-results" },
+    "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "report.md#local-verification-results" },
+    "securityEnvAndCanaryTests": { "passed": 5, "failed": 0, "unit": "tests", "evidence": "report.md#local-verification-results" },
+    "evidenceSchemaValidator": { "passed": 4, "failed": 0, "unit": "bundles (S00-01, S00-02, S00-03, _template-not-run)", "evidence": "report.md#local-verification-results" },
+    "handoffAndWorkflowLinter": { "passed": 4, "failed": 0, "unit": "SHA-pinned workflows", "evidence": "report.md#local-verification-results" }
+  },
+  "unknowns": [
+    "Live GitHub Actions PR pass/fail execution on iamtichin/azync (pending Phase 6 authorized PR push)",
+    "Owner acceptance of O-02 follow-up lint package pins (eslint@10.16.0, @eslint/js@10.0.1, typescript-eslint@8.74.0, globals@17.14.0)"
+  ]
+}

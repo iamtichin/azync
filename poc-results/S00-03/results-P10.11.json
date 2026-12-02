@@ -1,0 +1,28 @@
+{
+  "gateId": "P10.11",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "affected dependency mapper + ci-required aggregate job" },
+  "criteria": [
+    {
+      "id": "P10.11.affected_dependency_mapper",
+      "expected": "Shared package changes deterministically flag all dependents in unit tests.",
+      "actual": "scripts/check-affected.mjs and tests/unit/ci-and-evidence.spec.ts passed (3/3 affected tests).",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "../../scripts/check-affected.mjs"]
+    },
+    {
+      "id": "P10.11.remote_aggregate_status",
+      "expected": "ci-required aggregate job enforces all required CI jobs in GitHub Actions PR.",
+      "actual": "Not yet executed remotely; awaiting Phase 6 authorized PR push.",
+      "result": "NOT_RUN",
+      "evidence": ["report.md#limitations-and-remote-verification"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Remote GitHub Actions ci-required verification pending Phase 6 authorized PR push."],
+  "ownerApproval": null
+}

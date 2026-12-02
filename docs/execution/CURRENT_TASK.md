@@ -1,5 +1,38 @@
 # Current Task
 
+## S00-03 CI, agent workflow and evidence baseline — 2026-12-02T14:01+07:00
+
+- **Task card:** [S00-03](../sprints/sprint-00/tasks/S00-03.md) (`Priority: P0`, `Status: NOT_STARTED` -> delegated to `agy` for Phase 3–5 implementation).
+- **Prerequisites verified:** `S00-01` `DONE` / `ACCEPTED` ([owner decision](../../poc-results/S00-01/owner-acceptance.md)); `S00-02` `DONE` / `ACCEPTED` ([owner decision](../../poc-results/S00-02/owner-acceptance.md)); `O-02` `ACCEPTED` (`2026-12-01` + `2026-12-02` addendum); `O-12` GitHub Private Free fallback `ACCEPTED` (`2026-12-02T13:59+07:00`); `DEV-BLUESTACKS` `ACCEPTED`. `S00-04` and `S00-09` remain `NOT_STARTED` and blocked until `S00-03` acceptance.
+- **Branch/base & working tree:** `feat/s00-03-ci-evidence` branched from `feat/s00-02-pg-harness` (`bff626c`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P09.6` (GitHub CI meaningful checks), `P10.11` (required CI dependency-aware checks), `P10.12` (evidence schema/results/artifacts), `P08.14` (supply chain CI permissions/scanning) — all `NOT_RUN` / `PENDING`.
+- **Verified GitHub Action Commit SHAs (resolved via `gh api` at `2026-12-02T14:00+07:00`):**
+  - `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (`v7.0.1`)
+  - `pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115` (`v6.1.1`)
+  - `actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` (`v7.2.0`)
+  - `subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2` (`v2.23.0`)
+  - `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9` (`v7.0.2`)
+  - `aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25` (`v0.36.0`)
+  - `google/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932` (`v2.7.1`)
+  - `gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e` (`v3.0.0`)
+- **Scoped plan & affected paths:**
+  - `.github/workflows/` (`ci.yml`, `integration.yml`, `mobile.yml`, `security.yml`, `README.md`), `package.json` / `pnpm-lock.yaml` (exact-pinned lint tooling if added for `O-02` review), `tools/` / `scripts/` (affected-package dependency check, PoC evidence/report schema validator + `poc:run`/`poc:report`, updated `validate_handoff.py` workflow security/SHA check), `poc-results/_template-not-run/` (sample `NOT_RUN` report), `tests/` (unit/negative tests for affected check & evidence validator), `docs/execution/*`, and `poc-results/S00-03/*`.
+  - **Owner decisions (`B-09` `CLOSED` at `13:59+07:00`):** `O-12` Private GitHub Free fallback confirmed (no protected-`main` claim, zero prod creds in CI/agents, human-only merge/promotion); push of `feat/s00-03-ci-evidence` + base branch `feat/s00-02-pg-harness` and PR pass/fail CI test on `iamtichin/azync` authorized (`main` never pushed directly).
+- **Delegation:** `agy --version` `1.5.21`, `agy models` lists `gemini-4-hydrogen-medium`. Assignment recorded at [agy-prompt.md](../../poc-results/S00-03/agy-prompt.md).
+
+### S00-03 Phase Checklist
+- [x] **1. Context recovery:** task card, prerequisites (`S00-01` & `S00-02` `DONE`/`ACCEPTED`, `O-02` `ACCEPTED`), branch (`feat/s00-03-ci-evidence` from `bff626c`), Git/remote state (`origin` `iamtichin/azync` private Free), `bluestacks-check.png` preserved, existing blockers checked.
+- [x] **2. Planning and delegation:** scope, negative cases, gates (`P09.6`, `P10.11`, `P10.12`, `P08.14`), verified Action SHAs, `O-12` GitHub fallback & push/PR authorization (`B-09` closed), and `agy` delegation recorded.
+- [x] **3. Implementation:** `agy` (`Gemini 4 Hydrogen (Medium)`) implemented `.github/workflows/{ci,integration,mobile,security}.yml`, `.github/workflows/README.md`, `eslint.config.mjs`, `scripts/check-affected.mjs`, `tools/validate_evidence.mjs`, `tools/poc-cli.mjs`, `tools/validate_handoff.py`, `poc-results/_template-not-run/`, and `tests/unit/ci-and-evidence.spec.ts` on `feat/s00-03-ci-evidence`.
+- [x] **4. Testing:** `agy` recorded exact commands and exit codes (`pnpm lint`, `pnpm check:ts`, `pnpm test:unit` `12/12`, `pnpm test:smoke` `4/4`, `pnpm test:security` `5/5`, `pnpm poc:validate`, `pnpm poc:report --id S00-02`, negative `pnpm poc:run --id INVALID-99`, `python tools/validate_handoff.py`).
+- [x] **5. Self-review:** `agy` wrote [agy-review.md](../../poc-results/S00-03/agy-review.md) with `SELF_REVIEW`, `Gemini 4 Hydrogen (Medium)` start/end verification, and `O-02` lint pin proposal.
+- [ ] **6. Independent review/remediation:** receiving agent writes `poc-results/S00-03/agent-review.md`, reruns relevant checks, executes authorized PR push & live GitHub Actions pass/fail verification on `iamtichin/azync`, and closes or records every finding after re-review.
+- [ ] **7. Evidence validation:** final evidence and status records reconciled; `python tools/validate_handoff.py` and `pnpm poc:validate` run successfully.
+- [ ] **8. Git checkpoint:** local commit or explicit dirty-tree handoff recorded; push only as authorized by owner (`feat/s00-03-ci-evidence`, never `main`).
+- [ ] **9. Owner acceptance:** owner records task/gate decision; dependent work (`S00-04`, `S00-09`) starts only after `S00-03` acceptance.
+
+**Exact next action:** Independent reviewer inspects `poc-results/S00-03/agy-review.md` and the `feat/s00-03-ci-evidence` diff, runs Phase 6 checks and the authorized PR pass/fail test on `iamtichin/azync`, and prepares `S00-03` for Phase 9 owner acceptance.
+
 ## S00-02 PostgreSQL and isolated test harness — 2026-12-02T04:00+07:00
 
 - **Task card:** [S00-02](../sprints/sprint-00/tasks/S00-02.md) (`Priority: P0`, `Status: DONE` — owner acceptance recorded `2026-12-02T04:00+07:00`; [owner decision](../../poc-results/S00-02/owner-acceptance.md)).
