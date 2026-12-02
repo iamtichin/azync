@@ -1,0 +1,9 @@
+$ pnpm test:integration
+tests/integration/s00-04-telemetry-policy.spec.ts -> 5 passed (5) (37171ms)
+  - propagates API -> Worker -> synthetic provider traceparent and records usage separately (P07.1, P07.2, P07.3, P08.13) -> PASS
+  - enforces usage quota, idempotency, conflict, and unknown != 0 (P07.4) -> PASS
+  - serializes concurrent reserveUsage capacity races and supports releaseUsage + ownership checks (P07.4) -> PASS
+  - commits atomic audit + business write, fails closed on canary/audit error, and serves masked views (P07.5) -> PASS
+  - isolates unreachable OTLP collector and bounded queue without crashing caller (P07.8) -> PASS
+tests/integration/pg-testcontainers.spec.ts -> 4 passed (4) (38109ms)
+Total: 9 passed (9), EXIT 0 (40.85s).

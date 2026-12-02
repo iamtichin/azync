@@ -1,0 +1,21 @@
+{
+  "gateId": "P07.8",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "ownerApproval": null,
+  "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "bounded log sink + unreachable OTLP port integration test" },
+  "criteria": [
+    {
+      "id": "P07.8.telemetry_failure_isolation_and_bounded_buffers",
+      "expected": "Sink failures and unreachable OTLP collector drop excess entries within bounded queues without crashing callers.",
+      "actual": "Unit and integration tests verified BoundedLogSink (maxBufferedEntries=2, dropped=1) and BoundedSanitizingSpanProcessor against closed port (enqueued=2, dropped=1, exportFailures>=1) without throwing.",
+      "result": "PASS",
+      "evidence": ["report.md#verification-results", "logs/check-and-unit-redacted.txt", "logs/integration-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Alerting/queue lag health metrics (P07.6) remain S00-16 scope."]
+}

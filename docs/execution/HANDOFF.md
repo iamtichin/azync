@@ -1,5 +1,85 @@
 # Active Agent Handoff
 
+## S00-04 Phase 6–8 independent review & local checkpoint ready for owner — 2026-12-03T00:46+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — Phases 1–8 complete (`REVIEW`), awaiting Phase 9 (`Owner acceptance`); all 7 gates (`P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13`) are `COMPLETE` / `PENDING` in `gate-register.json`.
+2. **Branch and commit SHA:** `feat/s00-04-telemetry-policy` branched from `origin/main` (`e44d588ef102afd8b358834180f408b0671e667a`); local scoped Phase 8 commit created on `feat/s00-04-telemetry-policy` (no push or merge without owner instruction).
+3. **Working tree and uncommitted changes:** Clean across all `S00-04` tracked files after local checkpoint commit; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched outside git.
+4. **Completed work:** `agy` (`Gemini 4 Hydrogen (Medium)`) implemented `@azync/security`, `@azync/observability`, Drizzle migration `0001_bumpy_whiplash.sql`, `apps/{api,worker}` trace wiring, `scripts/check-affected.mjs`, tests, and `poc-results/S00-04/`, then remediated `IR-S04-01`..`IR-S04-03` (`lockAccount` `FOR UPDATE`, `releaseUsage`, reservation ownership checks, concurrent race test, affected graph + `ownerApproval: null`). Round 2 independent verification passed 100% and closed all findings in [agent-review.md](../../poc-results/S00-04/agent-review.md).
+5. **Remaining work:** Owner reviews diff/evidence, optionally authorizes pushing `feat/s00-04-telemetry-policy` to open PR directly into `main` (and runs CI), and records Phase 9 owner acceptance for `S00-04`, its 7 gates (`P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13`), and the `O-02` follow-up pins.
+6. **Actual test results:** Round 2 independent verification (`task-1027`, `2026-12-03T00:44–00:46+07:00`) + post-review validation: `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`20/20`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`7/7`); `pnpm test:integration` EXIT `0` (`9/9` on Testcontainers `postgres:18.7`, `10.27s`); `pnpm poc:validate` EXIT `0` (`5` bundles / `22` files); `python tools/validate_handoff.py` EXIT `0`; `git diff --check` EXIT `0`.
+7. **Evidence file paths:** [report.md](../../poc-results/S00-04/report.md), [pr-summary.md](../../poc-results/S00-04/pr-summary.md), [agy-review.md](../../poc-results/S00-04/agy-review.md), [agent-review.md](../../poc-results/S00-04/agent-review.md), [environment.json](../../poc-results/S00-04/environment.json), [metrics.json](../../poc-results/S00-04/metrics.json), `poc-results/S00-04/results-P*.json`, `poc-results/S00-04/logs/*.txt`.
+8. **Known blockers:** None (`B-10` `CLOSED`).
+9. **Pending decisions:** `O-02` follow-up pins proposal (`pino@10.4.0`, `@opentelemetry/api@1.10.0`, `@opentelemetry/core@3.1.1`, `@opentelemetry/resources@3.1.1`, `@opentelemetry/sdk-trace@3.1.1`, `@opentelemetry/exporter-trace-otlp-http@0.301.2`) `PENDING` owner review; all 7 `S00-04` gate decisions `PENDING`; `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Owner reviews [agent-review.md](../../poc-results/S00-04/agent-review.md) and `feat/s00-04-telemetry-policy`, authorizes PR push straight into `main` if desired, and records `S00-04` Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (implementation & Round 1 remediation); independent reviewer (`Gemini 4 Hydrogen (High)`).
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]` (`OWNER_ACCEPTANCE: PENDING`).
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-04/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `COMPLETE` — `IR-S04-01`..`IR-S04-03` all `RESOLVED` ([agent-review.md](../../poc-results/S00-04/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-04 Phase 3–5 implementation & SELF_REVIEW ready for Phase 6 — 2026-12-03T00:31+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — Phases 3–5 complete (`REVIEW`, `SELF_REVIEW`), awaiting Phase 6 (`INDEPENDENT_REVIEW`); all 7 target gates (`P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13`) are `COMPLETE` / `PENDING` in `gate-register.json`.
+2. **Branch and commit SHA:** `feat/s00-04-telemetry-policy` branched from `origin/main` (`e44d588ef102afd8b358834180f408b0671e667a`); uncommitted working tree ready for Phase 6 independent review (no commit or push performed).
+3. **Working tree and uncommitted changes:** `pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `scripts/check-affected.mjs`, `tools/clean-dist.mjs`, `packages/database/{src/schema.ts,drizzle/0001_bumpy_whiplash.sql,drizzle/meta/{_journal.json,0001_snapshot.json}}`, `packages/security/`, `packages/observability/`, `apps/{api,worker}/{package.json,src/main.ts,src/telemetry.ts}`, `tests/fixtures/security/`, `tests/{unit,security,integration}/*s00-04*`/`telemetry-privacy*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{tasks/S00-04.md,backlog.json,backlog.csv}`, `docs/execution/*`, and `poc-results/S00-04/*`. Untouched: `apps/mobile` dependencies, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Implemented `@azync/security` (`SafeAppError`, redaction/canary guards, `normalizeUsageMeasurement`, `PgUsageLedgerRepository`, `PgAuditTrailRepository`, `PgOperatorMaskedQueryRepository`), `@azync/observability` (allowlisted `pino@10.4.0` + `BoundedLogSink`, `W3CTraceContextPropagator`, `OTLPTraceExporter`, `BoundedSanitizingSpanProcessor`), Drizzle migration `0001_bumpy_whiplash.sql`, `apps/{api,worker}` telemetry wiring, `scripts/check-affected.mjs` dependency edges, security/unit/Testcontainers integration tests, complete `poc-results/S00-04/` bundle (`results-P07.{1,2,3,4,5,8}.json`, `results-P08.13.json`, `report.md`, `pr-summary.md`, `metrics.json`, `environment.json`, `logs/*`, `agy-review.md`), and `REVIEW` status updates.
+5. **Remaining work:** Phase 6 independent review (`poc-results/S00-04/agent-review.md`), Phase 7 evidence validation, Phase 8 git checkpoint on `feat/s00-04-telemetry-policy`, and Phase 9 owner acceptance (including `O-02` follow-up pins).
+6. **Actual test results:** `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`20/20`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`7/7`); `pnpm test:integration` EXIT `0` (`8/8` on Testcontainers `postgres:18.7`); `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check` verified after final edits.
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-04/agy-review.md), [report.md](../../poc-results/S00-04/report.md), [pr-summary.md](../../poc-results/S00-04/pr-summary.md), [environment.json](../../poc-results/S00-04/environment.json), [metrics.json](../../poc-results/S00-04/metrics.json), `poc-results/S00-04/results-P*.json`, `poc-results/S00-04/logs/*.txt`.
+8. **Known blockers:** None (`B-10` `CLOSED`).
+9. **Pending decisions:** `O-02` follow-up pins proposal (`pino@10.4.0`, `@opentelemetry/api@1.10.0`, `@opentelemetry/core@3.1.1`, `@opentelemetry/resources@3.1.1`, `@opentelemetry/sdk-trace@3.1.1`, `@opentelemetry/exporter-trace-otlp-http@0.301.2`) `PENDING` owner review; all 7 `S00-04` gate decisions `PENDING`; `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Independent reviewer inspects `poc-results/S00-04/agy-review.md` and the `feat/s00-04-telemetry-policy` diff for Phase 6 review.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`), worktree `D:\azync` (`feat/s00-04-telemetry-policy`).
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-04/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-04 safe pause checkpoint (owner machine shutdown) — 2026-12-02T16:39+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — **PAUSED cleanly during Phase 3–4** per owner request (`dừng lại an toàn nhé do tôi chuẩn bị tắt máy`); `B-10` `CLOSED` (`2026-12-02T16:18+07:00`), task status stays `NOT_STARTED`, all 7 gates (`P07.1`–`P07.5`, `P07.8`, `P08.13`) stay `NOT_RUN` / `PENDING` in `gate-register.json`.
+2. **Branch and commit SHA:** `feat/s00-04-telemetry-policy` branched from `origin/main` (`e44d588ef102afd8b358834180f408b0671e667a`), no local commits added yet beyond `e44d588`.
+3. **Working tree and uncommitted changes:** Preserved WIP from `agy` (`task-942`, cleanly cancelled): modified `pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `scripts/check-affected.mjs`, `tools/clean-dist.mjs`, `packages/database/{src/schema.ts,drizzle/meta/_journal.json}`, `apps/{api,worker}/{package.json,src/main.ts}`, `docs/execution/*`; untracked `packages/security/`, `packages/observability/`, `packages/database/drizzle/0001_bumpy_whiplash.sql`, `packages/database/drizzle/meta/0001_snapshot.json`, `apps/{api,worker}/src/telemetry.ts`, `tests/fixtures/security/`, `tests/{unit,security,integration}/*s00-04*`/`telemetry-privacy*`, and draft `poc-results/S00-04/` (`agy-prompt.md`, `logs/`, `environment.json`, `metrics.json`, `report.md`, `pr-summary.md`, `results-P07.{1,2,3,4,5,8}.json`). Untouched: `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** `B-10` approved by owner (`16:18+07:00`); `agy` implemented code, Drizzle migration, and tests before `task-942` was safely stopped during `pnpm check`. `docker ps -a` verified 0 running/leftover containers and 0 active background tasks.
+5. **Remaining work:** Resume `agy` (using `poc-results/S00-04/agy-prompt.md` and `gemini-4-hydrogen-medium`) to create missing `poc-results/S00-04/results-P08.13.json` and `agy-review.md`, update `gate-register.json` / `S00-04.md` / `backlog.*` to `REVIEW`, and finish `pnpm check`, `test:unit`, `test:smoke`, `test:security`, `test:integration`, `poc:validate`, `validate_handoff.py`; then perform Phase 6 independent review, PR directly into `main`, and Phase 9 owner acceptance.
+6. **Actual test results:** Interrupted cleanly before final test run completion; full verification suite must be run fresh on resume (with Docker Desktop active).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-04/agy-prompt.md), draft `poc-results/S00-04/{report.md,pr-summary.md,metrics.json,environment.json,results-P07.{1,2,3,4,5,8}.json}`, [CURRENT_TASK.md](CURRENT_TASK.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** None (`B-10` `CLOSED`; resume requires Docker Desktop running for `test:integration`).
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` remain `PENDING`; `O-02` follow-up for Pino/OTel pins will be proposed upon `S00-04` completion.
+10. **Exact next action:** Resume `feat/s00-04-telemetry-policy`, finish remaining `S00-04` deliverables & full test run via `agy`, then run independent review + PR to `main`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (`task-942` cleanly cancelled at `16:39+07:00`).
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN` (`agy-review.md` not yet written).
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-04 Phase 1–2 intake & B-10 owner coordination (on main e44d588) — 2026-12-02T16:15+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — Phase 1–2 (`Context recovery` & `Planning`), awaiting owner `B-10` approval before Phase 3–5 implementation via `agy`; backlog status `NOT_STARTED`, target gates `P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13` `NOT_RUN` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-04-telemetry-policy` branched cleanly from `origin/main` (`e44d588ef102afd8b358834180f408b0671e667a`, PR `#24` merged with `S00-01`–`S00-03` + `.gitleaks.toml`).
+3. **Working tree and uncommitted changes:** Phase 1–2 intake doc updates only (`docs/execution/{CURRENT_TASK,BLOCKERS,PROJECT_STATUS,HANDOFF}.md`). Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Verified PR `#24` merged into `main` (`e44d588`, 10/10 PR checks PASS after `.gitleaks.toml` `29b6b62`), recovered `S00-04` task card, domain docs, existing `@azync/database` schema/roles, and verified npm peer compatibility for `pino@10.4.0` + `@opentelemetry/{api@1.10.0,core@3.1.1,resources@3.1.1,sdk-trace@3.1.1,exporter-trace-otlp-http@0.301.2}`.
+5. **Remaining work:** Resolve `B-10` owner confirmation, delegate Phase 3–5 implementation/tests/`SELF_REVIEW` to `agy --model gemini-4-hydrogen-medium`, execute Phase 6 independent review & PR checks directly against `main`, Phase 7 validation, Phase 8 checkpoint, and Phase 9 owner acceptance.
+6. **Actual test results:** Intake git/registry verification (`2026-12-02T16:12–16:15+07:00`): `gh pr view 24` (`MERGED` `e44d588`), `npm view` verified peer-clean `pino@10.4.0` + `@opentelemetry/api@1.10.0` + `@opentelemetry/sdk-trace@3.1.1` + `@opentelemetry/exporter-trace-otlp-http@0.301.2`.
+7. **Evidence file paths:** [S00-04 task card](../sprints/sprint-00/tasks/S00-04.md), [CURRENT_TASK.md](CURRENT_TASK.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** `B-10` `OPEN` (owner confirmation to modify shared `@azync/database` schema/migration and workspace lockfile with pinned Pino/OTel packages).
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` remain `PENDING`; `B-10` coordination open for `S00-04`; any new packages in `S00-04` will propose an `O-02` follow-up addendum.
+10. **Exact next action:** Owner confirms `B-10`, then delegate `S00-04` implementation to `agy --model gemini-4-hydrogen-medium`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (ready once `B-10` confirmed).
+  - `Checklist state:` Phase 1 `[x]`, Phases 2–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
 ## S00-03 Phase 9 owner acceptance and S00-04 / S00-09 readiness — 2026-12-02T15:39+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-03` (`CI, agent workflow and evidence baseline`) — Phase 9 complete (`OWNER_ACCEPTANCE: ACCEPTED`, `DONE`); `S00-04` (`Safe telemetry and policy harness`) and `S00-09` (`Browser sandbox and network boundary`) are now **unblocked and ready** (`NOT_STARTED`; await owner intake direction).

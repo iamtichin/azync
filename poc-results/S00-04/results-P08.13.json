@@ -1,0 +1,28 @@
+{
+  "gateId": "P08.13",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "ownerApproval": null,
+  "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "canary fixtures + security + Testcontainers integration tests" },
+  "criteria": [
+    {
+      "id": "P08.13.telemetry_privacy",
+      "expected": "Telemetry logs, OTLP traces, safe error responses, and evidence artifacts contain zero raw payloads, synthetic secret canaries, or unredacted credentials.",
+      "actual": "pnpm test:security (7/7), packages/security unit tests (3/3), packages/observability unit tests (2/2), and Testcontainers integration tests (s00-04-telemetry-policy.spec.ts 5/5) verified allowlisted Pino logging, sanitized OTel span attributes, fail-closed canary blocking, and zero credential/canary leaks.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#verification-results",
+        "logs/check-and-unit-redacted.txt",
+        "logs/smoke-and-security-redacted.txt",
+        "logs/integration-redacted.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Verified against synthetic canary fixtures (tests/fixtures/security/canary-fixtures.v1.json) and local loopback/Testcontainers PostgreSQL 18.7 only."
+  ]
+}

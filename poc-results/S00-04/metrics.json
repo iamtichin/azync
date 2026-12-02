@@ -1,0 +1,16 @@
+{
+  "baseCommit": "e44d588ef102afd8b358834180f408b0671e667a",
+  "branch": "feat/s00-04-telemetry-policy",
+  "paidProviderCalls": 0,
+  "executedChecks": {
+    "lint": { "passed": 1, "failed": 0, "unit": "workspace eslint run", "evidence": "report.md#verification-results" },
+    "typecheck": { "passed": 6, "failed": 0, "unit": "projects (database, security, observability, api, worker, tests)", "evidence": "report.md#verification-results" },
+    "unitTests": { "passed": 20, "failed": 0, "unit": "tests (database 2, security 3, observability 2, api 3, worker 2, tests/unit 8)", "evidence": "logs/check-and-unit-redacted.txt" },
+    "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "logs/smoke-and-security-redacted.txt" },
+    "securityTests": { "passed": 7, "failed": 0, "unit": "tests (env-and-secrets 5, telemetry-privacy 2)", "evidence": "logs/smoke-and-security-redacted.txt" },
+    "integrationTests": { "passed": 9, "failed": 0, "unit": "tests (pg-testcontainers 4, s00-04-telemetry-policy 5)", "evidence": "logs/integration-redacted.txt" }
+  },
+  "unknowns": [
+    "Owner acceptance of O-02 follow-up pins (pino@10.4.0, @opentelemetry/api@1.10.0, @opentelemetry/core@3.1.1, @opentelemetry/resources@3.1.1, @opentelemetry/sdk-trace@3.1.1, @opentelemetry/exporter-trace-otlp-http@0.301.2)"
+  ]
+}
