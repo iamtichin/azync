@@ -1,0 +1,65 @@
+name: Integration
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration-and-security:
+    name: PostgreSQL Integration, Compose Isolation & Security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.18.0"
+          cache: pnpm
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Build database package
+        run: pnpm --filter @azync/database build
+
+      - name: Run security tests (env & secret canary)
+        run: pnpm exec vitest run tests/security --reporter=default --reporter=junit --outputFile=ci-artifacts/security-test-summary.xml
+
+      - name: Run PostgreSQL Testcontainers integration tests
+        run: pnpm exec vitest run tests/integration --reporter=default --reporter=junit --outputFile=ci-artifacts/integration-test-summary.xml
+
+      - name: Verify Compose lifecycle and worktree isolation
+        run: node tools/verify-compose-isolation.mjs
+
+      - name: Collect sanitized Compose summary
+        if: always()
+        run: |
+          mkdir -p ci-artifacts
+          if [ -f poc-results/S00-02/compose-isolation-summary.json ]; then
+            cp poc-results/S00-02/compose-isolation-summary.json ci-artifacts/compose-isolation-summary.json
+          fi
+
+      - name: Upload sanitized integration artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: integration-artifacts
+          path: ci-artifacts/
+          retention-days: 7
+          if-no-files-found: warn

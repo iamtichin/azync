@@ -8,3 +8,8 @@ allowBuilds:
   cpu-features: false
   protobufjs: false
   ssh2: false
+
+overrides:
+  "@esbuild-kit/core-utils>esbuild": "0.25.12"
+  "archiver-utils>glob": ">=13.0.7"
+  "glob>minimatch": ">=11.0.10"

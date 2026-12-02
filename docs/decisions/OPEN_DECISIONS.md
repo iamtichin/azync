@@ -12,7 +12,7 @@
 | O-09 | Legal/privacy retention/deletion, encryption fields and KMS/key lifecycle |
 | O-10 | FCM identifier/TTL/binding lifecycle, optional SSE |
 | O-11 | Operator access, trace backend, optional telemetry, audit retention |
-| O-12 | VPS/region/storage/network, RPO/RTO, budget, GitHub visibility/plan |
+| O-12 | VPS/region/storage/network, RPO/RTO, budget, GitHub visibility/plan — **CONDITIONAL / PARTIAL (GitHub Private Free fallback ACCEPTED 2026-12-02; VPS/budget/RPO/RTO PENDING)** |
 | O-13 | Test corpus, coverage/device matrix and benchmark thresholds |
 | O-14 | Sprint effort, capacity and 3–4 month feasibility; proposed plan, review after foundation |
 
@@ -77,3 +77,27 @@ Revert the `O-02` approval record in `docs/decisions/OPEN_DECISIONS.md` and alig
 ### Owner Approval
 - **Approved by:** Owner (`2026-12-01`, Asia/Saigon) — exact tested development/synthetic technologies and versions only, subject to all explicit limits above.
 - **S00-02 Follow-Up Addendum (`2026-12-02T04:00+07:00`, Asia/Saigon):** Following owner acceptance of `S00-02` ([owner-acceptance.md](../../poc-results/S00-02/owner-acceptance.md)), the exact-pinned `S00-02` database/test dependencies (`drizzle-kit@0.31.11`, `@types/pg@8.23.1`, `zod@4.6.7`, `testcontainers@12.2.2`, `@testcontainers/postgresql@12.2.2` alongside `postgres:18.7`, `pg@8.23.1`, `drizzle-orm@0.45.4` in `pnpm-lock.yaml`) are **ACCEPTED** for development/synthetic scope on Windows 11 x64 + Docker Desktop `29.9.3` / Compose `v5.7.0`. GitHub Linux CI execution (`S00-03`), selective RLS (`S00-15`), production DB/SSL/backup readiness, and Step 07 (`O-01`) remain separate pending approvals.
+- **S00-03 Follow-Up Addendum (`2026-12-02T15:39+07:00`, Asia/Saigon):** Following owner acceptance of `S00-03` ([owner-acceptance.md](../../poc-results/S00-03/owner-acceptance.md)), the exact-pinned `S00-03` ESLint devDependencies (`eslint@10.16.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.74.0`, `globals@17.14.0`) and scoped `pnpm-workspace.yaml` dev overrides (`@esbuild-kit/core-utils>esbuild: 0.25.12`, `archiver-utils>glob: >=13.0.7` resolving `15.0.0`, `glob>minimatch: >=11.0.10` resolving `11.0.10` in `pnpm-lock.yaml`) are **ACCEPTED** for development/CI scope on Windows 11 x64 and GitHub-hosted `ubuntu-latest` PR runners (`iamtichin/azync#23`). `O-01`, `O-03`–`O-11`, `O-12` VPS/budget/RPO/RTO, and `O-13`–`O-14` remain separate pending owner decisions.
+
+---
+
+## O-12 (Partial — GitHub Visibility/Plan Fallback) — Private GitHub Free + Manual Merge/Promotion Fallback
+
+- **Decision ID:** `O-12` (GitHub visibility/plan slice only; VPS/region/storage/network/RPO/RTO/budget remain `PENDING`)
+- **Owner:** Human Owner (`2026-12-02T13:59+07:00`, Asia/Saigon)
+- **Status:** `CONDITIONAL` (GitHub Private Free fallback **ACCEPTED** for Sprint 00 / `S00-03`; VPS/budget/RPO/RTO remain `PENDING` for `S00-18`/`S00-19`)
+- **Linked Task:** [`S00-03`](../sprints/sprint-00/tasks/S00-03.md)
+
+### Context & Constraints
+- `gh repo view iamtichin/azync` confirmed a **private GitHub Free** repository (`visibility: PRIVATE`, Actions enabled).
+- `gh api repos/iamtichin/azync/branches/main/protection` returned HTTP `403` (`Upgrade to GitHub Pro or make this repository public to enable this feature`). Server-side GitHub branch protection and required status checks are unavailable on private GitHub Free repositories.
+
+### Decision & Controls
+- Keep `iamtichin/azync` as a **Private GitHub Free** repository and apply the fallback policy in [CI_SPEC.md](../engineering/CI_SPEC.md) and [SECURITY.md](../security/SECURITY.md):
+  1. Never claim server-side protected `main` enforcement while on private GitHub Free.
+  2. Keep production credentials completely out of CI workflows and coding agents (`0` prod secrets, synthetic/fake providers only).
+  3. Restrict coding agents to local/feature-branch work; human owner performs PR review, merge, and any later promotion manually.
+- **S00-03 PR Verification Authorization (`2026-12-02T13:59+07:00`):** Owner explicitly authorized pushing `feat/s00-03-ci-evidence` (and base branch `feat/s00-02-pg-harness` as needed, without pushing directly to `main`) and opening a PR on `iamtichin/azync` to demonstrate meaningful pass/fail GitHub Actions CI checks using synthetic data only.
+
+### Rollback
+Upgrade `iamtichin/azync` to GitHub Pro (or change visibility only after owner privacy/security review) to enable server-side branch protection on `main`, and update `O-12` accordingly.

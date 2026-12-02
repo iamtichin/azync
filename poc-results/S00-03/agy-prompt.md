@@ -1,0 +1,41 @@
+Implement task `S00-03` (`CI, agent workflow and evidence baseline`) on branch `feat/s00-03-ci-evidence` in `D:\azync`, keeping **Gemini 4 Hydrogen (Medium)** active throughout implementation and every remediation round.
+
+Read `AGENTS.md`, `README.md`, `docs/architecture/BASELINE.md`, `docs/decisions/OPEN_DECISIONS.md`, `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, `docs/engineering/CONVENTIONS.md`, `docs/engineering/CI_SPEC.md`, `docs/security/SECURITY.md`, `docs/testing/QUALITY.md`, `docs/poc/EVIDENCE.md`, `docs/poc/GATES.md`, `docs/poc/report-template.md`, `docs/poc/results-template.json`, `docs/sprints/sprint-00/tasks/S00-03.md`, `.github/workflows/README.md`, `tools/validate_handoff.py`, and `docs/execution/*`.
+
+## Approved Owner Decisions & Hard Boundaries
+- `O-12` (GitHub visibility/plan fallback): Owner confirmed keeping `iamtichin/azync` as a **Private GitHub Free** repository (`2026-12-02T13:59+07:00`). Follow [CI_SPEC.md](../../docs/engineering/CI_SPEC.md) & [SECURITY.md](../../docs/security/SECURITY.md): do NOT claim protected `main`, keep `0` production secrets in CI/agents, and leave merges/promotions strictly manual for the owner.
+- Do NOT push, merge to `main`, force-push, or create `deploy-*.yml` / `release.yml` workflows. The receiving agent will coordinate the authorized PR push and live GitHub Actions pass/fail verification during/after Phase 6 or with you as needed.
+- Keep `O-01` (Step 07 mobile) `PENDING`: do NOT add Step 07 dependencies to `apps/mobile`.
+- Preserve `poc-results/S00-01/bluestacks-check.png` untracked and `Azync_Final_Handoff/` ignored/untouched.
+- `paidProviderCalls: 0`; synthetic/fake providers only; never weaken assertions or fabricate SHAs/outputs.
+
+## Verified 40-Character GitHub Action Commit SHAs (Use ONLY These Verified SHAs)
+- `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (`# v7.0.1`)
+- `pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115` (`# v6.1.1`)
+- `actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` (`# v7.2.0`)
+- `subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2` (`# v2.23.0`)
+- `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9` (`# v7.0.2`)
+- `aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25` (`# v0.36.0`)
+- `google/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932` (`# v2.7.1`)
+- `gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e` (`# v3.0.0`)
+
+## Target Gates & Implementation Scope (`P09.6`, `P10.11`, `P10.12`, `P08.14`)
+1. **GitHub Actions Workflows (`.github/workflows/`, `P09.6`, `P10.11`, `P08.14`):**
+   - Implement `ci.yml`, `integration.yml`, `mobile.yml`, and `security.yml` matching `CI_SPEC.md`:
+     - Top-level `permissions: contents: read` on all workflows (least privilege; zero `pull_request_target`, zero deploy/release workflows, zero prod secrets).
+     - Concurrency cancel-in-progress per PR/ref; `actions/checkout` with `persist-credentials: false`; all third-party actions pinned to the verified 40-char commit SHAs above.
+     - `ci.yml`: triggers on `pull_request` (any base branch so PRs to `feat/*` or `main` run) and `push` to `main`; pinned Node `24.18.0` / pnpm `11.7.0`, frozen install, lint (`pnpm lint`), typecheck (`pnpm check:ts`), unit (`pnpm test:unit`), build/smoke (`pnpm test:smoke`), affected-dependency check (`scripts/check-affected.mjs`), and a **stable aggregate required status job** (`ci-required`) that always runs (`if: always()`) and fails if any dependency job failed or was skipped unexpectedly.
+     - `integration.yml`: triggers on `pull_request` / `push` to `main`; runs `pnpm test:security` and `pnpm test:integration` (Testcontainers `postgres:18.7`) plus `node tools/verify-compose-isolation.mjs` on `ubuntu-latest` with Docker, uploading sanitized XML/JSON artifacts (`retention-days: 7`).
+     - `mobile.yml`: triggers on `pull_request` / `push` to `main` (and runs `flutter-check` cleanly or via stable aggregate status without false-green skips); pins Flutter `3.47.7` via `subosito/flutter-action`, checks `tools/check-flutter-version.mjs`, `flutter pub get`, `flutter analyze`, `flutter test`, and `flutter build apk --debug` (no signing credentials).
+     - `security.yml`: triggers on `pull_request` / `push` to `main` / weekly `schedule`; runs Gitleaks secret scan (`gitleaks/gitleaks-action` or pinned official `gitleaks` CLI fallback if license-gated on orgs, with `fetch-depth: 0`), `google/osv-scanner-action` on `pnpm-lock.yaml`, workflow supply-chain linter (`tools/validate_handoff.py`), and `aquasecurity/trivy-action` fs/config scan on repo/Dockerfiles.
+   - Update `.github/workflows/README.md` to document the active Sprint 00 workflows (and still no production deploy workflows).
+2. **Lint & Affected-Dependency Checks (`P09.6`, `P10.11`):**
+   - Add exact-pinned lint tooling (e.g., `eslint`, `@eslint/js`, `typescript-eslint` — exact pinned versions, no `^`/`~`, documented as an `O-02` follow-up proposal) and root `"lint"` script in `package.json`, OR clean strict lint config across `apps/{api,worker}`, `packages/database`, `tests/`, `infra/scripts/`, `tools/`. Ensure `pnpm lint` exits `0` on valid code and non-zero on real lint violations.
+   - Add `scripts/check-affected.mjs` (or `tools/check-affected.mjs`) that maps workspace package dependencies (`packages/database` -> `apps/api`, `apps/worker`, `tests/integration`, `tests/security`, `tools/verify-compose-isolation.mjs`) so shared-package changes deterministically flag all dependents, with positive/negative unit tests in `tests/unit/` or `scripts/` tested by Vitest!
+3. **Evidence Schema Validator, `poc:run` / `poc:report` & Sample `NOT_RUN` Report (`P10.12`):**
+   - Add `tools/validate_evidence.mjs` (and root scripts `"poc:validate"`, `"poc:report"`, `"poc:run"` per `CONVENTIONS.md` failing honestly if unknown ID, never placeholder green) validating PoC bundles against `docs/poc/results-template.json` & `report-template.md` rules (valid JSON, `execution` in `NOT_RUN|PARTIAL|COMPLETE`, `decision` in `PENDING|CONDITIONAL|ACCEPTED|REJECTED|DEFERRED`, `criteria` non-empty with valid `result`, existing local evidence/anchor links, `paidProviderCalls === 0` unless explicitly approved, and zero secret-canary / unredacted credential strings).
+   - Add a valid sample `NOT_RUN` bundle under `poc-results/_template-not-run/` (`report.md`, `results.json`, `environment.json`, `metrics.json`) and prove `validate_evidence` accepts valid `S00-01`, `S00-02`, and `_template-not-run`, and **rejects** invalid/incomplete fixtures (missing criterion, broken link, fabricated pass on `NOT_RUN`, secret leak) in automated unit/security tests!
+   - Update `tools/validate_handoff.py` to replace `assert not list((root/'.github/workflows').glob('*.yml'))` with strict workflow validation: require `ci.yml`, `integration.yml`, `mobile.yml`, `security.yml`, verify every `uses:` is pinned to a 40-hex commit SHA, verify `permissions: contents: read`, forbid `pull_request_target`, and forbid `deploy-*.yml` / `release.yml`.
+4. **Local Verification & `poc-results/S00-03/` Deliverables:**
+   - Run all local checks (`pnpm lint`, `pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `pnpm test:integration` if needed, new `S00-03` tests, `python tools/validate_handoff.py`, `node tools/validate_evidence.mjs`, `git diff --check`). Note: live GitHub PR CI execution (`P09.6`, `P10.11`, `P08.14` remote runs) will be executed by the receiving agent / Phase 6 PR push on `iamtichin/azync`, OR by `agy` if permitted — do NOT push or merge yourself unless strictly needed; leave remote PR verification cleanly marked for Phase 6 if `git push`/`gh` is skipped locally.
+   - Write `poc-results/S00-03/agy-review.md` (`SELF_REVIEW`, model observed at start/end `Gemini 4 Hydrogen (Medium)`, exact commands & exit codes, changed paths, `O-02` follow-up lint package pins) and initial `poc-results/S00-03/` deliverables (`report.md`, `environment.json`, `metrics.json`, `pr-summary.md`, `results-P{09.6,10.11,10.12,08.14}.json`). Leave all 4 gate decisions `PENDING` and `S00-03` at `REVIEW` (or `execution: PARTIAL` for remote PR gates until live GitHub PR pass/fail runs complete!).
