@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-03 CI, agent workflow and evidence baseline — 2026-12-02T14:01+07:00
+## S00-03 CI, agent workflow and evidence baseline — 2026-12-02T15:02+07:00
 
-- **Task card:** [S00-03](../sprints/sprint-00/tasks/S00-03.md) (`Priority: P0`, `Status: NOT_STARTED` -> delegated to `agy` for Phase 3–5 implementation).
+- **Task card:** [S00-03](../sprints/sprint-00/tasks/S00-03.md) (`Priority: P0`, `Status: REVIEW` — Phases 1–7 complete after Round 3 `IR-S03-06` and live PR `#23` pass/fail verification; awaiting Phase 8 checkpoint & Phase 9 owner acceptance).
 - **Prerequisites verified:** `S00-01` `DONE` / `ACCEPTED` ([owner decision](../../poc-results/S00-01/owner-acceptance.md)); `S00-02` `DONE` / `ACCEPTED` ([owner decision](../../poc-results/S00-02/owner-acceptance.md)); `O-02` `ACCEPTED` (`2026-12-01` + `2026-12-02` addendum); `O-12` GitHub Private Free fallback `ACCEPTED` (`2026-12-02T13:59+07:00`); `DEV-BLUESTACKS` `ACCEPTED`. `S00-04` and `S00-09` remain `NOT_STARTED` and blocked until `S00-03` acceptance.
-- **Branch/base & working tree:** `feat/s00-03-ci-evidence` branched from `feat/s00-02-pg-harness` (`bff626c`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `P09.6` (GitHub CI meaningful checks), `P10.11` (required CI dependency-aware checks), `P10.12` (evidence schema/results/artifacts), `P08.14` (supply chain CI permissions/scanning) — all `NOT_RUN` / `PENDING`.
+- **Branch/base & working tree:** `feat/s00-03-ci-evidence` (head `b2e2a08`, green `023593872f39a2f1504f1be11e140b8c8f599a66`, branched from `feat/s00-02-pg-harness` `bff626c`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P09.6` (GitHub CI meaningful checks), `P10.11` (required CI dependency-aware checks), `P10.12` (evidence schema/results/artifacts), `P08.14` (supply chain CI permissions/scanning) — all `COMPLETE` / `PENDING` (owner decision remains `PENDING`).
 - **Verified GitHub Action Commit SHAs (resolved via `gh api` at `2026-12-02T14:00+07:00`):**
   - `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (`v7.0.1`)
   - `pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115` (`v6.1.1`)
@@ -26,12 +26,12 @@
 - [x] **3. Implementation:** `agy` (`Gemini 4 Hydrogen (Medium)`) implemented `.github/workflows/{ci,integration,mobile,security}.yml`, `.github/workflows/README.md`, `eslint.config.mjs`, `scripts/check-affected.mjs`, `tools/validate_evidence.mjs`, `tools/poc-cli.mjs`, `tools/validate_handoff.py`, `poc-results/_template-not-run/`, and `tests/unit/ci-and-evidence.spec.ts` on `feat/s00-03-ci-evidence`.
 - [x] **4. Testing:** `agy` recorded exact commands and exit codes (`pnpm lint`, `pnpm check:ts`, `pnpm test:unit` `12/12`, `pnpm test:smoke` `4/4`, `pnpm test:security` `5/5`, `pnpm poc:validate`, `pnpm poc:report --id S00-02`, negative `pnpm poc:run --id INVALID-99`, `python tools/validate_handoff.py`).
 - [x] **5. Self-review:** `agy` wrote [agy-review.md](../../poc-results/S00-03/agy-review.md) with `SELF_REVIEW`, `Gemini 4 Hydrogen (Medium)` start/end verification, and `O-02` lint pin proposal.
-- [ ] **6. Independent review/remediation:** receiving agent writes `poc-results/S00-03/agent-review.md`, reruns relevant checks, executes authorized PR push & live GitHub Actions pass/fail verification on `iamtichin/azync`, and closes or records every finding after re-review.
-- [ ] **7. Evidence validation:** final evidence and status records reconciled; `python tools/validate_handoff.py` and `pnpm poc:validate` run successfully.
-- [ ] **8. Git checkpoint:** local commit or explicit dirty-tree handoff recorded; push only as authorized by owner (`feat/s00-03-ci-evidence`, never `main`).
-- [ ] **9. Owner acceptance:** owner records task/gate decision; dependent work (`S00-04`, `S00-09`) starts only after `S00-03` acceptance.
+- [x] **6. Independent review/remediation:** Rounds 1–3 (`IR-S03-01`..`IR-S03-06`) remediated (`0235938` scoped `pnpm-workspace.yaml` overrides cleared all 4 Medium OSV CVEs); live PR `#23` passed all 4 workflows on `023593872f39a2f1504f1be11e140b8c8f599a66` (CI `46836019230`, Security `46836019291`, Integration `46836019305`, Mobile `46836019426`), and deliberate FAIL probe `edfac6e771ae46f1173c5d7a22484e85e03dfca2` failed cleanly in CI `46836957710` (reverted in `b2e2a08`).
+- [x] **7. Evidence validation:** final evidence (`poc-results/S00-03/*`, `logs/pr23-*.txt`), `docs/poc/gate-register.json`, and `docs/execution/*` reconciled (`execution: COMPLETE`, `decision: PENDING`); `pnpm poc:validate`, `python tools/validate_handoff.py`, and `pnpm check:ts` passed.
+- [x] **8. Git checkpoint:** final Round 4 evidence/status checkpoint committed on `feat/s00-03-ci-evidence` and pushed to PR `#23` (`iamtichin/azync`; `main` never pushed/merged; `poc-results/S00-01/bluestacks-check.png` preserved untracked).
+- [ ] **9. Owner acceptance:** owner records task/gate decision (`P09.6`, `P10.11`, `P10.12`, `P08.14` and `O-02` follow-up lint pins/overrides); dependent work (`S00-04`, `S00-09`) starts only after `S00-03` acceptance.
 
-**Exact next action:** Independent reviewer inspects `poc-results/S00-03/agy-review.md` and the `feat/s00-03-ci-evidence` diff, runs Phase 6 checks and the authorized PR pass/fail test on `iamtichin/azync`, and prepares `S00-03` for Phase 9 owner acceptance.
+**Exact next action:** Owner reviews PR `#23`, `poc-results/S00-03/*` evidence, and `poc-results/S00-03/agent-review.md`, then records Phase 9 acceptance for `S00-03`, gates `P09.6`/`P10.11`/`P10.12`/`P08.14`, and the `O-02` follow-up pins/overrides (unblocking `S00-04` and `S00-09`).
 
 ## S00-02 PostgreSQL and isolated test harness — 2026-12-02T04:00+07:00
 

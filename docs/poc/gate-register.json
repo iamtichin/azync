@@ -560,7 +560,7 @@
     "tasks": [
       "S00-03"
     ],
-    "execution": "PARTIAL",
+    "execution": "COMPLETE",
     "decision": "PENDING",
     "evidence": "poc-results/S00-03/results-P08.14.json"
   },
@@ -638,7 +638,7 @@
     "tasks": [
       "S00-03"
     ],
-    "execution": "PARTIAL",
+    "execution": "COMPLETE",
     "decision": "PENDING",
     "evidence": "poc-results/S00-03/results-P09.6.json"
   },
@@ -818,7 +818,7 @@
     "tasks": [
       "S00-03"
     ],
-    "execution": "PARTIAL",
+    "execution": "COMPLETE",
     "decision": "PENDING",
     "evidence": "poc-results/S00-03/results-P10.11.json"
   },

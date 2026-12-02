@@ -1,0 +1,67 @@
+﻿# PR #23 Green Run Summary (commit 023593872f39a2f1504f1be11e140b8c8f599a66)
+Affected Dependency Check	pass	12s	https://github.com/iamtichin/azync/actions/runs/46836019230/job/143304543005	
+Flutter 3.47.7 Analyze, Test & Debug APK	pass	5m20s	https://github.com/iamtichin/azync/actions/runs/46836019426/job/143304543010	
+Gitleaks Secret Scan	pass	8s	https://github.com/iamtichin/azync/actions/runs/46836019291/job/143304543200	
+Lint, Typecheck & Evidence Schema	pass	37s	https://github.com/iamtichin/azync/actions/runs/46836019230/job/143304543019	
+OSV Dependency Vulnerability Scan	pass	17s	https://github.com/iamtichin/azync/actions/runs/46836019291/job/143304543384	
+PostgreSQL Integration, Compose Isolation & Security	pass	1m25s	https://github.com/iamtichin/azync/actions/runs/46836019305/job/143304542626	
+Trivy Filesystem & Config Scan	pass	25s	https://github.com/iamtichin/azync/actions/runs/46836019291/job/143304542846	
+Unit & Built ESM Smoke	pass	40s	https://github.com/iamtichin/azync/actions/runs/46836019230/job/143304542571	
+Workflow Supply-Chain & Evidence Linter	pass	13s	https://github.com/iamtichin/azync/actions/runs/46836019291/job/143304543132	
+ci-required	pass	3s	https://github.com/iamtichin/azync/actions/runs/46836019230/job/143304878323	
+
+--- Run 46836019230 ---
+
+✓ feat/s00-03-ci-evidence CI iamtichin/azync#23 · 46836019230
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+✓ Unit & Built ESM Smoke in 40s (ID 143304542571)
+✓ Affected Dependency Check in 12s (ID 143304543005)
+✓ Lint, Typecheck & Evidence Schema in 37s (ID 143304543019)
+✓ ci-required in 3s (ID 143304878323)
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/iamtichin/azync/actions/runs/46836019230
+
+--- Run 46836019291 ---
+
+✓ feat/s00-03-ci-evidence Security iamtichin/azync#23 · 46836019291
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+✓ Trivy Filesystem & Config Scan in 25s (ID 143304542846)
+✓ Workflow Supply-Chain & Evidence Linter in 13s (ID 143304543132)
+✓ Gitleaks Secret Scan in 8s (ID 143304543200)
+✓ OSV Dependency Vulnerability Scan in 17s (ID 143304543384)
+
+ARTIFACTS
+gitleaks-results.sarif
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/iamtichin/azync/actions/runs/46836019291
+
+--- Run 46836019305 ---
+
+✓ feat/s00-03-ci-evidence Integration iamtichin/azync#23 · 46836019305
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+✓ PostgreSQL Integration, Compose Isolation & Security in 1m25s (ID 143304542626)
+
+ARTIFACTS
+integration-artifacts
+
+For more information about the job, try: gh run view --job=143304542626
+View this run on GitHub: https://github.com/iamtichin/azync/actions/runs/46836019305
+
+--- Run 46836019426 ---
+
+✓ feat/s00-03-ci-evidence Mobile iamtichin/azync#23 · 46836019426
+Triggered via pull_request about 5 minutes ago
+
+JOBS
+✓ Flutter 3.47.7 Analyze, Test & Debug APK in 5m20s (ID 143304543010)
+
+For more information about the job, try: gh run view --job=143304543010
+View this run on GitHub: https://github.com/iamtichin/azync/actions/runs/46836019426

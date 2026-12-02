@@ -73,3 +73,21 @@
   4. `pnpm poc:validate` (`node tools/validate_evidence.mjs`): **PASS** (exit `0`, `4` PoC bundle(s) / `15` results files, `0` schema/link/secret errors).
   5. `python tools/validate_handoff.py`: **PASS** (exit `0`, `22` task cards, acyclic graph, `92` gate records, `22` LV mappings, `4` SHA-pinned workflows).
   6. `git diff --check`: **PASS** (exit `0`).
+
+## Phase 6 Round 3 & Final Evidence Reconciliation (`SELF_REVIEW`, `2026-12-02T15:02+07:00`)
+- **Classification:** `SELF_REVIEW` (remediation of `IR-S03-06` and final evidence/status reconciliation after live PR `#23` pass/fail verification; independent re-review and owner acceptance required)
+- **Model Observed at Start & End:** `Gemini 4 Hydrogen (Medium)`
+- **Finding `IR-S03-06` Status:** `RESOLVED` (pending independent re-review)
+- **Changes Made:**
+  1. `pnpm-workspace.yaml` & `pnpm-lock.yaml` (commit `0235938`): added scoped overrides (`'@esbuild-kit/core-utils>esbuild': '0.25.12'`, `'archiver-utils>glob': '>=13.0.7'` resolving `15.0.0`, `'glob>minimatch': '>=11.0.10'` resolving `11.0.10`) eliminating all 4 Medium OSV CVEs from `pnpm-lock.yaml`.
+  2. Evidence & status reconciliation (`2026-12-02T15:02+07:00`): updated `poc-results/S00-03/{results-P09.6.json,results-P10.11.json,results-P10.12.json,results-P08.14.json,metrics.json,report.md,pr-summary.md,agy-review.md}`, `docs/poc/gate-register.json`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}` so all 4 `S00-03` gates have `execution: COMPLETE` and `decision: PENDING`, referencing `poc-results/S00-03/logs/pr23-green-0235938.txt` and `poc-results/S00-03/logs/pr23-negative-probe-fail-46836957710.txt`.
+- **Proposed `O-02` Follow-Up Pins & Overrides:**
+  - Lint packages: `eslint@10.16.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.74.0`, `globals@17.14.0`
+  - Scoped `pnpm-workspace.yaml` overrides: `'@esbuild-kit/core-utils>esbuild': '0.25.12'`, `'archiver-utils>glob': '>=13.0.7'` (resolving `15.0.0`), `'glob>minimatch': '>=11.0.10'` (resolving `11.0.10`)
+- **Live PR `#23` Evidence (`https://github.com/iamtichin/azync/pull/23`, `feat/s00-03-ci-evidence -> feat/s00-02-pg-harness`):**
+  - Green runs on `023593872f39a2f1504f1be11e140b8c8f599a66`: CI `46836019230` (Affected `12s`, Lint/Typecheck/Evidence `37s`, Unit/Smoke `40s`, `ci-required` `3s`), Security `46836019291` (Workflow Linter `13s`, Gitleaks `8s`, OSV-Scanner `17s`, Trivy `25s`, artifact `gitleaks-results.sarif`), Integration `46836019305` (`1m25s`, artifact `integration-artifacts`), Mobile `46836019426` (`5m20s`).
+  - Deliberate FAIL probe (`P09.6`) on temporary commit `edfac6e771ae46f1173c5d7a22484e85e03dfca2` (`scripts/ci-negative-probe.mjs`): CI `46836957710` FAILED cleanly (`Lint, Typecheck & Evidence Schema` `25s` exit `1`, `ci-required` exit `1`), immediately reverted in `b2e2a08`.
+- **Caveats (`O-12` Private Free):** Server-side branch protection and required status checks on `main` are unavailable (`HTTP 403`); PR review, merge, and promotion remain strictly manual for the human owner, and zero production credentials are stored in CI or agents.
+- **Re-Verification Commands & Observed Results (after final evidence/status edits):**
+  - Round 3 (`0235938`) local suite passed: `pnpm lint`, `pnpm check:ts`, `pnpm test:unit` (`12/12`), `pnpm test:smoke` (`4/4`), `pnpm test:security` (`5/5`), `pnpm test:integration` (`4/4` via Testcontainers), `drizzle-kit --help`, `pnpm poc:validate`, and `python tools/validate_handoff.py`.
+  - Final reconciliation validation (`2026-12-02T15:02+07:00`): `pnpm poc:validate` (exit `0`), `python tools/validate_handoff.py` (exit `0`), `pnpm check:ts` (exit `0`).

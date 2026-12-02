@@ -1,11 +1,11 @@
 {
   "gateId": "P10.11",
-  "execution": "PARTIAL",
+  "execution": "COMPLETE",
   "decision": "PENDING",
   "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": null },
-  "budget": { "paidProviderCalls": 0, "scope": "affected dependency mapper + ci-required aggregate job" },
+  "budget": { "paidProviderCalls": 0, "scope": "affected dependency mapper + live PR #23 ci-required aggregate job" },
   "criteria": [
     {
       "id": "P10.11.affected_dependency_mapper",
@@ -17,12 +17,16 @@
     {
       "id": "P10.11.remote_aggregate_status",
       "expected": "ci-required aggregate job enforces all required CI jobs in GitHub Actions PR.",
-      "actual": "Not yet executed remotely; awaiting Phase 6 authorized PR push.",
-      "result": "NOT_RUN",
-      "evidence": ["report.md#limitations-and-remote-verification"]
+      "actual": "Live PR #23 ci-required aggregate job succeeded (3s) on green commit 023593872f39a2f1504f1be11e140b8c8f599a66 (CI run 46836019230: Affected Dependency Check 12s, Lint, Typecheck & Evidence Schema 37s, Unit & Built ESM Smoke 40s) and failed cleanly (exit 1) on negative-probe commit edfac6e771ae46f1173c5d7a22484e85e03dfca2 (CI run 46836957710).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#remote-pr-23-verification-results",
+        "logs/pr23-green-0235938.txt",
+        "logs/pr23-negative-probe-fail-46836957710.txt"
+      ]
     }
   ],
   "metrics": { "file": "metrics.json" },
-  "limitations": ["Remote GitHub Actions ci-required verification pending Phase 6 authorized PR push."],
+  "limitations": ["O-12 Private GitHub Free lacks server-side required status checks on main (HTTP 403); gate decision remains PENDING."],
   "ownerApproval": null
 }

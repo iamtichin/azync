@@ -8,11 +8,13 @@
     "unitTests": { "passed": 12, "failed": 0, "unit": "tests (api 3, worker 2, database 2, unit 5)", "evidence": "report.md#local-verification-results" },
     "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "report.md#local-verification-results" },
     "securityEnvAndCanaryTests": { "passed": 5, "failed": 0, "unit": "tests", "evidence": "report.md#local-verification-results" },
+    "integrationTests": { "passed": 4, "failed": 0, "unit": "tests (Testcontainers postgres:18.7)", "evidence": "report.md#local-verification-results" },
     "evidenceSchemaValidator": { "passed": 4, "failed": 0, "unit": "bundles (S00-01, S00-02, S00-03, _template-not-run)", "evidence": "report.md#local-verification-results" },
-    "handoffAndWorkflowLinter": { "passed": 4, "failed": 0, "unit": "SHA-pinned workflows", "evidence": "report.md#local-verification-results" }
+    "handoffAndWorkflowLinter": { "passed": 4, "failed": 0, "unit": "SHA-pinned workflows", "evidence": "report.md#local-verification-results" },
+    "livePr23GreenWorkflows": { "passed": 4, "failed": 0, "unit": "GitHub Actions workflows (CI 46836019230, Security 46836019291, Integration 46836019305, Mobile 46836019426) on 023593872f39a2f1504f1be11e140b8c8f599a66", "evidence": "logs/pr23-green-0235938.txt" },
+    "livePr23NegativeProbe": { "passed": 0, "failed": 1, "unit": "deliberate lint failure run 46836957710 on edfac6e771ae46f1173c5d7a22484e85e03dfca2 (reverted in b2e2a08)", "evidence": "logs/pr23-negative-probe-fail-46836957710.txt" }
   },
   "unknowns": [
-    "Live GitHub Actions PR pass/fail execution on iamtichin/azync (pending Phase 6 authorized PR push)",
-    "Owner acceptance of O-02 follow-up lint package pins (eslint@10.16.0, @eslint/js@10.0.1, typescript-eslint@8.74.0, globals@17.14.0)"
+    "Owner acceptance of O-02 follow-up lint package pins (eslint@10.16.0, @eslint/js@10.0.1, typescript-eslint@8.74.0, globals@17.14.0) and scoped pnpm-workspace.yaml overrides (@esbuild-kit/core-utils>esbuild: 0.25.12, archiver-utils>glob: >=13.0.7, glob>minimatch: >=11.0.10)"
   ]
 }

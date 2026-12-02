@@ -10,9 +10,13 @@
     {
       "id": "P10.12.validate_existing_and_template_bundles",
       "expected": "validate_evidence.mjs accepts valid S00-01, S00-02, S00-03, and _template-not-run bundles.",
-      "actual": "pnpm poc:validate exited 0 across all 4 bundles.",
+      "actual": "pnpm poc:validate exited 0 across all 4 bundles locally and in live PR #23 CI run 46836019230 (commit 023593872f39a2f1504f1be11e140b8c8f599a66); Security run 46836019291 and Integration run 46836019305 uploaded artifacts gitleaks-results.sarif and integration-artifacts.",
       "result": "PASS",
-      "evidence": ["report.md#local-verification-results", "../../tools/validate_evidence.mjs"]
+      "evidence": [
+        "report.md#local-verification-results",
+        "../../tools/validate_evidence.mjs",
+        "logs/pr23-green-0235938.txt"
+      ]
     },
     {
       "id": "P10.12.reject_invalid_and_leaked_fixtures",

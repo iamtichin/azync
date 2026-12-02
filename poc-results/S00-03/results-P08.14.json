@@ -1,28 +1,28 @@
 {
   "gateId": "P08.14",
-  "execution": "PARTIAL",
+  "execution": "COMPLETE",
   "decision": "PENDING",
   "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": null },
-  "budget": { "paidProviderCalls": 0, "scope": "workflow supply-chain controls + pending remote scanners" },
+  "budget": { "paidProviderCalls": 0, "scope": "workflow supply-chain controls + live PR #23 Gitleaks/OSV-Scanner/Trivy/Workflow Linter runs" },
   "criteria": [
     {
       "id": "P08.14.workflow_pinning_and_least_privilege",
       "expected": "All workflows declare permissions: contents: read, 40-char SHA pins, persist-credentials: false, zero pull_request_target/deploy/prod secrets.",
-      "actual": "python tools/validate_handoff.py verified all 4 workflows locally (exit 0).",
+      "actual": "python tools/validate_handoff.py verified all 4 workflows locally (exit 0) and Workflow Supply-Chain & Evidence Linter passed (13s) in PR #23 Security run 46836019291.",
       "result": "PASS",
-      "evidence": ["report.md#local-verification-results", "../../tools/validate_handoff.py"]
+      "evidence": ["report.md#local-verification-results", "../../tools/validate_handoff.py", "logs/pr23-green-0235938.txt"]
     },
     {
       "id": "P08.14.remote_security_scanners",
       "expected": "Gitleaks, OSV-Scanner, and Trivy run cleanly on PR in GitHub Actions.",
-      "actual": "Not yet executed remotely; awaiting Phase 6 authorized PR push.",
-      "result": "NOT_RUN",
-      "evidence": ["report.md#limitations-and-remote-verification"]
+      "actual": "Live PR #23 Security run 46836019291 on commit 023593872f39a2f1504f1be11e140b8c8f599a66 passed all 4 jobs: Workflow Supply-Chain & Evidence Linter (13s), Gitleaks Secret Scan (8s, artifact gitleaks-results.sarif), OSV Dependency Vulnerability Scan (17s, 0 CVEs after IR-S03-06 pnpm-workspace.yaml overrides), and Trivy Filesystem & Config Scan (25s).",
+      "result": "PASS",
+      "evidence": ["report.md#remote-pr-23-verification-results", "logs/pr23-green-0235938.txt"]
     }
   ],
   "metrics": { "file": "metrics.json" },
-  "limitations": ["Remote Gitleaks/OSV/Trivy GitHub Actions execution pending Phase 6 authorized PR push; O-12 Private Free lacks protected main."],
+  "limitations": ["O-12 Private GitHub Free lacks protected main (HTTP 403); owner acceptance of P08.14 and O-02 follow-up pins/overrides remains PENDING."],
   "ownerApproval": null
 }
