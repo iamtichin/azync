@@ -1,0 +1,28 @@
+S00-09 Verification Summary (2026-12-03T01:17-01:28+07:00, Asia/Saigon)
+Branch: feat/s00-09-browser-sandbox (base e44d588ef102afd8b358834180f408b0671e667a)
+Paid Provider Calls: 0
+
+1. pnpm check -> EXIT 0 (eslint ., tsc -r + @azync/database + @azync/browser-sandbox + tests/tsconfig.json, flutter 3.47.7 analyze: No issues found)
+2. pnpm test:unit -> EXIT 0 (22/22: browser-sandbox 3/3, database 2/2, worker 2/2, api 3/3, tests/unit 12/12)
+3. pnpm test:smoke -> EXIT 0 (4/4 compiled ESM smoke tests)
+4. pnpm test:security -> EXIT 0 (8/8: browser-ssrf-boundary 3/3, env-and-secrets 5/5)
+5. pnpm test:integration -> EXIT 0 (7/7: pg-testcontainers 4/4, s00-09-browser-sandbox 3/3)
+   First failures preserved:
+   - Run 1 (task-108): Dockerfile COPY node_modules/playwright-core failed in pnpm store layout; fixed to COPY node_modules/.pnpm/playwright-core@1.65.2/node_modules/playwright-core.
+   - Run 2 (task-115): pids_limit 128 hit pthread_create EAGAIN on multi-core Docker VM and network isolation test hit 5000ms default Vitest timeout; raised pids_limit to 512 with shm_size 256m and set 30000ms test timeout.
+   - Run 3 (task-126): Playwright serviceWorkers: 'block' still allowed navigator.serviceWorker.register('/sw.js') to resolve 'registered'; added context.addInitScript overriding navigator.serviceWorker.register to reject with SecurityError.
+   - Run 4 (task-131): All 7/7 integration tests PASSED:
+     * discovery-sandbox & pdf-renderer-sandbox: uid=10001, gid=10001, Seccomp=2, NoNewPrivs=1, CapEff=0000000000000000, read-only rootfs, no /var/run/docker.sock, zero DB/provider secrets.
+     * discovery-sandbox on azync_discovery blocked from postgres:5432 on internal azync_data.
+     * pdf-renderer-sandbox on internal azync_renderer denied all outbound TCP connections (1.1.1.1:80, postgres:5432).
+     * Real Chromium launched WITHOUT --no-sandbox inside discovery-sandbox: blocked metadata/loopback subresources and service worker registration (0 trap hits, 0 SW hits, 0 SW registrations, profile cleaned up).
+     * Real Chromium launched WITHOUT --no-sandbox inside pdf-renderer-sandbox: rendered %PDF with outbound 169.254.169.254 blocked and profile cleaned up.
+
+Round 1 Remediation (IR-S09-01, 2026-12-03T01:36-01:40+07:00, Asia/Saigon):
+- GuardedDiscoveryFetcher: added pinnedHttpRequest using node:http/node:https with createPinnedLookup pinning validated.resolvedAddresses[0] and enforcing streaming maxBytes/timeoutMs (preserving options.fetchImpl for unit tests).
+- IsolatedBrowserRunner: added network-layer service-worker: script header abort (SERVICE_WORKER_BLOCKED) in handleRoute.
+1. pnpm check -> EXIT 0 (eslint ., tsc -r + @azync/database + @azync/browser-sandbox + tests/tsconfig.json, flutter 3.47.7 analyze: No issues found)
+2. pnpm test:unit -> EXIT 0 (24/24: browser-sandbox 3/3, database 2/2, worker 2/2, api 3/3, tests/unit 14/14)
+3. pnpm test:smoke -> EXIT 0 (4/4 compiled ESM smoke tests)
+4. pnpm test:security -> EXIT 0 (8/8: browser-ssrf-boundary 3/3, env-and-secrets 5/5)
+5. pnpm test:integration -> EXIT 0 (7/7: pg-testcontainers 4/4, s00-09-browser-sandbox 3/3)

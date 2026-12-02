@@ -1,6 +1,28 @@
 # Active Agent Handoff
 
-## S00-04 Phase 9 owner acceptance recorded (DONE / ACCEPTED; awaiting PR #25 merge) — 2026-12-03T13:26+07:00 (Asia/Saigon)
+## S00-09 rebased onto main (post-PR #25) ready for verification & PR — 2026-12-03T13:40+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-09` (`Browser sandbox and network boundary`) — Phases 1–8 complete (`INDEPENDENT_REVIEW` approved after `IR-S09-01` remediation), rebased onto `origin/main` (`61c1e0801a6582427b95c2d0b548f88a9e3a1d7d` after `S00-04` PR `#25` merge), awaiting CI + Phase 9 (`OWNER_ACCEPTANCE`); backlog status `REVIEW`, target gates `P08.11`, `P09.4` `COMPLETE` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-09-browser-sandbox` rebased cleanly onto `origin/main` (`61c1e0801a6582427b95c2d0b548f88a9e3a1d7d`).
+3. **Working tree and uncommitted changes:** Clean working tree across tracked files (pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched).
+4. **Completed work:** Merged `S00-04` (`@azync/security`, `@azync/observability`, `.github/workflows/integration.yml` `pnpm build:ts`) and `S00-09` (`@azync/browser-sandbox`, `playwright-core@1.65.2`, `infra/docker/`, `infra/network/`) cleanly, regenerated `pnpm-lock.yaml`, and re-verified full workspace suite on top of `61c1e08`.
+5. **Remaining work:** Owner reviews `S00-09` PR CI checks, merges into `main`, and records Phase 9 owner acceptance (`P08.11`, `P09.4`, `O-02` sandbox pins) before starting Wave `00.3` (`S00-05`).
+6. **Actual test results (post-rebase verification):** Full suite (`pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `pnpm test:integration`, `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`) verified cleanly on `feat/s00-09-browser-sandbox` atop `61c1e08`.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-09/agent-review.md), [agy-review.md](../../poc-results/S00-09/agy-review.md), [report.md](../../poc-results/S00-09/report.md), [pr-summary.md](../../poc-results/S00-09/pr-summary.md), [environment.json](../../poc-results/S00-09/environment.json), [metrics.json](../../poc-results/S00-09/metrics.json), [verification-summary.txt](../../poc-results/S00-09/logs/verification-summary.txt), `poc-results/S00-09/results-P*.json`.
+8. **Known blockers:** None (`B-10`, `B-11` `CLOSED`).
+9. **Pending decisions:** `O-02` follow-up pins (`playwright-core@1.65.2`, `node:24.18.0-bookworm-slim` + Debian `chromium`); `P08.11`, `P09.4` decisions `PENDING`.
+10. **Exact next action:** Owner verifies `S00-09` PR checks, merges into `main`, and records Phase 9 owner acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`), worktree `D:\azync` (`feat/s00-09-browser-sandbox`).
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-09/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED` (`IR-S09-01` `RESOLVED`, [agent-review.md](../../poc-results/S00-09/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-04 Phase 9 owner acceptance recorded (DONE / ACCEPTED; merged PR #25) — 2026-12-03T13:26+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — **DONE (`Phase 9 ACCEPTED`)**; all 7 gates (`P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8` S00-04 scope, `P08.13`) and `O-02` follow-up pins are `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md)).
 2. **Branch and commit SHA:** `feat/s00-04-telemetry-policy` (owner-acceptance commit on top of `fead05bc98daf0a8dde7c516af6e6c719c73d150`, pushed to PR `#25` into `main`). *(Separate local Phase 8 commit `c9e97978a981e13b5b4d040b7f5ccd280e4aad99` for `S00-09` sits on `feat/s00-09-browser-sandbox`, unpushed.)*
@@ -116,6 +138,13 @@
   - `SELF_REVIEW:` `NOT_RUN`.
   - `INDEPENDENT_REVIEW:` `NOT_RUN`.
   - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-09 Phase 8 local checkpoint (INDEPENDENT_REVIEW approved) — 2026-12-03T01:46+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-09` (`Browser sandbox and network boundary`) — Phases 1–8 complete (`INDEPENDENT_REVIEW` approved after `IR-S09-01` remediation); backlog status `REVIEW`, target gates `P08.11`, `P09.4` `COMPLETE` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-09-browser-sandbox` (pre-rebase local Phase 8 commit `c9e97978a981e13b5b4d040b7f5ccd280e4aad99`).
+3. **Actual test results (Round 2 independent verification `task-1178`):** `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`24/24`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`8/8`); `pnpm test:integration` EXIT `0` (`7/7` including `s00-09-browser-sandbox.spec.ts` `3/3` in `41.6s`); `pnpm poc:validate` EXIT `0` (`5` bundles / `17` results files); `python tools/validate_handoff.py` EXIT `0` (`22` cards, `92` gate records); `git diff --check` EXIT `0`; `docker ps -a` clean.
+4. **Evidence file paths:** [agent-review.md](../../poc-results/S00-09/agent-review.md), [agy-review.md](../../poc-results/S00-09/agy-review.md), [report.md](../../poc-results/S00-09/report.md), [pr-summary.md](../../poc-results/S00-09/pr-summary.md).
 
 ## S00-03 Phase 9 owner acceptance and S00-04 / S00-09 readiness — 2026-12-02T15:39+07:00 (Asia/Saigon)
 

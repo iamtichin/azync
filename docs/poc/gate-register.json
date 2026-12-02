@@ -539,8 +539,9 @@
     "tasks": [
       "S00-09"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-09/results-P08.11.json"
   },
   {
     "id": "P08.12",
@@ -626,8 +627,9 @@
     "tasks": [
       "S00-09"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-09/results-P09.4.json"
   },
   {
     "id": "P09.5",

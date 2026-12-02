@@ -4,12 +4,16 @@ packages:
   - packages/database
   - packages/security
   - packages/observability
+  - packages/browser-sandbox
 
 allowBuilds:
   esbuild: true
   cpu-features: false
   protobufjs: false
   ssh2: false
+
+minimumReleaseAgeExclude:
+  - playwright-core@1.65.2
 
 overrides:
   "@esbuild-kit/core-utils>esbuild": "0.25.12"
