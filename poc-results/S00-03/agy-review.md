@@ -54,3 +54,22 @@
   4. `pnpm poc:validate` (`node tools/validate_evidence.mjs`): **PASS** (exit `0`, `4` PoC bundle(s) / `15` results files, `0` schema/link/secret errors).
   5. `python tools/validate_handoff.py`: **PASS** (exit `0`, `22` task cards, acyclic graph, `92` gate records, `22` LV mappings, `4` SHA-pinned workflows).
   6. `git diff --check`: **PASS** (exit `0`).
+
+## Phase 6 Round 2 Remediation (`SELF_REVIEW`, `2026-12-02T14:31+07:00`)
+- **Classification:** `SELF_REVIEW` (remediation of live GitHub Actions PR `#23` independent review findings `IR-S03-03`, `IR-S03-04`, and `IR-S03-05`; independent re-review and live CI re-run required)
+- **Model Observed at Start & End:** `Gemini 4 Hydrogen (Medium)`
+- **Findings Status (`IR-S03-03`..`IR-S03-05`):**
+  - `IR-S03-03`: `RESOLVED` (pending independent re-review & live CI re-run)
+  - `IR-S03-04`: `RESOLVED` (pending independent re-review & live CI re-run)
+  - `IR-S03-05`: `RESOLVED` (pending independent re-review & live CI re-run)
+- **Changes Made:**
+  1. `package.json` (line 12): updated `check:ts` to `pnpm -r check && pnpm --filter @azync/database build && pnpm exec tsc -p tests/tsconfig.json --noEmit` so `tests/tsconfig.json` always finds `@azync/database` `dist/index.d.ts` on a clean runner.
+  2. `.github/workflows/security.yml` (`jobs.gitleaks`): added job-level `permissions:` with `contents: read` and `pull-requests: read` while keeping top-level `permissions: contents: read`.
+  3. `.github/workflows/security.yml` (`jobs.osv-scanner`): updated `uses:` to `google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1`.
+- **Re-Verification Commands & Observed Results (after code edits):**
+  1. `pnpm lint` (`eslint .`): **PASS** (exit `0`).
+  2. `Remove-Item -Recurse -Force -ErrorAction SilentlyContinue packages/database/dist; pnpm check:ts`: **PASS** (exit `0`, clean `packages/database/dist` rebuilt before `tsc -p tests/tsconfig.json --noEmit`).
+  3. `pnpm test:unit`: **PASS** (exit `0`, `12/12`: `packages/database` `2/2`, `apps/worker` `2/2`, `apps/api` `3/3`, `tests/unit/ci-and-evidence.spec.ts` `5/5`).
+  4. `pnpm poc:validate` (`node tools/validate_evidence.mjs`): **PASS** (exit `0`, `4` PoC bundle(s) / `15` results files, `0` schema/link/secret errors).
+  5. `python tools/validate_handoff.py`: **PASS** (exit `0`, `22` task cards, acyclic graph, `92` gate records, `22` LV mappings, `4` SHA-pinned workflows).
+  6. `git diff --check`: **PASS** (exit `0`).

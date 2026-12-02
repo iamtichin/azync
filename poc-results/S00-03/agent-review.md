@@ -26,3 +26,24 @@
 
 ## Round 1 Outcome
 - **Decision:** Remediate `IR-S03-01` via `agy` (`--model gemini-4-hydrogen-medium`) before pushing the verification PR to `iamtichin/azync`.
+
+---
+
+## Round 2 Live GitHub Actions PR `#23` Verification — 2026-12-02T14:28+07:00 (Asia/Saigon)
+
+- **Reviewed Target:** Commit `fca3367` pushed to `feat/s00-03-ci-evidence`, PR `#23` (`feat/s00-03-ci-evidence` -> `feat/s00-02-pg-harness`, `https://github.com/iamtichin/azync/pull/23`).
+- **Observed Workflow Results:**
+  - `Integration` (`46831945393`): **SUCCESS** (`tests/security` `5/5`, `tests/integration` Testcontainers `postgres:18.7` `4/4`, `verify-compose-isolation.mjs` `P09.3` & `P09.5`, sanitized artifact upload).
+  - `Mobile` (`46831944397`): **ALL STEPS SUCCESS** (`check-flutter-version.mjs` `3.47.7`, `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build apk --debug`; post-setup cache step finishing).
+  - `CI` (`46831944374`): **FAILURE** (`affected-check` `success`, `unit-and-smoke` `success`, `lint-and-typecheck` `failure` -> `ci-required` enforced aggregate failure as designed).
+  - `Security` (`46831944457`): **FAILURE** (`Trivy Filesystem & Config Scan` `success`, `Workflow Supply-Chain & Evidence Linter` `success`, `Gitleaks Secret Scan` `failure`, `OSV Dependency Vulnerability Scan` `failure`).
+
+### Round 2 Live CI Findings (Remediation Required)
+
+| Finding ID | Severity | File / Line | Issue & Reproduction | Requested Change | Status |
+|---|---|---|---|---|---|
+| `IR-S03-03` | `HIGH` | `package.json:12` | In `CI` run `46831944374` (`lint-and-typecheck`), `pnpm check:ts` failed on a clean runner (`error TS2307: Cannot find module '@azync/database'`) because `tsc -p tests/tsconfig.json --noEmit` ran before `@azync/database` built `dist/index.d.ts`. | Update `check:ts` in `package.json` to build `@azync/database` before typechecking `tests/tsconfig.json`: `pnpm -r check && pnpm --filter @azync/database build && pnpm exec tsc -p tests/tsconfig.json --noEmit`. Verify locally by deleting `packages/database/dist` (via `pnpm --filter @azync/database build` / clean) or running `pnpm check:ts` after `clean-dist`. | `UNRESOLVED` |
+| `IR-S03-04` | `HIGH` | `.github/workflows/security.yml:19-33` | In `Security` run `46831944457` (`Gitleaks Secret Scan`), `gitleaks/gitleaks-action@e0c47f4f...` failed with `HttpError 403: Resource not accessible by integration` on `GET /repos/iamtichin/azync/pulls/23/commits` because only `contents: read` was granted. | Add job-level `permissions:` with `contents: read` and `pull-requests: read` under `jobs.gitleaks` in `.github/workflows/security.yml` while keeping top-level `permissions: contents: read`. | `UNRESOLVED` |
+| `IR-S03-05` | `HIGH` | `.github/workflows/security.yml:34-48` | In `Security` run `46831944457` (`OSV Dependency Vulnerability Scan`), `google/osv-scanner-action@32d3cd48...` failed with `Top level 'runs:' section is required for .../action.yml` because the Docker step action lives at subpath `google/osv-scanner-action/osv-scanner-action`. | Update `uses:` in `jobs.osv-scanner` to `google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1`. | `UNRESOLVED` |
+
+- **Round 2 Outcome:** Send `IR-S03-03`..`IR-S03-05` to `agy` (`--model gemini-4-hydrogen-medium`), then push fix to PR `#23` and verify clean PASS + deliberate FAIL check.

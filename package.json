@@ -9,7 +9,7 @@
     "setup": "pnpm mobile:check-version && pnpm install --frozen-lockfile && cd apps/mobile && flutter pub get",
     "lint": "eslint .",
     "check": "pnpm lint && pnpm check:ts && pnpm mobile:check-version && pnpm mobile:analyze",
-    "check:ts": "pnpm -r check && pnpm exec tsc -p tests/tsconfig.json --noEmit",
+    "check:ts": "pnpm -r check && pnpm --filter @azync/database build && pnpm exec tsc -p tests/tsconfig.json --noEmit",
     "test:unit": "pnpm -r test:unit && vitest run tests/unit",
     "build:ts": "pnpm -r build",
     "test:smoke": "pnpm build:ts && node --test tools/smoke-built.mjs",
