@@ -1,12 +1,12 @@
 # PR Summary — S00-03 CI, Agent Workflow, and Evidence Baseline
 
-- **Task:** `S00-03` (`REVIEW`)
+- **Task:** `S00-03` (`DONE` — owner acceptance recorded `2026-12-02T15:39+07:00`, [owner-acceptance.md](owner-acceptance.md))
 - **Branch:** `feat/s00-03-ci-evidence` (base: `feat/s00-02-pg-harness` `bff626c7ac947bdfed33a08f2ecec09ce7f3381f`)
 - **Target Gates:**
-  - `P09.6` (`COMPLETE` / `PENDING` — local checks + live PR `#23` green runs on `0235938` and deliberate FAIL probe `46836957710` on `edfac6e`, reverted in `b2e2a08`)
-  - `P10.11` (`COMPLETE` / `PENDING` — `scripts/check-affected.mjs` + live PR `#23` `ci-required` aggregate job pass `46836019230` & fail `46836957710`)
-  - `P10.12` (`COMPLETE` / `PENDING` — evidence validator, `poc:*` CLI, `_template-not-run`, positive/negative tests, and sanitized PR `#23` artifacts)
-  - `P08.14` (`COMPLETE` / `PENDING` — 4 SHA-pinned least-privilege workflows + live PR `#23` Security run `46836019291`: Workflow Linter, Gitleaks, OSV-Scanner `0` CVEs, Trivy)
+  - `P09.6` (`COMPLETE` / `ACCEPTED` — local checks + live PR `#23` green runs and deliberate FAIL probe `46836957710` on `edfac6e`, reverted in `b2e2a08`)
+  - `P10.11` (`COMPLETE` / `ACCEPTED` — `scripts/check-affected.mjs` + live PR `#23` `ci-required` aggregate job pass & fail)
+  - `P10.12` (`COMPLETE` / `ACCEPTED` — evidence validator, `poc:*` CLI, `_template-not-run`, positive/negative tests, and sanitized PR `#23` artifacts)
+  - `P08.14` (`COMPLETE` / `ACCEPTED` — 4 SHA-pinned least-privilege workflows + live PR `#23` Security runs: Workflow Linter, Gitleaks, OSV-Scanner `0` CVEs, Trivy)
 - **Paid Provider Calls:** `0`
 
 ## Summary of Changes
@@ -31,5 +31,5 @@
   - Deliberate FAIL probe (`P09.6`) on temporary commit `edfac6e771ae46f1173c5d7a22484e85e03dfca2` (`scripts/ci-negative-probe.mjs`): CI `46836957710` FAILED cleanly (`Lint, Typecheck & Evidence Schema` `25s` exit `1`, `ci-required` exit `1`), reverted in `b2e2a08`.
 
 ## Limitations & Rollback
-- `iamtichin/azync` is Private GitHub Free (`O-12`): server-side branch protection on `main` is unavailable (`HTTP 403`), so PR review, merge, and promotion remain strictly manual for the human owner; `O-02` follow-up lint pins/overrides and all 4 gate decisions remain `PENDING`.
+- `iamtichin/azync` is Private GitHub Free (`O-12`): server-side branch protection on `main` is unavailable (`HTTP 403`), so PR review, merge (including manual merge of PR `#23`), and promotion remain strictly manual for the human owner. Owner acceptance (`DONE` / `ACCEPTED` for all 4 gates and `O-02` follow-up pins/overrides) is recorded in [owner-acceptance.md](owner-acceptance.md) (`2026-12-02T15:39+07:00`).
 - **Rollback:** Revert `feat/s00-03-ci-evidence` commits or remove `.github/workflows/*.yml`, `eslint.config.mjs`, `scripts/check-affected.mjs`, `tools/validate_evidence.mjs`, `tools/poc-cli.mjs`, `poc-results/_template-not-run/`, and the scoped `pnpm-workspace.yaml` overrides.

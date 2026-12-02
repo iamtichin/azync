@@ -1,7 +1,7 @@
 {
   "gateId": "P10.11",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": null },
@@ -27,6 +27,11 @@
     }
   ],
   "metrics": { "file": "metrics.json" },
-  "limitations": ["O-12 Private GitHub Free lacks server-side required status checks on main (HTTP 403); gate decision remains PENDING."],
-  "ownerApproval": null
+  "limitations": ["O-12 Private GitHub Free lacks server-side required status checks on main (HTTP 403); PR review and merge remain manual for the human owner."],
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-02T15:39+07:00",
+    "record": "owner-acceptance.md"
+  }
 }

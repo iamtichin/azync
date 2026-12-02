@@ -4,7 +4,7 @@
 - **Branch:** `feat/s00-03-ci-evidence` (branched from `feat/s00-02-pg-harness` `bff626c7ac947bdfed33a08f2ecec09ce7f3381f`)
 - **Date:** `2026-12-02` (Asia/Saigon)
 - **Model:** Gemini 4 Hydrogen (Medium)
-- **Target Gates:** `P09.6` (`COMPLETE` / `PENDING`), `P10.11` (`COMPLETE` / `PENDING`), `P10.12` (`COMPLETE` / `PENDING`), `P08.14` (`COMPLETE` / `PENDING`)
+- **Target Gates:** `P09.6` (`COMPLETE` / `ACCEPTED`), `P10.11` (`COMPLETE` / `ACCEPTED`), `P10.12` (`COMPLETE` / `ACCEPTED`), `P08.14` (`COMPLETE` / `ACCEPTED`)
 - **Paid Provider Calls:** `0`
 
 ## Summary of Implemented Scope
@@ -62,6 +62,6 @@
 | `P08.14.remote_security_scanners` | Live GitHub Actions Gitleaks, OSV-Scanner, and Trivy scans run cleanly on PR. | PR `#23` Security run `46836019291` passed: Gitleaks (`8s`, `gitleaks-results.sarif`), OSV-Scanner (`17s`, `0` CVEs after `IR-S03-06`), Trivy (`25s`). | `PASS` | `report.md#remote-pr-23-verification-results` |
 
 ## Limitations and Remote Verification
-- `iamtichin/azync` is a Private GitHub Free repository (`O-12`): server-side branch protection and required status check enforcement on `main` are unavailable (`HTTP 403`), so PR review, merge, and promotion remain strictly manual for the human owner, and zero production credentials are stored in CI or agents.
-- Proposed `O-02` follow-up lint pins (`eslint@10.16.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.74.0`, `globals@17.14.0`) and scoped `pnpm-workspace.yaml` overrides (`@esbuild-kit/core-utils>esbuild: 0.25.12`, `archiver-utils>glob: >=13.0.7` -> `15.0.0`, `glob>minimatch: >=11.0.10` -> `11.0.10`) await owner review.
-- **Human acceptance / date:** `PENDING`.
+- `iamtichin/azync` is a Private GitHub Free repository (`O-12`): server-side branch protection and required status check enforcement on `main` are unavailable (`HTTP 403`), so PR review, merge (including manual merge of PR `#23`), and promotion remain strictly manual for the human owner, and zero production credentials are stored in CI or agents.
+- `O-02` follow-up lint pins (`eslint@10.16.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.74.0`, `globals@17.14.0`) and scoped `pnpm-workspace.yaml` overrides (`@esbuild-kit/core-utils>esbuild: 0.25.12`, `archiver-utils>glob: >=13.0.7` -> `15.0.0`, `glob>minimatch: >=11.0.10` -> `11.0.10`) are **ACCEPTED** for dev/CI scope (`OPEN_DECISIONS.md` addendum `2026-12-02T15:39+07:00`).
+- **Human acceptance / date:** `ACCEPTED` (`S00-03` -> `DONE`; gates `P09.6`, `P10.11`, `P10.12`, `P08.14` -> `ACCEPTED` on `2026-12-02T15:39+07:00`, [owner-acceptance.md](owner-acceptance.md)).

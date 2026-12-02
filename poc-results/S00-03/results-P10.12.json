@@ -1,7 +1,7 @@
 {
   "gateId": "P10.12",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": null },
@@ -27,6 +27,11 @@
     }
   ],
   "metrics": { "file": "metrics.json" },
-  "limitations": ["Owner decision remains PENDING."],
-  "ownerApproval": null
+  "limitations": ["Accepted within S00-03 synthetic evidence/schema scope; downstream task gates remain independent."],
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-02T15:39+07:00",
+    "record": "owner-acceptance.md"
+  }
 }
