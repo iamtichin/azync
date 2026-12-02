@@ -1,0 +1,63 @@
+{
+  "gateId": "P09.2",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "commitSha": "8bf3aa8e78651ec44ba4367603f5b8d045dc82d2",
+  "initialCommitSha": "d1550c6113e18c61c190f896315436c1653d5415",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "labels": [
+      "api",
+      "worker",
+      "Azync"
+    ],
+    "seed": null
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "local checks and package downloads only"
+  },
+  "criteria": [
+    {
+      "id": "P09.2.windows_x64",
+      "expected": "Bootstrap, typecheck, tests, compiled smoke, and Android debug artifact run on Windows x64.",
+      "actual": "Executed on Windows 11 x64; local clean clone checks passed and current checkout built a debug APK during the device run.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#commands-and-results",
+        "logs/android-cold-boot-redacted.txt"
+      ]
+    },
+    {
+      "id": "P09.2.linux_amd64",
+      "expected": "Equivalent bootstrap and checks run on Linux AMD64.",
+      "actual": "Executed in isolated Linux AMD64 containers: node:24.18.0-bookworm-slim passed pnpm install --frozen-lockfile (155 packages), check:ts, test:unit (API 3/3, Worker 2/2), and test:smoke (4/4 after POSIX SIGINT fix); ghcr.io/gmeligio/flutter-android:3.47.7 passed flutter pub get, analyze, widget test (1/1), and Android debug APK build (540.0s). No Linux Android device runtime or GitHub CI workflow was run; those are later task scope.",
+      "result": "PASS",
+      "evidence": [
+        "logs/linux-amd64-node-redacted.txt",
+        "logs/linux-amd64-flutter-android-redacted.txt",
+        "report.md#commands-and-results"
+      ]
+    },
+    {
+      "id": "P09.2.macos_arm64",
+      "expected": "Equivalent bootstrap and checks run on macOS ARM64.",
+      "actual": "Owner permanently removed macOS from the active S00-01 and project development/CI target matrix on 2026-12-01.",
+      "result": "NOT_APPLICABLE_WITH_REASON",
+      "evidence": [
+        "report.md#commands-and-results"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Linux AMD64 checks used separate Node and Flutter/Android containers; no Linux device integration or GitHub CI workflow was run (S00-03).",
+    "macOS ARM64 was permanently removed from the active development/CI target matrix by owner decision on 2026-12-01."
+  ],
+  "ownerApproval": { "by": "Human Owner", "date": "2026-12-01T14:47+07:00", "evidence": "owner-acceptance.md" }
+}

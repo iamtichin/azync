@@ -1,0 +1,28 @@
+{
+  "gateId": "P08.3",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "baseCommitSha": "72785cebd4ed6a882c9310813e81b10b34cb797b",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "labels": ["migrator", "api_runtime", "worker_runtime"], "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "PostgreSQL 18.7 role isolation" },
+  "criteria": [
+    {
+      "id": "P08.3.non_superuser_roles_and_ownership",
+      "expected": "migrator owns app tables; api_runtime and worker_runtime are NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS.",
+      "actual": "pg_roles confirmed all flags false; pg_tables confirmed accounts and synthetic_items owned by migrator.",
+      "result": "PASS",
+      "evidence": ["integration-test-summary.xml"]
+    },
+    {
+      "id": "P08.3.dml_allowed_ddl_and_escalation_denied",
+      "expected": "Runtime roles can perform DML on app tables but are denied CREATE/ALTER/DROP/CREATE ROLE/ALTER ROLE SUPERUSER.",
+      "actual": "worker_runtime DML insert/select/delete passed; both api_runtime and worker_runtime rejected on all 5 DDL/escalation statements.",
+      "result": "PASS",
+      "evidence": ["integration-test-summary.xml"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Selective RLS policies belong to S00-15 (P08.4)."],
+  "ownerApproval": { "status": "ACCEPTED", "date": "2026-12-02T04:00+07:00", "record": "owner-acceptance.md" }
+}

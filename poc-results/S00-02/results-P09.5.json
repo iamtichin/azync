@@ -1,0 +1,28 @@
+{
+  "gateId": "P09.5",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "baseCommitSha": "72785cebd4ed6a882c9310813e81b10b34cb797b",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "labels": ["item_wt_alpha_only", "item_wt_beta_only"], "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "two concurrent temporary git worktrees with isolated Compose projects" },
+  "criteria": [
+    {
+      "id": "P09.5.deterministic_isolation",
+      "expected": "Two worktrees derive distinct Compose project names, ports, DB names, volumes, and networks.",
+      "actual": "wt-alpha (azync_test_4ec938d0, port 15560) and wt-beta (azync_test_9e8c1d39, port 18081) derived non-colliding identifiers.",
+      "result": "PASS",
+      "evidence": ["compose-isolation-summary.json", "report.md#p095-worktree-isolation"]
+    },
+    {
+      "id": "P09.5.concurrent_migration_and_zero_leakage",
+      "expected": "Concurrent up, Drizzle migration, and synthetic writes show zero cross-state leakage and isolated teardown.",
+      "actual": "wt-alpha observed only item_wt_alpha_only; wt-beta observed only item_wt_beta_only; tearing down wt-alpha left wt-beta intact.",
+      "result": "PASS",
+      "evidence": ["compose-isolation-summary.json", "report.md#p095-worktree-isolation"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Tested with two detached temporary git worktrees on Windows 11 Docker Desktop 29.9.3."],
+  "ownerApproval": { "status": "ACCEPTED", "date": "2026-12-02T04:00+07:00", "record": "owner-acceptance.md" }
+}

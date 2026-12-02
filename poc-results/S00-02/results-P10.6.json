@@ -1,0 +1,28 @@
+{
+  "gateId": "P10.6",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "baseCommitSha": "72785cebd4ed6a882c9310813e81b10b34cb797b",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "labels": ["acct_alpha", "acct_beta"], "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "versioned synthetic two-account fixtures, deterministic seed and controlled clock" },
+  "criteria": [
+    {
+      "id": "P10.6.versioned_fixture_and_hash",
+      "expected": "Versioned two-account synthetic fixture (acct_alpha, acct_beta) validates schema, seed, and SHA-256.",
+      "actual": "Loaded tests/fixtures/synthetic-accounts.v1.json (version 1.0.0, seed 20261202, 2 accounts, 4 items) with verified SHA-256.",
+      "result": "PASS",
+      "evidence": ["integration-test-summary.xml", "metrics.json"]
+    },
+    {
+      "id": "P10.6.idempotent_seed_and_clock",
+      "expected": "Seed is idempotent across repeated runs and uses ControlledClock without arbitrary sleeps.",
+      "actual": "Repeated seedSyntheticAccounts calls produced exactly 2 accounts and 4 items; ControlledClock advanced deterministically by 60000ms.",
+      "result": "PASS",
+      "evidence": ["integration-test-summary.xml"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Synthetic fixtures only; no production or real user data."],
+  "ownerApproval": { "status": "ACCEPTED", "date": "2026-12-02T04:00+07:00", "record": "owner-acceptance.md" }
+}

@@ -1,0 +1,62 @@
+{
+  "gateId": "P10.1",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "commitSha": "8bf3aa8e78651ec44ba4367603f5b8d045dc82d2",
+  "initialCommitSha": "d1550c6113e18c61c190f896315436c1653d5415",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "labels": [
+      "api",
+      "worker"
+    ],
+    "seed": null
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "local checks and package downloads only"
+  },
+  "criteria": [
+    {
+      "id": "P10.1.implicit_di_metadata",
+      "expected": "API and worker resolve constructor injection without explicit @Inject and emit design:paramtypes metadata.",
+      "actual": "Vitest API 3/3 and worker 2/2 passed; metadata equals service classes and missing-provider cases reject.",
+      "result": "PASS",
+      "evidence": [
+        "api-test-summary.xml",
+        "worker-test-summary.xml"
+      ]
+    },
+    {
+      "id": "P10.1.http_express",
+      "expected": "Nest Express adapter handles HTTP GET / with status 200 and body api.",
+      "actual": "Supertest integration test passed and app.close() left the HTTP server not listening.",
+      "result": "PASS",
+      "evidence": [
+        "api-test-summary.xml"
+      ]
+    },
+    {
+      "id": "P10.1.compiled_esm_lifecycle",
+      "expected": "Production ESM artifacts start, use a configurable port, reject invalid configuration, and shut down cleanly where tested.",
+      "actual": "Node TAP smoke passed 4/4 on Windows x64 and Linux AMD64 (node:24.18.0-bookworm-slim): worker exited 0 after close, compiled API closed Express and exited 0, GET / returned 200 on configured port, invalid PORT rejected. First Linux run caught a wrong POSIX SIGINT expectation in tools/smoke-built.mjs:74 (NestJS enableShutdownHooks re-raises SIGINT, exiting with signal SIGINT); updated and re-verified 4/4.",
+      "result": "PASS",
+      "evidence": [
+        "esm-smoke-summary.tap",
+        "logs/linux-amd64-node-redacted.txt",
+        "report.md#commands-and-results"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Windows child SIGINT does not prove Linux SIGTERM shutdown hooks.",
+    "No production workload or queue exists in this foundation harness."
+  ],
+  "ownerApproval": { "by": "Human Owner", "date": "2026-12-01T14:47+07:00", "evidence": "owner-acceptance.md" }
+}

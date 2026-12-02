@@ -1,0 +1,66 @@
+{
+  "gateId": "P10.3",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "commitSha": "8bf3aa8e78651ec44ba4367603f5b8d045dc82d2",
+  "initialCommitSha": "d1550c6113e18c61c190f896315436c1653d5415",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "labels": [
+      "Azync"
+    ],
+    "seed": null
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "local checks and package downloads only"
+  },
+  "criteria": [
+    {
+      "id": "P10.3.flutter_analyze_widget",
+      "expected": "Flutter analysis and widget test pass.",
+      "actual": "Fresh local clone pnpm check found no Flutter issues; pnpm test:mobile passed 1/1 widget test.",
+      "result": "PASS",
+      "evidence": [
+        "flutter-widget-summary.jsonl",
+        "report.md#commands-and-results"
+      ]
+    },
+    {
+      "id": "P10.3.android_debug_build",
+      "expected": "Android debug APK builds with reduced Gradle memory settings.",
+      "actual": "Cold-boot Windows integration built app-debug.apk (Gradle assembleDebug 75.0s); Linux AMD64 Flutter 3.47.7 container also built app-debug.apk (540.0s).",
+      "result": "PASS",
+      "evidence": [
+        "logs/android-cold-boot-redacted.txt",
+        "logs/linux-amd64-flutter-android-redacted.txt"
+      ]
+    },
+    {
+      "id": "P10.3.android_integration",
+      "expected": "On a supported Android device, the integration test reaches the Azync assertion and exits 0.",
+      "actual": "API 36 x86_64 cold-boot emulator run reached starts the Android harness and finished +1 All tests passed, exit 0 (re-verified on 2026-12-01 in 18s after assembleDebug 60.0s and install 22.4s). LDPlayer 9 Android 9 API 28 x64 also passed 1/1 twice on 2026-12-01; the normal app installed with flutter run reopened after force-stop. Quick-boot (default_boot snapshot) consistently stalled in ADB transport after APK install and port forward (tcp:60002 -> tcp:34291), while cold-boot on the same host/AVD/commit passed.",
+      "result": "PASS",
+      "evidence": [
+        "logs/android-cold-boot-redacted.txt",
+        "logs/android-integration-redacted.txt",
+        "prior-report.md",
+        "logs/android-diagnostics-redacted.txt",
+        "logs/android-quick-boot-repro-redacted.txt",
+        "logs/ldplayer-connectivity-redacted.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Owner excluded API 36 quick-boot reliability from active S00-01 acceptance scope on 2026-12-01. Historical stall evidence and unverified cause remain recorded; LDPlayer 9 is the selected Windows Android development/test device.",
+    "Original full failure output was not archived in commit 885b1bc; prior-report.md preserves its recorded error.",
+    "LDPlayer local ADB listens on 0.0.0.0:5555 on this host; Windows Firewall must remain enabled and inbound rules must be checked before use."
+  ],
+  "ownerApproval": { "by": "Human Owner", "date": "2026-12-01T14:47+07:00", "evidence": "owner-acceptance.md" }
+}

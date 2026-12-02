@@ -1,0 +1,31 @@
+S00-01 LDPlayer 9 / Flutter host diagnostic — 2026-12-01 (Asia/Saigon)
+Host: Windows 11 25H2 x64; Flutter 3.47.7 / Dart 3.13.5
+Device: LDPlayer 9.5.48.0, instance 0, Android 9 (API 28), android-x64
+Repository: chore/s00-01-foundation; tested runtime commit d1550c6113e18c61c190f896315436c1653d5415
+Fixture: synthetic Azync bootstrap label; no provider calls or user data.
+
+Initial state:
+- ldconsole list3 --index 0: 0,LDPlayer,0,1080,1920,480 (instance configured).
+- LDPlayer process and VM were running, but adb devices -l showed no device.
+- LDPlayer instance config basicSettings.adbDebug was 0; TCP 5555 had no listener.
+- LDPlayer's own adb command reported emulator-5554 not found.
+
+Connectivity experiment:
+- Backed up the instance config outside the repository; stopped instance 0 using ldconsole quit --index 0.
+- Enabled LDPlayer ADB (basicSettings.adbDebug=1), restarted instance 0.
+- adb connect 127.0.0.1:5555: connected (exit 0).
+- adb devices -l: both 127.0.0.1:5555 and emulator-5554 identified the same V2324A device; adb disconnect 127.0.0.1:5555 removed the duplicate.
+- adb -s emulator-5554 shell echo ping: ping (exit 0).
+- flutter devices --machine: emulator-5554, V2324A, android-x64, Android 9 (API 28), supported.
+- From apps/mobile: flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded: exit 0. assembleDebug 92.2s; APK install 15.9s; starts the Android harness; 00:03 +1: All tests passed!
+
+Host exposure check and final state:
+- With LDPlayer ADB enabled, TCP 5555 listened on 0.0.0.0, including when basicSettings.adbDebug=1. All three Windows Firewall profiles were disabled on this host at the time of the test.
+- A temporary VirtualBox NAT rule bound 127.0.0.1:5555 and ADB ping worked, but LDPlayer later recreated its 0.0.0.0:5555 rule; this is not a durable local-only setup. No repository code depended on that experiment.
+- Stopped LDPlayer instance 0 and restored basicSettings.adbDebug=0 while Windows Firewall was off. Final check at that point: instance stopped, no TCP 5555 listener. Existing instance data was not wiped.
+- Owner enabled Windows Firewall. At 2026-12-01T04:00+07:00, Domain, Private, and Public profiles all reported Enabled=True. The active network categories were Private and Public; `netsh advfirewall show currentprofile` reported `BlockInbound,AllowOutbound` for both. `netsh advfirewall firewall show rule name=all dir=in verbose` had no inbound rule matching TCP 5555 or LDPlayer/Ld9Box/dnplayer/VBox program names. `Get-NetFirewallPortFilter -PolicyStore ActiveStore` returned Access is denied as non-admin, so this was not a complete policy audit.
+- Re-enabled LDPlayer local ADB and launched instance 0. TCP 5555 again listened on 0.0.0.0. After boot, `adb -s emulator-5554 shell echo ping` returned `ping`; `adb disconnect 127.0.0.1:5555` removed the duplicate manual transport; `flutter devices` showed one supported Android device: `emulator-5554`, `android-x64`, Android 9 (API 28). LDPlayer local ADB remains enabled for development with Windows Firewall on.
+- Re-ran the integration test with Windows Firewall enabled: `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` exited 0; assembleDebug 44.2s, APK install 13.8s, `starts the Android harness`, `00:03 +1: All tests passed!`.
+- Owner reported that the installed test app did not reopen. After that test, `adb shell pm list packages` did not list `com.azync.mobile`; `adb shell am start -W -n com.azync.mobile/.MainActivity` returned `Error type 3: Activity class ... does not exist`. This is an absent package, not an observed Flutter crash stack trace.
+- Ran the normal target with `flutter run -d emulator-5554 --no-pub`, then detached with `d`. The app installed and launched. After `adb shell am force-stop com.azync.mobile`, `adb shell am start -W -n com.azync.mobile/.MainActivity` returned `Status: ok`; `pidof` returned a live process, and `dumpsys` showed `com.azync.mobile/.MainActivity` resumed and focused. No `FATAL EXCEPTION` appeared in the sampled logcat. The regular app remains installed for development.
+- Gate decisions remain PENDING; this test does not resolve Android quick-boot cause on the separate API 36 emulator.

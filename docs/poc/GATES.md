@@ -1,6 +1,6 @@
 # Master PoC execution index
 
-All NOT_RUN. These are compact experiment specifications derived from Page08 and Page42, not verbatim full original criteria. Before run, owner freezes actual criterion IDs, test fixtures, budgets and thresholds; consult source or ask owner to supply exact details if inaccessible. Optional/release criteria remain separate. Use task card and EVIDENCE.md.
+Originally all NOT_RUN; S00-01 local execution and owner acceptance are recorded in `gate-register.json` and `poc-results/S00-01/`. These are compact experiment specifications derived from Page08 and Page42, not verbatim full original criteria. Before run, owner freezes actual criterion IDs, test fixtures, budgets and thresholds; consult source or ask owner to supply exact details if inaccessible. Optional/release criteria remain separate. Use task card and EVIDENCE.md.
 
 | Gate | Experiment / verification scope | Task |
 |---|---|---|
@@ -69,7 +69,7 @@ All NOT_RUN. These are compact experiment specifications derived from Page08 and
 | P08.15 | provider rights/privacy before real data | REL-01 |
 | P08.16 | incident containment/recovery | S00-19, REL-01 |
 | P09.1 | clean bootstrap/pinned tooling | S00-01 |
-| P09.2 | Windows/macOS ARM64/Linux target compatibility | S00-01 |
+| P09.2 | Windows/Linux target compatibility (macOS removed 2026-12-01) | S00-01 |
 | P09.3 | Compose lifecycle/persistence/graceful shutdown | S00-02 |
 | P09.4 | private networks and browser/renderer egress | S00-09 |
 | P09.5 | worktree DB/ports/migration isolation | S00-02 |

@@ -1,0 +1,39 @@
+{
+  "gateId": "P09.6",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "local CI checks + live GitHub Actions PR #23 pass/fail verification" },
+  "criteria": [
+    {
+      "id": "P09.6.local_ci_checks",
+      "expected": "Local lint, TypeScript check, unit tests, and ESM smoke tests pass.",
+      "actual": "After Round 3 remediation (commit 0235938), pnpm lint, pnpm check:ts, pnpm test:unit (12/12), pnpm test:smoke (4/4), pnpm test:security (5/5), pnpm test:integration (4/4 via Testcontainers), drizzle-kit --help, pnpm poc:validate, and python tools/validate_handoff.py all exited 0.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "metrics.json"]
+    },
+    {
+      "id": "P09.6.remote_pr_pass_fail",
+      "expected": "GitHub Actions PR on iamtichin/azync demonstrates meaningful pass and fail CI runs.",
+      "actual": "Live PR #23 (feat/s00-03-ci-evidence -> feat/s00-02-pg-harness) passed all 4 workflows on commit 023593872f39a2f1504f1be11e140b8c8f599a66 (CI run 46836019230, Security run 46836019291, Integration run 46836019305, Mobile run 46836019426). Deliberate FAIL probe on temporary commit edfac6e771ae46f1173c5d7a22484e85e03dfca2 (unused variable in scripts/ci-negative-probe.mjs) failed cleanly in CI run 46836957710 (Lint, Typecheck & Evidence Schema 25s exit 1, ci-required exit 1) and was immediately reverted in commit b2e2a08.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#remote-pr-23-verification-results",
+        "logs/pr23-green-0235938.txt",
+        "logs/pr23-negative-probe-fail-46836957710.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "O-12 Private GitHub Free repository lacks server-side protected main (HTTP 403); PR review and merge remain strictly manual for the human owner."
+  ],
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-02T15:39+07:00",
+    "record": "owner-acceptance.md"
+  }
+}

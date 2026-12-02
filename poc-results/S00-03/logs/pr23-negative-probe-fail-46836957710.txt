@@ -1,0 +1,79 @@
+﻿# PR #23 Deliberate Fail Probe (commit edfac6e771ae46f1173c5d7a22484e85e03dfca2, run 46836957710)
+
+X feat/s00-03-ci-evidence CI iamtichin/azync#23 · 46836957710
+Triggered via pull_request about 2 minutes ago
+
+JOBS
+✓ Affected Dependency Check in 12s (ID 143307668551)
+✓ Unit & Built ESM Smoke in 1m57s (ID 143307668838)
+X Lint, Typecheck & Evidence Schema in 25s (ID 143307668896)
+  ✓ Set up job
+  ✓ Checkout repository
+  ✓ Setup pnpm
+  ✓ Setup Node.js
+  ✓ Install dependencies (frozen lockfile)
+  X Lint workspace
+  - TypeScript check
+  - Validate handoff and PoC evidence
+  - Post Setup Node.js
+  ✓ Post Setup pnpm
+  ✓ Post Checkout repository
+  ✓ Complete job
+X ci-required in 3s (ID 143308607673)
+  ✓ Set up job
+  X Enforce all required CI jobs succeeded
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+Lint, Typecheck & Evidence Schema: .github#16
+
+X 'intentionalUnusedProbe' is assigned a value but never used                                      
+Lint, Typecheck & Evidence Schema: scripts/ci-negative-probe.mjs#2
+
+X 'intentionalUnusedProbe' is assigned a value but never used. Allowed unused vars must match /^_/u
+Lint, Typecheck & Evidence Schema: scripts/ci-negative-probe.mjs#2
+
+X Process completed with exit code 1.
+ci-required: .github#19
+
+
+To see what failed, try: gh run view 46836957710 --log-failed
+View this run on GitHub: https://github.com/iamtichin/azync/actions/runs/46836957710
+
+--- Failed Job Logs ---
+Lint, Typecheck & Evidence Schema	Lint workspace	﻿2026-12-02T07:57:46.2514484Z ##[group]Run pnpm lint
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:46.2514676Z ^[[36;1mpnpm lint^[[0m
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:46.2541656Z shell: /usr/bin/bash -e {0}
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:46.2541815Z env:
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:46.2541965Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:46.2542150Z ##[endgroup]
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:46.5541124Z $ eslint .
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.4561557Z 
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.4581924Z /home/runner/work/azync/azync/scripts/ci-negative-probe.mjs
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.4684400Z ##[error]  2:7  error  'intentionalUnusedProbe' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.4691876Z ##[error]  2:7  error  'intentionalUnusedProbe' is assigned a value but never used                                        @typescript-eslint/no-unused-vars
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.4692862Z 
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.4716087Z ✖ 2 problems (2 errors, 0 warnings)
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.4731091Z 
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.5577708Z [ELIFECYCLE] Command failed with exit code 1.
+Lint, Typecheck & Evidence Schema	Lint workspace	2026-12-02T07:57:47.5786787Z ##[error]Process completed with exit code 1.
+ci-required	Enforce all required CI jobs succeeded	﻿2026-12-02T07:59:26.4740993Z ##[group]Run echo "affected-check=$AFFECTED_RESULT"
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.4742439Z ^[[36;1mecho "affected-check=$AFFECTED_RESULT"^[[0m
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.4743696Z ^[[36;1mecho "lint-and-typecheck=$LINT_RESULT"^[[0m
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.4745151Z ^[[36;1mecho "unit-and-smoke=$UNIT_RESULT"^[[0m
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.4746912Z ^[[36;1mif [ "$AFFECTED_RESULT" != "success" ] || [ "$LINT_RESULT" != "success" ] || [ "$UNIT_RESULT" != "success" ]; then^[[0m
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.4748868Z ^[[36;1m  echo "One or more required CI jobs did not succeed."^[[0m
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.4750123Z ^[[36;1m  exit 1^[[0m
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.4750958Z ^[[36;1mfi^[[0m
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5132296Z shell: /usr/bin/bash -e {0}
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5133323Z env:
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5134016Z   AFFECTED_RESULT: success
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5134596Z   LINT_RESULT: failure
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5135137Z   UNIT_RESULT: success
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5135667Z ##[endgroup]
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5349697Z affected-check=success
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5351592Z lint-and-typecheck=failure
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5355050Z unit-and-smoke=success
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5356393Z One or more required CI jobs did not succeed.
+ci-required	Enforce all required CI jobs succeeded	2026-12-02T07:59:26.5379617Z ##[error]Process completed with exit code 1.

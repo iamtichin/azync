@@ -1,0 +1,35 @@
+{
+  "gateId": "P09.3",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "baseCommitSha": "72785cebd4ed6a882c9310813e81b10b34cb797b",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "labels": ["acct_alpha"], "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "local Docker Compose postgres:18.7 only" },
+  "criteria": [
+    {
+      "id": "P09.3.compose_graceful_shutdown",
+      "expected": "Compose postgres:18.7 stops gracefully on SIGTERM with exit code 0.",
+      "actual": "docker compose stop -t 30 stopped container ffcc1259085c with State.ExitCode=0 and State.Status=exited.",
+      "result": "PASS",
+      "evidence": ["compose-isolation-summary.json", "report.md#p093-compose-lifecycle"]
+    },
+    {
+      "id": "P09.3.restart_persistence",
+      "expected": "Data written before stop persists in the scoped volume across container restart.",
+      "actual": "After compose up following stop, api_runtime queried 1 persisted synthetic account (acct_alpha).",
+      "result": "PASS",
+      "evidence": ["compose-isolation-summary.json", "report.md#p093-compose-lifecycle"]
+    },
+    {
+      "id": "P09.3.safe_teardown",
+      "expected": "Compose down -v removes only the active worktree project resources.",
+      "actual": "docker compose -p azync_dev_e2d896c8 down -v --remove-orphans exited 0 and left peer projects untouched.",
+      "result": "PASS",
+      "evidence": ["compose-isolation-summary.json"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Tested on Windows 11 Docker Desktop 29.9.3; GitHub Linux CI execution is S00-03 scope."],
+  "ownerApproval": { "status": "ACCEPTED", "date": "2026-12-02T04:00+07:00", "record": "owner-acceptance.md" }
+}

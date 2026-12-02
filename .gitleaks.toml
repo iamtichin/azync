@@ -1,0 +1,11 @@
+title = "Azync Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist exact SHA-256 checksum of S00-01 OpenAPI spec (false-positive generic-api-key)"
+condition = "AND"
+paths = ['''^poc-results/S00-01/metrics\.json$''']
+regexTarget = "secret"
+regexes = ['''^B134328D04DE911B987296984FF1A8C184369E0DEC873587E89A2A1F082379E5$''']

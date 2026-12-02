@@ -1,0 +1,25 @@
+{
+  "baseCommit": "72785cebd4ed6a882c9310813e81b10b34cb797b",
+  "branch": "feat/s00-02-pg-harness",
+  "dateLocal": "2026-12-02",
+  "os": "Windows 11 x64",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "docker": "29.9.3",
+  "dockerCompose": "v5.7.0",
+  "postgresImage": "postgres:18.7",
+  "postgresImageDigest": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+  "packages": {
+    "pg": "8.23.1",
+    "@types/pg": "8.23.1",
+    "drizzle-orm": "0.45.4",
+    "drizzle-kit": "0.31.11",
+    "zod": "4.6.7",
+    "testcontainers": "12.2.2",
+    "@testcontainers/postgresql": "12.2.2"
+  },
+  "fixture": "tests/fixtures/synthetic-accounts.v1.json (version 1.0.0, seed 20261202)",
+  "paidProviderCalls": 0
+}

@@ -28,3 +28,5 @@ build/
 # Keep reviewed evidence summaries; raw outputs local
 poc-results/**/raw/
 poc-results/**/private/
+# Local transfer archive for agent reading (never commit)
+Azync_Final_Handoff/

@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "8bf3aa8e78651ec44ba4367603f5b8d045dc82d2",
+  "initialSourceCommit": "d1550c6113e18c61c190f896315436c1653d5415",
+  "initialEvidenceCommit": "885b1bc4d356b02bfce75e981c3dc4bf74af51b0",
+  "dateLocal": "2026-11-30",
+  "os": "Windows 11 25H2 x64 (10.0.26200)",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "nestjs": "12.6.3",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "flutter": "3.47.7 stable (revision abaf9c5237; pinned in apps/mobile/pubspec.yaml and checked by tools/check-flutter-version.mjs)",
+  "dart": "3.13.5",
+  "androidSdk": "36.1.0",
+  "jdk": "17.0.20",
+  "androidGradlePlugin": "9.1.0",
+  "gradle": "9.3.1",
+  "emulator": "Android API 36 x86_64 (emulator-5554, cold-boot); LDPlayer 9.5.48.0 Android 9 API 28 x64 (emulator-5554, owner-selected Windows device)",
+  "gradleJvmArgs": "-Xmx2G -XX:MaxMetaspaceSize=1G -XX:ReservedCodeCacheSize=512m",
+  "docker": "29.9.3, Compose 5.7.0 (Linux AMD64 containers verified: node:24.18.0-bookworm-slim, postgres:18.7)",
+  "fixture": "synthetic bootstrap labels only",
+  "liveProviderCalls": 0
+}

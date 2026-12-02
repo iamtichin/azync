@@ -11,8 +11,8 @@
       "P10.3"
     ],
     "priority": "P0",
-    "proposedOwner": "Codex",
-    "status": "NOT_STARTED",
+    "proposedOwner": "Active agent",
+    "status": "DONE",
     "path": "docs/sprints/sprint-00/tasks/S00-01.md"
   },
   {
@@ -31,8 +31,8 @@
       "P08.6"
     ],
     "priority": "P0",
-    "proposedOwner": "Codex",
-    "status": "NOT_STARTED",
+    "proposedOwner": "Active agent",
+    "status": "DONE",
     "path": "docs/sprints/sprint-00/tasks/S00-02.md"
   },
   {
@@ -50,8 +50,8 @@
       "P08.14"
     ],
     "priority": "P0",
-    "proposedOwner": "Codex",
-    "status": "NOT_STARTED",
+    "proposedOwner": "Active agent",
+    "status": "DONE",
     "path": "docs/sprints/sprint-00/tasks/S00-03.md"
   },
   {
@@ -72,7 +72,7 @@
       "P08.13"
     ],
     "priority": "P0",
-    "proposedOwner": "Codex",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-04.md"
   },
@@ -92,7 +92,7 @@
       "P08.10"
     ],
     "priority": "P0",
-    "proposedOwner": "Codex",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-05.md"
   },
@@ -121,7 +121,7 @@
       "GW14"
     ],
     "priority": "P0 dependent / rights before real data",
-    "proposedOwner": "Codex",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-06.md"
   },
@@ -139,7 +139,7 @@
       "P02"
     ],
     "priority": "P0 dependent",
-    "proposedOwner": "Antigravity",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-07.md"
   },
@@ -159,7 +159,7 @@
       "P07.7"
     ],
     "priority": "P0",
-    "proposedOwner": "Codex",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-08.md"
   },
@@ -176,7 +176,7 @@
       "P09.4"
     ],
     "priority": "P0 before untrusted browsing",
-    "proposedOwner": "Antigravity",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-09.md"
   },
@@ -193,7 +193,7 @@
       "P10.8"
     ],
     "priority": "P0 dependent",
-    "proposedOwner": "Antigravity",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-10.md"
   },
@@ -211,7 +211,7 @@
       "P08.1"
     ],
     "priority": "P0",
-    "proposedOwner": "Codex",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-11.md"
   },
@@ -242,7 +242,7 @@
       "P08.7"
     ],
     "priority": "P0 dependent / O-01 required",
-    "proposedOwner": "Antigravity",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-12.md"
   },
@@ -264,7 +264,7 @@
       "P06.6"
     ],
     "priority": "P0 dependent",
-    "proposedOwner": "Codex + Antigravity device reviewer",
+    "proposedOwner": "Active agent (independent device review)",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-13.md"
   },
@@ -280,7 +280,7 @@
       "F06"
     ],
     "priority": "P1 optional",
-    "proposedOwner": "Antigravity",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-14.md"
   },
@@ -300,7 +300,7 @@
       "P08.10"
     ],
     "priority": "P0 capability by dependency",
-    "proposedOwner": "Codex",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-15.md"
   },
@@ -324,7 +324,7 @@
       "P10.7"
     ],
     "priority": "P0 applicable",
-    "proposedOwner": "Codex review + Antigravity",
+    "proposedOwner": "Active agent (independent review)",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-16.md"
   },
@@ -344,7 +344,7 @@
       "P09.11"
     ],
     "priority": "P0 before release / staging proof",
-    "proposedOwner": "Antigravity",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-17.md"
   },
@@ -368,7 +368,7 @@
       "P10.9"
     ],
     "priority": "P0 before sizing/deployment",
-    "proposedOwner": "Codex + Antigravity",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-18.md"
   },
@@ -386,7 +386,7 @@
       "P08.16"
     ],
     "priority": "P0 before real data/release; synthetic proof now",
-    "proposedOwner": "Codex",
+    "proposedOwner": "Active agent",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-00/tasks/S00-19.md"
   },

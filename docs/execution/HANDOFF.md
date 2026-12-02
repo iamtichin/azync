@@ -1,0 +1,375 @@
+# Active Agent Handoff
+
+## S00-03 Phase 9 owner acceptance and S00-04 / S00-09 readiness — 2026-12-02T15:39+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-03` (`CI, agent workflow and evidence baseline`) — Phase 9 complete (`OWNER_ACCEPTANCE: ACCEPTED`, `DONE`); `S00-04` (`Safe telemetry and policy harness`) and `S00-09` (`Browser sandbox and network boundary`) are now **unblocked and ready** (`NOT_STARTED`; await owner intake direction).
+2. **Branch and commit SHA:** `feat/s00-03-ci-evidence` (Phase 8 checkpoint `e2e1dd6121beec9d8d9422aa8a26de781d218837` passed 10/10 PR `#23` checks, followed by this Phase 9 owner-acceptance commit; branched from `feat/s00-02-pg-harness` `bff626c7ac947bdfed33a08f2ecec09ce7f3381f`).
+3. **Working tree and uncommitted changes:** Only `S00-03` owner-acceptance doc/register/backlog updates committed on `feat/s00-03-ci-evidence`; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` remain preserved outside git.
+4. **Completed work:** Recorded [owner-acceptance.md](../../poc-results/S00-03/owner-acceptance.md), set `S00-03` -> `DONE` (`S00-03.md`, `backlog.json`, `backlog.csv`, `BACKLOG.md`), set all 4 `S00-03` gates (`P09.6`, `P10.11`, `P10.12`, `P08.14`) -> `ACCEPTED` (`gate-register.json`, `results-P*.json`, `report.md`, `pr-summary.md`), recorded the `O-02` `S00-03` follow-up addendum in [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md), and aligned `README.md` + `docs/execution/*` without starting `S00-04`/`S00-09`.
+5. **Remaining work:** Human owner merges PR [`iamtichin/azync#23`](https://github.com/iamtichin/azync/pull/23) manually per `O-12` Private GitHub Free fallback and directs intake of `S00-04` / `S00-09` when ready.
+6. **Actual test results:** Prior Round 4 local checks (`pnpm check`, `pnpm test:unit` `12/12`, `pnpm test:smoke` `4/4`, `pnpm test:security` `5/5`, `pnpm test:integration` `4/4` on `0235938`, `drizzle-kit --help`, `pnpm poc:validate`, `python tools/validate_handoff.py`) + live PR `#23` `e2e1dd6` 10/10 checks (`CI` `46838549563`, `Security` `46838549558`, `Integration` `46838549554`, `Mobile` `46838549556`) and deliberate FAIL probe `46836957710` all passed/verified; after this acceptance documentation edit, `pnpm poc:validate`, `python tools/validate_handoff.py`, and `git diff --check` verified integrity.
+7. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-03/owner-acceptance.md), [report.md](../../poc-results/S00-03/report.md), [pr-summary.md](../../poc-results/S00-03/pr-summary.md), [agy-review.md](../../poc-results/S00-03/agy-review.md), [agent-review.md](../../poc-results/S00-03/agent-review.md), [pr23-green-0235938.txt](../../poc-results/S00-03/logs/pr23-green-0235938.txt), [pr23-negative-probe-fail-46836957710.txt](../../poc-results/S00-03/logs/pr23-negative-probe-fail-46836957710.txt), `poc-results/S00-03/results-P*.json`.
+8. **Known blockers:** None active for `S00-04` / `S00-09` intake (`O-12` Private GitHub Free fallback accepted; human-only merge of PR `#23`).
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` remain `PENDING`. `O-02` (`2026-12-01` + `2026-12-02` `S00-02` & `S00-03` addenda) is `ACCEPTED` for dev/CI synthetic scope. `S00-04`–`REL-01` (78 gates) remain `NOT_RUN` / `PENDING`.
+10. **Exact next action:** Human owner manually merges PR `#23` and directs intake of [S00-04](../sprints/sprint-00/tasks/S00-04.md) and/or [S00-09](../sprints/sprint-00/tasks/S00-09.md) when ready.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `S00-03` implemented/remediated by `agy --model gemini-4-hydrogen-medium`; reviewed by `Gemini 4 Hydrogen (High)`.
+  - `Checklist state:` `S00-03` Phases 1–9 `[x]` (`DONE`); `S00-04` and `S00-09` not started yet.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-03/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `COMPLETE` — `IR-S03-01`..`IR-S03-06` all `RESOLVED` ([agent-review.md](../../poc-results/S00-03/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `ACCEPTED` (`2026-12-02T15:39+07:00`, [owner-acceptance.md](../../poc-results/S00-03/owner-acceptance.md)).
+
+## S00-03 Phase 6–7 final evidence & status reconciliation (PR #23 verified) — 2026-12-02T15:02+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-03` (`CI, agent workflow and evidence baseline`) — Phases 1–7 complete (`REVIEW`), awaiting Phase 8 git checkpoint & Phase 9 owner acceptance; all 4 gates (`P09.6`, `P10.11`, `P10.12`, `P08.14`) are `COMPLETE` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-03-ci-evidence` (head `b2e2a08`, green commit `023593872f39a2f1504f1be11e140b8c8f599a66`, temporary negative-probe commit `edfac6e771ae46f1173c5d7a22484e85e03dfca2` reverted in `b2e2a08`; branched from `feat/s00-02-pg-harness` `bff626c7ac947bdfed33a08f2ecec09ce7f3381f`).
+3. **Working tree and uncommitted changes:** Reconciled `poc-results/S00-03/{results-P09.6.json,results-P10.11.json,results-P10.12.json,results-P08.14.json,metrics.json,report.md,pr-summary.md,agy-review.md}`, `docs/poc/gate-register.json`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`, plus sanitized PR `#23` logs in `poc-results/S00-03/logs/`. Untouched: `poc-results/S00-03/agent-review.md`, `apps/mobile`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Recorded Round 3 (`IR-S03-06`, commit `0235938`) scoped `pnpm-workspace.yaml` overrides (`@esbuild-kit/core-utils>esbuild: 0.25.12`, `archiver-utils>glob: >=13.0.7` -> `15.0.0`, `glob>minimatch: >=11.0.10` -> `11.0.10`) eliminating all 4 Medium OSV CVEs; recorded live PR `#23` green runs (`46836019230`, `46836019291`, `46836019305`, `46836019426`) and deliberate FAIL probe (`46836957710`, `scripts/ci-negative-probe.mjs` on `edfac6e`, reverted in `b2e2a08`); updated all 4 `S00-03` gate statuses to `COMPLETE` / `PENDING`.
+5. **Remaining work:** Independent reviewer final check, Phase 8 git checkpoint on `feat/s00-03-ci-evidence`, and Phase 9 owner acceptance of `S00-03`, gates `P09.6`/`P10.11`/`P10.12`/`P08.14`, and proposed `O-02` follow-up lint pins & overrides.
+6. **Actual test results:** Round 3 (`0235938`) local checks passed (`pnpm lint`, `pnpm check:ts`, `pnpm test:unit` `12/12`, `pnpm test:smoke` `4/4`, `pnpm test:security` `5/5`, `pnpm test:integration` `4/4`, `drizzle-kit --help`, `pnpm poc:validate`, `python tools/validate_handoff.py`); live PR `#23` passed all 4 workflows on `0235938` and failed cleanly on `edfac6e` (`46836957710`); final reconciliation validation passed (`pnpm poc:validate`, `python tools/validate_handoff.py`, `pnpm check:ts` all exit `0`).
+7. **Evidence file paths:** [report.md](../../poc-results/S00-03/report.md), [pr-summary.md](../../poc-results/S00-03/pr-summary.md), [agy-review.md](../../poc-results/S00-03/agy-review.md), [metrics.json](../../poc-results/S00-03/metrics.json), [pr23-green-0235938.txt](../../poc-results/S00-03/logs/pr23-green-0235938.txt), [pr23-negative-probe-fail-46836957710.txt](../../poc-results/S00-03/logs/pr23-negative-probe-fail-46836957710.txt), `poc-results/S00-03/results-P*.json`.
+8. **Known blockers:** None (`O-12` Private GitHub Free lacks protected `main` HTTP `403`, handled via human-only merge/promotion policy).
+9. **Pending decisions:** `O-02` follow-up lint pins (`eslint@10.16.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.74.0`, `globals@17.14.0`) + scoped `pnpm-workspace.yaml` overrides (`@esbuild-kit/core-utils>esbuild: 0.25.12`, `archiver-utils>glob: >=13.0.7`, `glob>minimatch: >=11.0.10`); all 4 `S00-03` gate decisions remain `PENDING`.
+10. **Exact next action:** Independent reviewer verifies reconciled evidence, executes Phase 8 checkpoint, and presents `S00-03` for Phase 9 owner acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`), worktree `D:\azync` (`feat/s00-03-ci-evidence`).
+  - `Checklist state:` Phases 1–7 `[x]`, Phases 8–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-03/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `IN_PROGRESS` (Rounds 1–3 & live PR `#23` verified; final reconciliation check follows).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-03 Phase 3–5 implementation & SELF_REVIEW ready for Phase 6 — 2026-12-02T14:13+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-03` (`CI, agent workflow and evidence baseline`) — Phases 3–5 complete (`SELF_REVIEW`), awaiting Phase 6 (`INDEPENDENT_REVIEW` & authorized PR pass/fail CI verification); backlog status `REVIEW`, `P10.12` `COMPLETE` / `PENDING`, `P09.6`/`P10.11`/`P08.14` `PARTIAL` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-03-ci-evidence` branched from `feat/s00-02-pg-harness` (`bff626c7ac947bdfed33a08f2ecec09ce7f3381f`); uncommitted working tree ready for Phase 6 review (no push/merge performed).
+3. **Working tree and uncommitted changes:** `.github/workflows/*`, `eslint.config.mjs`, `package.json`, `pnpm-lock.yaml`, `scripts/check-affected.mjs`, `tools/{validate_evidence.mjs,poc-cli.mjs,validate_handoff.py}`, `tests/{tsconfig.json,unit/ci-and-evidence.spec.ts}`, `poc-results/_template-not-run/*`, `poc-results/S00-03/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/*`, `docs/execution/*`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Implemented 4 least-privilege SHA-pinned workflows (`ci.yml`, `integration.yml`, `mobile.yml`, `security.yml`) + `README.md`, exact-pinned ESLint config, `scripts/check-affected.mjs` dependency mapper, `tools/validate_evidence.mjs` + `poc:validate`/`poc:run`/`poc:report`, `poc-results/_template-not-run/`, strict workflow validation in `tools/validate_handoff.py`, unit/negative tests in `tests/unit/ci-and-evidence.spec.ts`, and `poc-results/S00-03/*` deliverables.
+5. **Remaining work:** Phase 6 independent review (`poc-results/S00-03/agent-review.md`), authorized PR push on `iamtichin/azync` to verify live GitHub Actions pass/fail checks (`P09.6`, `P10.11`, `P08.14`), Phase 7 validation, Phase 8 checkpoint, and Phase 9 owner acceptance.
+6. **Actual test results:** `pnpm lint` EXIT `0`; `pnpm check:ts` EXIT `0`; `pnpm test:unit` EXIT `0` (`12/12`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`5/5`); `pnpm poc:validate` EXIT `0` (`4` bundles); `pnpm poc:report --id S00-02` EXIT `0`; `pnpm poc:run --id INVALID-99` EXIT `1` (expected); `python tools/validate_handoff.py` EXIT `0` (`22` cards, `92` gates, `4` SHA-pinned workflows).
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-03/agy-review.md), [report.md](../../poc-results/S00-03/report.md), [pr-summary.md](../../poc-results/S00-03/pr-summary.md), [environment.json](../../poc-results/S00-03/environment.json), [metrics.json](../../poc-results/S00-03/metrics.json), `poc-results/S00-03/results-P*.json`, `poc-results/_template-not-run/*`.
+8. **Known blockers:** None (`B-09` `CLOSED`). Remote PR CI checks await Phase 6 authorized PR push.
+9. **Pending decisions:** `O-02` follow-up lint package pins (`eslint@10.16.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.74.0`, `globals@17.14.0`); all 4 `S00-03` gate decisions remain `PENDING`.
+10. **Exact next action:** Independent reviewer inspects `poc-results/S00-03/agy-review.md` and the `feat/s00-03-ci-evidence` diff, runs Phase 6 verification + authorized PR pass/fail test on `iamtichin/azync`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`), worktree `D:\azync` (`feat/s00-03-ci-evidence`).
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-03/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-03 Phase 2 delegation to agy (B-09 closed) — 2026-12-02T14:01+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-03` (`CI, agent workflow and evidence baseline`) — Phase 2 complete, delegating Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`); backlog status `NOT_STARTED`, gates `P09.6`, `P10.11`, `P10.12`, `P08.14` `NOT_RUN` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-03-ci-evidence` branched from `feat/s00-02-pg-harness` (`bff626c7ac947bdfed33a08f2ecec09ce7f3381f`).
+3. **Working tree and uncommitted changes:** `docs/decisions/OPEN_DECISIONS.md`, `docs/execution/{BLOCKERS,CURRENT_TASK,PROJECT_STATUS,HANDOFF}.md`, `poc-results/S00-03/agy-prompt.md`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Closed `B-09` after owner approved `O-12` Private GitHub Free fallback (`OPEN_DECISIONS.md`) and authorized pushing `feat/s00-03-ci-evidence` (+ base `feat/s00-02-pg-harness`) for PR pass/fail CI verification on `iamtichin/azync`; resolved verified 40-char commit SHAs for all 8 GitHub Actions via `gh api`; wrote [agy-prompt.md](../../poc-results/S00-03/agy-prompt.md).
+5. **Remaining work:** `agy` implements local `S00-03` workflows, lint/affected/evidence-schema validators, sample `NOT_RUN` report, tests, and `poc-results/S00-03/agy-review.md`; followed by Phase 6 independent review, live GitHub Actions PR pass/fail test, Phase 7 validation, Phase 8 checkpoint, and Phase 9 owner acceptance.
+6. **Actual test results:** Action SHA lookup via `gh api` (`2026-12-02T14:00+07:00`, exit `0`) verified 8 real 40-char commit SHAs (`actions/checkout@3d3c42e5...`, `pnpm/action-setup@73e46992...`, `actions/setup-node@8fccf151...`, `subosito/flutter-action@1a449444...`, `actions/upload-artifact@cf430e03...`, `aquasecurity/trivy-action@ed142fd0...`, `google/osv-scanner-action@32d3cd48...`, `gitleaks/gitleaks-action@e0c47f4f...`).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-03/agy-prompt.md), [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md), [CURRENT_TASK.md](CURRENT_TASK.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** `B-09` `CLOSED`. No active blocker.
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-13`–`O-14` `PENDING`; `O-12` VPS/budget/RPO/RTO `PENDING` (GitHub Private Free fallback `ACCEPTED`); any new lint package pins in `S00-03` will propose an `O-02` addendum. All 4 `S00-03` gate decisions remain `PENDING`.
+10. **Exact next action:** Execute `agy --model gemini-4-hydrogen-medium` on `feat/s00-03-ci-evidence` with [agy-prompt.md](../../poc-results/S00-03/agy-prompt.md), then review `agy-review.md` and run live PR CI pass/fail verification in Phase 6.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium`, worktree `D:\azync` (`feat/s00-03-ci-evidence`).
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN` (running `agy`).
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-03 Phase 1–2 intake & owner gate check (B-09) — 2026-12-02T13:58+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-03` (`CI, agent workflow and evidence baseline`) — Phase 2 (`Planning`, awaiting owner decisions `B-09` / `O-12` before delegating to `agy`); backlog status `NOT_STARTED`, gates `P09.6`, `P10.11`, `P10.12`, `P08.14` `NOT_RUN` / `PENDING`. `S00-01` and `S00-02` remain `DONE` / `ACCEPTED`.
+2. **Branch and commit SHA:** `feat/s00-03-ci-evidence` branched from `feat/s00-02-pg-harness` (`bff626c7ac947bdfed33a08f2ecec09ce7f3381f`).
+3. **Working tree and uncommitted changes:** Intake doc updates only (`docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md`). Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Phase 1 context recovery (`S00-03.md`, `CI_SPEC.md`, `.github/workflows/README.md`, `gate-register.json`, `docs/execution/*`); verified `docker info` (`29.9.3`), `agy` (`1.5.21`, `gemini-4-hydrogen-medium`), and read-only GitHub remote inspection (`iamtichin/azync` private Free, `origin/main` at `c0e9146`, branch protection HTTP `403`, Actions enabled); created branch `feat/s00-03-ci-evidence` and Phase 2 plan in `CURRENT_TASK.md`.
+5. **Remaining work:** Resolve `B-09` (`O-12` GitHub plan fallback & push/PR authorization), delegate `S00-03` implementation/tests/self-review to `agy --model gemini-4-hydrogen-medium`, execute Phase 6 independent review, Phase 7 validation, Phase 8 checkpoint, and Phase 9 owner acceptance.
+6. **Actual test results:** Intake host/GitHub checks (`2026-12-02T13:51–13:57+07:00`): `docker info` `29.9.3` (exit `0`); `agy --version` `1.5.21` (exit `0`); `gh repo view iamtichin/azync` (`PRIVATE`, `defaultBranch: main`); `gh api repos/iamtichin/azync/branches/main/protection` (`403` Upgrade to GitHub Pro or public); `gh api repos/iamtichin/azync/actions/permissions` (`enabled: true`); `origin/main` `c0e9146` vs local `HEAD` `bff626c`.
+7. **Evidence file paths:** [S00-03 task card](../sprints/sprint-00/tasks/S00-03.md), [CI_SPEC.md](../engineering/CI_SPEC.md), [CURRENT_TASK.md](CURRENT_TASK.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** `B-09` `OPEN` (`O-12` GitHub Private Free branch-protection fallback & feature-branch push/PR authorization).
+9. **Pending decisions:** `O-12` (GitHub visibility/plan), `O-01`, `O-03`–`O-11`, `O-13`–`O-14`; `S00-03` push/PR authorization; 82 pending PoC gates.
+10. **Exact next action:** Owner answers `B-09` (`O-12` GitHub plan fallback and PR push authorization), then delegate `S00-03` implementation to `agy --model gemini-4-hydrogen-medium`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (`1.5.21` verified; delegation awaiting `B-09` owner answer).
+  - `Checklist state:` Phase 1 `[x]`, Phases 2–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-02 Phase 9 owner acceptance and S00-03 readiness — 2026-12-02T04:00+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-02` (`PostgreSQL and isolated test harness`) — Phase 9 complete (`OWNER_ACCEPTANCE: ACCEPTED`, `DONE`); `S00-03` (`CI, agent workflow and evidence baseline`) is now **unblocked and ready** (`NOT_STARTED`; not started yet per owner instruction).
+2. **Branch and commit SHA:** `feat/s00-02-pg-harness` branched from `chore/bluestacks-windows-device` (`72785cebd4ed6a882c9310813e81b10b34cb797b`); implementation/evidence commit `56cac24`, followed by this local owner-acceptance checkpoint (no push or merge).
+3. **Working tree and uncommitted changes:** Only `S00-02` owner-acceptance doc/register/backlog updates committed locally; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` remain untouched outside git.
+4. **Completed work:** Recorded [owner-acceptance.md](../../poc-results/S00-02/owner-acceptance.md), set `S00-02` → `DONE` (`S00-02.md`, `backlog.json`, `backlog.csv`, `BACKLOG.md`), set all six `S00-02` gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`) → `ACCEPTED` (`gate-register.json`, `results-P*.json`, `report.md`, `pr-summary.md`), recorded `O-02` follow-up pins addendum in [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md), and aligned `README.md` + `docs/execution/*` without starting `S00-03`.
+5. **Remaining work:** Intake `S00-03` (`CI, agent workflow and evidence baseline`, gates `P09.6`, `P10.11`, `P10.12`, `P08.14`) on its own branch/worktree when the owner directs.
+6. **Actual test results:** Prior implementation/review checks (`56cac24`, `2026-12-02T03:49–03:58+07:00`) all exited `0`; on this acceptance documentation update, `python tools/validate_handoff.py` and `git diff --check` verified integrity (no runtime code/test changes).
+7. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-02/owner-acceptance.md), [report.md](../../poc-results/S00-02/report.md), [pr-summary.md](../../poc-results/S00-02/pr-summary.md), [agy-review.md](../../poc-results/S00-02/agy-review.md), [agent-review.md](../../poc-results/S00-02/agent-review.md), `poc-results/S00-02/results-P*.json`, `poc-results/S00-02/logs/*.txt`.
+8. **Known blockers:** None active for `S00-03` intake (`B-07` `CLOSED`, `B-08` `CLOSED_FOR_S00-02`).
+9. **Pending decisions:** `O-01` (Step 07 mobile architecture) and `O-03`–`O-14` remain `PENDING`. `O-02` (`2026-12-01` + `2026-12-02` `S00-02` pins addendum) is `ACCEPTED` for dev/synthetic scope. `S00-03`–`REL-01` (82 gates) remain `NOT_RUN` / `PENDING`.
+10. **Exact next action:** When the owner directs, intake [S00-03](../sprints/sprint-00/tasks/S00-03.md) on its own branch/worktree (`feat/s00-03-ci-evidence`), copy the nine-phase checklist into `CURRENT_TASK.md`, plan gates `P09.6`, `P10.11`, `P10.12`, `P08.14`, and delegate implementation to `agy` (`Gemini 4 Hydrogen (Medium)`).
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `S00-02` implemented/remediated by `agy --model gemini-4-hydrogen-medium`; reviewed by `Gemini 4 Hydrogen (High)`.
+  - `Checklist state:` `S00-02` Phases 1–9 `[x]` (`DONE`); `S00-03` not started yet.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-02/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `COMPLETE` ([agent-review.md](../../poc-results/S00-02/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `ACCEPTED` (`2026-12-02T04:00+07:00`, [owner-acceptance.md](../../poc-results/S00-02/owner-acceptance.md)).
+
+## S00-02 Phase 6–8 local checkpoint ready for owner acceptance — 2026-12-02T03:58+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-02` (`PostgreSQL and isolated test harness`) — Phases 1–8 complete, awaiting Phase 9 (`Owner acceptance`); backlog status `REVIEW`, all six gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`) `COMPLETE` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-02-pg-harness` branched from `chore/bluestacks-windows-device` (`72785cebd4ed6a882c9310813e81b10b34cb797b`); local Phase 8 commit created on `feat/s00-02-pg-harness` (verify exact SHA with `git rev-parse HEAD`; no push or merge).
+3. **Working tree and uncommitted changes:** Clean for all `S00-02` tracked files after local checkpoint; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched outside git.
+4. **Completed work:** `agy` (`Gemini 4 Hydrogen (Medium)`) implemented `infra/`, `packages/database/`, `tests/`, `tools/verify-compose-isolation.mjs`, `.env.example`, and `poc-results/S00-02/` deliverables, and remediated all Round 1 findings `IR-S02-01`..`IR-S02-05`. Independent reviewer verified all runtime/static/Docker checks (`task-279`), verified all JSON/log/link deliverables, and closed `IR-S02-01`..`IR-S02-05` in [agent-review.md](../../poc-results/S00-02/agent-review.md).
+5. **Remaining work:** Phase 9 owner review and acceptance of `S00-02`, its six gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`), and the `O-02` follow-up package pins (`drizzle-kit@0.31.11`, `@types/pg@8.23.1`, `zod@4.6.7`, `testcontainers@12.2.2`, `@testcontainers/postgresql@12.2.2`). `S00-03` remains blocked until `S00-02` acceptance.
+6. **Actual test results:** `agy` (`task-231`/`task-242`) & Independent Round 2 (`task-279`, `2026-12-02T03:49–03:53+07:00`) + Phase 7 final validation (`03:58+07:00`): `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`7/7`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`5/5`); `pnpm test:integration` EXIT `0` (`4/4`, `63.46s`); `node tools/verify-compose-isolation.mjs` EXIT `0` (`infra:up -> db:migrate` 2x `-> infra:down`, `P09.3`, `P09.5`); `python tools/validate_handoff.py` EXIT `0` (`22` cards, `92` gates, `22` LV mappings); `git diff --check` EXIT `0`; all `results-P*.json` / `report.md` / `logs/*.txt` paths and JSON files valid; `docker ps -a` clean.
+7. **Evidence file paths:** [report.md](../../poc-results/S00-02/report.md), [pr-summary.md](../../poc-results/S00-02/pr-summary.md), [agy-review.md](../../poc-results/S00-02/agy-review.md), [agent-review.md](../../poc-results/S00-02/agent-review.md), [environment.json](../../poc-results/S00-02/environment.json), [metrics.json](../../poc-results/S00-02/metrics.json), [compose-isolation-summary.json](../../poc-results/S00-02/compose-isolation-summary.json), [integration-test-summary.xml](../../poc-results/S00-02/integration-test-summary.xml), [security-test-summary.xml](../../poc-results/S00-02/security-test-summary.xml), `poc-results/S00-02/logs/*.txt`, `poc-results/S00-02/results-P*.json`.
+8. **Known blockers:** `B-07` `CLOSED`, `B-08` `CLOSED_FOR_S00-02` (headless `agy -p` command limitation mitigated and documented).
+9. **Pending decisions:** `O-01`, `O-03`–`O-14` `PENDING`; `O-02` follow-up package pins awaiting owner review; all 6 `S00-02` gate decisions `PENDING`.
+10. **Exact next action:** Owner reviews the `feat/s00-02-pg-harness` diff and `poc-results/S00-02/*` evidence, then records acceptance for `S00-02` (`DONE`) and its 6 gates (`ACCEPTED`), unblocking `S00-03`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (implementation & remediation); independent reviewer (`Gemini 4 Hydrogen (High)`).
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]` (`OWNER_ACCEPTANCE: PENDING`).
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-02/agy-review.md), `2026-12-02T03:56+07:00`).
+  - `INDEPENDENT_REVIEW:` `COMPLETE` — `IR-S02-01`..`IR-S02-05` all `RESOLVED` ([agent-review.md](../../poc-results/S00-02/agent-review.md), `2026-12-02T03:58+07:00`).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-02 Round 1 remediation doc closure & Phase 6/7/8 readiness — 2026-12-02T03:56+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-02` (`PostgreSQL and isolated test harness`) — Phase 6 (`Independent review / remediation`, Round 1 remediation docs/logs completed; ready for final Phase 6/7 validation and Phase 8 local commit); backlog status `REVIEW`, all six gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`) `COMPLETE` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-02-pg-harness` from `chore/bluestacks-windows-device` (`72785cebd4ed6a882c9310813e81b10b34cb797b`); uncommitted working tree ready for final Phase 6/7 validation and Phase 8 local commit.
+3. **Working tree and uncommitted changes:** `infra/`, `packages/database/`, `tests/`, `tools/`, `.env.example`, `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/backlog.{json,csv}`, `docs/sprints/sprint-00/tasks/S00-02.md`, `docs/execution/*`, and `poc-results/S00-02/*`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** `agy` remediated `IR-S02-01`..`IR-S02-05`. Independent reviewer re-ran all checks in `task-279` and closed `IR-S02-01`, `IR-S02-02`, `IR-S02-03`, `IR-S02-05` in [agent-review.md](../../poc-results/S00-02/agent-review.md). In this final headless doc pass (`2026-12-02T03:56+07:00`), `agy` wrote `poc-results/S00-02/logs/compose-lifecycle-and-isolation-redacted.txt` and `poc-results/S00-02/logs/infra-up-migrate-down-redacted.txt` from the verified `compose-isolation-summary.json` (`2026-12-01T20:52:31.361Z` / `2026-12-02T03:52+07:00`, attributing `node tools/verify-compose-isolation.mjs` execution to `task-279`) and updated [agy-review.md](../../poc-results/S00-02/agy-review.md) (`SELF_REVIEW`, `B-08` headless limitation disclosed).
+5. **Remaining work:** Final Phase 6/7 validation (`python tools/validate_handoff.py`, `git diff --check`, inspect new logs and `agy-review.md`) and Phase 8 local commit on `feat/s00-02-pg-harness`, followed by Phase 9 owner acceptance.
+6. **Actual test results:** `agy` verified post-remediation (`task-231`/`task-242`, all EXIT `0`): `pnpm check`, `pnpm test:unit` (`7/7`), `pnpm test:smoke` (`4/4`), `pnpm test:security` (`5/5`), `pnpm test:integration` (`4/4`, `74.95s`). Independent Round 2 verification (`task-279`, `2026-12-02T03:49–03:53+07:00`, all EXIT `0`): `pnpm check`, `pnpm test:unit` (`7/7`), `pnpm test:smoke` (`4/4`), `pnpm test:security` (`5/5`), `pnpm test:integration` (`4/4`, `63.46s`), `node tools/verify-compose-isolation.mjs` (`infra:up -> db:migrate` 2x `-> infra:down`, `P09.3`, `P09.5`), `python tools/validate_handoff.py` (`22` cards, `92` gates), `git diff --check`, `20/20` `results-P*.json` links/anchors OK, `docker ps -a` clean. No shell commands were run during the `03:56+07:00` headless doc update.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-02/agent-review.md), [agy-review.md](../../poc-results/S00-02/agy-review.md), [report.md](../../poc-results/S00-02/report.md), [compose-isolation-summary.json](../../poc-results/S00-02/compose-isolation-summary.json), [metrics.json](../../poc-results/S00-02/metrics.json), `poc-results/S00-02/logs/{check-and-unit,integration-and-security,compose-lifecycle-and-isolation,infra-up-migrate-down}-redacted.txt`, `poc-results/S00-02/results-P*.json`.
+8. **Known blockers:** `B-08` `CLOSED_FOR_S00-02` (headless `agy -p` auto-denied `"command"` permission for post-edit `node`/`python`/`git`; mitigated for `S00-02` doc handoff via independent `task-279` execution and file-tool log/review completion). `B-07` `CLOSED`.
+9. **Pending decisions:** `O-01`, `O-03`–`O-14` `PENDING`; `O-02` follow-up pins proposal awaiting owner review; all 6 `S00-02` gate decisions `PENDING`.
+10. **Exact next action:** Independent reviewer runs final Phase 6/7 validation (`python tools/validate_handoff.py`, `git diff --check`, `IR-S02-04` closure check) and creates the Phase 8 local commit on `feat/s00-02-pg-harness` (do not push or merge; keep `S00-02` at `REVIEW` and all 6 gate decisions `PENDING`).
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium`, worktree `D:\azync` (`feat/s00-02-pg-harness`).
+  - `Checklist state:` Phases 1–5 `[x]`, Phase 6 `[~]` (Round 1 remediation docs/logs written; awaiting final Phase 6/7 validation), Phases 7–9 `[ ]`.
+  - `SELF_REVIEW:` Round 1 remediation update recorded (`2026-12-02T03:56+07:00`, `Gemini 4 Hydrogen (Medium)`).
+  - `INDEPENDENT_REVIEW:` Round 2 verification recorded (`2026-12-02T03:53+07:00` — `IR-S02-01`..`03`, `IR-S02-05` `RESOLVED`; `IR-S02-04` logs and `agy-review.md` now written for final closure check).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-02 Phase 6 Round 2 independent verification & interactive agy blocker (B-08) — 2026-12-02T03:53+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-02` (`PostgreSQL and isolated test harness`) — Phase 6 (`Independent review / remediation`, Round 2 partial verification passed; `IR-S02-04` closure blocked in headless `agy -p` mode per `B-08`); backlog status `REVIEW`, all six gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`) `COMPLETE` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-02-pg-harness` from `chore/bluestacks-windows-device` (`72785cebd4ed6a882c9310813e81b10b34cb797b`); uncommitted working tree ready for final `IR-S02-04` closure and local commit.
+3. **Working tree and uncommitted changes:** `infra/`, `packages/database/`, `tests/`, `tools/`, `.env.example`, `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/backlog.{json,csv}`, `docs/sprints/sprint-00/tasks/S00-02.md`, `docs/execution/*`, and `poc-results/S00-02/*`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** `agy` remediated `IR-S02-01`..`IR-S02-03`, `IR-S02-05`, and part of `IR-S02-04` (`report.md`, `metrics.json`, `logs/check-and-unit-redacted.txt`, `logs/integration-and-security-redacted.txt`). Independent reviewer re-ran all checks in `task-279` and closed `IR-S02-01`, `IR-S02-02`, `IR-S02-03`, `IR-S02-05` in [agent-review.md](../../poc-results/S00-02/agent-review.md); `IR-S02-04` remains `PARTIALLY_RESOLVED`.
+5. **Remaining work:** In an interactive `cmd` window (`B-08`), `agy --model gemini-4-hydrogen-medium --continue` must execute `node tools/verify-compose-isolation.mjs`, `python tools/validate_handoff.py`, `git diff --check`, write `poc-results/S00-02/logs/{compose-lifecycle-and-isolation,infra-up-migrate-down}-redacted.txt`, and update `poc-results/S00-02/agy-review.md`, followed by final Phase 6/7 check, Phase 8 local commit, and Phase 9 owner acceptance.
+6. **Actual test results:** Independent Round 2 verification (`2026-12-02T03:49–03:53+07:00`, all EXIT `0`): `pnpm check` (including `tests/tsconfig.json` & Flutter `3.47.7` analyze); `pnpm test:unit` (`7/7`); `pnpm test:smoke` (`4/4`); `pnpm test:security` (`5/5`); `pnpm test:integration` (`4/4`, `63.46s`); `node tools/verify-compose-isolation.mjs` (`infra:up -> db:migrate` 2x `-> infra:down`, `P09.3`, `P09.5`); `python tools/validate_handoff.py` (`22` cards, `92` gates); `git diff --check`; `20/20` `results-P*.json` links/anchors OK; `docker ps -a` clean.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-02/agent-review.md), [agy-review.md](../../poc-results/S00-02/agy-review.md), [report.md](../../poc-results/S00-02/report.md), [compose-isolation-summary.json](../../poc-results/S00-02/compose-isolation-summary.json), [metrics.json](../../poc-results/S00-02/metrics.json), `poc-results/S00-02/logs/{check-and-unit,integration-and-security}-redacted.txt`, `poc-results/S00-02/results-P*.json`.
+8. **Known blockers:** `B-08` `OPEN` (`agy` headless `-p` auto-denied `"command"` permission for `node`/`python`/`git`; requires interactive `cmd` session to finish `IR-S02-04`). `B-07` `CLOSED`.
+9. **Pending decisions:** `O-01`, `O-03`–`O-14` `PENDING`; `O-02` follow-up pins proposal awaiting owner review; all 6 `S00-02` gate decisions `PENDING`.
+10. **Exact next action:** Owner opens an interactive `cmd` window in `D:\azync` on `feat/s00-02-pg-harness` and runs `agy --model gemini-4-hydrogen-medium --continue` to finish `IR-S02-04` (two missing log files + `agy-review.md` update), then triggers final Phase 6/7/8 checkpoint before Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium`, worktree `D:\azync` (`feat/s00-02-pg-harness`).
+  - `Checklist state:` Phases 1–5 `[x]`, Phase 6 `[~]` (Round 2 code/tests verified; `IR-S02-04` awaiting interactive `agy` completion under `B-08`), Phases 7–9 `[ ]`.
+  - `SELF_REVIEW:` Round 0 recorded (`03:27+07:00`); Round 1 remediation update pending (`B-08`).
+  - `INDEPENDENT_REVIEW:` Round 2 partial verification recorded (`2026-12-02T03:53+07:00` — `IR-S02-01`..`03`, `IR-S02-05` `RESOLVED`; `IR-S02-04` `PARTIALLY_RESOLVED`).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-02 Phase 6 Round 1 independent review & remediation assignment — 2026-12-02T03:33+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-02` (`PostgreSQL and isolated test harness`) — Phase 6 (`Independent review / remediation`, Round 1 changes requested); backlog status `REVIEW`, all six gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`) `COMPLETE` / `PENDING`.
+2. **Branch and commit SHA:** `feat/s00-02-pg-harness` from `chore/bluestacks-windows-device` (`72785cebd4ed6a882c9310813e81b10b34cb797b`); uncommitted working tree in Phase 6 remediation.
+3. **Working tree and uncommitted changes:** `agy` implementation/evidence/status files plus [agent-review.md](../../poc-results/S00-02/agent-review.md). Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Independent reviewer inspected `agy-review.md`, full diff, code/configs/tests/evidence, verified SHA-256 digests, re-ran `pnpm check`, `test:unit`, `test:smoke`, `test:security`, `test:integration`, `verify-compose-isolation.mjs`, `validate_handoff.py`, `git diff --check`, and ran `tsc --noEmit` on `tests/`. Recorded `IR-S02-01`..`IR-S02-05` in [agent-review.md](../../poc-results/S00-02/agent-review.md).
+5. **Remaining work:** `agy` (`Gemini 4 Hydrogen (Medium)`) remediates `IR-S02-01`..`IR-S02-05`, re-runs affected checks, updates `poc-results/S00-02/agy-review.md` and deliverables, then independent reviewer re-reviews Round 2 before Phase 7–8 local commit and Phase 9 owner acceptance.
+6. **Actual test results:** Independent Round 1 runs (`2026-12-02T03:29–03:32+07:00`): `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`7/7`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`5/5`); `pnpm test:integration` EXIT `0` (`4/4`, `70.08s`); `node tools/verify-compose-isolation.mjs` EXIT `0`; `python tools/validate_handoff.py` EXIT `0`; `git diff --check` EXIT `0`; `tsc --noEmit` on `tests/**/*.ts` EXIT `1` (`TS1470`, `TS2345`, `TS2769`).
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-02/agent-review.md), [agy-review.md](../../poc-results/S00-02/agy-review.md), [report.md](../../poc-results/S00-02/report.md), `poc-results/S00-02/results-P*.json`, [metrics.json](../../poc-results/S00-02/metrics.json).
+8. **Known blockers:** `B-07` `CLOSED`. No host blocker; `S00-03` waits for `S00-02` acceptance.
+9. **Pending decisions:** `O-01`, `O-03`–`O-14` `PENDING`; `O-02` follow-up pins proposal awaiting owner review; all 6 `S00-02` gate decisions `PENDING`.
+10. **Exact next action:** Run `agy --model gemini-4-hydrogen-medium` on `feat/s00-02-pg-harness` to remediate `IR-S02-01`..`IR-S02-05` from [agent-review.md](../../poc-results/S00-02/agent-review.md), update `agy-review.md` (`SELF_REVIEW`), and hand back for Round 2 independent re-review.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium`, worktree `D:\azync` (`feat/s00-02-pg-harness`).
+  - `Checklist state:` Phases 1–5 `[x]`, Phase 6 `[~]` (Round 1 `INDEPENDENT_REVIEW` recorded; remediation in progress), Phases 7–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` (`2026-12-02T03:27+07:00`, remediation update pending).
+  - `INDEPENDENT_REVIEW:` `CHANGES_REQUESTED` (`Round 1`, `2026-12-02T03:33+07:00` — `IR-S02-01`..`IR-S02-05` `UNRESOLVED`).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## S00-02 implementation & self-review ready for independent review — 2026-12-02T03:27+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-02` (`PostgreSQL and isolated test harness`) — Phase 5 complete (`SELF_REVIEW`), awaiting Phase 6 (`INDEPENDENT_REVIEW`); backlog status `REVIEW`, all six gates (`P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6`) `COMPLETE` / `PENDING`. `S00-01` remains `DONE` / `ACCEPTED`; `DEV-BLUESTACKS` remains `ACCEPTED`; `S00-03` remains blocked.
+2. **Branch and commit SHA:** `feat/s00-02-pg-harness` branched from `chore/bluestacks-windows-device` at `72785cebd4ed6a882c9310813e81b10b34cb797b` (uncommitted working tree for Phase 6 review).
+3. **Working tree and uncommitted changes:** `infra/`, `packages/database/`, `tests/`, `tools/`, `.env.example`, `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/backlog.{json,csv}`, `docs/sprints/sprint-00/tasks/S00-02.md`, `docs/execution/*`, and `poc-results/S00-02/*`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` are preserved untouched.
+4. **Completed work:** Implemented Compose `postgres:18.7` lifecycle/persistence (`P09.3`), deterministic worktree isolation (`P09.5`), `@azync/database` with Drizzle Kit `0.31.11` & Testcontainers `12.2.2` (`P10.2`), versioned two-account synthetic fixtures `acct_alpha`/`acct_beta` with `ControlledClock` & idempotent seed (`P10.6`), `migrator` vs `NOSUPERUSER` `api_runtime`/`worker_runtime` role isolation (`P08.3`), and fail-closed env guards & secret-canary tests (`P08.6`).
+5. **Remaining work:** Phase 6 independent review (`poc-results/S00-02/agent-review.md`), Phase 7 final evidence check, Phase 8 local checkpoint, Phase 9 owner acceptance (including `O-02` follow-up pins).
+6. **Actual test results:** `pnpm check` PASS; `pnpm test:unit` PASS (7/7: api 3/3, worker 2/2, database 2/2); `pnpm test:smoke` PASS (4/4); `pnpm vitest run tests/security` PASS (5/5); `pnpm vitest run tests/integration` PASS (4/4 live Testcontainers `postgres:18.7`); `node tools/verify-compose-isolation.mjs` PASS (live Compose `P09.3` & concurrent worktree `P09.5`); `python tools/validate_handoff.py` PASS; `git diff --check` PASS.
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-02/agy-review.md), [report.md](../../poc-results/S00-02/report.md), [pr-summary.md](../../poc-results/S00-02/pr-summary.md), [environment.json](../../poc-results/S00-02/environment.json), [metrics.json](../../poc-results/S00-02/metrics.json), [compose-isolation-summary.json](../../poc-results/S00-02/compose-isolation-summary.json), [integration-test-summary.xml](../../poc-results/S00-02/integration-test-summary.xml), [security-test-summary.xml](../../poc-results/S00-02/security-test-summary.xml), `poc-results/S00-02/results-P*.json`.
+8. **Known blockers:** `B-07` `CLOSED`. No active blocker for `S00-02`; `S00-03` waits for `S00-02` acceptance.
+9. **Pending decisions:** `O-01`, `O-03`–`O-14` remain `PENDING`. `O-02` follow-up proposal for `drizzle-kit@0.31.11`, `@types/pg@8.23.1`, `zod@4.6.7`, `testcontainers@12.2.2`, `@testcontainers/postgresql@12.2.2` awaits owner review. All 6 `S00-02` gate decisions remain `PENDING`.
+10. **Exact next action:** Run Phase 6 independent review of `poc-results/S00-02/agy-review.md`, `poc-results/S00-02/report.md`, and the `feat/s00-02-pg-harness` diff, and record findings in `poc-results/S00-02/agent-review.md`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `Gemini 4 Hydrogen (Medium)`, worktree `D:\azync` (`feat/s00-02-pg-harness`).
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `Review paths:` `poc-results/S00-02/agy-review.md` (`SELF_REVIEW` complete), `poc-results/S00-02/agent-review.md` (`NOT_CREATED`).
+  - `SELF_REVIEW:` `COMPLETE` (`2026-12-02T03:27+07:00`).
+  - `INDEPENDENT_REVIEW:` `PENDING` (awaiting Phase 6 reviewer).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+## DEV-BLUESTACKS owner acceptance and S00-02 preparation — 2026-12-02T02:56+07:00 (Asia/Saigon)
+
+- **Task/phase/status:** `DEV-BLUESTACKS` phase 9 complete, `OWNER_ACCEPTANCE: ACCEPTED` for the Windows development/test device ([owner record](../../poc-results/DEV-BLUESTACKS/owner-acceptance.md)). `S00-01` remains `DONE` with four accepted gates; `S00-02` is unblocked and `NOT_STARTED`; `S00-03` awaits S00-02 acceptance.
+- **Branch/commit/tree:** `chore/bluestacks-windows-device`; implementation/review commit `dc5cce0c9b215c4fb6b7e0322b1eff58ef0ad1e6`, latest pre-decision checkpoint `80340e0`. This owner-decision record is scoped to a local documentation checkpoint. `?? poc-results/S00-01/bluestacks-check.png` remains untracked and excluded; automatic command approval blocked its removal without a stated reason. No push/merge.
+- **Completed work/evidence:** BlueStacks 5 was selected in `README.md`/`SETUP.md`; [host check](../../poc-results/DEV-BLUESTACKS/host-check.md) records ADB restart recovery, Flutter integration `1/1`, run/hot reload/relaunch, and loopback TCP 5555. `agy` [self-review](../../poc-results/DEV-BLUESTACKS/agy-review.md) and separate [independent review](../../poc-results/DEV-BLUESTACKS/agent-review.md) closed `IR-DEV-01`; owner accepted the tested selection. Historical S00-01 evidence and gate decisions are unchanged.
+- **Remaining work/limits:** Active Public Windows Firewall was enabled during the checks; full firewall-off behavior, Windows reboot, long soak and LDPlayer performance comparison were not verified. S00-02 PostgreSQL/Compose/Testcontainers, roles, migration and isolation checks are still `NOT_RUN`; S00-03 remains downstream. No product implementation started in this checkpoint.
+- **Actual checks:** Prior BlueStacks host checks passed as linked above; prior documentation check found 200 local Markdown link paths present and both device anchors. On this decision update, `python tools/validate_handoff.py` exited `0` (22 task cards, 92 gates, 22 LV mappings), and `git diff --check` exited `0`. No Flutter test was rerun for the decision record.
+- **Blockers/decisions:** No new technical blocker; see [BLOCKERS.md](BLOCKERS.md). `O-02` accepted for exact dev/synthetic versions; `O-01` and other later owner decisions remain pending. BlueStacks acceptance changes no PoC gate or CI/release approval.
+- **Exact next action:** Intake [S00-02](../sprints/sprint-00/tasks/S00-02.md) on a dedicated branch/worktree, copy the nine-phase checklist, plan gates `P09.3`, `P09.5`, `P10.2`, `P10.6`, `P08.3`, `P08.6` with isolated synthetic resources, and delegate implementation to `agy` Gemini 4 Hydrogen (Medium).
+
+## DEV-BLUESTACKS local checkpoint — 2026-12-02T02:52+07:00
+
+- **Task/phase/status:** `DEV-BLUESTACKS` phases 1–8 complete; `SELF_REVIEW` by `agy` Gemini 4 Hydrogen (Medium) and separate `INDEPENDENT_REVIEW` are recorded, with `IR-DEV-01` resolved. `OWNER_ACCEPTANCE` is pending for the new BlueStacks selection. No Sprint 00 gate changed; S00-01 stays `DONE`/accepted and S00-02 stays `NOT_STARTED`/unblocked.
+- **Branch/commit/tree:** `chore/bluestacks-windows-device`; implementation/review commit `dc5cce0c9b215c4fb6b7e0322b1eff58ef0ad1e6` (nine scoped files). This follow-up status checkpoint records that SHA. The only unrelated untracked file is `poc-results/S00-01/bluestacks-check.png`, preserved outside the commits; ignored `Azync_Final_Handoff/` remains untouched. No push/merge.
+- **Completed work/evidence:** BlueStacks 5 replaces LDPlayer in the active README/SETUP Windows Flutter device instructions. Host checks: restart persistence, loopback ADB, integration `1/1`, normal run/hot reload/relaunch and zero Azync crash-buffer matches. Historical S00-01 LDPlayer evidence remains unchanged; a historical heading keeps four old anchors valid. Independent final pre-commit checks found 200 local Markdown link paths with none missing, both device headings present, `python tools/validate_handoff.py` exit `0`, and `git diff --check` exit `0`.
+- **Limits/blockers/decisions:** Active Wi-Fi Public firewall remained enabled; no full firewall-off test, Windows reboot, long soak or LDPlayer performance comparison. No new technical blocker or `O-XX` decision. Owner reviews the replacement choice; no auto-approval.
+- **Exact next action:** Owner reviews `SETUP.md`, `poc-results/DEV-BLUESTACKS/host-check.md` and the independent review before accepting the new device selection. If accepted, S00-02 remains the next unblocked Sprint 00 task.
+
+## DEV-BLUESTACKS independent review checkpoint — 2026-12-02T02:51+07:00
+
+- **Task/phase/status:** `DEV-BLUESTACKS`, phases 1–7 complete; local checkpoint pending. Review status: `SELF_REVIEW` recorded by `agy` Gemini 4 Hydrogen (Medium); `INDEPENDENT_REVIEW` completed in [agent-review.md](../../poc-results/DEV-BLUESTACKS/agent-review.md), closing `IR-DEV-01`; `OWNER_ACCEPTANCE` pending for the device-selection documentation. `S00-01` remains `DONE`/accepted and `S00-02` remains `NOT_STARTED`/unblocked.
+- **Branch/base/tree:** `chore/bluestacks-windows-device` from `0777031e1c382d2a96392d19eed7c7d6a8842de5`; reviewed diff is uncommitted pending local checkpoint. The task edits `README.md`, `SETUP.md`, `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF}.md`, and `poc-results/DEV-BLUESTACKS/{host-check,agy-prompt,agy-review,agent-review}.md`. The unrelated untracked `poc-results/S00-01/bluestacks-check.png` is preserved and excluded. No push/merge.
+- **Completed work/checks/evidence:** [host check](../../poc-results/DEV-BLUESTACKS/host-check.md) records post-restart ADB, Flutter integration `1/1`, normal run/hot reload/relaunch, zero crash-buffer matches and loopback TCP 5555. Active setup now selects BlueStacks 5; a short historical LDPlayer heading preserves four accepted S00-01 links. Independent review checked 196 local Markdown link paths (`0` missing), both device anchors, `python tools/validate_handoff.py` (exit `0`), and `git diff --check` (exit `0`). No application source, Sprint 00 gate/backlog or firewall setting changed.
+- **Limits/blockers/decisions:** Active Wi-Fi Public firewall was enabled during host checks; no full firewall-off test, Windows reboot, long soak or LDPlayer performance comparison. No new technical blocker or `O-XX` decision. Owner review is pending for the new selection; historical S00-01 acceptance is unchanged.
+- **Next action:** Stage only the listed task files, create a local commit, verify the resulting file list and working tree, and present the diff/evidence for owner review.
+
+## DEV-BLUESTACKS remediation checkpoint — 2026-12-02T02:49+07:00
+
+- **Task/phase/status:** `DEV-BLUESTACKS`, Round 1 remediation complete (`SR-01` and `IR-DEV-01` marked `RESOLVED` in [agy-review.md](../../poc-results/DEV-BLUESTACKS/agy-review.md)); ad hoc development-environment task outside Sprint 00. `S00-01` remains `DONE`/accepted; `S00-02` remains `NOT_STARTED`/unblocked. Review status: `SELF_REVIEW` updated; `INDEPENDENT_REVIEW` re-review pending; `OWNER_ACCEPTANCE` pending for the new device selection.
+- **Branch/commit/tree:** `chore/bluestacks-windows-device` from `0777031e1c382d2a96392d19eed7c7d6a8842de5`; working tree has uncommitted `DEV-BLUESTACKS` doc changes (`README.md`, `SETUP.md`, `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF}.md`, `poc-results/DEV-BLUESTACKS/{agy-review,agent-review}.md`) alongside receiving-agent intake files (`poc-results/DEV-BLUESTACKS/{host-check,agy-prompt}.md`). Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` is preserved and excluded from this task. `Azync_Final_Handoff/` remains ignored and untouched.
+- **Completed work/evidence:** Receiving agent's [host check](../../poc-results/DEV-BLUESTACKS/host-check.md) records BlueStacks 5.22.296.1002 Pie64 Android 9 x86_64, graceful restart, persisted ADB setting, listener `127.0.0.1:5555`, post-boot ADB ping and `sys.boot_completed=1`, Flutter integration `1/1` exit `0`, normal run/hot reload (437 ms)/relaunch, and zero crash-buffer matches. `agy` (`Gemini 4 Hydrogen (Medium)`) updated `SETUP.md` and `README.md` to select BlueStacks 5 as the active Windows development/test device (not CI/release), and in Round 1 remediation restored `#### Selected Windows Android device: LDPlayer 9` in `SETUP.md` (clearly marked historical `S00-01` reference superseded by BlueStacks 5) so all four historical `#selected-windows-android-device-ldplayer-9` links resolve without modifying accepted `S00-01` evidence or Sprint 00 gate decisions.
+- **Limits & checks:** Active Wi-Fi Public Windows Firewall remained enabled during host checks; full firewall-off security test, Windows reboot, and long soak were not tested. Post-remediation `python tools/validate_handoff.py` (exit `0`) and `git diff --check` (exit `0`) passed; `agy` did not rerun host Flutter tests (attributed to the receiving agent). No new technical blocker; no new `O-XX` decision.
+- **Next action:** Independent reviewer rechecks `IR-DEV-01` closure in `poc-results/DEV-BLUESTACKS/agy-review.md` and `SETUP.md`, then proceeds to local commit and owner acceptance. Do not commit until independent re-review completes.
+
+## Latest documentation maintenance checkpoint — 2026-12-01T16:21+07:00
+
+- **Task/phase:** `DOC-HANDOFF`, phases 1–8 complete with [independent review](../../poc-results/DOC-HANDOFF/agent-review.md); documentation awaits owner review. S00-01 remains `DONE`/`ACCEPTED`, S00-02 remains `NOT_STARTED` and unblocked.
+- **Branch/base:** `docs/handoff-archive-normalization` from `a7fdeabb69c51c7a2bd22774a72bd91af6a1461d`; local checkpoint only, no push or merge.
+- **Changed paths:** Plan `docs/superpowers/plans/2026-12-01-handoff-archive-normalization.md`, `poc-results/DOC-HANDOFF/{agy-prompt.md,agy-review.md,agent-review.md}`, and edited `HANDOFF_STATUS.md`, `README.md`, `docs/SOURCE_MAP.md`, `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF}.md`. `Azync_Final_Handoff/` untouched and ignored.
+- **Archive evidence:** `Azync_Final_Handoff/` ignored and read-only; 86 SHA manifest entries verified, two ZIPs CRC checked and matching unpacked 56 + 8 files, 44 Space index entries checked, images/wireframes inspected. The archive is dated 2026-11-30; its S00-01 `REVIEW/PENDING` snapshot is superseded by the [owner acceptance](../../poc-results/S00-01/owner-acceptance.md).
+- **Checks:** `python tools/validate_handoff.py` PASS (22 task cards, 92 gates, 22 LV mappings); `git diff --check` PASS; independent local-link check found 136/136 paths present; gate register remains 4 `COMPLETE/ACCEPTED` and 88 `NOT_RUN/PENDING`; backlog keeps S00-01 `DONE` and S00-02 `NOT_STARTED`. The failed ad-hoc `agy` Python checks are documented in [agy-review.md](../../poc-results/DOC-HANDOFF/agy-review.md) and superseded by the independent link/status checks.
+- **Next action:** Owner reviews this documentation diff. S00-02 is the next unblocked Sprint 00 task. No gate or owner decision changed here.
+
+- **Checkpoint Timestamp:** `2026-12-01T14:55+07:00`
+
+## 1. Current Task ID and Lifecycle Phase
+- **Task ID:** `S00-01` — Monorepo and toolchain bootstrap
+- **Backlog Status:** `DONE` (`Acceptance: ACCEPTED` by owner on 2026-12-01)
+- **Lifecycle Phase:** Phase 9 complete: the owner confirmed `S00-01` `DONE` and accepted `P09.1`, `P09.2`, `P10.1`, `P10.3` for the documented S00-01 scope ([decision record](../../poc-results/S00-01/owner-acceptance.md)). Prior independent review closed `IR-11`..`IR-18`. `S00-02` is unblocked but `NOT_STARTED`; `S00-03` still depends on S00-02 acceptance.
+
+## 2. Branch and Commit SHA
+- **Branch:** `chore/s00-01-foundation` (local only; not pushed or merged)
+- **Implementation Commit SHA:** `d1550c6113e18c61c190f896315436c1653d5415`
+- **Evidence Checkpoint Commit SHA:** `727c9737596681264a001c8d55fac9f9dafa8b92`
+- **Latest `agy` Closure Commit SHA:** `bb4cb34b8a33d2000d1a09ffb6ba33e5a0f07d76`
+- **Latest `agy` Remediation Commit SHA:** `8e01717c90b60c93cfd88f435912804642835253`
+- **Follow-up Evidence Commit SHA:** `8bf3aa8e78651ec44ba4367603f5b8d045dc82d2`; latest pre-closure checkpoint `740840873f14292a66cb1e6d7c077eb091d0b794` (use `git rev-parse HEAD` for the closure documentation checkpoint)
+- **Workflow Standardization Commit SHA:** `c67f96b1717dbeea349d201673a9ac02e2729b86` (verify latest commit via `git rev-parse HEAD`)
+- **Current workflow update:** owner-directed `agy` delegation and phase/checklist review policy is documented in this local checkpoint; verify its SHA with `git rev-parse HEAD`. S00-01 implementation/evidence SHAs above remain unchanged.
+- **Independent review checkpoint:** `poc-results/S00-01/agent-review.md` and this handoff are committed in the latest local checkpoint; inspect `git rev-parse HEAD` for its SHA.
+- **Remediation assignment & self-review:** `poc-results/S00-01/agy-remediation-prompt.md` was executed on `Gemini 4 Hydrogen (Medium)`; `poc-results/S00-01/agy-review.md` (`SELF_REVIEW`) and `logs/android-quick-boot-repro-redacted.txt` are included in the latest local checkpoint (`git rev-parse HEAD`).
+- **O-02 decision/review checkpoint:** This local commit records the owner's scoped approval, `agy` self-review, and separate `IR-15`/`IR-16` independent review. Resolve its SHA with `git rev-parse HEAD`; no push or merge was authorized.
+
+## 3. Working Tree and Uncommitted Changes
+- Owner-readiness re-review changes documentation/evidence only: `agy` fixed `IR-17`/`IR-18`; receiving agent closed the findings and updated the owner handoff. The local checkpoint is on `chore/s00-01-foundation`; check `git status --short` and `git log -1` after takeover. No push, merge or gate decision was made.
+- O-02 approval/review documentation was committed locally after independent review; run `git status --short` on takeover. No application source, lockfile, PoC gate decision, or backlog status changed in this checkpoint.
+- No user changes were present at owner closure preparation start (`7408408`, clean). This pass changes S00-01 review/report/results/logs/reproduction scripts, task-card wording and execution handoff files; no application source, lockfile, gate decision, or backlog status changed. This local checkpoint commits the listed changes; verify `git status --short` and `git log -2` when resuming.
+- `Azync_Final_Handoff/` is kept locally in the workspace root for agent reading and excluded via `.gitignore` (never commit).
+- All prior uncommitted evidence from `d1550c6` was preserved and committed in `727c973`.
+
+## 4. Completed Work
+- **Foundation & Remediation (`99c2c03`, `885b1bc`, `d1550c6`):**
+  - Pinned Node (`>=24.18.0 <25`, `.node-version` `24.18.0`), pnpm `11.7.0`, Nest `12.6.3`, TypeScript `6.0.3`, Vitest `5.1.2`, Supertest `7.3.2`, and Flutter `3.47.7` / Dart `3.13.5`.
+  - Validated implicit NestJS DI (`design:paramtypes`), negative missing-provider tests, Express `GET /`, and compiled ESM runtime lifecycle (`pnpm test:smoke`, `tools/clean-dist.mjs`, `PORT` env + shutdown hooks).
+  - Reduced Gradle JVM heap (`-Xmx2G -XX:MaxMetaspaceSize=1G`), set Android label `Azync`, verified widget test, APK debug build, and cold-boot API 36 emulator integration (`1/1`).
+- **Evidence Validation (`727c973`):**
+  - Archived JUnit XMLs, TAP smoke summary, Flutter JSONL, `metrics.json`, `environment.json`, template-aligned `results*.json`, redacted Android logs, updated `report.md` and `pr-summary.md`, and fixed `gate-register.json` formatting.
+- **Platform-Independent Workflow Standardization:**
+  - Removed fixed platform-specific agent roles from `AGENTS.md`, `SETUP.md`, `docs/engineering/AGENT_PROMPTS.md`, `docs/sprints/sprint-00/backlog.{json,csv}`, and `docs/sprints/sprint-00/tasks/S00-01.md`..`S00-21.md`.
+  - Created `docs/engineering/AGENT_WORKFLOW.md`, `docs/engineering/HANDOFF_PROTOCOL.md`, and `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md`.
+- **Owner-directed delegation policy (`2026-12-01`):** Updated `AGENTS.md`, `README.md`, `SETUP.md`, and `docs/engineering/{AGENT_WORKFLOW,HANDOFF_PROTOCOL,AGENT_PROMPTS}.md` with `agy` Gemini 4 Hydrogen Medium implementation, per-phase checklist, review files, and remediation loop for future tasks. S00-01 evidence remains historical.
+- **Post-remediation independent review (`2026-12-01`):** Reviewed the S00-01 source, tests, gates and evidence; reran relevant checks; recorded exact results and unresolved limits in [agent-review.md](../../poc-results/S00-01/agent-review.md). No newly confirmed code defect; the owner subsequently requested an `agy` round for `IR-04`.
+- **2026-12-01 `agy` remediation (`Gemini 4 Hydrogen (Medium)`):** Reproduced `IR-04` / `B-03` quick-boot stall (>180s after APK install & `tcp:60002 -> tcp:34291`, `adb shell echo ping` hung >15s) vs cold-boot `-no-snapshot-load -no-snapshot-save` pass (`1/1` in `18s`, exit `0`) on `Flutter_Medium_API_36`, supporting a cold-boot workaround (no repo defect confirmed; cause remains `NOT_VERIFIED`; quick-boot remains an open limitation). Re-verified `pnpm check:ts`, `pnpm test:unit` (API `3/3`, Worker `2/2`), `pnpm test:smoke` (`4/4` unsandboxed), `pnpm mobile:analyze`, `pnpm test:mobile` (`1/1`), `docker info` (`29.9.3` unsandboxed; PG `18.7` still `BLOCKED` for `S00-02`), and `python tools/validate_handoff.py`. Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
+- **LDPlayer development setup (`2026-12-01`):** Enabled LDPlayer 9 local ADB after owner enabled Windows Firewall. `adb -s emulator-5554 shell echo ping`, `flutter devices`, and Flutter Android integration (`1/1` on two runs, both exit `0`) passed on Android 9 / API 28 x64. The package was absent after the integration test; `flutter run` installed the normal app, which reopened after force-stop with `MainActivity` resumed and focused. This does not resolve `B-03` on the separate API 36 quick-boot emulator. See [setup](../../SETUP.md#selected-windows-android-device-ldplayer-9) and [redacted log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
+- **`IR-09` / `IR-10` remediation (`2026-12-01T04:53+07:00`, `Gemini 4 Hydrogen (Medium)`):** Updated `SETUP.md` (and 5 `#selected-windows-android-device-ldplayer-9` links) to describe LDPlayer 9 as the selected Windows Android development/test device while remaining outside CI/release requirements (`IR-09`), and fixed `poc-results/S00-01/metrics.json` `flutterVersionCheck.evidence` to `../../tools/check-flutter-version.mjs` (`IR-10`). Recorded `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-01/agy-review.md).
+- **Owner follow-up (`2026-12-01`):** Owner excluded API 36 quick-boot from S00-01 active scope. Linux AMD64 Flutter 3.47.7 pub get/analyze/widget `1/1`/Android debug build (`540.0s`) passed in a disposable image; candidate `pg@8.23.1` + `drizzle-orm@0.45.4` runtime smoke passed twice on synthetic PostgreSQL 18.7. No source, dependency or lockfile changes. [Linux log](../../poc-results/S00-01/logs/linux-amd64-flutter-android-redacted.txt), [pg/Drizzle log](../../poc-results/S00-01/logs/pg-drizzle-smoke-redacted.txt), [test script](../../poc-results/S00-01/pg-drizzle-smoke.mjs).
+
+## 5. Remaining Work
+- `S00-01` acceptance is recorded; `IR-06`..`IR-18` are resolved for its scope. The local branch has not been pushed or merged.
+- GitHub Linux CI workflow (`S00-03`/`P09.6`); Drizzle Kit migrations, roles and persistence (`S00-02`/`P10.2`). Linux Android device runtime was not run and is not required by the current S00-03 card. macOS permanently removed.
+
+## 6. Actual Test Results
+- Follow-up (`2026-12-01`): `flutter pub get`, `flutter analyze` (No issues), `flutter test` (`1/1`) and `flutter build apk --debug` (`540.0s`, exit `0`) passed in Linux AMD64 Flutter 3.47.7 image. Initial `sh -lc` failed before Flutter due PATH reset; `sh -c` rerun passed. Candidate `pg@8.23.1` / `drizzle-orm@0.45.4` runtime smoke passed `2/2` with PostgreSQL 18.7, including rollback and commit. See follow-up logs. No Linux device integration or GitHub CI workflow run.
+- Reproducibility rerun (`2026-12-01`, HEAD `7408408` with evidence/docs dirty, runtime source matching `8bf3aa8`): `powershell -NoProfile -ExecutionPolicy Bypass -File poc-results/S00-01/reproduce-linux-flutter.ps1` exit `0`, Flutter analyze no issues, widget `1/1`, Android debug APK built in `313.7s`; `powershell -NoProfile -ExecutionPolicy Bypass -File poc-results/S00-01/reproduce-pg-drizzle.ps1` exit `0`, PostgreSQL 18.7 + pg/Drizzle rollback/commit/typed-read smoke passed. New scripts and output excerpts are in the S00-01 evidence folder. These reruns have not received independent re-review.
+- Independent re-review (`2026-12-01T04:56+07:00`): `python tools/validate_handoff.py` **PASS** (22 task cards, 92 gates, 22 LV mappings); `pnpm mobile:check-version` **PASS** (`3.47.7`); `pnpm test:smoke` **PASS** (`4/4`); 11 metrics evidence paths resolve; all four S00-01 gate decisions remain `PENDING`. Linux AMD64 Node and PostgreSQL 18.7 container checks were reviewed through preserved logs, not independently rerun in this review round.
+- `bb4cb34` closure: Linux AMD64 `node:24.18.0-bookworm-slim` frozen install, TypeScript checks, API `3/3` and worker `2/2` unit tests, and ESM smoke `4/4` passed after a corrected POSIX `SIGINT` expectation; `postgres:18.7` synthetic container passed version/readiness/rollback/commit; Flutter `3.47.7` version check passed and a `3.24.0` shim failed as expected; Windows `pnpm check`, unit, smoke, and mobile widget checks passed. Exact commands, first failures, and limits: [agy-review.md](../../poc-results/S00-01/agy-review.md), [Linux log](../../poc-results/S00-01/logs/linux-amd64-node-redacted.txt), [PostgreSQL log](../../poc-results/S00-01/logs/postgres-18-7-redacted.txt). These results have not received final independent review.
+- `python tools/validate_handoff.py`: **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings)
+- `git diff --check` (2026-12-01 workflow docs): **PASS** (no whitespace errors; Git warned only about future LF-to-CRLF conversion).
+- `python tools/validate_handoff.py` (2026-12-01 workflow docs): **PASS** (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings; documentation integrity only).
+- `2026-12-01` remediation round (`Gemini 4 Hydrogen (Medium)`): `pnpm check:ts` **PASS**; `pnpm test:unit` **PASS** (API `3/3`, Worker `2/2`); `pnpm test:smoke` **PASS** (`4/4` unsandboxed; sandbox `rmSync` `EPERM` on `dist/`); `pnpm mobile:analyze` **PASS**; `pnpm test:mobile` **PASS** (`1/1`); quick-boot `Flutter_Medium_API_36` **STALLED** (>180s after APK install & `tcp:60002 -> tcp:34291`); cold-boot `Flutter_Medium_API_36` **PASS** (`1/1` in `18s`); `docker info --format '{{.ServerVersion}}'` **PASS** (`29.9.3` unsandboxed); `python tools/validate_handoff.py` **PASS**. See [agy-review.md](../../poc-results/S00-01/agy-review.md).
+- `pnpm check:ts`: **PASS** (`apps/api`, `apps/worker` `tsc --noEmit`)
+- `pnpm test:unit`: **PASS** (`apps/api` `3/3`, `apps/worker` `2/2` via Vitest `5.1.2`)
+- `pnpm test:smoke`: **PASS** (`4/4` compiled ESM TAP tests)
+- `pnpm mobile:analyze`: **PASS** (`No issues found!`, executed outside terminal sandbox)
+- `pnpm test:mobile`: **PASS** (`+1: All tests passed!`, executed outside terminal sandbox)
+- `pnpm mobile:build:debug` (verified on `d1550c6`): **PASS** (`35.0s`, APK SHA-256 `75E9ED2CDC6C605B19CD4FA8761C0C0C117F1C0F3A07DBB1196C46387CC60C3E`, executed outside terminal sandbox)
+- `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` (from `d1550c6` evidence): **PASS** (`1/1`) on cold-boot emulator; prior quick-boot runs failed/stalled
+- `flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded` (LDPlayer 9, Android 9 API 28 x64, `2026-12-01`): **PASS** (`1/1` twice, both exit `0`); normal `flutter run` app reopened after force-stop. See [log](../../poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt).
+
+## 7. Evidence File Paths
+- [poc-results/S00-01/report.md](../../poc-results/S00-01/report.md)
+- [poc-results/S00-01/pr-summary.md](../../poc-results/S00-01/pr-summary.md)
+- [poc-results/S00-01/environment.json](../../poc-results/S00-01/environment.json)
+- [poc-results/S00-01/metrics.json](../../poc-results/S00-01/metrics.json)
+- [poc-results/S00-01/results.json](../../poc-results/S00-01/results.json), [results-P09.2.json](../../poc-results/S00-01/results-P09.2.json), [results-P10.1.json](../../poc-results/S00-01/results-P10.1.json), [results-P10.3.json](../../poc-results/S00-01/results-P10.3.json)
+- [poc-results/S00-01/api-test-summary.xml](../../poc-results/S00-01/api-test-summary.xml), [worker-test-summary.xml](../../poc-results/S00-01/worker-test-summary.xml), [esm-smoke-summary.tap](../../poc-results/S00-01/esm-smoke-summary.tap), [flutter-widget-summary.jsonl](../../poc-results/S00-01/flutter-widget-summary.jsonl)
+- [poc-results/S00-01/logs/](../../poc-results/S00-01/logs/) (`android-cold-boot-redacted.txt`, `android-device-redacted.txt`, `android-diagnostics-redacted.txt`, `android-integration-redacted.txt`, `android-quick-boot-repro-redacted.txt`, `ldplayer-connectivity-redacted.txt`)
+- [Linux AMD64 log](../../poc-results/S00-01/logs/linux-amd64-node-redacted.txt), [PostgreSQL 18.7 log](../../poc-results/S00-01/logs/postgres-18-7-redacted.txt), [closure plan](../superpowers/plans/2026-12-01-s00-01-closure.md)
+- [poc-results/S00-01/S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md), [prior-report.md](../../poc-results/S00-01/prior-report.md)
+- [poc-results/S00-01/agent-review.md](../../poc-results/S00-01/agent-review.md) (`INDEPENDENT_REVIEW`, 2026-12-01)
+- [poc-results/S00-01/agy-remediation-prompt.md](../../poc-results/S00-01/agy-remediation-prompt.md) (owner-requested follow-up)
+- [poc-results/S00-01/agy-review.md](../../poc-results/S00-01/agy-review.md) (`SELF_REVIEW`, 2026-12-01 remediation)
+- [Linux Flutter/Android log](../../poc-results/S00-01/logs/linux-amd64-flutter-android-redacted.txt), [pg/Drizzle log](../../poc-results/S00-01/logs/pg-drizzle-smoke-redacted.txt), [smoke script](../../poc-results/S00-01/pg-drizzle-smoke.mjs)
+- [Linux Flutter reproduction](../../poc-results/S00-01/reproduce-linux-flutter.ps1), [pg/Drizzle reproduction](../../poc-results/S00-01/reproduce-pg-drizzle.ps1)
+- [docs/poc/gate-register.json](../poc/gate-register.json)
+
+## 8. Known Blockers
+See [BLOCKERS.md](BLOCKERS.md): `B-01`/`B-02`/`B-04`/`B-06` closed for S00-01 after checks and independent re-review; `B-03` closed by owner scope exclusion (historical cause `NOT_VERIFIED`); `B-05` closed by owner acceptance. `S00-02`/`P10.2` and `S00-03`/`P09.6` remain downstream scope.
+
+## 9. Accepted & Pending Decisions
+- **Accepted (scoped):** `O-02` (`ACCEPTED` `2026-12-01`, exact tested dev/synthetic toolchain/package versions only; explicit exclusions recorded in [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md#o-02--tested-developmentsynthetic-toolchain-and-package-versions)).
+- **Accepted:** `S00-01` `DONE`; `P09.1`, `P09.2`, `P10.1`, `P10.3` `ACCEPTED` for the S00-01 scope ([owner decision](../../poc-results/S00-01/owner-acceptance.md)). `O-02` remains its separate scoped version decision.
+- **Pending:** `O-01` Step 07 architecture; S00-02 and later task gates. PR merge/push is not authorized by task acceptance.
+
+## 10. Exact Next Action
+The next agent may intake `S00-02` from its task card and start its nine-phase checklist. `S00-03` must wait for S00-02 acceptance. This handoff records S00-01 closure only; no dependent task implementation has started.
+
+## Review Status Separation
+- **Prior Independent Review (`99c2c03` / `885b1bc`):** `INDEPENDENT_REVIEW` recorded in [S00-01-antigravity-review.md](../../poc-results/S00-01/S00-01-antigravity-review.md) (changes requested).
+- **Remediation & Takeover Validation (`d1550c6`, `727c973`, workflow docs):** `SELF_REVIEW` only (must NOT be classified as independent review).
+- **Current workflow update:** documentation `SELF_REVIEW` completed via diff/validator inspection; no retroactive `agy-review.md` is claimed for S00-01.
+- **Post-Remediation Independent Review:** `INDEPENDENT_REVIEW` completed in [agent-review.md](../../poc-results/S00-01/agent-review.md); another re-review is pending after the `2026-12-01` `agy` remediation round.
+- **2026-12-01 `agy` Remediation (`Gemini 4 Hydrogen (Medium)`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md).
+- **2026-12-01 closure (`bb4cb34`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md); partial independent review in [agent-review.md](../../poc-results/S00-01/agent-review.md) with `IR-08`..`IR-10` open. Owner acceptance remains `PENDING`.
+- **2026-12-01 `IR-09` / `IR-10` remediation (`Gemini 4 Hydrogen (Medium)`):** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-01/agy-review.md); `IR-08` and independent re-review remain open. Owner acceptance remains `PENDING`.
+- **Final independent re-review (`2026-12-01T04:56+07:00`):** `INDEPENDENT_REVIEW` recorded in [agent-review.md](../../poc-results/S00-01/agent-review.md); `IR-06`..`IR-10` resolved. Owner acceptance remains `PENDING`.
+- **LDPlayer setup:** `SELF_REVIEW` recorded in [ldplayer-setup-review.md](../../poc-results/S00-01/ldplayer-setup-review.md); no independent gate acceptance is implied.
+- **2026-12-01 follow-up:** Current agent's evidence reconciliation is `SELF_REVIEW` only; previous `agent-review.md` remains the prior independent review and is not represented as review of these new tests. Owner acceptance `PENDING`.
+- **2026-12-01 owner closure preparation:** Fresh Windows `pnpm check`, `test:unit`, `test:smoke`, and `test:mobile` passed sequentially. This documentation reconciliation and evidence inspection are `SELF_REVIEW`; separate review of `8bf3aa8`/`7408408` is pending. Owner acceptance remains `PENDING`.
+- **2026-12-01 pause:** Separate read-only reviewer recorded `IR-11`..`IR-14`; the current agent remediated evidence and reran Linux Flutter/Android and synthetic pg/Drizzle, but independent re-review has not occurred. No gate or task acceptance is implied.
+- **2026-12-01 owner-readiness pass:** `agy` recorded `SELF_REVIEW` for `IR-17`/`IR-18` in [agy-review.md](../../poc-results/S00-01/agy-review.md). A separate receiving-agent `INDEPENDENT_REVIEW` in [agent-review.md](../../poc-results/S00-01/agent-review.md) closed `IR-11`..`IR-18` after current-HEAD clean Windows bootstrap, source-hash/status checks, task-specific tests and synthetic PostgreSQL/Drizzle rerun. The extra Linux Flutter rerun stopped during image download; no new Linux pass is claimed. Owner acceptance remains `PENDING`.
+- **Final owner acceptance (`2026-12-01T14:47+07:00`):** `ACCEPTED` for S00-01 and its four gates ([decision record](../../poc-results/S00-01/owner-acceptance.md)); S00-01 `DONE`. Prior pending statements above describe historical checkpoints.

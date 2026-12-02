@@ -1,6 +1,6 @@
-# Sprint 00 backlog — proposed, not started
+# Sprint 00 backlog — proposed; S00-01, S00-02 & S00-03 accepted
 
-21 Sprint00 work packages plus REL-01 release gate. Task IDs are planning aliases; original PoC IDs preserved. Dependencies are acceptance gates, not mere completion. Optional S00-14/20 may be deferred. Parallelize only when prerequisite reports accepted and no shared file conflict. O-01 blocks S00-12; no budgeted live call until owner approves. All statuses NOT_STARTED; actual effort not measured.
+21 Sprint00 work packages plus REL-01 release gate. Task IDs are planning aliases; original PoC IDs preserved. Dependencies are acceptance gates, not mere completion. Optional S00-14/20 may be deferred. Parallelize only when prerequisite reports accepted and no shared file conflict. O-01 blocks S00-12; no budgeted live call until owner approves. S00-01 (`2026-12-01`), S00-02 (`2026-12-02`), and S00-03 (`2026-12-02`) are DONE with owner acceptance recorded. S00-04 and S00-09 are unblocked (`NOT_STARTED`; wait for explicit owner intake instruction). Other tasks are NOT_STARTED; actual effort not measured.
 
 | ID | Phase | Work package | Prerequisites | Priority |
 |---|---|---|---|---|
@@ -27,4 +27,4 @@
 | [S00-21](tasks/S00-21.md) | 00.5 | Feasibility review and architecture finalization | S00-05, S00-06, S00-07, S00-08, S00-10, S00-11, S00-12, S00-13, S00-15, S00-16, S00-17, S00-18, S00-19 | Owner decision / dependent slices |
 | [REL-01](tasks/REL-01.md) | release | Production data and release readiness | S00-21 | Release / before real data |
 
-Planning cadence: owner review at each stage; daily or per-PR sync; no fixed durations before foundation. First S00-01 only. Separate release task staged later. Keep `backlog.json` and task status/evidence in sync through reviewed PR, not automatically generated success.
+Planning cadence: owner review at each stage; daily or per-PR sync; no fixed durations before foundation. S00-03 is next (unblocked, `NOT_STARTED`). Separate release task staged later. Keep `backlog.json` and task status/evidence in sync through reviewed PR, not automatically generated success.

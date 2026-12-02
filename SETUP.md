@@ -1,9 +1,9 @@
-# Setup — Windows (PowerShell) and macOS
+# Setup — Windows (PowerShell) and Linux
 
-This package contains planning docs, not a working application. Commands below initialize Git and verify installed prerequisites, not run Azync. Use a new empty folder; if existing repo, inspect and merge files without overwriting. Unzip so AGENTS.md is directly in repo root. Keep hidden `.github` and `.gitignore`.
+This handoff began as planning docs; S00-01 adds only toolchain harnesses, not a product application. Commands below initialize Git and verify installed prerequisites, not run Azync. Use a new empty folder; if existing repo, inspect and merge files without overwriting. Unzip so AGENTS.md is directly in repo root. Keep hidden `.github` and `.gitignore`.
 
 ## 1. Prerequisites
-Install Git https://git-scm.com/downloads, optional GitHub CLI https://cli.github.com/, Docker Desktop https://docs.docker.com/desktop/ (Windows WSL2 or macOS correct architecture; review license), Node.js supported 24 LTS candidate https://nodejs.org/, pnpm https://pnpm.io/installation (exact version chosen in S00-01), Flutter SDK https://docs.flutter.dev/install and Android Studio/SDK https://docs.flutter.dev/platform-integration/android/setup. Android emulator or real test device; accept Android licenses. iOS/Xcode deferred. Do not install random global packages or pin `latest` into CI. Confirm local environment before agent changes.
+Install Git https://git-scm.com/downloads, optional GitHub CLI https://cli.github.com/, Docker Desktop https://docs.docker.com/desktop/ (Windows WSL2 or Linux; review license), Node.js supported 24 LTS candidate https://nodejs.org/, pnpm https://pnpm.io/installation (exact version chosen in S00-01), Flutter SDK https://docs.flutter.dev/install and Android Studio/SDK https://docs.flutter.dev/platform-integration/android/setup. Android emulator or real test device; accept Android licenses. iOS/Xcode deferred; macOS was permanently removed from the active development/CI target matrix on 2026-12-01. Do not install random global packages or pin `latest` into CI. Confirm local environment before agent changes.
 
 ```sh
 git --version
@@ -17,7 +17,35 @@ flutter doctor --android-licenses
 flutter devices
 ```
 
-Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. On Mac M4 choose ARM64 tooling; production architecture TBD. No VPS needed initially.
+Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. Active development/CI targets are Windows x64 and Linux AMD64 (BlueStacks 5 is the selected Windows Android development/test device; macOS was permanently removed on 2026-12-01). No VPS needed initially.
+
+### Selected Windows Android device: BlueStacks 5
+
+BlueStacks 5 (Pie64 instance, Android 9 / API 28, `x86_64`) is the selected Windows Android development and test device for running the Android Flutter harness as a connected ADB device, replacing LDPlayer 9 for active Windows development. On this host, BlueStacks `5.22.296.1002` passed `integration_test/app_test.dart` (`1/1`) after a graceful restart on 2026-12-02. It does not need to appear under `flutter emulators`; check `flutter devices` instead. It remains a local Windows development/test device and is not a CI or release device requirement.
+
+Keep Windows Firewall enabled for the active network profile with inbound traffic blocked by default, and ensure port `5555` has no inbound LAN allow rule. On the checked host, the active Wi-Fi **Public** Windows Firewall remained **on** (enabled); a full firewall-off security test was not performed, and loopback binding is not guaranteed across future BlueStacks releases. Verify that TCP `5555` is bound only to `127.0.0.1` in PowerShell:
+
+```powershell
+Get-NetTCPConnection -LocalPort 5555 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
+```
+
+See the official [BlueStacks 5 ADB guide](https://support.bluestacks.com/hc/en-us/articles/23925869130381-How-to-enable-Android-Debug-Bridge-on-BlueStacks-5) for UI details.
+
+1. **One-time ADB toggle:** In BlueStacks 5, open **Settings > Advanced**, enable **Android Debug Bridge**, and click **Save changes**. On the checked build, this setting persisted across graceful restarts without needing to be re-enabled.
+2. **Wait for boot completion:** Immediately after launching BlueStacks, `adb shell` may return `error: closed` or `offline` while Android boots (~20 seconds). Wait until boot completes, then verify connectivity using the explicit loopback ID:
+   ```powershell
+   adb -s 127.0.0.1:5555 shell echo ping
+   adb -s 127.0.0.1:5555 shell getprop sys.boot_completed
+   ```
+   Expect `ping` and `1`. If `127.0.0.1:5555` is not listed, run `adb connect 127.0.0.1:5555` and recheck `flutter devices`.
+3. **Use the explicit `127.0.0.1:5555` device ID:** `flutter devices` may list both `127.0.0.1:5555` and an `emulator-5554` alias for the same instance (and `emulator-5554` returned `error: closed` in initial checks). Always pass `-d 127.0.0.1:5555`.
+4. **Flutter integration test and normal `flutter run` workflow:** From `apps/mobile`, run `flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded` to verify build, APK install, and the `Azync` assertion (the test exits and may remove/close its test app). For an app that stays installed and can be reopened from the launcher, run `flutter run -d 127.0.0.1:5555 --no-pub` (normal `lib/main.dart` target; supports hot reload `r`). Press `d` to detach while leaving the app running.
+
+Disable ADB or close BlueStacks when the development session ends. The exact host check and limits are in [DEV-BLUESTACKS host check](poc-results/DEV-BLUESTACKS/host-check.md); accepted `S00-01` LDPlayer 9 evidence remains historical.
+
+#### Selected Windows Android device: LDPlayer 9
+
+Historical `S00-01` reference only (superseded on 2026-12-02 by [BlueStacks 5](#selected-windows-android-device-bluestacks-5) for active Windows development). On 2026-12-01, LDPlayer `9.5.48.0` (Android 9 / API 28, x64) passed `integration_test/app_test.dart` (`1/1`) as a local Windows development/test device with Windows Firewall enabled (`0.0.0.0:5555` listener warning on that build). See [S00-01 LDPlayer evidence](poc-results/S00-01/logs/ldplayer-connectivity-redacted.txt) for the accepted historical run.
 
 ## 2. Create repository
 On GitHub create a **private**, empty repository `azync` (no auto README, license or gitignore). Review private-repo ruleset availability and agent authorization. From the extracted folder:
@@ -33,7 +61,7 @@ git remote add origin https://github.com/YOUR_USERNAME/azync.git
 git push -u origin main
 ```
 
-Replace YOUR_USERNAME; configure Git user.name/email and authenticate with browser/Git Credential Manager or `gh auth login` if using CLI. Inspect staged contents, no keys. If repository exists, don't run `git init` or blindly replace remote. Never force push. On macOS do the same in Terminal. Optional `gh repo view` to verify.
+Replace YOUR_USERNAME; configure Git user.name/email and authenticate with browser/Git Credential Manager or `gh auth login` if using CLI. Inspect staged contents, no keys. If repository exists, don't run `git init` or blindly replace remote. Never force push. Optional `gh repo view` to verify.
 
 ## 3. GitHub settings and Project
 Create GitHub Project `Azync Development`; add Status (Backlog, Ready, In Progress, Review, Blocked, Done), Sprint, Gate IDs, Assignee, Priority. Use backlog.json or task cards as source. Create one issue per task, not all product code in one issue. Import CSV manually or via authorized script only after reviewing repository. Use issue labels `sprint-00`, `poc`, `foundation`, `security`, `blocked`, `release-gate`.
@@ -41,25 +69,25 @@ Create GitHub Project `Azync Development`; add Status (Backlog, Ready, In Progre
 Protect main from direct push, deletion/force push; PR and required CI checks when available. A solo author cannot approve their own PR with a required independent reviewer: use owner-controlled merge and checks, independent reviewer only if available. Verify plan support (public/private restrictions differ); if unavailable, keep agents local or use scoped write credentials, owner manually pushes/merges, never put production secrets in CI. Required checks only after S00-03 creates successful stable check names. Default workflow permissions read-only. Disable agent auto-merge and unrestricted terminal/network. No production deploy keys. See https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches .
 
 ## 4. First agent
-Codex: open repository root in Codex app/IDE or run `codex` in the folder if CLI already installed and authenticated. https://developers.openai.com/codex/ . Antigravity: open same repository root as workspace; verify loaded AGENTS.md rules, set workspace sandbox and review-required command policy. https://antigravity.google/docs/rules/ . Use prompts in docs/engineering/AGENT_PROMPTS.md. Start with Codex on S00-01, Antigravity read-only review. Before starting, owner runs:
+Open the repository root in your chosen coding-agent platform. Verify loaded `AGENTS.md` rules, workspace sandbox, and command-approval policy, and follow [AGENT_WORKFLOW.md](docs/engineering/AGENT_WORKFLOW.md), [HANDOFF_PROTOCOL.md](docs/engineering/HANDOFF_PROTOCOL.md), and [AGENT_PROMPTS.md](docs/engineering/AGENT_PROMPTS.md). The receiving platform can vary; implementation runs through Antigravity CLI (`agy`) on Gemini 4 Hydrogen Medium. Install/authenticate the CLI using the [official guide](https://antigravity.google/docs/getting-started?tab=cli), then verify `agy --version` and `agy models` includes `gemini-4-hydrogen-medium` (on Windows, check in `cmd`). Do not put credentials in the repository. Before starting a task, owner creates its branch (for `S00-01`):
 
 ```sh
 git switch -c chore/s00-01-foundation
 ```
 
-Review actual diffs and tests before allowing push. Agent may not self-approve. Don't assign multiple agents the same files.
+For a new task, the receiving agent records the phase checklist and handoff, opens `agy --model gemini-4-hydrogen-medium` in a terminal in the task worktree, and may exit. When `agy` finishes, a receiving agent reviews `agy-review.md`, diff, evidence, and rerun tests, records findings in `agent-review.md`, and sends fixes back to `agy` until resolved. `agy` self-review is not independent review; neither agent accepts gates or pushes without authorization. Don't assign multiple implementers the same files.
 
-## 5. Two agents after foundation
-Only after S00-01 and CI baseline are reviewed, use separate worktrees from clean main (fetch/update with owner review):
+## 5. Parallel worktrees after foundation (optional)
+Only after S00-01 and CI baseline are reviewed and owner-accepted, if the owner chooses to run separate task worktrees from clean `main` (fetch/update with owner review):
 
 ```sh
 git switch main
 git pull --ff-only
-git worktree add -b poc/s00-08-agent ../azync-codex main
-git worktree add -b poc/s00-10-pdf ../azync-antigravity main
+git worktree add -b poc/s00-08-agent ../azync-s00-08 main
+git worktree add -b poc/s00-10-pdf ../azync-s00-10 main
 ```
 
-Example only: these tasks are not ready until their prerequisites are accepted. Open one workspace per agent. Separate environment, ports, Compose project names, test DB and generated files; agent cannot read another worktree unless needed/authorized. Do not run `docker compose down -v` on shared/prod project. S00-02 defines isolation commands. Use `git worktree list`. Remove a worktree only after PR merge and clean state.
+Example only: these tasks are not ready until their prerequisites are accepted, and the default operating model runs one active coding agent at a time sequentially. If separate worktrees are used, keep one workspace per task with separate environment, ports, Compose project names, test DB, and generated files; never share volumes or run `docker compose down -v` on a shared/prod project. S00-02 defines isolation commands. Use `git worktree list`. Remove a worktree only after PR merge and clean state.
 
 ## 6. Secrets and provider setup — later
 No keys required for initial foundation. Owner creates scoped development/synthetic keys only when corresponding live PoC is approved, stores them outside source in ignored local environment or protected CI. No real personal data. Nghimmo synthetic-only. Firebase test project and email fake first. Exact budgets, source rights and production processors open. Do not purchase VPS until P09 benchmarks/cost and owner approval.

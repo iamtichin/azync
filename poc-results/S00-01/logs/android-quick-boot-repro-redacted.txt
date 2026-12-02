@@ -1,0 +1,59 @@
+S00-01 Android quick-boot vs cold-boot comparison — 2026-12-01 (Asia/Saigon)
+Host: Windows 11 25H2 x64 (10.0.26200), 16110656 KB (~15.36 GiB) RAM
+AVD: Flutter_Medium_API_36 (Android API 36 x86_64, emulator 37.1.11.0 build_id 15917651, WHPX)
+Repo commit: 4a07d15316b7e600f63da14672f21a259ef9eb7b (runtime d1550c6113e18c61c190f896315436c1653d5415)
+Synthetic Azync harness only; local user paths redacted.
+
+=== Run 1: Quick-boot (default_boot snapshot) ===
+Start timestamp: 2026-12-01T03:13:55+07:00
+Host free RAM before start: 4626908 KB (~4.41 GiB)
+Command: emulator -avd Flutter_Medium_API_36 -no-window
+Emulator log:
+INFO | Loading snapshot 'default_boot'...
+INFO | Successfully loaded snapshot 'default_boot' using 2494 ms
+WHPX on Windows 10.0.26200 detected.
+
+Readiness check (2026-12-01T03:14:53+07:00, exit 0):
+- adb wait-for-device; sys.boot_completed = 1
+- adb devices -l: emulator-5554 device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+- adb -s emulator-5554 shell echo ping -> ping
+
+Integration test command:
+Set-Location D:\azync\apps\mobile; flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded
+Output before stall:
+00:00 +0: loading D:/azync/apps/mobile/integration_test/app_test.dart
+Running Gradle task 'assembleDebug'...                             54.3s
+Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...          21.4s
+(Stalled for >180s after install; no test assertion reached. Process cancelled at 2026-12-01T03:19:05+07:00.)
+
+Diagnostics during stall (2026-12-01T03:18:21+07:00):
+- adb devices -l: emulator-5554 device
+- adb forward --list: emulator-5554 tcp:60002 tcp:34291
+- Host free RAM: 1178864 KB (~1.12 GiB)
+- adb -s emulator-5554 shell echo ping: hung >15s (no response; cancelled)
+- adb -s emulator-5554 emu kill (2026-12-01T03:19:03+07:00): exit 0 ("OK: killing emulator, bye bye")
+  Note: emulator console remained responsive while guest adbd transport was unresponsive.
+
+=== Run 2: Cold-boot comparison (-no-snapshot-load -no-snapshot-save) ===
+Start timestamp: 2026-12-01T03:19:15+07:00
+Command: emulator -avd Flutter_Medium_API_36 -no-snapshot-load -no-snapshot-save -no-window
+Readiness check (2026-12-01T03:21:32+07:00, exit 0):
+- adb wait-for-device; sys.boot_completed = 1
+- adb devices -l: emulator-5554 device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2
+- adb -s emulator-5554 shell echo ping -> ping
+
+Integration test command:
+Set-Location D:\azync\apps\mobile; flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded
+Result (2026-12-01T03:24:06+07:00, exit 0):
+00:00 +0: loading D:/azync/apps/mobile/integration_test/app_test.dart
+Running Gradle task 'assembleDebug'...                             60.0s
+Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...          22.4s
+00:00 +0: starts the Android harness
+00:11 +1: (tearDownAll)
+00:18 +1: All tests passed!
+
+Post-test check (2026-12-01T03:24:12+07:00, exit 0):
+- adb -s emulator-5554 shell echo ping -> ping
+- adb -s emulator-5554 emu kill -> OK: killing emulator, bye bye

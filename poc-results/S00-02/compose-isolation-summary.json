@@ -1,0 +1,86 @@
+{
+  "executedAt": "2026-12-01T20:52:31.361Z",
+  "infraUpMigrateDown": {
+    "result": "PASS",
+    "environment": {
+      "mode": "dev",
+      "worktreeDir": "D:\\azync",
+      "worktreeId": "azync_e2d896c8",
+      "composeProject": "azync_dev_e2d896c8",
+      "pgBindHost": "127.0.0.1",
+      "pgPort": 20624,
+      "pgDb": "azync_dev_e2d896c8",
+      "pgVolume": "azync_dev_e2d896c8_pgdata",
+      "networkName": "azync_dev_e2d896c8_net",
+      "bootstrapUser": "azync_bootstrap",
+      "credentials": "[REDACTED]"
+    },
+    "migrateFirst": "Migrations applied successfully to azync_dev_e2d896c8 as migrator",
+    "migrateSecond": "Migrations applied successfully to azync_dev_e2d896c8 as migrator"
+  },
+  "p093": {
+    "gate": "P09.3",
+    "environment": {
+      "mode": "dev",
+      "worktreeDir": "D:\\azync",
+      "worktreeId": "azync_e2d896c8",
+      "composeProject": "azync_dev_e2d896c8",
+      "pgBindHost": "127.0.0.1",
+      "pgPort": 20624,
+      "pgDb": "azync_dev_e2d896c8",
+      "pgVolume": "azync_dev_e2d896c8_pgdata",
+      "networkName": "azync_dev_e2d896c8_net",
+      "bootstrapUser": "azync_bootstrap",
+      "credentials": "[REDACTED]"
+    },
+    "steps": {
+      "initialSeed": "PASS",
+      "gracefulShutdown": {
+        "result": "PASS",
+        "containerId": "0d572a5e559a",
+        "exitCode": 0,
+        "status": "exited"
+      },
+      "restartPersistence": {
+        "result": "PASS",
+        "persistedAccounts": 1
+      },
+      "safeTeardown": "PASS"
+    }
+  },
+  "p095": {
+    "gate": "P09.5",
+    "worktreeA": {
+      "mode": "test",
+      "worktreeDir": "C:\\Users\\tuanl\\AppData\\Local\\Temp\\azync-wt-nrpAZW\\wt-alpha",
+      "worktreeId": "wt_alpha_7b64d544",
+      "composeProject": "azync_test_7b64d544",
+      "pgBindHost": "127.0.0.1",
+      "pgPort": 21196,
+      "pgDb": "azync_test_7b64d544",
+      "pgVolume": "azync_test_7b64d544_pgdata",
+      "networkName": "azync_test_7b64d544_net",
+      "bootstrapUser": "azync_bootstrap",
+      "credentials": "[REDACTED]"
+    },
+    "worktreeB": {
+      "mode": "test",
+      "worktreeDir": "C:\\Users\\tuanl\\AppData\\Local\\Temp\\azync-wt-nrpAZW\\wt-beta",
+      "worktreeId": "wt_beta_327d8577",
+      "composeProject": "azync_test_327d8577",
+      "pgBindHost": "127.0.0.1",
+      "pgPort": 22399,
+      "pgDb": "azync_test_327d8577",
+      "pgVolume": "azync_test_327d8577_pgdata",
+      "networkName": "azync_test_327d8577_net",
+      "bootstrapUser": "azync_bootstrap",
+      "credentials": "[REDACTED]"
+    },
+    "steps": {
+      "concurrentUpAndMigrate": "PASS",
+      "zeroCrossStateLeakage": "PASS",
+      "isolatedTeardownPreservedPeer": "PASS",
+      "cleanup": "PASS"
+    }
+  }
+}

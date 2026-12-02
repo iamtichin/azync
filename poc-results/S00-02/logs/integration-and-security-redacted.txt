@@ -1,0 +1,18 @@
+# S00-02 Security & Testcontainers Integration Tests (Redacted)
+Timestamp: 2026-12-02T03:43+07:00
+
+## 1. pnpm test:security
+Command: pnpm test:security (builds @azync/database && vitest run tests/security)
+Exit code: 0
+- tests/security/env-and-secrets.spec.ts: 5/5 passed (2.51s)
+  - Rejects missing/placeholder/prod-like/privileged runtime URLs (fail-closed)
+  - Verifies redactDatabaseUrl, sanitizeErrorMessage, .env.example placeholders, and zero secret-canary leaks
+
+## 2. pnpm test:integration
+Command: pnpm test:integration (builds @azync/database && vitest run tests/integration)
+Exit code: 0
+- tests/integration/pg-testcontainers.spec.ts: 4/4 passed (74.95s)
+  - PostgreSQL 18.7 Testcontainers harness + idempotent Drizzle Kit migrations as migrator + runMigrations(apiRuntime|workerRuntime) rejection
+  - Versioned two-account synthetic fixtures (acct_alpha, acct_beta), idempotent seed, persisted ControlledClock createdAt/updatedAt timestamps, negative clock input rejection (advanceByMs(-1), NaN, invalid ISO)
+  - Non-owner api_runtime tx.rollback() persists 0 rows
+  - Role isolation: migrator owns public tables; api_runtime/worker_runtime NOSUPERUSER, DML allowed, denied USAGE on schema drizzle, denied SELECT/INSERT/DELETE on drizzle.__drizzle_migrations, and denied all 5 DDL/escalation statements

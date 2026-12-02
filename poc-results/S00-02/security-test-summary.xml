@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="5" failures="0" errors="0" time="0.0195764">
+    <testsuite name="tests/security/env-and-secrets.spec.ts" timestamp="2026-12-01T20:20:11.197Z" hostname="Tichin" tests="5" failures="0" errors="0" skipped="0" time="0.0195764">
+        <testcase classname="tests/security/env-and-secrets.spec.ts" name="Environment guards and secret canary isolation (P08.6) &gt; accepts valid role-scoped synthetic runtime and migrator URLs" time="0.0060841">
+        </testcase>
+        <testcase classname="tests/security/env-and-secrets.spec.ts" name="Environment guards and secret canary isolation (P08.6) &gt; rejects missing, placeholder, prod-like, and superuser/migrator credentials in runtime contexts" time="0.0043008">
+        </testcase>
+        <testcase classname="tests/security/env-and-secrets.spec.ts" name="Environment guards and secret canary isolation (P08.6) &gt; rejects superuser or runtime roles in migrator env" time="0.0007349">
+        </testcase>
+        <testcase classname="tests/security/env-and-secrets.spec.ts" name="Environment guards and secret canary isolation (P08.6) &gt; never leaks synthetic canary secrets in errors or redacted logs" time="0.0028706">
+        </testcase>
+        <testcase classname="tests/security/env-and-secrets.spec.ts" name="Environment guards and secret canary isolation (P08.6) &gt; keeps .env.example strictly placeholder-only" time="0.0016906">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,21 @@
+S00-01 Android diagnostics, Windows 11 x64, Android API 36 x86_64 emulator-5554.
+Synthetic Azync harness only. VM service authentication paths and local user names are redacted.
+
+Prior run (recorded in 885b1bc): Flutter reported WebSocketChannelException / Connection closed before full header was received. The full original stdout was not archived; prior-report.md is the preserved contemporaneous record.
+
+Remediation attempt 1, quick boot:
+- adb devices -l: emulator-5554 initially offline, then device.
+- adb shell getprop sys.boot_completed: 1 before test.
+- flutter test integration_test/app_test.dart -d emulator-5554: Gradle built and APK installed; no test assertion or terminal success was observed. The run was interrupted after device diagnostics stalled. See android-integration-redacted.txt.
+- adb devices -l continued to report device, but adb shell echo ping and adb logcat -d -t 20 both timed out after 5 seconds (spawnSync ETIMEDOUT, SIGTERM). An app process and ADB port forward had appeared before the stall.
+- Host memory observation during investigation: 15.4 GiB total, 0.4 GiB free, emulator process working set 2.4 GiB. This is correlation, not a proven cause.
+
+Recovery and remediation attempt 2:
+- adb -s emulator-5554 emu kill: exit 0, emulator stopped.
+- Started the same AVD with -no-snapshot-load -no-snapshot-save -no-window, per Android emulator cold-boot options.
+- adb devices -l: device; adb shell getprop sys.boot_completed: 1; adb shell echo ping: ping.
+- flutter test integration_test/app_test.dart -d emulator-5554 --no-pub --reporter=expanded: Gradle assembleDebug 75.0 s, APK install 21.3 s, test reached "starts the Android harness", +1, "All tests passed!", exit 0. See android-cold-boot-redacted.txt.
+- Scoped adb logcat for app PID 3560: Flutter JNI loaded normally and Dart VM service listened on guest 127.0.0.1:41649/[redacted]/. adb forward --list mapped host 57433 to guest 41649. adb shell echo ping remained responsive. See android-device-redacted.txt.
+- adb -s emulator-5554 emu kill after evidence capture: exit 0.
+
+Observed failure mode: quick-boot device transport became unresponsive after install, preventing the debug connection. Cold boot restored the transport and the integration assertion passed. Snapshot state, host memory pressure, or another emulator issue may have contributed; these were not isolated experimentally.

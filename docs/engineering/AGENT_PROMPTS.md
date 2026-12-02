@@ -1,11 +1,35 @@
-# Prompts for Codex and Antigravity
-## First task — Codex or implementation agent
-Read AGENTS.md, README.md, SETUP.md, docs/architecture/BASELINE.md, docs/decisions/OPEN_DECISIONS.md and docs/sprints/sprint-00/tasks/S00-01.md. Inspect working tree and local prerequisite versions. Work only on S00-01 and its specified files. First propose plan, compatibility candidates and acceptance tests; request review for unresolved decisions. Then implement reproducible minimal monorepo foundation (not features), run actual tests, record outputs and blockers. No live provider calls, production secrets or automatic merge/deploy. Do not assume Step07 accepted. Return diff summary, commands/results, task/gate status, limitations and suggested PR. Stop after S00-01; wait for owner acceptance.
+# Task Delegation and Review Prompts
 
-## Review agent — Antigravity or Codex
-Read AGENTS.md, assigned task, baseline, required gates, and implementation diff/evidence. Review only, do not modify code or run network/destructive operations. Find requirements drift, missing tests, unsafe secrets/permissions, race/recovery gaps, build failures, dependencies and fixture assumptions. Prioritize actionable findings with file/line/evidence. Distinguish observed failure from suspected risk. Do not self-approve or merge. If relevant checks can be safely run locally, request permission and report actual outcomes.
+Use these prompts from any receiving-agent platform. The implementation CLI is `agy`; the receiving/review platform may change between phases. Follow [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) and [HANDOFF_PROTOCOL.md](HANDOFF_PROTOCOL.md). Never put secrets or private data in prompts.
 
-## Later task (replace ID)
-Read AGENTS.md and task S00-XX; verify accepted prerequisites in backlog/decision evidence before editing. If blocked stop and report. Implement only this task, record actual PoC evidence using docs/poc/EVIDENCE.md, propose PR, no unapproved changes. Do not mark PASS based on mock or docs alone.
+## Receiving Agent: Start or Resume a Task
 
-Agents may alternate roles. Owner decides task assignment, approval and merge. Start one agent on foundation; independent worktrees only after harness and shared contracts reviewed. Never assign two agents to same migrations/lockfiles simultaneously.
+Read `AGENTS.md`, `README.md`, baseline, open decisions, workflow, handoff protocol, `docs/execution/*`, the assigned task card, relevant domain docs, and existing task evidence. Check Git state and accepted prerequisites. Copy the nine-phase checklist from `AGENT_WORKFLOW.md` into `CURRENT_TASK.md`; record scope, negative cases, gates, budget, branch/worktree, blockers, and the exact next action. If a prerequisite or material decision is unresolved, record the blocker and stop before implementation.
+
+Verify `agy` is available and `agy models` lists `gemini-4-hydrogen-medium`. In the assigned worktree, open a visible terminal (Windows: `cmd`) and run:
+
+```text
+agy --model gemini-4-hydrogen-medium
+```
+
+On Windows, run `cmd /c where agy` from the task worktree if another shell cannot find the executable. Keep the separate `cmd` window open for the interactive session. The receiving agent may exit only after verifying that `agy` keeps running independently and the repository handoff is written; otherwise it stays until delegation completes. Confirm `/model` shows Gemini 4 Hydrogen (Medium) at the start and after resume.
+
+Give `agy` the implementation prompt below with the actual task ID and paths. Record the CLI/model and delegation in `CURRENT_TASK.md` and `HANDOFF.md`. The receiving agent may then exit; it need not poll the CLI. On return, use Git and the review files to recover state. Do not use an unverified model, a different implementer, or `--dangerously-skip-permissions` as a fallback.
+
+## Prompt to Give `agy`
+
+```text
+Implement task <TASK-ID> on the assigned branch/worktree. Read AGENTS.md, the task card, docs/execution/*, relevant domain docs, AGENT_WORKFLOW.md, HANDOFF_PROTOCOL.md, and the current phase checklist. Keep Gemini 4 Hydrogen (Medium) active throughout this task and every remediation round. Follow the task's gates, safety rules, and approved scope. Do not push, merge, deploy, self-approve, or start dependent tasks.
+
+Update the checklist and docs/execution/* at milestones. Run task-specific positive and negative checks; preserve first failures and record exact commands, exit codes, and limitations. After implementation, write poc-results/<TASK-ID>/agy-review.md with SELF_REVIEW, the model observed at start/end, changed paths, tested commit/diff, findings and their status, evidence paths, and the exact next action. Prepare the evidence for independent review; after findings are closed, finalize the evidence and local checkpoint. Leave owner decisions PENDING. If blocked, record the blocker and stop; never report completion without the review file.
+```
+
+## Receiving Agent: Review and Return Findings
+
+After `agy` finishes, read the task card, `agy-review.md`, Git diff/commit and evidence. Independently run applicable tests and inspect acceptance, security, data loss, and negative cases. Write `poc-results/<TASK-ID>/agent-review.md` using the review contract in `HANDOFF_PROTOCOL.md`. If findings remain, start or resume `agy` with `--model gemini-4-hydrogen-medium` and send the exact finding IDs, reproduction, requested correction, and checks to rerun. Repeat review after each remediation; preserve earlier findings and evidence. When no actionable findings remain, validate evidence/handoff and leave owner acceptance pending.
+
+## Rules Across Platforms
+
+- One implementer works in the task worktree at a time; the receiving agent may stop between delegation and review.
+- Repo files and Git history are the handoff. A chat transcript or a live CLI session is never the only progress record.
+- `agy` review is `SELF_REVIEW`; an independently performed review is `INDEPENDENT_REVIEW`; only the owner accepts gates and merges.

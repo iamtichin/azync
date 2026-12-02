@@ -1,0 +1,29 @@
+# PostgreSQL 18.7 Isolated Synthetic Container Verification (2026-12-01)
+
+Image: docker.io/library/postgres:18.7
+Digest: sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+Platform: linux/amd64
+Isolation: Disposable container (--rm) with synthetic credentials only (POSTGRES_USER=azync_synth, POSTGRES_DB=azync_synth). No repo dependencies added.
+
+## Attempt Notes (First Failures Preserved)
+1. Initial readiness poll without `-h 127.0.0.1` matched the temporary initdb unix socket right before server restart (`FATAL: the database system is shutting down`, exit 2).
+2. Second attempt with `-h 127.0.0.1` passed readiness and `SELECT version()`, but combined `CREATE TEMP TABLE` and `ROLLBACK` in a single `-c` string, rolling back the temp table creation (`ERROR: relation "synth_tx_check" does not exist`, exit 1).
+
+## Successful Run (Separate -c Statements + TCP Readiness)
+Exit code: 0
+Output:
+  127.0.0.1:5432 - accepting connections
+  version: PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+  CREATE TABLE
+  BEGIN
+  INSERT 0 1
+  ROLLBACK
+  after_rollback: 0
+  BEGIN
+  INSERT 0 1
+  COMMIT
+  id: 2, label: committed
+  PG_CHECK_EXIT=0
+
+## Scope Limit
+pg and Drizzle driver compatibility tests were not executed in S00-01 to avoid adding premature dependencies before S00-02; driver compatibility remains for S00-02.

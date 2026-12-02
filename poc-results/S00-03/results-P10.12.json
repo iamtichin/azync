@@ -1,0 +1,37 @@
+{
+  "gateId": "P10.12",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "baseCommitSha": "bff626c7ac947bdfed33a08f2ecec09ce7f3381f",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "evidence schema validator, poc CLI, and NOT_RUN template" },
+  "criteria": [
+    {
+      "id": "P10.12.validate_existing_and_template_bundles",
+      "expected": "validate_evidence.mjs accepts valid S00-01, S00-02, S00-03, and _template-not-run bundles.",
+      "actual": "pnpm poc:validate exited 0 across all 4 bundles locally and in live PR #23 CI run 46836019230 (commit 023593872f39a2f1504f1be11e140b8c8f599a66); Security run 46836019291 and Integration run 46836019305 uploaded artifacts gitleaks-results.sarif and integration-artifacts.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "../../tools/validate_evidence.mjs",
+        "logs/pr23-green-0235938.txt"
+      ]
+    },
+    {
+      "id": "P10.12.reject_invalid_and_leaked_fixtures",
+      "expected": "Evidence validator rejects fabricated PASS on NOT_RUN, missing criteria, broken links/anchors, and secret leaks.",
+      "actual": "Vitest negative tests in tests/unit/ci-and-evidence.spec.ts passed and poc:run rejected unknown IDs with exit 1.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "../../tests/unit/ci-and-evidence.spec.ts"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Accepted within S00-03 synthetic evidence/schema scope; downstream task gates remain independent."],
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-02T15:39+07:00",
+    "record": "owner-acceptance.md"
+  }
+}
