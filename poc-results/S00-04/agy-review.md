@@ -7,7 +7,7 @@
 - **Budget / Scope:** `paidProviderCalls: 0` (synthetic local stubs and Testcontainers `postgres:18.7` only; `apps/mobile` dependencies and `poc-results/S00-01/bluestacks-check.png` untouched; no git commit or push performed).
 
 ## File Summary
-- **Workspace & Root Tooling:** `pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `scripts/check-affected.mjs`, `tools/clean-dist.mjs`
+- **Workspace & Root Tooling:** `pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `scripts/check-affected.mjs`, `tools/clean-dist.mjs`, `.github/workflows/integration.yml`
 - **Database (`packages/database`):** `src/schema.ts` (`usage_reservations`, `usage_events`, `audit_events`), `drizzle/0001_bumpy_whiplash.sql`, `drizzle/meta/_journal.json`, `drizzle/meta/0001_snapshot.json`
 - **Security (`packages/security`):** `package.json`, `tsconfig.json`, `tsconfig.build.json`, `src/{index.ts,errors.ts,redaction.ts,usage.ts,ports.ts,security.spec.ts}`
 - **Observability (`packages/observability`):** `package.json`, `tsconfig.json`, `tsconfig.build.json`, `src/{index.ts,logger.ts,tracing.ts,observability.spec.ts}`
@@ -42,3 +42,17 @@
 - **`IR-S04-01` & `IR-S04-02`:** Updated `packages/security/src/ports.ts` (`PgUsageLedgerRepository`) to lock the target `accounts` row via `FOR UPDATE` (`NOT_FOUND` if missing) inside `reserveUsage`, `releaseUsage`, and `reconcileUsage`; added `ReleaseUsageInput` and `releaseUsage()` with idempotency on `'released'` and `VERSION_CONFLICT` on `'reconciled'`; validated `reservationId` ownership (`NOT_FOUND`) and `'released'` state (`VERSION_CONFLICT`) in `reconcileUsage`; added concurrent `Promise.allSettled` capacity-race and release/ownership integration tests in `tests/integration/s00-04-telemetry-policy.spec.ts`.
 - **`IR-S04-03`:** Added `'packages/observability'` and `'tests/unit'` to `DEPENDENCY_GRAPH['packages/database']` in `scripts/check-affected.mjs` with assertions in `tests/unit/s00-04-observability.spec.ts`; added `"ownerApproval": null` to `poc-results/S00-04/results-P07.{1,2,3,4,5,8}.json`.
 - Reconciled `poc-results/S00-04/{metrics.json,report.md,pr-summary.md,results-P08.13.json,logs/*}` (`S00-04` remains `REVIEW`, all gates remain `COMPLETE` / `PENDING`).
+
+## Round 2 Remediation Summary (`IR-S04-CI-01`, `2026-12-03T01:57+07:00`)
+- **`IR-S04-CI-01`:** Updated `.github/workflows/integration.yml` lines 38–39 from `Build database package` (`pnpm --filter @azync/database build`) to `Build workspace packages` (`pnpm build:ts`) so `@azync/database`, `@azync/security`, `@azync/observability`, and all workspace packages are built before `vitest run tests/security` and `vitest run tests/integration`.
+- **Clean-Runner Verification (after removing `packages/*/dist` and `apps/*/dist`):**
+  1. `pnpm build:ts` -> **EXIT 0** (built `@azync/database`, `@azync/security`, `@azync/observability`, `apps/api`, `apps/worker`)
+  2. `pnpm exec vitest run tests/security` -> **EXIT 0** (`7/7` passed in `4.07s`: `env-and-secrets.spec.ts` `5/5`, `telemetry-privacy.spec.ts` `2/2`)
+  3. `pnpm exec vitest run tests/integration` -> **EXIT 0** (`9/9` passed in `20.72s`: `s00-04-telemetry-policy.spec.ts` `5/5` in `13995ms`, `pg-testcontainers.spec.ts` `4/4` in `15494ms`)
+  4. `pnpm check` -> **EXIT 0** (`eslint .`, `check:ts`, `check-flutter-version.mjs` `3.47.7`, `flutter analyze` `No issues found!`)
+  5. `pnpm test:unit` -> **EXIT 0** (`20/20` passed: `database` `2/2`, `security` `3/3`, `observability` `2/2`, `worker` `2/2`, `api` `3/3`, `tests/unit` `8/8`)
+  6. `pnpm test:smoke` -> **EXIT 0** (`4/4` passed in `18987.7872ms`)
+  7. `pnpm poc:validate` -> **EXIT 0** (`5 PoC bundle(s) (22 results files) with 0 schema/link/secret errors`)
+  8. `python tools/validate_handoff.py` -> **EXIT 0** (`22 task cards, acyclic graph, 92 gate records, 22 LV mappings, 4 SHA-pinned workflows`)
+  9. `git diff --check` -> **EXIT 0**
+- Branch `feat/s00-04-telemetry-policy` is ready for independent review (`no git commit or push performed`).

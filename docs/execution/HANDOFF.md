@@ -1,5 +1,20 @@
 # Active Agent Handoff
 
+## S00-04 CI remediation (`IR-S04-CI-01`) pushed to PR #25 — 2026-12-03T02:01+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — Phases 1–8 complete (`REVIEW`) including Round 3 CI fix `IR-S04-CI-01`; awaiting PR `#25` 10/10 CI completion and Phase 9 (`Owner acceptance`).
+2. **Branch and commit SHA:** `feat/s00-04-telemetry-policy` (follow-up commit on top of `3f78d5958ebe18ef1326127e14e4a89c292ca26b`, pushed to PR `#25` into `main` per owner authorization `2026-12-03T01:49+07:00`). *(Note: `feat/s00-09-browser-sandbox` holds separate local Phase 8 commit `c9e97978a981e13b5b4d040b7f5ccd280e4aad99`, unpushed.)*
+3. **Working tree and uncommitted changes:** Clean across all `S00-04` tracked files after commit & push; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` untouched.
+4. **Completed work:** Diagnosed PR `#25` run `46938351611` (`PostgreSQL Integration, Compose Isolation & Security` failed because `.github/workflows/integration.yml` ran `pnpm --filter @azync/database build` without `@azync/observability`); `agy` (`Gemini 4 Hydrogen (Medium)`, `task-1238`) updated `.github/workflows/integration.yml` lines 38–39 to `pnpm build:ts` and verified from clean `dist/` removal (`pnpm build:ts`, `vitest run tests/security` `7/7`, `vitest run tests/integration` `9/9`, `pnpm check`, `test:unit` `20/20`, `test:smoke` `4/4`, `poc:validate`, `validate_handoff.py`, `git diff --check`); independent verification (`task-1250`) re-ran `pnpm check`, `pnpm test:security` (`7/7`), `pnpm test:integration` (`9/9`) and closed `IR-S04-CI-01` in [agent-review.md](../../poc-results/S00-04/agent-review.md).
+5. **Remaining work:** Owner confirms PR `#25` passes 10/10 checks and merges PR `#25` into `main`, then records Phase 9 owner acceptance for `S00-04` (`P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13`, plus `O-02` follow-up pins), and authorizes rebasing/pushing `feat/s00-09-browser-sandbox` (`c9e9797`).
+6. **Actual test results:** Independent (`task-1250`, `2026-12-03T01:58–02:00+07:00`): `pnpm check` EXIT `0`; `pnpm test:security` EXIT `0` (`7/7`); `pnpm test:integration` EXIT `0` (`9/9` in `16.44s`); `agy` clean-dist pass (`task-1238`): `pnpm build:ts`, `test:unit` `20/20`, `test:smoke` `4/4` EXIT `0`; post-doc `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check` EXIT `0`.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-04/agent-review.md), [agy-review.md](../../poc-results/S00-04/agy-review.md), [report.md](../../poc-results/S00-04/report.md), [pr-summary.md](../../poc-results/S00-04/pr-summary.md).
+8. **Known blockers:** None (`B-10` `CLOSED`).
+9. **Pending decisions:** PR `#25` merge + `S00-04` Phase 9 acceptance (`P07.1`–`P07.5`, `P07.8`, `P08.13`, `O-02` follow-up); `feat/s00-09-browser-sandbox` push authorization.
+10. **Exact next action:** Owner verifies PR `#25` 10/10 green checks, merges PR `#25`, and records `S00-04` Phase 9 acceptance.
+
+---
+
 ## S00-04 Phase 6–8 independent review & local checkpoint ready for owner — 2026-12-03T00:46+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — Phases 1–8 complete (`REVIEW`), awaiting Phase 9 (`Owner acceptance`); all 7 gates (`P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13`) are `COMPLETE` / `PENDING` in `gate-register.json`.

@@ -35,8 +35,8 @@ jobs:
       - name: Install dependencies (frozen lockfile)
         run: pnpm install --frozen-lockfile
 
-      - name: Build database package
-        run: pnpm --filter @azync/database build
+      - name: Build workspace packages
+        run: pnpm build:ts
 
       - name: Run security tests (env & secret canary)
         run: pnpm exec vitest run tests/security --reporter=default --reporter=junit --outputFile=ci-artifacts/security-test-summary.xml

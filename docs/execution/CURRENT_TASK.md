@@ -1,8 +1,8 @@
 # Current Task
 
-## S00-04 Safe telemetry and policy harness — 2026-12-03T00:46+07:00
+## S00-04 Safe telemetry and policy harness — 2026-12-03T02:01+07:00
 
-- **Task card:** [S00-04](../sprints/sprint-00/tasks/S00-04.md) (`Priority: P0`, `Status: REVIEW` — Phases 1–8 complete after Round 1 remediation `IR-S04-01`..`IR-S04-03`; local commit checkpoint on `feat/s00-04-telemetry-policy`; awaiting owner push/PR authorization and Phase 9 owner acceptance).
+- **Task card:** [S00-04](../sprints/sprint-00/tasks/S00-04.md) (`Priority: P0`, `Status: REVIEW` — Phases 1–8 complete including `IR-S04-CI-01` fix in `.github/workflows/integration.yml` (`pnpm build:ts`); pushing to PR `#25` per owner authorization and awaiting CI 10/10 + Phase 9 owner acceptance).
 - **Prerequisites verified:** `S00-01` (`2026-12-01`), `S00-02` (`2026-12-02T04:00+07:00`), and `S00-03` (`2026-12-02T15:39+07:00`) all `DONE` / `ACCEPTED` and merged cleanly into `origin/main` (`e44d588ef102afd8b358834180f408b0671e667a`, PR `#24`).
 - **Branch/base & working tree:** `feat/s00-04-telemetry-policy` branched cleanly from `main` (`e44d588ef102afd8b358834180f408b0671e667a`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
 - **Target gates:** `P07.1` (structured logging/correlation/safe serializers), `P07.2` (privacy redaction logs/traces/CI/artifacts), `P07.3` (API->worker->provider cross-process trace), `P07.4` (usage missing/retries/reserve/reconcile), `P07.5` (audit durability/protected masked access), `P07.8` (telemetry failure bounded buffers), `P08.13` (telemetry privacy) — all `COMPLETE` / `PENDING` (`execution: COMPLETE`, `decision: PENDING`).

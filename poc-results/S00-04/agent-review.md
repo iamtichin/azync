@@ -26,3 +26,8 @@
 
 ## Round 2 Outcome
 - **Decision:** `IR-S04-01`..`IR-S04-03` all **`RESOLVED`**. No actionable issues remain. `S00-04` is ready for Phase 8 local git checkpoint on `feat/s00-04-telemetry-policy`, optional owner-authorized PR push directly into `main` (per `O-12` workflow), and Phase 9 **Owner Acceptance** (`P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13`, plus proposed `O-02` follow-up pins).
+
+## Round 3 CI Workflow Remediation (`IR-S04-CI-01`, `2026-12-03T02:01+07:00`)
+- **Finding `IR-S04-CI-01` (`HIGH`):** On PR `#25` (`3f78d59`), GitHub Actions run `46938351611` (`PostgreSQL Integration, Compose Isolation & Security`) failed in `49s` because `.github/workflows/integration.yml` ran `pnpm --filter @azync/database build` instead of `pnpm build:ts`, leaving `@azync/observability/dist/index.js` unbuilt when `tests/security/telemetry-privacy.spec.ts` executed on a clean runner.
+- **Remediation & Independent Verification:** `agy` (`Gemini 4 Hydrogen (Medium)`, `task-1238`) updated `.github/workflows/integration.yml` lines 38–39 to `Build workspace packages` (`pnpm build:ts`) and verified from clean deleted `dist/` directories. Independent verification (`task-1250`, `2026-12-03T01:58–02:00+07:00`): `pnpm check` EXIT `0`, `pnpm test:security` (`7/7`) EXIT `0`, `pnpm test:integration` (`9/9` in `16.44s`) EXIT `0`.
+- **Decision:** `IR-S04-CI-01` **`RESOLVED`**. Ready to commit and push to PR `#25` per owner authorization (`2026-12-03T01:49+07:00`).
