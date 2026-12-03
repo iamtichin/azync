@@ -1,24 +1,42 @@
 {
   "gateId": "GW12",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "c8e3b84",
-  "environment": { "file": "environment.json" },
-  "fixtures": { "kind": "synthetic", "seed": 20261203 },
-  "budget": { "paidProviderCalls": 0, "scope": "Loopback 127.0.0.1 scripted HTTP fake gateway only" },
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261203
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Loopback 127.0.0.1 scripted HTTP fake gateway only"
+  },
   "criteria": [
     {
       "id": "GW12.compaction_preserves_system_and_tool_pairs",
       "expected": "compactGatewayContext trims oldest turns deterministically within maxContextTokens while preserving systemPrompt and tool_use/tool_result pair integrity.",
       "actual": "Verified in packages/ai-runtime/src/ai-runtime.spec.ts and tests/integration/s00-06-gateway.spec.ts.",
       "result": "PASS",
-      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
     }
   ],
-  "metrics": { "file": "metrics.json" },
+  "metrics": {
+    "file": "metrics.json"
+  },
   "limitations": [
     "Executed against local 127.0.0.1 scripted fake HTTP gateway only (paidProviderCalls: 0).",
     "O-04 live/production LLM rights remain unapproved."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-04T02:41+07:00",
+    "record": "owner-acceptance.md"
+  }
 }

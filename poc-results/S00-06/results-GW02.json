@@ -1,24 +1,42 @@
 {
   "gateId": "GW02",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "c8e3b84",
-  "environment": { "file": "environment.json" },
-  "fixtures": { "kind": "synthetic", "seed": 20261203 },
-  "budget": { "paidProviderCalls": 0, "scope": "Loopback 127.0.0.1 scripted HTTP fake gateway only" },
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261203
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Loopback 127.0.0.1 scripted HTTP fake gateway only"
+  },
   "criteria": [
     {
       "id": "GW02.system_message_transport",
       "expected": "Anthropic adapter sends top-level system field and OpenAI adapter sends system role message, both preserved without raw prompt logging.",
       "actual": "Verified in tests/integration/s00-06-gateway.spec.ts: both protocols confirmed SYNTH_SYSTEM_DIRECTIVE_V1 delivery.",
       "result": "PASS",
-      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
     }
   ],
-  "metrics": { "file": "metrics.json" },
+  "metrics": {
+    "file": "metrics.json"
+  },
   "limitations": [
     "Executed against local 127.0.0.1 scripted fake HTTP gateway only (paidProviderCalls: 0).",
     "O-04 live/production LLM rights remain unapproved."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-04T02:41+07:00",
+    "record": "owner-acceptance.md"
+  }
 }

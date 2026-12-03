@@ -1,9 +1,9 @@
 # PR Summary — `S00-06` (`Gateway compatibility synthetic`)
 
-- **Task:** `S00-06` (`Status: REVIEW`)
-- **Branch:** `feat/s00-06-gateway-synthetic` (base `main` `c8e3b84`)
-- **Gates:** `GW01`–`GW14` (`COMPLETE` / `PENDING` owner review; `paidProviderCalls: 0`, synthetic-only)
-- **New External npm Dependencies:** `0` (`@azync/ai-runtime` uses Node `24.18.0` built-ins + existing `zod@4.6.7`, `@azync/security`, `@azync/observability`)
+- **Task:** `S00-06` (`Status: DONE` — Phase 9 owner acceptance recorded `2026-12-04T02:41+07:00`, [owner-acceptance.md](owner-acceptance.md); PR `#30` 10/10 PASS on `655074d`: `CI` `47185724247`, `Integration` `47185724139`, `Security` `47185723992`, `Mobile` `47185723934`, merged `58d1b7b`)
+- **Branch:** `feat/s00-06-gateway-synthetic` (base `main` `c8e3b84`, merged at `58d1b7b`)
+- **Gates:** `GW01`–`GW14` (`COMPLETE` / `ACCEPTED` for synthetic scope; `paidProviderCalls: 0`; `O-04` live/production LLM rights separate downstream)
+- **New External npm Dependencies:** `0` (`@azync/ai-runtime` uses Node `24.18.0` built-ins + existing `zod@4.6.7`, `@azync/security`, `@azync/observability` — accepted `2026-12-04T02:41+07:00`)
 
 ## Summary of Changes
 - `packages/ai-runtime/` (`@azync/ai-runtime`): Implemented typed gateway ports, capability/alias registry (`GW09`), Anthropic `/v1/messages` candidate adapter & OpenAI `/v1/chat/completions` fallback adapter (`GW01`–`GW07`), structured schema & dynamic form validators (`GW05`–`GW06`), bounded concurrency limiter (`GW11`), context compaction (`GW12`), non-fallback error/timeout mapper (`GW10`), usage/quota integration (`GW08`, `GW13`), and privacy/consent/no-CV fence (`GW14`).
