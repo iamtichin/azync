@@ -52,8 +52,10 @@
     "tasks": [
       "S00-11"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-11/report.md",
+    "resultsFile": "poc-results/S00-11/results-AUTH.json"
   },
   {
     "id": "GW01",
@@ -476,8 +478,10 @@
     "tasks": [
       "S00-11"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-11/report.md",
+    "resultsFile": "poc-results/S00-11/results-P08.1.json"
   },
   {
     "id": "P08.2",

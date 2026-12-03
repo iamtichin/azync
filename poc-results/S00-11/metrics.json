@@ -1,0 +1,42 @@
+{
+  "baseCommit": "25125bf",
+  "branch": "feat/s00-11-auth-integration",
+  "paidProviderCalls": 0,
+  "addedPackages": ["better-auth@1.7.29"],
+  "executedChecks": {
+    "check": {
+      "passed": 1,
+      "failed": 0,
+      "unit": "pnpm check (eslint, tsc, flutter check-version & analyze)",
+      "evidence": "report.md#local-verification-results"
+    },
+    "unitTests": {
+      "passed": 27,
+      "failed": 0,
+      "unit": "root tests/unit (27) + workspace package/app unit tests (25)",
+      "evidence": "report.md#local-verification-results"
+    },
+    "compiledEsmSmoke": {
+      "passed": 4,
+      "failed": 0,
+      "unit": "tests",
+      "evidence": "report.md#local-verification-results"
+    },
+    "securityTests": {
+      "passed": 26,
+      "failed": 0,
+      "unit": "tests (auth-bola-session-boundary 5, gateway-privacy-quota-boundary 7, jobs-budget-consent-boundary 4, browser-ssrf-boundary 3, env-and-secrets 5, telemetry-privacy 2)",
+      "evidence": "report.md#local-verification-results"
+    },
+    "integrationTests": {
+      "passed": 34,
+      "failed": 0,
+      "unit": "tests (s00-11-auth 5, s00-06-gateway 7, s00-05-durable-jobs 10, s00-04-telemetry-policy 5, pg-testcontainers 4, s00-09-browser-sandbox 3)",
+      "evidence": "logs/verification-summary.txt"
+    }
+  },
+  "unknowns": [
+    "O-07: Production email delivery provider and production session/TTL policies remain separate downstream decisions",
+    "S00-12: Flutter mobile secure token storage, background refresh/expiry UI, and logout cache clearing remain separate downstream"
+  ]
+}

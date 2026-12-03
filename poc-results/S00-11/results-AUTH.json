@@ -1,0 +1,49 @@
+{
+  "gateId": "AUTH",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "25125bf",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261202
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "In-memory FakeAuthMailer + local Testcontainers postgres:18.7 + loopback 127.0.0.1 Nest Express only"
+  },
+  "criteria": [
+    {
+      "id": "AUTH.better_auth_drizzle_nest_mount",
+      "expected": "Better Auth 1.7.29 mounts via toNodeHandler(auth) before express.json(), uses Drizzle pg tables (auth_user, auth_session, auth_account, auth_verification) under api_runtime DML role, and issues DB-backed Bearer sessions.",
+      "actual": "Verified in tests/integration/s00-11-auth.spec.ts against Testcontainers postgres:18.7 with migration 0003_amusing_genesis.sql and api_runtime non-owner role.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "AUTH.verification_recovery_expiry_revocation",
+      "expected": "Email verification and password reset use FakeAuthMailer (0 live calls), reject expired/replayed tokens, reject expired/revoked Bearer sessions, enforce clean account switch, and trigger 429 rate limit on burst sign-in attempts.",
+      "actual": "Verified in tests/integration/s00-11-auth.spec.ts (sign-up, PostgreSQL-backed verification replay across simulated restart + expiry, DB session expiry, sign-out revocation, alpha->beta account switch, POST /api/auth/update-user mass-assignment protection, password reset + replay + non-enumeration, 429 burst rate limit).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against in-memory FakeAuthMailer and local Testcontainers postgres:18.7 (paidProviderCalls: 0).",
+    "rateLimit.storage uses 'memory' (single-process in-memory store); distributed multi-instance rate limiting remains separate downstream.",
+    "O-07 production email delivery and session policy decisions remain separate downstream.",
+    "S00-12 Flutter secure token storage tests remain separate downstream."
+  ],
+  "ownerApproval": null
+}

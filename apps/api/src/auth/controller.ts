@@ -1,0 +1,200 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Optional,
+  Param,
+  Patch,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import { and, asc, eq } from 'drizzle-orm';
+import { z } from 'zod';
+import { accounts, authUsers, syntheticItems, type AzyncDatabase } from '@azync/database';
+import {
+  maskAccountId,
+  maskIdentifier,
+  PgAuditTrailRepository,
+  SafeAppError,
+} from '@azync/security';
+import { AuthSessionGuard, type AuthenticatedRequest, type AuthPrincipal } from './guard.js';
+
+export const DB_CLIENT = Symbol('AZYNC_DB_CLIENT');
+export const AUDIT_REPO = Symbol('AZYNC_AUDIT_REPO');
+
+const UpdateMeSchema = z
+  .object({
+    displayName: z.string().trim().min(1).max(100),
+  })
+  .strict();
+
+function requirePrincipal(req: AuthenticatedRequest): AuthPrincipal {
+  if (!req.authPrincipal) {
+    throw new SafeAppError('UNAUTHENTICATED', 'Authentication required');
+  }
+  return req.authPrincipal;
+}
+
+@Controller()
+@UseGuards(AuthSessionGuard)
+export class AuthProtectedController {
+  constructor(
+    @Optional() @Inject(DB_CLIENT) private readonly db?: AzyncDatabase,
+    @Optional() @Inject(AUDIT_REPO) private readonly auditRepo?: PgAuditTrailRepository,
+  ) {}
+
+  @Get('me')
+  getMe(@Req() req: AuthenticatedRequest) {
+    const principal = requirePrincipal(req);
+    return {
+      userId: principal.userId,
+      accountId: principal.accountId,
+      email: principal.email,
+      emailVerified: principal.emailVerified,
+      displayName: principal.name,
+      role: principal.role,
+    };
+  }
+
+  @Patch('me')
+  async updateMe(@Req() req: AuthenticatedRequest, @Body() body: unknown) {
+    const principal = requirePrincipal(req);
+    const parsed = UpdateMeSchema.safeParse(body);
+    if (!parsed.success) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid profile update payload');
+    }
+
+    if (!this.db) {
+      throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Database client is not configured');
+    }
+
+    const now = new Date();
+    const requestIdHeader = req.headers['x-request-id'];
+    const requestId =
+      typeof requestIdHeader === 'string' && requestIdHeader.trim().length > 0
+        ? requestIdHeader.trim()
+        : null;
+
+    if (!this.auditRepo) {
+      throw new SafeAppError('AUDIT_FAILED', 'Mandatory audit repository is not configured');
+    }
+
+    await this.auditRepo.executeWithMandatoryAudit(
+      {
+        accountId: principal.accountId,
+        actorRole: principal.role,
+        action: 'auth.profile_updated',
+        targetType: 'auth_user',
+        targetId: maskIdentifier(principal.userId),
+        outcome: 'succeeded',
+        requestId,
+        maskedPayload: {
+          accountIdMasked: maskAccountId(principal.accountId),
+          updatedFields: ['displayName'],
+        },
+        now,
+      },
+      async (tx) => {
+        await tx
+          .update(authUsers)
+          .set({ name: parsed.data.displayName, updatedAt: now })
+          .where(
+            and(
+              eq(authUsers.id, principal.userId),
+              eq(authUsers.accountId, principal.accountId),
+            ),
+          );
+        await tx
+          .update(accounts)
+          .set({ displayName: parsed.data.displayName, updatedAt: now })
+          .where(eq(accounts.id, principal.accountId));
+      },
+    );
+
+    return {
+      userId: principal.userId,
+      accountId: principal.accountId,
+      email: principal.email,
+      emailVerified: principal.emailVerified,
+      displayName: parsed.data.displayName,
+      role: principal.role,
+    };
+  }
+
+  @Get('synthetic-items')
+  async listSyntheticItems(@Req() req: AuthenticatedRequest) {
+    const principal = requirePrincipal(req);
+    if (!this.db) {
+      throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Database client is not configured');
+    }
+
+    const rows = await this.db
+      .select({
+        id: syntheticItems.id,
+        accountId: syntheticItems.accountId,
+        sequence: syntheticItems.sequence,
+        label: syntheticItems.label,
+        fixtureVersion: syntheticItems.fixtureVersion,
+      })
+      .from(syntheticItems)
+      .where(eq(syntheticItems.accountId, principal.accountId))
+      .orderBy(asc(syntheticItems.sequence));
+
+    return { items: rows };
+  }
+
+  @Get('synthetic-items/:id')
+  async getSyntheticItem(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    const principal = requirePrincipal(req);
+    if (!this.db) {
+      throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Database client is not configured');
+    }
+
+    const [row] = await this.db
+      .select({
+        id: syntheticItems.id,
+        accountId: syntheticItems.accountId,
+        sequence: syntheticItems.sequence,
+        label: syntheticItems.label,
+        fixtureVersion: syntheticItems.fixtureVersion,
+      })
+      .from(syntheticItems)
+      .where(
+        and(
+          eq(syntheticItems.id, id),
+          eq(syntheticItems.accountId, principal.accountId),
+        ),
+      )
+      .limit(1);
+
+    if (!row) {
+      if (this.auditRepo) {
+        const requestIdHeader = req.headers['x-request-id'];
+        const requestId =
+          typeof requestIdHeader === 'string' && requestIdHeader.trim().length > 0
+            ? requestIdHeader.trim()
+            : null;
+        await this.auditRepo.executeWithMandatoryAudit(
+          {
+            accountId: principal.accountId,
+            actorRole: principal.role,
+            action: 'auth.synthetic_item_access_denied',
+            targetType: 'synthetic_item',
+            targetId: maskIdentifier(id),
+            outcome: 'denied',
+            reasonCode: 'NOT_FOUND',
+            requestId,
+            maskedPayload: {
+              accountIdMasked: maskAccountId(principal.accountId),
+            },
+          },
+          async () => undefined,
+        );
+      }
+      throw new SafeAppError('NOT_FOUND', 'Resource not found');
+    }
+
+    return row;
+  }
+}

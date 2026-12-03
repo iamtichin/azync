@@ -1,14 +1,55 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { createRuntimeDbConnection } from '@azync/database';
 import { createSafeLogger } from '@azync/observability';
+import { PgAuditTrailRepository } from '@azync/security';
 import { AppModule } from './app.module.js';
+import {
+  configureApiApp,
+  createAzyncAuth,
+  FakeAuthMailer,
+  validateAuthSecret,
+} from './auth/index.js';
 
 const logger = createSafeLogger({ service: 'api' });
-const app = await NestFactory.create(AppModule, { logger: false });
-app.enableShutdownHooks();
+
 const port = Number(process.env.PORT ?? '3000');
 if (!Number.isInteger(port) || port < 0 || port > 65535) {
   throw new Error('PORT must be an integer from 0 to 65535');
 }
+
+const databaseUrl = process.env.API_DATABASE_URL?.trim();
+let auth: ReturnType<typeof createAzyncAuth> | undefined;
+let dbClose: (() => Promise<void>) | undefined;
+let moduleRef: ReturnType<typeof AppModule.forRoot> | typeof AppModule = AppModule;
+
+if (databaseUrl) {
+  const secret = validateAuthSecret(process.env.AUTH_SECRET);
+  const conn = createRuntimeDbConnection(process.env, 'api_runtime');
+  dbClose = conn.close;
+  const mailer = new FakeAuthMailer();
+  const baseURL = process.env.AUTH_BASE_URL?.trim() || `http://127.0.0.1:${port}`;
+  auth = createAzyncAuth({ db: conn.db, secret, baseURL, mailer, logger });
+  const auditRepo = new PgAuditTrailRepository(conn.db);
+  moduleRef = AppModule.forRoot({ auth, db: conn.db, auditRepo, logger });
+} else if (process.env.NODE_ENV === 'production') {
+  throw new Error('API_DATABASE_URL and AUTH_SECRET are required in production');
+}
+
+const app = await NestFactory.create<NestExpressApplication>(moduleRef, {
+  logger: false,
+  bodyParser: false,
+});
+configureApiApp(app, { ...(auth ? { auth } : {}), logger });
+app.enableShutdownHooks();
+
+if (dbClose) {
+  const closePool = dbClose;
+  process.once('beforeExit', () => {
+    void closePool();
+  });
+}
+
 await app.listen(port, '127.0.0.1');
 logger.info('api.listening', { outcome: 'started', meta: { port } });

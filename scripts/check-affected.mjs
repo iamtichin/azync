@@ -79,7 +79,7 @@ export const DEPENDENCY_GRAPH = {
     'tests/security',
     'tools/verify-compose-isolation.mjs',
   ],
-  'apps/api': ['apps/api', 'tools/smoke-built.mjs'],
+  'apps/api': ['apps/api', 'tests/unit', 'tests/integration', 'tests/security', 'tools/smoke-built.mjs'],
   'apps/worker': ['apps/worker', 'tools/smoke-built.mjs'],
   'apps/mobile': ['apps/mobile'],
   'tools/': ['tools/', 'apps/api', 'apps/worker', 'packages/database', 'tests/unit'],

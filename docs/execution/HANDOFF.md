@@ -1,5 +1,69 @@
 # Active Agent Handoff
 
+## S00-11 Phase 8 local checkpoint (INDEPENDENT_REVIEW approved) — 2026-12-04T04:22+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-11` (`Authentication integration`) — Phases 1–8 complete (`REVIEW`, `INDEPENDENT_REVIEW` approved after closing `IR-S11-01`..`IR-S11-03`), awaiting owner push/PR authorization and Phase 9 (`OWNER_ACCEPTANCE`); both target gates (`AUTH`, `P08.1`) are `COMPLETE` / `PENDING` in `gate-register.json`.
+2. **Branch and commit SHA:** `feat/s00-11-auth-integration` branched cleanly from `origin/main` (`25125bf`); local scoped Phase 8 commit created (not pushed).
+3. **Working tree and uncommitted changes:** Clean working tree across `S00-11` tracked files after local Phase 8 commit; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Implemented `better-auth@1.7.29` + Drizzle schema (`auth_user`, `auth_session`, `auth_account`, `auth_verification`) + migration `0003_amusing_genesis.sql` (`migrator`-owned, `api_runtime` DML), NestJS Express body-parser-safe `/api/auth` mounting, DB-backed Bearer sessions, `AuthSessionGuard` (verified-only fail-closed), `/me` & `/synthetic-items` BOLA/mass-assignment guards, `FakeAuthMailer` (`paidProviderCalls: 0`), unit/security/integration tests, and closed all 3 Round 1 independent review findings (`IR-S11-01`..`IR-S11-03`).
+5. **Remaining work:** Owner reviews [agent-review.md](../../poc-results/S00-11/agent-review.md) & [report.md](../../poc-results/S00-11/report.md), authorizes pushing `feat/s00-11-auth-integration` to open PR into `main`, and records Phase 9 owner acceptance (`AUTH`, `P08.1`, `O-02` `better-auth@1.7.29`).
+6. **Actual test results (Round 2 independent verification):** `pnpm install --frozen-lockfile` EXIT `0`; `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`59/59`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`26/26`); `pnpm test:integration` EXIT `0` (`34/34` in `60.12s`); `pnpm poc:validate` EXIT `0` (`9` bundles / `44` files); `python tools/validate_handoff.py` EXIT `0` (`22` cards / `92` gates); `git diff --check` EXIT `0`; `docker ps -a` clean.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-11/agent-review.md), [agy-review.md](../../poc-results/S00-11/agy-review.md), [report.md](../../poc-results/S00-11/report.md), [pr-summary.md](../../poc-results/S00-11/pr-summary.md), [environment.json](../../poc-results/S00-11/environment.json), [metrics.json](../../poc-results/S00-11/metrics.json), [results-AUTH.json](../../poc-results/S00-11/results-AUTH.json), [results-P08.1.json](../../poc-results/S00-11/results-P08.1.json), [verification-summary.txt](../../poc-results/S00-11/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-14` `CLOSED`).
+9. **Pending decisions:** `O-02` follow-up pin proposal (`better-auth@1.7.29`) `PENDING` owner review; `AUTH`, `P08.1` decisions `PENDING`; `O-07` (production email/session policy) & `O-01` (Step 07 mobile / `S00-12`) remain `PENDING` downstream.
+10. **Exact next action:** Await owner push/PR authorization for `feat/s00-11-auth-integration` into `main` and Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (implementation & Round 1 remediation); independent reviewer (`Phase 6 Review`).
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-11/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED` (`IR-S11-01`..`IR-S11-03` all `RESOLVED`, [agent-review.md](../../poc-results/S00-11/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-11 Phase 1–2 intake & delegation to agy — 2026-12-04T03:01+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-11` (`Authentication integration`) — Phases 1–2 complete (`B-14` `CLOSED`), delegating Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`); target gates `AUTH`, `P08.1`.
+2. **Branch and commit SHA:** `feat/s00-11-auth-integration` branched cleanly from `origin/main` (`25125bf`).
+3. **Working tree and uncommitted changes:** Intake docs updated (`BLOCKERS.md`, `CURRENT_TASK.md`, `PROJECT_STATUS.md`, `HANDOFF.md`) and [agy-prompt.md](../../poc-results/S00-11/agy-prompt.md) authored; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` (`25125bf`), verified prerequisites, closed `B-14` (`2026-12-04T03:01+07:00`: `better-auth@1.7.29`, Drizzle migration `0003_*.sql`, synthetic fake mail sink), and authored `poc-results/S00-11/agy-prompt.md`.
+5. **Remaining work:** `agy` implements Better Auth + Drizzle auth tables/migration, NestJS mounted `/api/auth` routes + `/me` & scoped BOLA-safe endpoints, unit/security/integration suites, and `poc-results/S00-11/*` (`SELF_REVIEW`), followed by Phase 6–9 review & owner acceptance.
+6. **Actual test results:** Intake only (`validate_handoff.py` & `poc:validate` exited `0` prior to `agy` launch).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-11/agy-prompt.md), [S00-11 task card](../sprints/sprint-00/tasks/S00-11.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** None (`B-14` `CLOSED`; `O-07` production email/session policies & `S00-12` Flutter secure token tests remain downstream).
+9. **Pending decisions:** `AUTH`, `P08.1` (`PENDING`), `O-02` follow-up pin (`better-auth@1.7.29`), `O-07`, `O-01`, `O-03`–`O-05`, `O-06`, `O-08`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Run `agy --model gemini-4-hydrogen-medium` on `feat/s00-11-auth-integration` for Phases 3–5.
+
+- **Delegation & Review Status:**
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-11 Phase 1–2 intake (awaiting B-14 owner confirmation) — 2026-12-04T02:59+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-11` (`Authentication integration`) — Phase 1 context recovery complete (`Status: NOT_STARTED`, Phase 2 awaiting `B-14` owner confirmation before delegating Phases 3–5 to `agy`).
+2. **Branch and commit SHA:** `feat/s00-11-auth-integration` branched cleanly from `origin/main` (`25125bf`, after PR `#31` merged `S00-06` Phase 9 acceptance).
+3. **Working tree and uncommitted changes:** Intake metadata updates in `docs/execution/{BLOCKERS,CURRENT_TASK,HANDOFF,PROJECT_STATUS}.md` only; zero dependency/lockfile/schema/code edits yet; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` (`25125bf`), verified `S00-01`–`S00-06` & `S00-09` `DONE`/`ACCEPTED`, read `S00-11.md`, `GATES.md` (`AUTH`, `P08.1`), `apps/api/src/*`, `packages/database/src/{schema.ts,roles.ts}`, verified `better-auth@1.7.29` npm peer compatibility (`zod@4.6.7`, `pg@8.23.1`, `drizzle-orm@0.45.4`, `drizzle-kit@0.31.11`, `vitest@5.1.2`), and logged `B-14` in `docs/execution/BLOCKERS.md`.
+5. **Remaining work:** Owner confirms `B-14` (`better-auth@1.7.29` in `apps/api` & `pnpm-lock.yaml`, Drizzle migration `0003_*.sql`, synthetic fake mail sink with `paidProviderCalls: 0`), then write `poc-results/S00-11/agy-prompt.md` and delegate Phases 3–5 to `agy --model gemini-4-hydrogen-medium`.
+6. **Actual test results:** Intake only (`validate_handoff.py` & `poc:validate` run after updating intake docs).
+7. **Evidence file paths:** [S00-11 task card](../sprints/sprint-00/tasks/S00-11.md), [BLOCKERS.md](BLOCKERS.md), [CURRENT_TASK.md](CURRENT_TASK.md).
+8. **Known blockers:** `B-14` (`OPEN` — awaiting owner dependency/schema/synthetic-mail confirmation before editing manifests or running `agy`).
+9. **Pending decisions:** `B-14` (`S00-11` Phase 2 sign-off); `O-07` (production email provider/verification TTL policy) & `O-01` (Step 07 mobile / `S00-12`) remain `PENDING` downstream.
+10. **Exact next action:** Owner confirms `B-14` (`better-auth@1.7.29`, Drizzle migration `0003_*.sql`, synthetic fake mail) so `agy` can start `S00-11` implementation.
+
+- **Delegation & Review Status:**
+  - `Checklist state:` Phase 1 `[x]`, Phases 2–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
 ## S00-06 Phase 9 owner acceptance (DONE / ACCEPTED) — 2026-12-04T02:41+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-06` (`Gateway compatibility synthetic`) — **DONE** (Phases 1–9 complete; owner acceptance recorded after PR [`iamtichin/azync#30`](https://github.com/iamtichin/azync/pull/30) passed 10/10 GitHub Actions checks on `655074d6ac4a8134bc8f8b1473e13a48eff13808` and merged into `main` at `58d1b7b`).

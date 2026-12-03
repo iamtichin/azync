@@ -1,0 +1,37 @@
+{
+  "gateId": "P08.1",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "25125bf",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261202
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Loopback 127.0.0.1 Nest Express + Testcontainers postgres:18.7 only"
+  },
+  "criteria": [
+    {
+      "id": "P08.1.bola_property_mass_assignment",
+      "expected": "Protected endpoints derive principal server-side, reject missing/invalid/revoked Bearer tokens with generic 401 UNAUTHENTICATED, return indistinguishable 404 NOT_FOUND for cross-account BOLA, filter sensitive fields, and reject mass assignment with 400 VALIDATION_FAILED.",
+      "actual": "Verified in tests/security/auth-bola-session-boundary.spec.ts, apps/api/src/auth.spec.ts, and tests/integration/s00-11-auth.spec.ts (emailVerified fail-closed guard, query-string stripping in SafeErrorExceptionFilter, fail-closed AUDIT_FAILED on missing auditRepo, POST /api/auth/update-user & PATCH /me mass-assignment protection, indistinguishable 404 BOLA) with zero secret/token leaks in observability logs and audit_events.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against synthetic fixtures and local Testcontainers postgres:18.7 (paidProviderCalls: 0).",
+    "S00-12 Flutter secure token storage tests and O-07 production email/session policies remain separate downstream."
+  ],
+  "ownerApproval": null
+}
