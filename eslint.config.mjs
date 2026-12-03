@@ -22,6 +22,8 @@ export default tseslint.config(
       'apps/api/src/**/*.ts',
       'apps/worker/src/**/*.ts',
       'packages/database/src/**/*.ts',
+      'packages/security/src/**/*.ts',
+      'packages/observability/src/**/*.ts',
       'tests/**/*.ts',
     ],
     languageOptions: {

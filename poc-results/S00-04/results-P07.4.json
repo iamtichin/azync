@@ -1,0 +1,26 @@
+{
+  "gateId": "P07.4",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-03T13:26+07:00",
+    "record": "owner-acceptance.md"
+  },
+  "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "Testcontainers PostgreSQL 18.7 non-owner runtime role" },
+  "criteria": [
+    {
+      "id": "P07.4.usage_reserve_reconcile_and_unknown",
+      "expected": "Usage reservation enforces quota and idempotency/conflict; reconcile deduplicates retries; unknown usage is stored as null (never 0).",
+      "actual": "Integration test verified idempotent reserveUsage, VERSION_CONFLICT on mismatched payloadHash, QUOTA_EXCEEDED over limit, idempotent reconcileUsage, and unknown usage stored with totalUnits=null.",
+      "result": "PASS",
+      "evidence": ["report.md#verification-results", "logs/integration-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Quota limits supplied per reservation call in S00-04; full billing policy downstream."]
+}

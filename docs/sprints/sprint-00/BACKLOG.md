@@ -1,6 +1,6 @@
-# Sprint 00 backlog — proposed; S00-01, S00-02 & S00-03 accepted
+# Sprint 00 backlog — proposed; S00-01, S00-02, S00-03 & S00-04 accepted
 
-21 Sprint00 work packages plus REL-01 release gate. Task IDs are planning aliases; original PoC IDs preserved. Dependencies are acceptance gates, not mere completion. Optional S00-14/20 may be deferred. Parallelize only when prerequisite reports accepted and no shared file conflict. O-01 blocks S00-12; no budgeted live call until owner approves. S00-01 (`2026-12-01`), S00-02 (`2026-12-02`), and S00-03 (`2026-12-02`) are DONE with owner acceptance recorded. S00-04 and S00-09 are unblocked (`NOT_STARTED`; wait for explicit owner intake instruction). Other tasks are NOT_STARTED; actual effort not measured.
+21 Sprint00 work packages plus REL-01 release gate. Task IDs are planning aliases; original PoC IDs preserved. Dependencies are acceptance gates, not mere completion. Optional S00-14/20 may be deferred. Parallelize only when prerequisite reports accepted and no shared file conflict. O-01 blocks S00-12; no budgeted live call until owner approves. S00-01 (`2026-12-01`), S00-02 (`2026-12-02`), S00-03 (`2026-12-02`), and S00-04 (`2026-12-03`) are DONE with owner acceptance recorded. S00-09 (`REVIEW` locally) and S00-05 / S00-06 / S00-11 are unblocked (`NOT_STARTED`; wait for explicit owner intake instruction). Other tasks are NOT_STARTED; actual effort not measured.
 
 | ID | Phase | Work package | Prerequisites | Priority |
 |---|---|---|---|---|

@@ -1,0 +1,18 @@
+$ pnpm check
+eslint . -> EXIT 0
+pnpm --filter @azync/database build -> EXIT 0
+pnpm --filter @azync/security build -> EXIT 0
+pnpm --filter @azync/observability build -> EXIT 0
+pnpm -r check -> EXIT 0 (database, security, observability, worker, api)
+pnpm exec tsc -p tests/tsconfig.json --noEmit -> EXIT 0
+node tools/check-flutter-version.mjs -> Flutter SDK check PASS: 3.47.7
+flutter analyze -> No issues found! (EXIT 0)
+
+$ pnpm test:unit
+packages/database test:unit -> 2 passed (2)
+packages/security test:unit -> 3 passed (3)
+packages/observability test:unit -> 2 passed (2)
+apps/worker test:unit -> 2 passed (2)
+apps/api test:unit -> 3 passed (3)
+tests/unit -> 8 passed (8) (ci-and-evidence.spec.ts 5, s00-04-observability.spec.ts 3)
+Total: 20 passed (20), EXIT 0.

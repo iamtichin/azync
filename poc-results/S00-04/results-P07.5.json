@@ -1,0 +1,26 @@
+{
+  "gateId": "P07.5",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-03T13:26+07:00",
+    "record": "owner-acceptance.md"
+  },
+  "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "Testcontainers PostgreSQL 18.7 non-owner runtime role" },
+  "criteria": [
+    {
+      "id": "P07.5.atomic_audit_and_masked_ops_view",
+      "expected": "Mandatory audit commits atomically with business write and rolls back on audit failure; operator queries return masked accountId and sanitized payloads only.",
+      "actual": "Integration test verified atomic synthetic_items + audit_events commit, fail-closed rollback when audit_events FK fails, and PgOperatorMaskedQueryRepository returning accountIdMasked='acct_***ha' with zero raw emails/IDs.",
+      "result": "PASS",
+      "evidence": ["report.md#verification-results", "logs/integration-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Protected operator CLI/route authorization deferred to S00-11/S00-16."]
+}

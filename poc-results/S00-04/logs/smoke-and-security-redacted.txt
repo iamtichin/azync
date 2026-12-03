@@ -1,0 +1,12 @@
+$ pnpm test:smoke
+pnpm build:ts -> EXIT 0 (database, security, observability, worker, api)
+compiled worker starts and exits after closing its Nest context -> PASS (2782.9498ms)
+compiled API closes its Express server and exits -> PASS (2073.3212ms)
+compiled API serves GET / on configured port and handles SIGINT -> PASS (3977.5979ms)
+compiled API rejects an invalid PORT -> PASS (3669.211ms)
+Total: 4 passed (4), EXIT 0 (12599.4916ms).
+
+$ pnpm test:security
+tests/security/env-and-secrets.spec.ts -> 5 passed (5) (10ms)
+tests/security/telemetry-privacy.spec.ts -> 2 passed (2) (15ms)
+Total: 7 passed (7), EXIT 0 (1.92s).

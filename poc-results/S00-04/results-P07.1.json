@@ -1,0 +1,26 @@
+{
+  "gateId": "P07.1",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-03T13:26+07:00",
+    "record": "owner-acceptance.md"
+  },
+  "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "local unit + Testcontainers integration" },
+  "criteria": [
+    {
+      "id": "P07.1.structured_allowlisted_logging",
+      "expected": "Pino logger emits structured JSON with strict field allowlist, correlation IDs, masked accountId, and safe error serializer.",
+      "actual": "packages/observability unit tests (2/2), tests/unit (3/3), and Testcontainers integration (P07.1) verified structured JSON, correlation IDs, accountIdMasked, and stripped raw error config/credentials.",
+      "result": "PASS",
+      "evidence": ["report.md#verification-results", "logs/check-and-unit-redacted.txt", "logs/integration-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["Synthetic local stdout/sink verification only; production log aggregation downstream."]
+}

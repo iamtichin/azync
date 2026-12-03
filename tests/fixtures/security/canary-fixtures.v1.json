@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "seed": 20261202,
+  "description": "Synthetic privacy redaction and canary test fixtures for S00-04 (zero real credentials).",
+  "cases": [
+    {
+      "id": "canary-token-inline",
+      "raw": "Request failed with SYNTH_CANARY_TOKEN_ALPHA_99 in payload",
+      "expectedSubstring": "[REDACTED]",
+      "forbiddenSubstring": "SYNTH_CANARY_TOKEN_ALPHA_99"
+    },
+    {
+      "id": "canary-postgres-url",
+      "raw": "postgres://api_runtime:SyntheticPass999@127.0.0.1:5432/azync_tc_test",
+      "expectedSubstring": "postgres://api_runtime:[REDACTED]@127.0.0.1:5432/azync_tc_test",
+      "forbiddenSubstring": "SyntheticPass999"
+    },
+    {
+      "id": "canary-bearer-header",
+      "raw": "Bearer synth_bearer_token_do_not_leak_12345",
+      "expectedSubstring": "Bearer [REDACTED]",
+      "forbiddenSubstring": "synth_bearer_token_do_not_leak_12345"
+    },
+    {
+      "id": "canary-email-pii",
+      "raw": "candidate.synthetic@example.invalid",
+      "expectedSubstring": "[REDACTED]",
+      "forbiddenSubstring": "candidate.synthetic@example.invalid"
+    }
+  ],
+  "maskedAccountExamples": [
+    { "raw": "acct_alpha", "expectedMasked": "acct_***ha" },
+    { "raw": "acct_beta", "expectedMasked": "acct_***ta" }
+  ]
+}

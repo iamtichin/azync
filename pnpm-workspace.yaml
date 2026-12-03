@@ -2,6 +2,8 @@ packages:
   - apps/api
   - apps/worker
   - packages/database
+  - packages/security
+  - packages/observability
 
 allowBuilds:
   esbuild: true

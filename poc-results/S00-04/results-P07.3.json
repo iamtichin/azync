@@ -1,0 +1,26 @@
+{
+  "gateId": "P07.3",
+  "execution": "COMPLETE",
+  "decision": "ACCEPTED",
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-03T13:26+07:00",
+    "record": "owner-acceptance.md"
+  },
+  "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "local loopback HTTP OTLP + synthetic provider + Testcontainers PG" },
+  "criteria": [
+    {
+      "id": "P07.3.cross_process_trace_and_separate_ledger",
+      "expected": "API injects W3C traceparent into worker envelope, worker propagates traceparent to synthetic HTTP provider, and usage ledger writes independently of tracing.",
+      "actual": "Integration test verified matching traceId across API -> Worker -> loopback provider traceparent header, OTLP HTTP export, and separate PgUsageLedgerRepository usage_events row (125 reported units).",
+      "result": "PASS",
+      "evidence": ["report.md#verification-results", "logs/integration-redacted.txt", "metrics.json"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": ["In-process/loopback HTTP simulation of API -> Worker -> synthetic provider boundary."]
+}
