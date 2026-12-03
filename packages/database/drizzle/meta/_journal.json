@@ -22,6 +22,13 @@
       "when": 1796282243318,
       "tag": "0002_amusing_colossus",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796328340933,
+      "tag": "0003_amusing_genesis",
+      "breakpoints": true
     }
   ]
 }

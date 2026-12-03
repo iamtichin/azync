@@ -1,5 +1,32 @@
 # Current Task
 
+## S00-11 Authentication integration — 2026-12-04T04:22+07:00
+
+- **Task card:** [S00-11](../sprints/sprint-00/tasks/S00-11.md) (`Priority: P0`, `Status: REVIEW` — Phases 1–8 complete on `feat/s00-11-auth-integration` after Round 1 remediation `IR-S11-01`..`IR-S11-03` & Round 2 independent verification; awaiting owner push/PR authorization and Phase 9 owner acceptance).
+- **Prerequisites verified:** `S00-01`–`S00-06` (`PR #31` `25125bf`) and `S00-09` all `DONE` / `ACCEPTED` on `origin/main`.
+- **Branch/base & working tree:** `feat/s00-11-auth-integration` branched cleanly from `main` (`25125bf`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `AUTH` (Better Auth mounted Nest routes `/api/auth/*`, DB sessions via Drizzle, Bearer transport, expiry/revocation, verification & recovery fake mail, auth rate limit, no invented JWT refresh flow), `P08.1` (auth/session/BOLA/property/mass-assignment authorization, generic non-enumerating errors; Flutter secure token storage separately `S00-12`, production email/session policy separately `O-07`).
+- **Proposed narrow scope & affected paths (pending `B-14` owner confirmation):**
+  - `packages/database/` (`src/schema.ts`, `drizzle/0003_*.sql`, `src/roles.ts` DML parity checks): Better Auth Drizzle tables (`auth_user`, `auth_session`, `auth_account`, `auth_verification` or cleanly scoped auth tables linked safely without colliding with domain `accounts` + migration `0003_*.sql`, runnable under `api_runtime` `NOSUPERUSER`).
+  - `apps/api/` (`package.json` adding `better-auth@1.7.29`, `src/main.ts` body-parser-safe mount for `/api/auth` `toNodeHandler(auth)` + global Nest routes, `src/auth/` Better Auth config with `drizzleAdapter`, `bearer()` plugin, synthetic fake mail capture for verification & password reset, fail-closed auth rate limit + scoped principal guard, `/me` + scoped protected routes rejecting mass assignment & cross-account BOLA with generic errors).
+  - Workspace wiring (`pnpm-lock.yaml`, `scripts/check-affected.mjs`), `tests/{unit,security,integration}` (`s00-11-auth.spec.ts`, `auth-bola-session-boundary.spec.ts`), and `poc-results/S00-11/` (`paidProviderCalls: 0`, Testcontainers `postgres:18.7`, `apps/mobile` untouched).
+- **Negative & boundary cases planned:** invalid/expired/revoked Bearer token rejection (`401 UNAUTHENTICATED`), cross-account BOLA & property/existence enumeration prevention (`404`/`403` generic), mass assignment blocked (client-supplied `accountId`/`role`/`emailVerified` ignored/rejected), expired/used verification & password-reset token rejected, login/recovery generic error without account enumeration, and auth rate-limit exhaustion (`429 RATE_LIMITED`).
+
+### S00-11 Phase Checklist
+- [x] **1. Context recovery:** task card (`S00-11.md`), prerequisites (`S00-02`–`S00-04` + `S00-06` `DONE`/`ACCEPTED` on `main` `25125bf`), `GATES.md` (`AUTH`, `P08.1`), `BASELINE.md`, `DOMAIN_API.md`, `SECURITY.md`, `OPEN_DECISIONS.md` (`O-07`), existing `apps/api/src/*` & `packages/database/src/*`, `better-auth@1.7.29` npm peer compatibility, and branch `feat/s00-11-auth-integration` verified.
+- [x] **2. Planning and delegation:** `B-14` closed (`2026-12-04T03:01+07:00`); scope, negative cases, `better-auth@1.7.29` + Drizzle `0003_*.sql` plan, and [agy-prompt.md](../../poc-results/S00-11/agy-prompt.md) recorded; delegating Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`).
+- [x] **3. Implementation:** `agy` (`Gemini 4 Hydrogen (Medium)`) implemented Better Auth (`better-auth@1.7.29`) Drizzle schema (`auth_user`, `auth_session`, `auth_account`, `auth_verification`) + migration `0003_amusing_genesis.sql`, NestJS Express body-parser-safe `/api/auth` mounting, `AuthSessionGuard`, `/me` & `/synthetic-items` BOLA/mass-assignment protections, `FakeAuthMailer` (`paidProviderCalls: 0`), unit/security/integration tests, and `poc-results/S00-11/*`.
+- [x] **4. Testing:** `pnpm install --frozen-lockfile` (EXIT `0`), `pnpm check` (EXIT `0`), `pnpm test:unit` (`59/59`, EXIT `0`), `pnpm test:smoke` (`4/4`, EXIT `0`), `pnpm test:security` (`26/26`, EXIT `0`), `pnpm test:integration` (`34/34` in `60.12s`, EXIT `0`), `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check` all exited `0`.
+- [x] **5. Self-review:** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-11/agy-review.md) (`better-auth@1.7.29` `O-02` follow-up pin proposed).
+- [x] **6. Independent review/remediation:** Round 1 found `IR-S11-01`..`IR-S11-03` ([agent-review.md](../../poc-results/S00-11/agent-review.md)); `agy` (`task-2264`) remediated all 3 findings and Round 2 closed all findings (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`).
+- [x] **7. Evidence validation:** `pnpm poc:validate` (`9` bundles / `44` results files) and `python tools/validate_handoff.py` (`22` cards, `92` gate records) exited `0`; `docker ps -a` clean.
+- [x] **8. Git checkpoint:** Local scoped checkpoint committed on `feat/s00-11-auth-integration` (not pushed; awaiting owner push/PR authorization).
+- [ ] **9. Owner acceptance:** pending (`AUTH`, `P08.1`, plus `O-02` `better-auth@1.7.29` follow-up; `O-07` & `S00-12` remain separate downstream).
+
+**Exact next action:** Owner reviews [agent-review.md](../../poc-results/S00-11/agent-review.md), [report.md](../../poc-results/S00-11/report.md), and authorizes pushing `feat/s00-11-auth-integration` -> PR into `main` + Phase 9 acceptance.
+
+---
+
 ## S00-06 Gateway compatibility synthetic — 2026-12-04T02:41+07:00
 
 - **Task card:** [S00-06](../sprints/sprint-00/tasks/S00-06.md) (`Priority: P0 dependent / rights before real data`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-04T02:41+07:00` in [owner-acceptance.md](../../poc-results/S00-06/owner-acceptance.md) after PR `#30` passed 10/10 GitHub Actions checks on `655074d` and merged into `main` at `58d1b7b`).

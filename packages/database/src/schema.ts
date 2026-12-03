@@ -1,4 +1,4 @@
-import { integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
+import { boolean, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
 
 export const accounts = pgTable('accounts', {
   id: text('id').primaryKey(),
@@ -197,6 +197,58 @@ export const rateLimitBuckets = pgTable('rate_limit_buckets', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
 });
 
+export const authUsers = pgTable('auth_user', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().unique(),
+  emailVerified: boolean('email_verified').notNull().default(false),
+  image: text('image'),
+  accountId: text('account_id').references(() => accounts.id, { onDelete: 'set null' }),
+  role: text('role').notNull().default('user'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+});
+
+export const authSessions = pgTable('auth_session', {
+  id: text('id').primaryKey(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  token: text('token').notNull().unique(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  ipAddress: text('ip_address'),
+  userAgent: text('user_agent'),
+  userId: text('user_id')
+    .notNull()
+    .references(() => authUsers.id, { onDelete: 'cascade' }),
+});
+
+export const authAccounts = pgTable('auth_account', {
+  id: text('id').primaryKey(),
+  accountId: text('account_id').notNull(),
+  providerId: text('provider_id').notNull(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => authUsers.id, { onDelete: 'cascade' }),
+  accessToken: text('access_token'),
+  refreshToken: text('refresh_token'),
+  idToken: text('id_token'),
+  accessTokenExpiresAt: timestamp('access_token_expires_at', { withTimezone: true }),
+  refreshTokenExpiresAt: timestamp('refresh_token_expires_at', { withTimezone: true }),
+  scope: text('scope'),
+  password: text('password'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+});
+
+export const authVerifications = pgTable('auth_verification', {
+  id: text('id').primaryKey(),
+  identifier: text('identifier').notNull(),
+  value: text('value').notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }),
+});
+
 export type AccountRow = typeof accounts.$inferSelect;
 export type NewAccountRow = typeof accounts.$inferInsert;
 export type SyntheticItemRow = typeof syntheticItems.$inferSelect;
@@ -217,3 +269,11 @@ export type ScheduleOccurrenceRow = typeof scheduleOccurrences.$inferSelect;
 export type NewScheduleOccurrenceRow = typeof scheduleOccurrences.$inferInsert;
 export type RateLimitBucketRow = typeof rateLimitBuckets.$inferSelect;
 export type NewRateLimitBucketRow = typeof rateLimitBuckets.$inferInsert;
+export type AuthUserRow = typeof authUsers.$inferSelect;
+export type NewAuthUserRow = typeof authUsers.$inferInsert;
+export type AuthSessionRow = typeof authSessions.$inferSelect;
+export type NewAuthSessionRow = typeof authSessions.$inferInsert;
+export type AuthAccountRow = typeof authAccounts.$inferSelect;
+export type NewAuthAccountRow = typeof authAccounts.$inferInsert;
+export type AuthVerificationRow = typeof authVerifications.$inferSelect;
+export type NewAuthVerificationRow = typeof authVerifications.$inferInsert;

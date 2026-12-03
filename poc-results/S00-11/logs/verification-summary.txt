@@ -1,0 +1,28 @@
+S00-11 Verification Summary (2026-12-04T04:04+07:00, post-remediation)
+Branch: feat/s00-11-auth-integration (base main 25125bf)
+paidProviderCalls: 0
+
+1. pnpm install --frozen-lockfile -> EXIT 0 (Already up to date, 1.3s)
+2. pnpm check -> EXIT 0
+   - eslint . -> 0 errors
+   - pnpm check:ts -> 0 errors across all 8 workspace packages + tests/tsconfig.json
+   - node tools/check-flutter-version.mjs -> Flutter SDK check PASS: 3.47.7
+   - cd apps/mobile && flutter analyze -> No issues found! (3.3s)
+3. pnpm test:unit -> EXIT 0
+   - packages/browser-sandbox: 3/3 passed
+   - packages/database: 2/2 passed
+   - packages/security: 3/3 passed
+   - packages/observability: 2/2 passed
+   - packages/jobs: 4/4 passed
+   - packages/ai-runtime: 6/6 passed
+   - apps/api: 10/10 passed (app.spec.ts 3 + auth.spec.ts 7)
+   - apps/worker: 2/2 passed
+   - root tests/unit: 27/27 passed across 6 files (including s00-11-auth.spec.ts 3/3)
+4. pnpm test:smoke -> EXIT 0 (4/4 passed, 29119.328ms)
+5. pnpm test:security -> EXIT 0 (26/26 passed across 6 files in 9.77s, including auth-bola-session-boundary.spec.ts 5/5)
+6. pnpm test:integration -> EXIT 0 (34/34 passed across 6 files in 56.31s, including s00-11-auth.spec.ts 5/5 on Testcontainers postgres:18.7 with api_runtime)
+7. pnpm poc:validate -> PASS: validated 9 PoC bundle(s) (44 results files) with 0 schema/link/secret errors.
+8. python tools/validate_handoff.py -> PASS: 22 task cards, acyclic graph, 92 gate records, 22 LV mappings, 4 SHA-pinned workflows.
+9. git diff --check -> EXIT 0
+10. docker ps -a -> 0 leftover test containers
+11. Gitleaks v8.24.3 dir scan (apps/api/src, packages/database/src, packages/database/drizzle, tests, poc-results/S00-11) -> 0 leaks found
