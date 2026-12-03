@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-06 Gateway compatibility synthetic — 2026-12-04T02:28+07:00
+## S00-06 Gateway compatibility synthetic — 2026-12-04T02:41+07:00
 
-- **Task card:** [S00-06](../sprints/sprint-00/tasks/S00-06.md) (`Priority: P0 dependent / rights before real data`, `Status: REVIEW` — Phases 1–8 complete on `feat/s00-06-gateway-synthetic` after Round 1 remediation `IR-S06-01`..`IR-S06-05` & Round 2 independent verification; awaiting owner push/PR authorization and Phase 9 owner acceptance).
+- **Task card:** [S00-06](../sprints/sprint-00/tasks/S00-06.md) (`Priority: P0 dependent / rights before real data`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-04T02:41+07:00` in [owner-acceptance.md](../../poc-results/S00-06/owner-acceptance.md) after PR `#30` passed 10/10 GitHub Actions checks on `655074d` and merged into `main` at `58d1b7b`).
 - **Prerequisites verified:** `S00-01`–`S00-05` (`PR #29` `c8e3b84`) and `S00-09` all `DONE` / `ACCEPTED` on `origin/main`.
-- **Branch/base & working tree:** `feat/s00-06-gateway-synthetic` branched cleanly from `main` (`c8e3b84`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `GW01` (basic text), `GW02` (system message), `GW03` (single tool), `GW04` (multi-step tool), `GW05` (structured schema output), `GW06` (dynamic form), `GW07` (SSE streaming), `GW08` (usage accounting — unknown preserved), `GW09` (model aliases/capabilities without identity inference), `GW10` (timeouts/error mapping without auto auth/quota fallback), `GW11` (bounded concurrency), `GW12` (compaction/context budget), `GW13` (durable quota accounting via `@azync/security`), `GW14` (privacy/canary/no-actual-CV/permission gate; real-data/production approval separate under `O-04`).
+- **Branch/base & working tree:** `feat/s00-06-gateway-synthetic` (`655074d`) merged into `main` (`58d1b7b`, PR `#30`); Phase 9 owner-acceptance record committed on `chore/s00-06-acceptance`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `GW01` (basic text), `GW02` (system message), `GW03` (single tool), `GW04` (multi-step tool), `GW05` (structured schema output), `GW06` (dynamic form), `GW07` (SSE streaming), `GW08` (usage accounting — unknown preserved), `GW09` (model aliases/capabilities without identity inference), `GW10` (timeouts/error mapping without auto auth/quota fallback), `GW11` (bounded concurrency), `GW12` (compaction/context budget), `GW13` (durable quota accounting via `@azync/security`), `GW14` (privacy/canary/no-actual-CV/permission gate; real-data/production approval separate under `O-04`) — all `COMPLETE` / `ACCEPTED` for synthetic scope ([owner-acceptance.md](../../poc-results/S00-06/owner-acceptance.md)).
 - **Proposed narrow scope & affected paths (pending `B-13` owner confirmation):**
   - `packages/ai-runtime/` (`@azync/ai-runtime`, **0 new external npm dependencies**, reusing `zod@4.6.7`, `@azync/security`, `@azync/observability`, and Node `24.18.0` HTTP/`fetch`/SSE parser): typed gateway port, Anthropic `/v1/messages` candidate adapter + OpenAI `/v1/chat/completions` fallback adapter, scripted fake local HTTP gateway server (`tests/fixtures/provider/`), capabilities registry (no alias-based identity inference), strict schema/dynamic form validation, compaction/context trimmer, non-fallback error/timeout mapper, bounded concurrency guard, usage normalization (`unknown` preserved) + `PgUsageLedgerRepository` quota integration, and redaction/no-CV privacy guard.
   - Workspace wiring (`pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `tools/clean-dist.mjs`, `scripts/check-affected.mjs`), `tests/{unit,security,integration}`, and shared bundle `poc-results/S00-06/` (`paidProviderCalls: 0`, synthetic-only, `apps/mobile` untouched).
@@ -19,10 +19,10 @@
 - [x] **5. Self-review:** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-06/agy-review.md).
 - [x] **6. Independent review/remediation:** Round 1 found `IR-S06-01`..`IR-S06-05` ([agent-review.md](../../poc-results/S00-06/agent-review.md)); `agy` (`task-2034`) remediated all 5 findings and Round 2 closed all findings (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`).
 - [x] **7. Evidence validation:** `pnpm poc:validate` (`8` bundles / `42` results files) and `python tools/validate_handoff.py` (`22` cards, `92` gate records) exited `0`; `docker ps -a` clean.
-- [x] **8. Git checkpoint:** Local scoped checkpoint committed on `feat/s00-06-gateway-synthetic` (not pushed; awaiting owner push/PR authorization).
-- [ ] **9. Owner acceptance:** pending (`GW01`–`GW14`; `O-04` live/production LLM rights remain separate downstream).
+- [x] **8. Git checkpoint:** Pushed `feat/s00-06-gateway-synthetic` (`655074d`), passed 10/10 GitHub Actions checks on PR `#30`, and merged into `main` (`58d1b7b`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-04T02:41+07:00`: `S00-06` -> `DONE`, `GW01`–`GW14` -> `ACCEPTED` for synthetic scope in [owner-acceptance.md](../../poc-results/S00-06/owner-acceptance.md); `O-04` live/production LLM rights remain `PENDING` downstream).
 
-**Exact next action:** Owner reviews [agent-review.md](../../poc-results/S00-06/agent-review.md), [report.md](../../poc-results/S00-06/report.md), and authorizes pushing `feat/s00-06-gateway-synthetic` -> PR into `main` + Phase 9 acceptance.
+**Exact next action:** Merge `chore/s00-06-acceptance` into `main` and begin the next unblocked Wave `00.3` task (`S00-11` `Authentication integration` — unlocks `S00-12`/`S00-13`/`S00-15`, or `S00-08` / `S00-07` / `S00-10`) per owner direction.
 
 ---
 

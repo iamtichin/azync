@@ -1,9 +1,9 @@
 # PoC Report — `S00-06`: Gateway Compatibility Synthetic (`GW01`–`GW14`)
 
-- **Task:** `S00-06` (`Gateway compatibility synthetic`)
-- **Branch / Base Commit:** `feat/s00-06-gateway-synthetic` (base `main` `c8e3b84`)
-- **Authorization:** `B-13` closed (`2026-12-03T23:43+07:00`)
-- **Budget & Scope:** `paidProviderCalls: 0` (synthetic-only loopback `127.0.0.1` scripted HTTP fake gateway + Testcontainers `postgres:18.7`; `0` new external npm dependencies). Live/production LLM rights remain unapproved under `O-04`.
+- **Task:** `S00-06` (`Gateway compatibility synthetic`, `Status: DONE`)
+- **Branch / Base Commit:** `feat/s00-06-gateway-synthetic` (base `main` `c8e3b84`, HEAD `655074d`, PR `#30` 10/10 PASS merged `58d1b7b`)
+- **Authorization & Acceptance:** `B-13` closed (`2026-12-03T23:43+07:00`); `GW01`–`GW14` synthetic scope `execution: COMPLETE`, `decision: ACCEPTED` on `2026-12-04T02:41+07:00` ([owner-acceptance.md](owner-acceptance.md))
+- **Budget & Scope:** `paidProviderCalls: 0` (synthetic-only loopback `127.0.0.1` scripted HTTP fake gateway + Testcontainers `postgres:18.7`; `0` new external npm dependencies accepted for dev/CI/synthetic scope). Live/production LLM rights remain unapproved under `O-04`.
 
 ## Architecture Summary
 - **`packages/ai-runtime` (`@azync/ai-runtime`):** Zero-new-dependency ESM TypeScript package using Node `24.18.0` built-ins (`fetch`, `AbortController`, `node:crypto`), `zod@4.6.7`, `@azync/security`, and `@azync/observability`.
