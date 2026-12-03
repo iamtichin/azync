@@ -1,0 +1,16 @@
+{
+  "baseCommit": "76e0f49",
+  "branch": "feat/s00-05-durable-jobs",
+  "paidProviderCalls": 0,
+  "executedChecks": {
+    "check": { "passed": 1, "failed": 0, "unit": "pnpm check (eslint, tsc, flutter check-version & analyze)", "evidence": "report.md#local-verification-results" },
+    "unitTests": { "passed": 40, "failed": 0, "unit": "tests (packages 14, apps 5, root tests/unit 21 including s00-05-durable-jobs 4)", "evidence": "report.md#local-verification-results" },
+    "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "report.md#local-verification-results" },
+    "securityTests": { "passed": 14, "failed": 0, "unit": "tests (jobs-budget-consent-boundary 4, browser-ssrf-boundary 3, env-and-secrets 5, telemetry-privacy 2)", "evidence": "report.md#local-verification-results" },
+    "integrationTests": { "passed": 22, "failed": 0, "unit": "tests (s00-05-durable-jobs 10, s00-04-telemetry-policy 5, pg-testcontainers 4, s00-09-browser-sandbox 3)", "evidence": "logs/verification-summary.txt" }
+  },
+  "unknowns": [
+    "Owner acceptance of O-02 follow-up pin for @azync/jobs: pg-boss@12.40.1",
+    "S00-15 selective RLS and S00-16 alert thresholds remain downstream"
+  ]
+}

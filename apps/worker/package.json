@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@azync/database": "workspace:*",
+    "@azync/jobs": "workspace:*",
     "@azync/observability": "workspace:*",
     "@azync/security": "workspace:*",
     "@nestjs/common": "12.6.3",

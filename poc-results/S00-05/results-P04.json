@@ -1,0 +1,45 @@
+{
+  "gateId": "P04",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "76e0f49",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "Testcontainers postgres:18.7 synthetic runs only" },
+  "criteria": [
+    {
+      "id": "P04.Q01_transactional_fromDrizzle_enqueue_and_rollback",
+      "expected": "job_runs insert + pg-boss@12.40.1 send commit atomically via fromDrizzle(tx, sql) or rollback with 0 orphaned queue messages.",
+      "actual": "Verified in tests/integration/s00-05-durable-jobs.spec.ts: simulated crash before commit left 0 rows in job_runs, pgboss.job, rate_limit_buckets, and usage_reservations; committed enqueue was fetched and completed by worker_runtime.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    },
+    {
+      "id": "P04.Q02_Q03_iana_scheduler_coalescing_and_manual_overlap",
+      "expected": "IANA timezone daily schedule stored in UTC (incl. DST), unique (scheduleId, occurrenceKey), missed intervals coalesced to latest candidate, and concurrent manual/scheduled overlap blocked.",
+      "actual": "Verified DST spring-forward/fall-back and Asia/Ho_Chi_Minh in unit tests; integration verified 3 missed intervals and >400-day schedule gaps coalesced to latest eligible date, pauseSchedule version increment, and concurrent manual trigger rejected with VERSION_CONFLICT.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    },
+    {
+      "id": "P04.Q04_Q06_fenced_leases_heartbeat_and_zombie_rejection",
+      "expected": "acquireLease, renewLease, checkpointStep, and completeJobRun enforce leaseToken + version; expired zombie worker rejected with VERSION_CONFLICT and zero duplicate logical commits.",
+      "actual": "Integration test verified lease acquire, heartbeat renewal, idempotent job_checkpoints, lease expiry reclaim by worker-B, and zombie worker-A rejection with VERSION_CONFLICT.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    },
+    {
+      "id": "P04.Q05_Q07_Q08_Q09_Q10_wait_resume_concurrency_workspace_metrics",
+      "expected": "Wait/resume releases lease, bounded concurrency cap enforced, isolated <tempRoot>/<accountId>/<jobRunId>/ workspace, metrics snapshot (lag/pool/RSS/CPU), and idempotent migration re-run.",
+      "actual": "All verified in unit, security, and Testcontainers integration suites; non-owner api_runtime and worker_runtime denied DDL on pgboss schema.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "metrics.json"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Executed against local Testcontainers postgres:18.7 with synthetic accounts and controlled clock.",
+    "Proposes O-02 follow-up owner approval for pg-boss@12.40.1."
+  ],
+  "ownerApproval": null
+}

@@ -91,7 +91,7 @@ export interface MaskedUsageEventView {
 }
 
 export class PgUsageLedgerRepository {
-  constructor(private readonly db: AzyncDatabase) {}
+  constructor(private readonly db: AzyncDatabase | AzyncTransaction) {}
 
   private async lockAccount(tx: AzyncTransaction, accountId: string): Promise<void> {
     const [accountRow] = await tx
@@ -105,6 +105,10 @@ export class PgUsageLedgerRepository {
   }
 
   async reserveUsage(input: ReserveUsageInput): Promise<UsageReservationRow> {
+    return this.db.transaction((tx) => this.reserveUsageInTx(tx, input));
+  }
+
+  async reserveUsageInTx(tx: AzyncTransaction, input: ReserveUsageInput): Promise<UsageReservationRow> {
     if (!Number.isInteger(input.requestedUnits) || input.requestedUnits <= 0) {
       throw new SafeAppError('VALIDATION_FAILED', 'requestedUnits must be a positive integer');
     }
@@ -115,72 +119,70 @@ export class PgUsageLedgerRepository {
       throw new SafeAppError('VALIDATION_FAILED', 'idempotencyKey and payloadHash are required');
     }
 
-    return this.db.transaction(async (tx) => {
-      await this.lockAccount(tx, input.accountId);
+    await this.lockAccount(tx, input.accountId);
 
-      const existing = await tx
-        .select()
-        .from(usageReservations)
-        .where(eq(usageReservations.idempotencyKey, input.idempotencyKey))
-        .limit(1);
+    const existing = await tx
+      .select()
+      .from(usageReservations)
+      .where(eq(usageReservations.idempotencyKey, input.idempotencyKey))
+      .limit(1);
 
-      if (existing[0]) {
-        if (existing[0].payloadHash !== input.payloadHash) {
-          throw new SafeAppError(
-            'VERSION_CONFLICT',
-            'Idempotency key reused with a different payload hash',
-          );
-        }
-        return existing[0];
-      }
-
-      const [reservedAgg] = await tx
-        .select({
-          total: sql<number>`coalesce(sum(${usageReservations.reservedUnits}), 0)::int`,
-        })
-        .from(usageReservations)
-        .where(
-          sql`${usageReservations.accountId} = ${input.accountId} AND ${usageReservations.status} = 'reserved'`,
+    if (existing[0]) {
+      if (existing[0].payloadHash !== input.payloadHash) {
+        throw new SafeAppError(
+          'VERSION_CONFLICT',
+          'Idempotency key reused with a different payload hash',
         );
-
-      const [usedAgg] = await tx
-        .select({
-          total: sql<number>`coalesce(sum(${usageEvents.totalUnits}), 0)::int`,
-        })
-        .from(usageEvents)
-        .where(
-          sql`${usageEvents.accountId} = ${input.accountId} AND ${usageEvents.totalUnits} IS NOT NULL`,
-        );
-
-      const currentCommitted = (reservedAgg?.total ?? 0) + (usedAgg?.total ?? 0);
-      if (currentCommitted + input.requestedUnits > input.quotaLimit) {
-        throw new SafeAppError('QUOTA_EXCEEDED', 'Account usage quota exceeded');
       }
+      return existing[0];
+    }
 
-      const now = input.now ?? new Date();
-      const [inserted] = await tx
-        .insert(usageReservations)
-        .values({
-          id: `res_${randomUUID()}`,
-          accountId: input.accountId,
-          idempotencyKey: input.idempotencyKey,
-          operation: input.operation,
-          requestedUnits: input.requestedUnits,
-          reservedUnits: input.requestedUnits,
-          status: 'reserved',
-          pricingVersion: input.pricingVersion,
-          payloadHash: input.payloadHash,
-          traceId: input.traceId ?? null,
-          createdAt: now,
-          updatedAt: now,
-        })
-        .returning();
+    const [reservedAgg] = await tx
+      .select({
+        total: sql<number>`coalesce(sum(${usageReservations.reservedUnits}), 0)::int`,
+      })
+      .from(usageReservations)
+      .where(
+        sql`${usageReservations.accountId} = ${input.accountId} AND ${usageReservations.status} = 'reserved'`,
+      );
 
-      if (!inserted) {
-        throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Failed to persist usage reservation');
-      }
-      return inserted;
-    });
+    const [usedAgg] = await tx
+      .select({
+        total: sql<number>`coalesce(sum(${usageEvents.totalUnits}), 0)::int`,
+      })
+      .from(usageEvents)
+      .where(
+        sql`${usageEvents.accountId} = ${input.accountId} AND ${usageEvents.totalUnits} IS NOT NULL`,
+      );
+
+    const currentCommitted = (reservedAgg?.total ?? 0) + (usedAgg?.total ?? 0);
+    if (currentCommitted + input.requestedUnits > input.quotaLimit) {
+      throw new SafeAppError('QUOTA_EXCEEDED', 'Account usage quota exceeded');
+    }
+
+    const now = input.now ?? new Date();
+    const [inserted] = await tx
+      .insert(usageReservations)
+      .values({
+        id: `res_${randomUUID()}`,
+        accountId: input.accountId,
+        idempotencyKey: input.idempotencyKey,
+        operation: input.operation,
+        requestedUnits: input.requestedUnits,
+        reservedUnits: input.requestedUnits,
+        status: 'reserved',
+        pricingVersion: input.pricingVersion,
+        payloadHash: input.payloadHash,
+        traceId: input.traceId ?? null,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .returning();
+
+    if (!inserted) {
+      throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Failed to persist usage reservation');
+    }
+    return inserted;
   }
 
   async releaseUsage(input: ReleaseUsageInput): Promise<UsageReservationRow> {

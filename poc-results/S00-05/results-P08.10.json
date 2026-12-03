@@ -1,0 +1,23 @@
+{
+  "gateId": "P08.10",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "76e0f49",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "Synthetic consent/approval fencing and cross-account isolation tests" },
+  "criteria": [
+    {
+      "id": "P08.10.consent_approval_and_ownership_fencing",
+      "expected": "Cross-account approval/resume returns NOT_FOUND; stale approvalVersion returns VERSION_CONFLICT; revoked consent blocks resume, pre-side-effect check, and positive commit with FORBIDDEN; pause blocks future schedules only.",
+      "actual": "Verified in tests/integration/s00-05-durable-jobs.spec.ts and tests/security/jobs-budget-consent-boundary.spec.ts (cross-account workspace & approval isolation, version fences, pause vs revoke semantics).",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Selective RLS across tenant tables remains S00-15 scope."
+  ],
+  "ownerApproval": null
+}

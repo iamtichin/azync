@@ -1,0 +1,23 @@
+{
+  "gateId": "P08.2",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "76e0f49",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "Synthetic canary, body-limit, rate-limit, and quota abuse tests" },
+  "criteria": [
+    {
+      "id": "P08.2.rate_body_limits_and_durable_budget_abuse",
+      "expected": "Enforce strict payload allowlist & byte-size limit (413 VALIDATION_FAILED), reject secret canaries/raw prompts/PII, enforce atomic rate_limit_buckets (RATE_LIMITED), and enforce PgUsageLedgerRepository quota (QUOTA_EXCEEDED).",
+      "actual": "Security suite (4/4 in jobs-budget-consent-boundary.spec.ts) and integration suite verified canary/PII/forbidden-key/413-oversized rejection, 3rd rate-limited request rejected with RATE_LIMITED, and over-quota reservation rejected with QUOTA_EXCEEDED.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "HTTP-layer NestJS Throttler integration remains API-surface scope downstream."
+  ],
+  "ownerApproval": null
+}
