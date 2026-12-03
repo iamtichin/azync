@@ -1,5 +1,27 @@
 # Active Agent Handoff
 
+## S00-04 Phase 9 owner acceptance recorded (DONE / ACCEPTED; awaiting PR #25 merge) — 2026-12-03T13:26+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — **DONE (`Phase 9 ACCEPTED`)**; all 7 gates (`P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8` S00-04 scope, `P08.13`) and `O-02` follow-up pins are `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md)).
+2. **Branch and commit SHA:** `feat/s00-04-telemetry-policy` (owner-acceptance commit on top of `fead05bc98daf0a8dde7c516af6e6c719c73d150`, pushed to PR `#25` into `main`). *(Separate local Phase 8 commit `c9e97978a981e13b5b4d040b7f5ccd280e4aad99` for `S00-09` sits on `feat/s00-09-browser-sandbox`, unpushed.)*
+3. **Working tree and uncommitted changes:** Clean across all `S00-04` tracked files after commit & push; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** PR `#25` reached **10/10 PASS** on GitHub Actions (`CI` `46948552570`, `Security` `46948552708`, `Integration` `46948552845`, `Mobile` `46948552495` on `fead05b`), owner confirmed Phase 9 acceptance (`“cập nhật trạng thái trước rồi tôi sẽ merve”`), and acceptance records were persisted across `owner-acceptance.md`, `results-P*.json`, `gate-register.json`, `OPEN_DECISIONS.md`, `S00-04.md`, `backlog.{json,csv}`, `BACKLOG.md`, `README.md`, and `docs/execution/*`.
+5. **Remaining work:** Owner merges PR `#25` into `main` (per `O-12`), then authorizes rebasing `feat/s00-09-browser-sandbox` (`c9e9797`) onto `main` and pushing/opening PR for `S00-09`. (`S00-05`, `S00-06`, and `S00-11` are also unblocked once PR `#25` lands on `main`.)
+6. **Actual test results:** PR `#25` CI 10/10 PASS on `fead05b` (`2026-12-03T02:11+07:00`); post-acceptance `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check` EXIT `0`.
+7. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md), [report.md](../../poc-results/S00-04/report.md), [pr-summary.md](../../poc-results/S00-04/pr-summary.md), [agy-review.md](../../poc-results/S00-04/agy-review.md), [agent-review.md](../../poc-results/S00-04/agent-review.md), `poc-results/S00-04/results-P*.json`.
+8. **Known blockers:** None (`B-10` `CLOSED`).
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`; `S00-09` `P08.11` / `P09.4` & `O-02` sandbox pins await `S00-09` PR + Phase 9 acceptance.
+10. **Exact next action:** Owner merges PR `#25` into `main` and authorizes pushing/opening PR for `feat/s00-09-browser-sandbox`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (implementation & Rounds 1–2 remediation); independent reviewer (`Gemini 4 Hydrogen (High)`).
+  - `Checklist state:` Phases 1–9 `[x]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-04/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `COMPLETE` — `IR-S04-01`..`IR-S04-03`, `IR-S04-CI-01` all `RESOLVED` ([agent-review.md](../../poc-results/S00-04/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `ACCEPTED` (`2026-12-03T13:26+07:00`, [owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md)).
+
+---
+
 ## S00-04 CI remediation (`IR-S04-CI-01`) pushed to PR #25 — 2026-12-03T02:01+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-04` (`Safe telemetry and policy harness`) — Phases 1–8 complete (`REVIEW`) including Round 3 CI fix `IR-S04-CI-01`; awaiting PR `#25` 10/10 CI completion and Phase 9 (`Owner acceptance`).

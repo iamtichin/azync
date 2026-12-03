@@ -349,7 +349,7 @@
       "S00-04"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-04/results-P07.1.json"
   },
   {
@@ -359,7 +359,7 @@
       "S00-04"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-04/results-P07.2.json"
   },
   {
@@ -369,7 +369,7 @@
       "S00-04"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-04/results-P07.3.json"
   },
   {
@@ -379,7 +379,7 @@
       "S00-04"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-04/results-P07.4.json"
   },
   {
@@ -389,7 +389,7 @@
       "S00-04"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-04/results-P07.5.json"
   },
   {
@@ -419,7 +419,7 @@
       "S00-16"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-04/results-P07.8.json"
   },
   {
@@ -558,7 +558,7 @@
       "S00-04"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-04/results-P08.13.json"
   },
   {

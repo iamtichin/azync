@@ -1,8 +1,8 @@
 # PR Summary — S00-04 Safe Telemetry and Policy Harness
 
 - **Branch:** `feat/s00-04-telemetry-policy` (from `main` `e44d588ef102afd8b358834180f408b0671e667a`)
-- **Task:** `S00-04` (`REVIEW` — awaiting Phase 6 independent review & Phase 9 owner acceptance)
-- **Target Gates:** `P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13` (`COMPLETE` / `PENDING`)
+- **Task:** `S00-04` (`DONE` — Phase 9 owner acceptance recorded `2026-12-03T13:26+07:00`, [owner-acceptance.md](owner-acceptance.md); PR `#25` 10/10 green GitHub Actions checks on `fead05b`: `CI` `46948552570`, `Security` `46948552708`, `Integration` `46948552845`, `Mobile` `46948552495`)
+- **Target Gates:** `P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13` (`COMPLETE` / `ACCEPTED`)
 - **Budget:** `paidProviderCalls: 0` (synthetic local stubs & Testcontainers `postgres:18.7` only)
 
 ## Summary of Changes

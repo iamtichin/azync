@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-04 Safe telemetry and policy harness — 2026-12-03T02:01+07:00
+## S00-04 Safe telemetry and policy harness — 2026-12-03T13:26+07:00
 
-- **Task card:** [S00-04](../sprints/sprint-00/tasks/S00-04.md) (`Priority: P0`, `Status: REVIEW` — Phases 1–8 complete including `IR-S04-CI-01` fix in `.github/workflows/integration.yml` (`pnpm build:ts`); pushing to PR `#25` per owner authorization and awaiting CI 10/10 + Phase 9 owner acceptance).
+- **Task card:** [S00-04](../sprints/sprint-00/tasks/S00-04.md) (`Priority: P0`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-03T13:26+07:00` in [owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md) after PR `#25` passed 10/10 GitHub Actions checks on `fead05b`; awaiting owner merge of PR `#25` into `main`).
 - **Prerequisites verified:** `S00-01` (`2026-12-01`), `S00-02` (`2026-12-02T04:00+07:00`), and `S00-03` (`2026-12-02T15:39+07:00`) all `DONE` / `ACCEPTED` and merged cleanly into `origin/main` (`e44d588ef102afd8b358834180f408b0671e667a`, PR `#24`).
 - **Branch/base & working tree:** `feat/s00-04-telemetry-policy` branched cleanly from `main` (`e44d588ef102afd8b358834180f408b0671e667a`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `P07.1` (structured logging/correlation/safe serializers), `P07.2` (privacy redaction logs/traces/CI/artifacts), `P07.3` (API->worker->provider cross-process trace), `P07.4` (usage missing/retries/reserve/reconcile), `P07.5` (audit durability/protected masked access), `P07.8` (telemetry failure bounded buffers), `P08.13` (telemetry privacy) — all `COMPLETE` / `PENDING` (`execution: COMPLETE`, `decision: PENDING`).
+- **Target gates:** `P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8` (S00-04 scope), `P08.13` — all `COMPLETE` / `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md)).
 - **Scoped plan & affected paths (`B-10` owner coordination required before edits):**
   - New workspace packages (no product bloat): `packages/observability/` (allowlisted Pino `10.4.0` logger + safe serializers + selective W3C OTel `@opentelemetry/api@1.10.0`, `@opentelemetry/core@3.1.1`, `@opentelemetry/resources@3.1.1`, `@opentelemetry/sdk-trace@3.1.1`, `@opentelemetry/exporter-trace-otlp-http@0.301.2` bounded span exporter) and `packages/security/` (secret-canary/PII redactor, allowlist policy, durable usage normalization/reservation/reconcile & audit ports, safe error codes).
   - Shared schema/migration (`packages/database/`): add `usage_reservations`, `usage_events`, and `audit_events` tables + Drizzle migration `0001_*.sql`, tested under non-owner `api_runtime`/`worker_runtime` roles and transaction rollback.
@@ -22,9 +22,9 @@
 - [x] **6. Independent review/remediation:** Round 1 found `IR-S04-01`..`IR-S04-03` ([agent-review.md](../../poc-results/S00-04/agent-review.md)); `agy` remediated (`lockAccount` `.for('update')`, `releaseUsage`, reservation ownership validation, concurrent race integration test, affected graph + `ownerApproval: null`), and Round 2 independently closed all findings (ALL EXIT `0`).
 - [x] **7. Evidence validation:** final `poc-results/S00-04/*` (`22` results files across `5` bundles) and status/register files reconciled (`COMPLETE` / `PENDING`); `pnpm poc:validate` and `python tools/validate_handoff.py` EXIT `0`.
 - [x] **8. Git checkpoint:** scoped local checkpoint committed on `feat/s00-04-telemetry-policy` (no push/merge without owner authorization; `poc-results/S00-01/bluestacks-check.png` preserved untracked).
-- [ ] **9. Owner acceptance:** pending (`P07.1`–`P07.5`, `P07.8`, `P08.13`, plus `O-02` follow-up pins).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-03T13:26+07:00`: `S00-04` -> `DONE`, 7 gates + `O-02` follow-up pins -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md)).
 
-**Exact next action:** Owner reviews [agent-review.md](../../poc-results/S00-04/agent-review.md), [report.md](../../poc-results/S00-04/report.md), and the `feat/s00-04-telemetry-policy` diff, optionally authorizes pushing `feat/s00-04-telemetry-policy` to open PR straight into `main`, and records Phase 9 owner acceptance (`S00-04` -> `DONE`, 7 gates + `O-02` follow-up -> `ACCEPTED`).
+**Exact next action:** Owner merges PR `#25` (`feat/s00-04-telemetry-policy` -> `main`), then authorizes rebasing & pushing `feat/s00-09-browser-sandbox` (`c9e9797`).
 
 ## S00-03 CI, agent workflow and evidence baseline — 2026-12-02T15:39+07:00
 

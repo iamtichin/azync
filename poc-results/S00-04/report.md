@@ -3,7 +3,7 @@
 - **Task:** `S00-04` (`Safe telemetry and policy harness`)
 - **Branch / Base Commit:** `feat/s00-04-telemetry-policy` from `main` (`e44d588ef102afd8b358834180f408b0671e667a`)
 - **Budget / Scope:** `paidProviderCalls: 0` (local loopback synthetic HTTP stubs and Testcontainers `postgres:18.7` only; zero external/live provider calls; zero `apps/mobile` or Step 07 changes).
-- **Target Gates:** `P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8`, `P08.13` (`execution: COMPLETE`, `decision: PENDING`).
+- **Target Gates:** `P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8` (S00-04 scope), `P08.13` (`execution: COMPLETE`, `decision: ACCEPTED` on `2026-12-03T13:26+07:00`, [owner-acceptance.md](owner-acceptance.md)).
 
 ## Implemented Components
 1. **Database Schema & Migration (`packages/database/src/schema.ts`, `drizzle/0001_bumpy_whiplash.sql`):**

@@ -1,8 +1,13 @@
 {
   "gateId": "P08.13",
   "execution": "COMPLETE",
-  "decision": "PENDING",
-  "ownerApproval": null,
+  "decision": "ACCEPTED",
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-03T13:26+07:00",
+    "record": "owner-acceptance.md"
+  },
   "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261202 },
