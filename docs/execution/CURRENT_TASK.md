@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-05 Durable jobs and scheduler — 2026-12-03T15:52+07:00
+## S00-05 Durable jobs and scheduler — 2026-12-03T16:22+07:00
 
-- **Task card:** [S00-05](../sprints/sprint-00/tasks/S00-05.md) (`Priority: P0`, `Status: REVIEW` — Phases 1–8 complete on `feat/s00-05-durable-jobs` after Round 1 remediation `IR-S05-01`..`IR-S05-04` & Round 2 verification `task-1600`; awaiting owner push/PR authorization and Phase 9 owner acceptance).
+- **Task card:** [S00-05](../sprints/sprint-00/tasks/S00-05.md) (`Priority: P0`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-03T16:22+07:00` in [owner-acceptance.md](../../poc-results/S00-05/owner-acceptance.md) after PR `#28` passed 10/10 GitHub Actions checks on `92a4f60` and merged into `main` at `7e7b84a`).
 - **Prerequisites verified:** `S00-01`–`S00-04` (`61c1e08` PR `#25`) and `S00-09` (`ec8c274` PR `#26`, acceptance `76e0f49` PR `#27`) all `DONE` / `ACCEPTED` on `origin/main`.
-- **Branch/base & working tree:** `feat/s00-05-durable-jobs` branched cleanly from `main` (`76e0f49`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `P04` (`Q01`–`Q10` real `pg-boss`/PG/`fromDrizzle` transactional enqueue, schedule, coalescing, fenced leases, wait/resume, pause/revoke, timeout/quota/retry, bounded concurrency, local workspace isolation, backup/migration), `P10.10` (fault injection/crash/recovery harness), `P08.2` (rate/body limits, durable budget abuse), `P08.10` (consent/approval fencing).
+- **Branch/base & working tree:** `feat/s00-05-durable-jobs` (`92a4f60`) merged into `main` (`7e7b84a`, PR `#28`); Phase 9 owner-acceptance record committed on `chore/s00-05-acceptance`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P04` (`Q01`–`Q10` real `pg-boss`/PG/`fromDrizzle` transactional enqueue, schedule, coalescing, fenced leases, wait/resume, pause/revoke, timeout/quota/retry, bounded concurrency, local workspace isolation, backup/migration), `P10.10` (fault injection/crash/recovery harness), `P08.2` (rate/body limits, durable budget abuse), `P08.10` (consent/approval fencing — `S00-05` scope; `S00-15` selective RLS downstream) — all `COMPLETE` / `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-05/owner-acceptance.md)).
 - **Scoped plan & affected paths (`B-12` owner coordination closed `2026-12-03T14:12+07:00`):**
   - `packages/jobs/` (`@azync/jobs`, `pg-boss@12.40.1` — verified `engines.node >=22.12.0`, `pg ^8.23.1`, `@opentelemetry/api ^1.9.0`): real `pg-boss` transactional enqueue via Drizzle pool/tx (`Q01`), IANA timezone/UTC daily scheduler + unique occurrences + latest-candidate coalescing + manual overlap (`Q02`–`Q03`), fenced lease acquire/heartbeat/zombie rejection & crash recovery before/after commit (`Q04`, `Q06`, `P10.10`), wait/resume with versioned approval & revocation fencing (`Q05`, `P08.10`), bounded concurrency + quota/rate/body limits reusing `@azync/security` (`Q07`–`Q08`, `P08.2`), local workspace temp isolation/cross-account guard (`Q09`), and pool/lag metrics + migration check (`Q10`).
   - `packages/database/` (`src/schema.ts`, `src/roles.ts`, `drizzle/0002_*.sql`): `job_runs`, `job_checkpoints`, `schedule_definitions`, `schedule_occurrences`, `rate_limit_buckets`; `migrator`-owned `pgboss` schema creation & `api_runtime`/`worker_runtime` DML grants (`NOSUPERUSER`).
@@ -17,12 +17,12 @@
 - [x] **3. Implementation:** `agy` (`Gemini 4 Hydrogen (Medium)`) implemented `packages/database/` (`schema.ts`, `roles.ts`, `drizzle/0002_amusing_colossus.sql`), `packages/jobs/` (`pg-boss@12.40.1`), `apps/worker/src/jobs.ts`, workspace wiring, and `tests/{unit,security,integration}` on `feat/s00-05-durable-jobs`.
 - [x] **4. Testing:** `pnpm check` (EXIT `0`), `pnpm test:unit` (`40/40`, EXIT `0`), `pnpm test:smoke` (`4/4`, EXIT `0`), `pnpm test:security` (`14/14`, EXIT `0`), `pnpm test:integration` (`22/22` on Testcontainers `postgres:18.7`, EXIT `0`), `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check` all exited `0` (verified in Round 2 `task-1600`).
 - [x] **5. Self-review:** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-05/agy-review.md) (`pg-boss@12.40.1` `O-02` follow-up pin proposal `PENDING`).
-- [x] **6. Independent review/remediation:** Round 1 found `IR-S05-01`..`IR-S05-04` ([agent-review.md](../../poc-results/S00-05/agent-review.md)); `agy` (`task-1577`) remediated all 4 findings and Round 2 (`task-1600`) closed all findings (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`).
+- [x] **6. Independent review/remediation:** Round 1 found `IR-S05-01`..`IR-S05-04` ([agent-review.md](../../poc-results/S00-05/agent-review.md)); `agy` (`task-1577`) remediated all 4 findings and Round 2 (`task-1600`) closed all findings (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`). Round 3 (`IR-S05-CI-01`) fixed `.gitleaks.toml` via `agy` (`task-1713`) to singular `[allowlist]` for Gitleaks `v8.24.3`.
 - [x] **7. Evidence validation:** `pnpm poc:validate` (`7` bundles / `28` results files) and `python tools/validate_handoff.py` (`22` cards, `92` gate records) exited `0`; `docker ps -a` clean.
-- [x] **8. Git checkpoint:** Local checkpoint prepared on `feat/s00-05-durable-jobs` (not pushed; awaiting owner push authorization).
-- [ ] **9. Owner acceptance:** pending (`P04`, `P10.10`, `P08.2`, `P08.10`, plus `O-02` `pg-boss@12.40.1` follow-up).
+- [x] **8. Git checkpoint:** Pushed `feat/s00-05-durable-jobs` (`92a4f60`), passed 10/10 GitHub Actions checks on PR `#28`, and merged into `main` (`7e7b84a`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-03T16:22+07:00`: `S00-05` -> `DONE`, `P04`, `P10.10`, `P08.2`, `P08.10` (`S00-05` scope) + `O-02` `pg-boss@12.40.1` -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-05/owner-acceptance.md)).
 
-**Exact next action:** Owner reviews [agent-review.md](../../poc-results/S00-05/agent-review.md), [report.md](../../poc-results/S00-05/report.md), and authorizes pushing `feat/s00-05-durable-jobs` -> PR into `main` + Phase 9 acceptance.
+**Exact next action:** Merge `chore/s00-05-acceptance` into `main` and begin the next unblocked Wave `00.3` task (`S00-06`, `S00-07`, `S00-08`, `S00-10`, or `S00-11`) per owner direction.
 
 ---
 

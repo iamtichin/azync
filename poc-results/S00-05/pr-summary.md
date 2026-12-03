@@ -1,8 +1,9 @@
 # PR Summary — `S00-05` (`Durable jobs and scheduler`)
 
-- **Branch:** `feat/s00-05-durable-jobs` (base `main` `76e0f49`)
-- **Gates:** `P04` (`Q01`–`Q10`), `P10.10`, `P08.2`, `P08.10` (`execution: COMPLETE`, `decision: PENDING`)
-- **Proposed `O-02` Follow-Up Pin:** `pg-boss@12.40.1`
+- **Task:** `S00-05` (`Status: DONE` — Phase 9 owner acceptance recorded `2026-12-03T16:22+07:00`, [owner-acceptance.md](owner-acceptance.md); PR `#28` 10/10 PASS on `92a4f60`: `CI` `47073611913`, `Integration` `47073611914`, `Security` `47073611904`, `Mobile` `47073611237`, merged `7e7b84a`)
+- **Branch:** `feat/s00-05-durable-jobs` (base `main` `76e0f49`, merged at `7e7b84a`)
+- **Gates:** `P04` (`Q01`–`Q10`), `P10.10`, `P08.2`, `P08.10` (`S00-05` scope) — all `COMPLETE` / `ACCEPTED`
+- **Accepted `O-02` Follow-Up Pin:** `pg-boss@12.40.1` (`2026-12-03T16:22+07:00`)
 
 ## Summary of Changes
 - `packages/database/`: Added `job_runs`, `job_checkpoints`, `schedule_definitions`, `schedule_occurrences`, `rate_limit_buckets` + Drizzle migration `0002_amusing_colossus.sql`, and `migrator`-only `pgboss` schema migration/grant helpers in `roles.ts`.
