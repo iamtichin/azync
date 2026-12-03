@@ -32,3 +32,8 @@
 
 ## Round 2 Outcome
 - **Decision:** **APPROVED FOR PHASE 8 LOCAL CHECKPOINT** (`IR-S05-01`..`IR-S05-04` all `RESOLVED`; `S00-05` awaits owner push/PR authorization and Phase 9 owner acceptance `P04`, `P10.10`, `P08.2`, `P08.10`, plus `O-02` `pg-boss@12.40.1` follow-up).
+
+## Round 3 CI Remediation (`IR-S05-CI-01`, `2026-12-03T16:04+07:00`)
+- **Finding `IR-S05-CI-01` (`LOW` — false positive):** On PR `#28` (`990745f`), `Gitleaks Secret Scan` (`47071065231`) flagged two synthetic test `idempotencyKey` strings (`'p10_fault_key'` at `tests/integration/s00-05-durable-jobs.spec.ts:240` and `'q05_approval_key'` at `:353`) under `generic-api-key`.
+- **Remediation:** `agy` (`Gemini 4 Hydrogen (Medium)`, `task-1664`) updated `.gitleaks.toml` lines 6–18 to two path-and-secret-scoped `[[allowlists]]` (`condition = "AND"`, `regexTarget = "secret"`) for `metrics.json` SHA-256 and those exact two synthetic literals.
+- **Decision:** `IR-S05-CI-01` **`RESOLVED`** after `pnpm poc:validate`, `python tools/validate_handoff.py`, and `git diff --check`. Ready to push to PR `#28`.

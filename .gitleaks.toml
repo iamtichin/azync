@@ -3,9 +3,16 @@ title = "Azync Gitleaks Configuration"
 [extend]
 useDefault = true
 
-[allowlist]
+[[allowlists]]
 description = "Allowlist exact SHA-256 checksum of S00-01 OpenAPI spec (false-positive generic-api-key)"
 condition = "AND"
 paths = ['''^poc-results/S00-01/metrics\.json$''']
 regexTarget = "secret"
 regexes = ['''^B134328D04DE911B987296984FF1A8C184369E0DEC873587E89A2A1F082379E5$''']
+
+[[allowlists]]
+description = "Allowlist synthetic test idempotencyKey literals in S00-05 integration tests (false-positive generic-api-key in commit 990745f)"
+condition = "AND"
+paths = ['''^tests/integration/s00-05-durable-jobs\.spec\.ts$''']
+regexTarget = "secret"
+regexes = ['''^(p10_fault_key|q05_approval_key)$''']
