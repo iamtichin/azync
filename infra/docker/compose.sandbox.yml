@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:18.7
+    restart: "no"
+    stop_signal: SIGTERM
+    stop_grace_period: 15s
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-azync_sandbox_pg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-azync_synthetic_sandbox_only}
+      POSTGRES_DB: ${AZYNC_SANDBOX_PG_DB:-azync_sandbox_db}
+    networks:
+      - azync_data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-azync_sandbox_pg} -d ${AZYNC_SANDBOX_PG_DB:-azync_sandbox_db}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
+
+  discovery-sandbox:
+    image: ${AZYNC_SANDBOX_IMAGE:-azync-browser-sandbox:s00-09}
+    build:
+      context: ../..
+      dockerfile: infra/docker/browser-sandbox.Dockerfile
+    restart: "no"
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=../network/seccomp-browser.json
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+      - /run/browser-profiles:size=256m,mode=1777
+    pids_limit: 512
+    mem_limit: 1g
+    cpus: "1.0"
+    shm_size: 256m
+    environment:
+      AZYNC_SANDBOX_MODE: discovery
+      CHROMIUM_EXECUTABLE_PATH: /usr/bin/chromium
+      HOME: /tmp
+    networks:
+      - azync_discovery
+
+  pdf-renderer-sandbox:
+    image: ${AZYNC_SANDBOX_IMAGE:-azync-browser-sandbox:s00-09}
+    build:
+      context: ../..
+      dockerfile: infra/docker/browser-sandbox.Dockerfile
+    restart: "no"
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=../network/seccomp-browser.json
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+      - /run/browser-profiles:size=256m,mode=1777
+    pids_limit: 512
+    mem_limit: 1g
+    cpus: "1.0"
+    shm_size: 256m
+    environment:
+      AZYNC_SANDBOX_MODE: pdf-renderer
+      CHROMIUM_EXECUTABLE_PATH: /usr/bin/chromium
+      HOME: /tmp
+    networks:
+      - azync_renderer
+
+networks:
+  azync_data:
+    name: ${AZYNC_SANDBOX_DATA_NETWORK:-azync_sandbox_data}
+    driver: bridge
+    internal: true
+  azync_discovery:
+    name: ${AZYNC_SANDBOX_DISCOVERY_NETWORK:-azync_sandbox_discovery}
+    driver: bridge
+  azync_renderer:
+    name: ${AZYNC_SANDBOX_RENDERER_NETWORK:-azync_sandbox_renderer}
+    driver: bridge
+    internal: true

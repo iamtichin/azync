@@ -1,0 +1,15 @@
+{
+  "baseCommit": "e44d588ef102afd8b358834180f408b0671e667a",
+  "branch": "feat/s00-09-browser-sandbox",
+  "paidProviderCalls": 0,
+  "executedChecks": {
+    "check": { "passed": 1, "failed": 0, "unit": "pnpm check (eslint, tsc, flutter check-version & analyze)", "evidence": "report.md#local-verification-results" },
+    "unitTests": { "passed": 24, "failed": 0, "unit": "tests (browser-sandbox 3, database 2, worker 2, api 3, tests/unit 14)", "evidence": "report.md#local-verification-results" },
+    "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "report.md#local-verification-results" },
+    "securityTests": { "passed": 8, "failed": 0, "unit": "tests (browser-ssrf-boundary 3, env-and-secrets 5)", "evidence": "report.md#local-verification-results" },
+    "integrationTests": { "passed": 7, "failed": 0, "unit": "tests (pg-testcontainers 4, s00-09-browser-sandbox 3)", "evidence": "logs/verification-summary.txt" }
+  },
+  "unknowns": [
+    "Owner acceptance of O-02 follow-up pins for @azync/browser-sandbox: playwright-core@1.65.2 and container base node:24.18.0-bookworm-slim + Debian chromium"
+  ]
+}

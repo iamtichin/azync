@@ -1,17 +1,42 @@
 # Current Task
 
+## S00-09 Browser sandbox and network boundary — 2026-12-03T13:40+07:00
+
+- **Task card:** [S00-09](../sprints/sprint-00/tasks/S00-09.md) (`Priority: P0 before untrusted browsing`, `Status: REVIEW` — Phases 1–8 complete on `feat/s00-09-browser-sandbox`, rebased onto `main` `61c1e08` after `S00-04` PR `#25` merge; pushing to open PR straight into `main` per owner authorization).
+- **Prerequisites verified:** `S00-01` (`2026-12-01`), `S00-02` (`2026-12-02T04:00+07:00`), `S00-03` (`2026-12-02T15:39+07:00`), and `S00-04` (`2026-12-03T13:26+07:00`, `61c1e08` PR `#25`) all `DONE` / `ACCEPTED` on `origin/main`.
+- **Branch/base & working tree:** `feat/s00-09-browser-sandbox` rebased cleanly onto `main` (`61c1e0801a6582427b95c2d0b548f88a9e3a1d7d`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P08.11` (SSRF/browser and renderer isolation), `P09.4` (private networks and browser/renderer egress) — both `COMPLETE` / `PENDING`.
+- **Host capabilities verified (`2026-12-03T01:08+07:00`):** Docker Desktop `29.9.3` (`linux/x86_64`), `SecurityOptions=[name=seccomp,profile=builtin name=cgroupns]`; `playwright-core@1.65.2` (0 transitive runtime npm deps).
+- **Scoped plan & affected paths (`B-11` lockfile confirmation closed):**
+  - `infra/network/` (`seccomp-browser.json`, `egress-policy.json`) & `infra/docker/` (`browser-sandbox.Dockerfile` using pinned `node:24.18.0-bookworm-slim` + non-root `sandboxuser` + Chromium; `compose.sandbox.yml` enforcing isolated `azync_data`, `azync_discovery`, and `internal: true` `azync_renderer` networks, `cap_drop: ALL`, `no-new-privileges: true`, bounded CPU/RAM/pids, zero Docker socket, zero DB/provider secrets).
+  - `packages/browser-sandbox/` (`@azync/browser-sandbox`, `playwright-core@1.65.2`): destination IPv4/IPv6 CIDR & DNS lookup validator (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, `100.64.0.0/10`, `0.0.0.0/8`, `::1`, `fc00::/7`, `fe80::/10`, `fd00:ec2::254`, IPv4-mapped `::ffff:127.0.0.1` / `::ffff:169.254.169.254`, `.internal`/`.local`/`.localhost`), guarded fetch/redirect resolver with pinned socket IP transport, Playwright context adapter (`serviceWorkers: 'block'` + `SERVICE_WORKER_BLOCKED` route abort, `page.route` validation across navigations/redirects/subresources), fail-closed browser arg policy (`--no-sandbox` / unsafe fallback rejected -> `UNSAFE_BROWSER_DISABLED`), isolated ephemeral profiles + bounded concurrency.
+  - `scripts/check-affected.mjs`, `tools/clean-dist.mjs`, `tests/unit/`, `tests/security/`, `tests/integration/`, `poc-results/S00-09/` (`paidProviderCalls: 0`, local authorized HTTP fixtures & Docker containers only, zero live third-party tests).
+
+### S00-09 Phase Checklist
+- [x] **1. Context recovery:** task card (`S00-09.md`), prerequisites (`S00-02`, `S00-03`, and `S00-04` `DONE`/`ACCEPTED` on `main` `61c1e08`), domain specs (`BASELINE.md`, `SECURITY.md`, `INFRA.md`, `QUALITY.md`, `GATES.md`), Docker/seccomp capabilities, `playwright-core@1.65.2`, and branch `feat/s00-09-browser-sandbox` verified.
+- [x] **2. Planning and delegation:** `B-11` closed (`2026-12-03T01:10+07:00`); scope, negative cases, affected paths, and [agy-prompt.md](../../poc-results/S00-09/agy-prompt.md) recorded; delegating Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`).
+- [x] **3. Implementation:** `agy` (`Gemini 4 Hydrogen (Medium)`) implemented `infra/network/{egress-policy.json,seccomp-browser.json}`, `infra/docker/{browser-sandbox.Dockerfile,compose.sandbox.yml}`, `packages/browser-sandbox`, workspace wiring, and `tests/{unit,security,integration}` on `feat/s00-09-browser-sandbox`.
+- [x] **4. Testing:** Full merged suite re-verified on `feat/s00-09-browser-sandbox` atop `main` (`61c1e08`): `pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `pnpm test:integration`, `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`.
+- [x] **5. Self-review:** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-09/agy-review.md).
+- [x] **6. Independent review/remediation:** Round 1 finding `IR-S09-01` remediated by `agy` (`task-1170`) and closed after Round 2 verification (`task-1178`) in [agent-review.md](../../poc-results/S00-09/agent-review.md).
+- [x] **7. Evidence validation:** `pnpm poc:validate` and `python tools/validate_handoff.py` exited `0`; `docker ps -a` clean.
+- [x] **8. Git checkpoint:** Rebased checkpoint committed on `feat/s00-09-browser-sandbox` (`61c1e08` base), pushed to PR into `main` per owner authorization.
+- [ ] **9. Owner acceptance:** pending (`P08.11`, `P09.4`, plus `O-02` follow-up).
+
+**Exact next action:** Owner verifies CI checks on the `S00-09` PR, merges into `main`, and records Phase 9 owner acceptance (`P08.11`, `P09.4`, `O-02` sandbox pins).
+
 ## S00-04 Safe telemetry and policy harness — 2026-12-03T13:26+07:00
 
-- **Task card:** [S00-04](../sprints/sprint-00/tasks/S00-04.md) (`Priority: P0`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-03T13:26+07:00` in [owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md) after PR `#25` passed 10/10 GitHub Actions checks on `fead05b`; awaiting owner merge of PR `#25` into `main`).
+- **Task card:** [S00-04](../sprints/sprint-00/tasks/S00-04.md) (`Priority: P0`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-03T13:26+07:00` in [owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md) after PR `#25` passed 10/10 GitHub Actions checks on `fead05b` and merged into `main` `61c1e08`).
 - **Prerequisites verified:** `S00-01` (`2026-12-01`), `S00-02` (`2026-12-02T04:00+07:00`), and `S00-03` (`2026-12-02T15:39+07:00`) all `DONE` / `ACCEPTED` and merged cleanly into `origin/main` (`e44d588ef102afd8b358834180f408b0671e667a`, PR `#24`).
-- **Branch/base & working tree:** `feat/s00-04-telemetry-policy` branched cleanly from `main` (`e44d588ef102afd8b358834180f408b0671e667a`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Branch/base & working tree:** `feat/s00-04-telemetry-policy` merged into `main` (`61c1e08`, PR `#25`).
 - **Target gates:** `P07.1`, `P07.2`, `P07.3`, `P07.4`, `P07.5`, `P07.8` (S00-04 scope), `P08.13` — all `COMPLETE` / `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md)).
 - **Scoped plan & affected paths (`B-10` owner coordination required before edits):**
   - New workspace packages (no product bloat): `packages/observability/` (allowlisted Pino `10.4.0` logger + safe serializers + selective W3C OTel `@opentelemetry/api@1.10.0`, `@opentelemetry/core@3.1.1`, `@opentelemetry/resources@3.1.1`, `@opentelemetry/sdk-trace@3.1.1`, `@opentelemetry/exporter-trace-otlp-http@0.301.2` bounded span exporter) and `packages/security/` (secret-canary/PII redactor, allowlist policy, durable usage normalization/reservation/reconcile & audit ports, safe error codes).
   - Shared schema/migration (`packages/database/`): add `usage_reservations`, `usage_events`, and `audit_events` tables + Drizzle migration `0001_*.sql`, tested under non-owner `api_runtime`/`worker_runtime` roles and transaction rollback.
   - Runtime & tests: `apps/api/` & `apps/worker/` integration (`traceparent` cross-process API -> worker -> synthetic provider stub via local loopback HTTP), `scripts/check-affected.mjs` dependency edges, `tests/fixtures/security/` canary fixtures, unit/security/integration tests, and `poc-results/S00-04/` (`paidProviderCalls: 0`).
   - **Negative cases:** synthetic secret canary leaks blocked across logs/traces/errors/artifacts; unknown usage recorded as `unknown` (never coerced to `0`); duplicate/retry requests deduplicated by idempotency key without double-charging usage; capacity exhaustion rejects reservation; mandatory audit failure aborts sensitive mutation atomically (`fail-closed`); OTLP collector outage/overload drops excess spans inside bounded buffer without crashing API/worker commits; tracing != usage ledger asserted separately.
-  - **Pending owner coordination (`B-10`):** Confirm shared `packages/database` schema/migration (`0001_*.sql`) and shared `pnpm-workspace.yaml`/`pnpm-lock.yaml` dependency additions (`pino@10.4.0` + OTel 3.1.1 / 1.10.0 / 0.301.2) + confirm `S00-04` runs on `feat/s00-04-telemetry-policy` first before `S00-09`.
+  - **Pending owner coordination (`B-10`):** Closed (`2026-12-02T16:18+07:00`).
 
 ### S00-04 Phase Checklist
 - [x] **1. Context recovery:** task card (`S00-04.md`), prerequisites (`S00-02` & `S00-03` `DONE`/`ACCEPTED`, PR `#24` merged to `main` `e44d588`), domain docs (`BASELINE.md`, `DOMAIN_API.md`, `INFRA.md`, `SECURITY.md`, `QUALITY.md`, `CONVENTIONS.md`, `GATES.md`), existing `@azync/database` schema/roles, and branch `feat/s00-04-telemetry-policy` from `main` verified.
@@ -22,9 +47,9 @@
 - [x] **6. Independent review/remediation:** Round 1 found `IR-S04-01`..`IR-S04-03` ([agent-review.md](../../poc-results/S00-04/agent-review.md)); `agy` remediated (`lockAccount` `.for('update')`, `releaseUsage`, reservation ownership validation, concurrent race integration test, affected graph + `ownerApproval: null`), and Round 2 independently closed all findings (ALL EXIT `0`).
 - [x] **7. Evidence validation:** final `poc-results/S00-04/*` (`22` results files across `5` bundles) and status/register files reconciled (`COMPLETE` / `PENDING`); `pnpm poc:validate` and `python tools/validate_handoff.py` EXIT `0`.
 - [x] **8. Git checkpoint:** scoped local checkpoint committed on `feat/s00-04-telemetry-policy` (no push/merge without owner authorization; `poc-results/S00-01/bluestacks-check.png` preserved untracked).
-- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-03T13:26+07:00`: `S00-04` -> `DONE`, 7 gates + `O-02` follow-up pins -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md)).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-03T13:26+07:00`: `S00-04` -> `DONE`, 7 gates + `O-02` follow-up pins -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-04/owner-acceptance.md); PR `#25` merged `61c1e08`).
 
-**Exact next action:** Owner merges PR `#25` (`feat/s00-04-telemetry-policy` -> `main`), then authorizes rebasing & pushing `feat/s00-09-browser-sandbox` (`c9e9797`).
+**Exact next action:** Owner verifies `S00-09` PR CI checks, merges into `main`, and records `S00-09` Phase 9 acceptance before starting Wave `00.3` (`S00-05`).
 
 ## S00-03 CI, agent workflow and evidence baseline — 2026-12-02T15:39+07:00
 

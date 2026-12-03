@@ -1,0 +1,23 @@
+{
+  "gateId": "P09.4",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "isolated Docker Compose networks and synthetic containers only" },
+  "criteria": [
+    {
+      "id": "P09.4.separate_data_discovery_renderer_networks",
+      "expected": "Separate azync_data (internal: true), azync_discovery, and azync_renderer (internal: true) networks; discovery-sandbox cannot reach postgres; pdf-renderer-sandbox denies all outbound.",
+      "actual": "Docker integration suite verified discovery-sandbox cannot connect to postgres:5432 on azync_data, pdf-renderer-sandbox has zero outbound TCP connectivity (1.1.1.1:80 and postgres:5432 denied), and pdf-renderer-sandbox still renders valid %PDF with outbound HTTP blocked.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Verified against local Docker Desktop 29.9.3 Compose networks using synthetic fixtures only."
+  ],
+  "ownerApproval": null
+}

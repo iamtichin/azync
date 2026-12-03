@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "deniedCidrs": [
+    "127.0.0.0/8",
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16",
+    "169.254.0.0/16",
+    "100.64.0.0/10",
+    "0.0.0.0/8",
+    "224.0.0.0/4",
+    "240.0.0.0/4",
+    "::1/128",
+    "::/128",
+    "fc00::/7",
+    "fe80::/10",
+    "ff00::/8",
+    "fd00:ec2::254/128"
+  ],
+  "deniedHostSuffixes": [
+    ".local",
+    ".internal",
+    ".localhost",
+    "metadata.google.internal"
+  ],
+  "deniedExactHosts": [
+    "localhost",
+    "metadata.google.internal"
+  ],
+  "modes": {
+    "discovery": {
+      "allowedProtocols": ["http:", "https:"],
+      "serviceWorkers": "block",
+      "allowOutbound": true,
+      "maxRedirects": 3
+    },
+    "pdf-renderer": {
+      "allowedProtocols": [],
+      "serviceWorkers": "block",
+      "allowOutbound": false,
+      "maxRedirects": 0
+    }
+  }
+}

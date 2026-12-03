@@ -1,0 +1,31 @@
+{
+  "gateId": "P08.11",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "local authorized HTTP fixtures and isolated Docker containers only" },
+  "criteria": [
+    {
+      "id": "P08.11.ssrf_destination_and_dns_validation",
+      "expected": "Validate actual destination, IPv4/IPv6/IPv4-mapped IPv6 CIDRs, octal/hex/short IPv4, credentials, non-HTTP schemes, DNS rebinding, and redirect chains before connecting.",
+      "actual": "Unit and security suites (24/24 unit, 8/8 security) verified all private/link-local/metadata CIDRs, DNS rebinding, pinned-IP transport without duplicate DNS lookups, streaming maxBytes, and 302 redirect traps aborted with zero hits on forbidden trap listeners.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "metrics.json"]
+    },
+    {
+      "id": "P08.11.chromium_sandbox_seccomp_non_root_and_isolation",
+      "expected": "Run non-root Chromium with OS sandbox enabled (no --no-sandbox), seccomp, no privileged/docker.sock/secrets, isolated ephemeral profiles, service workers blocked, and fail-closed UNSAFE_BROWSER_DISABLED.",
+      "actual": "Docker integration suite (7/7) and unit route-layer test verified uid=10001, Seccomp=2, NoNewPrivs=1, CapEff=0000000000000000, read-only rootfs, zero secrets, real Chromium launch WITHOUT --no-sandbox blocking subresources and service workers (including network-layer service-worker: script abort with SERVICE_WORKER_BLOCKED, 0 trap hits, 0 SW registrations), and ephemeral profile cleanup.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "pids_limit set to 512 (with shm_size 256m) in compose.sandbox.yml so multi-process Chromium OS threads do not hit EAGAIN on multi-core hosts.",
+    "Proposes O-02 follow-up owner approval for playwright-core@1.65.2 and node:24.18.0-bookworm-slim + Debian chromium."
+  ],
+  "ownerApproval": null
+}

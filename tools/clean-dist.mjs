@@ -6,9 +6,14 @@ const root = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
 const app = realpathSync(process.cwd());
 const relativeApp = relative(root, app).replaceAll('\\', '/');
 if (
-  !['apps/api', 'apps/worker', 'packages/database', 'packages/security', 'packages/observability'].includes(
-    relativeApp,
-  )
+  ![
+    'apps/api',
+    'apps/worker',
+    'packages/database',
+    'packages/security',
+    'packages/observability',
+    'packages/browser-sandbox',
+  ].includes(relativeApp)
 ) {
   throw new Error(`Refusing to clean outside a known app: ${app}`);
 }

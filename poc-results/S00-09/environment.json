@@ -1,0 +1,21 @@
+{
+  "baseCommit": "e44d588ef102afd8b358834180f408b0671e667a",
+  "branch": "feat/s00-09-browser-sandbox",
+  "dateLocal": "2026-12-03",
+  "os": "Windows 11 x64 + Docker Desktop 29.9.3 (linux/x86_64)",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "python": "3.10.6",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "flutter": "3.47.7",
+  "browserSandbox": {
+    "package": "@azync/browser-sandbox",
+    "playwrightCore": "1.65.2",
+    "containerBaseImage": "node:24.18.0-bookworm-slim",
+    "containerBrowser": "Debian chromium (sandbox enabled, no --no-sandbox)",
+    "containerUser": "10001:10001 (sandboxuser)",
+    "seccompProfile": "infra/network/seccomp-browser.json"
+  },
+  "paidProviderCalls": 0
+}
