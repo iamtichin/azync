@@ -15,6 +15,13 @@
       "when": 1796203411717,
       "tag": "0001_bumpy_whiplash",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796282243318,
+      "tag": "0002_amusing_colossus",
+      "breakpoints": true
     }
   ]
 }

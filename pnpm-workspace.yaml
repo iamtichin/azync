@@ -5,6 +5,7 @@ packages:
   - packages/security
   - packages/observability
   - packages/browser-sandbox
+  - packages/jobs
 
 allowBuilds:
   esbuild: true

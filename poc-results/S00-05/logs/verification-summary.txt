@@ -1,0 +1,16 @@
+S00-05 Durable Jobs & Scheduler Verification Summary (2026-12-03, Asia/Saigon)
+Branch: feat/s00-05-durable-jobs (base main 76e0f49)
+Environment: Windows 11 x64, Node 24.18.0, pnpm 11.7.0, Docker Desktop 29.9.3, postgres:18.7, pg-boss@12.40.1
+paidProviderCalls: 0
+
+1. pnpm --filter @azync/database db:generate -> EXIT 0 (drizzle/0002_amusing_colossus.sql)
+2. pnpm check -> EXIT 0 (eslint, tsc --noEmit across all 7 TS packages + tests, flutter 3.47.7 analyze)
+3. pnpm test:unit -> EXIT 0 (40/40: workspace packages 14/14, apps 5/5, root tests/unit 21/21 incl. s00-05-durable-jobs 4/4)
+4. pnpm test:smoke -> EXIT 0 (4/4 compiled ESM smoke tests)
+5. pnpm test:security -> EXIT 0 (14/14 across 4 security test files)
+6. pnpm test:integration -> EXIT 0 (22/22 across 4 integration test files on Testcontainers postgres:18.7)
+   - s00-05-durable-jobs.spec.ts: 10/10 PASS (20.67s)
+   - pg-testcontainers.spec.ts: 4/4 PASS (14.92s)
+   - s00-04-telemetry-policy.spec.ts: 5/5 PASS (13.91s)
+   - s00-09-browser-sandbox.spec.ts: 3/3 PASS (40.61s)
+7. git diff --check -> EXIT 0; docker ps -a -> clean (0 test/sandbox containers remaining)

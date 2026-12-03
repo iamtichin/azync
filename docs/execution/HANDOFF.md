@@ -1,5 +1,71 @@
 # Active Agent Handoff
 
+## S00-05 Phase 8 local checkpoint (INDEPENDENT_REVIEW approved) — 2026-12-03T15:52+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-05` (`Durable jobs and scheduler`) — Phases 1–8 complete (`REVIEW`, `INDEPENDENT_REVIEW` approved after closing `IR-S05-01`..`IR-S05-04`), awaiting owner push/PR authorization and Phase 9 (`OWNER_ACCEPTANCE`); all 4 target gates (`P04`, `P10.10`, `P08.2`, `P08.10`) are `COMPLETE` / `PENDING` in `gate-register.json`.
+2. **Branch and commit SHA:** `feat/s00-05-durable-jobs` branched cleanly from `origin/main` (`76e0f49`); local scoped Phase 8 commit created (not pushed).
+3. **Working tree and uncommitted changes:** Clean working tree across `S00-05` tracked files after local Phase 8 commit; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Implemented `@azync/jobs` (`pg-boss@12.40.1`), Drizzle migration `0002_amusing_colossus.sql`, `migrator`-only `pgboss` schema & grants in `roles.ts`, `apps/worker/src/jobs.ts`, unit/security/Testcontainers integration tests, and closed all 4 Round 1 independent review findings (`IR-S05-01`: transactional `enforceRateLimit` + `reserveUsageInTx` inside `enqueueJobRun`; `IR-S05-02`: atomic concurrency slot handoff; `IR-S05-03`: `pauseSchedule` `version + 1`, multi-year coalescing jump, bounded active-join in `triggerManualScheduleRun`; `IR-S05-04`: crash after logical commit before ack `TASK_TERMINAL` test).
+5. **Remaining work:** Owner reviews [agent-review.md](../../poc-results/S00-05/agent-review.md) & [report.md](../../poc-results/S00-05/report.md), authorizes pushing `feat/s00-05-durable-jobs` to open PR into `main`, and records Phase 9 owner acceptance (`P04`, `P10.10`, `P08.2`, `P08.10`, `O-02` `pg-boss@12.40.1`).
+6. **Actual test results (Round 2 independent verification `task-1600`):** `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`40/40`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`14/14`); `pnpm test:integration` EXIT `0` (`22/22` in `52.69s` including `s00-05-durable-jobs.spec.ts` `10/10`); `pnpm poc:validate` EXIT `0` (`7` bundles / `28` files); `python tools/validate_handoff.py` EXIT `0` (`22` cards / `92` gates); `git diff --check` EXIT `0`; `docker ps -a` clean.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-05/agent-review.md), [agy-review.md](../../poc-results/S00-05/agy-review.md), [report.md](../../poc-results/S00-05/report.md), [pr-summary.md](../../poc-results/S00-05/pr-summary.md), [environment.json](../../poc-results/S00-05/environment.json), [metrics.json](../../poc-results/S00-05/metrics.json), `poc-results/S00-05/results-P*.json`, [verification-summary.txt](../../poc-results/S00-05/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-12` `CLOSED`).
+9. **Pending decisions:** `O-02` follow-up pin proposal (`pg-boss@12.40.1`) `PENDING` owner review; `P04`, `P10.10`, `P08.2`, `P08.10` decisions `PENDING`; `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Await owner push/PR authorization for `feat/s00-05-durable-jobs` into `main` and Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (implementation & Round 1 remediation); independent reviewer (`Gemini 4 Hydrogen (High)`).
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-05/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED` (`IR-S05-01`..`IR-S05-04` all `RESOLVED`, [agent-review.md](../../poc-results/S00-05/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-05 Phase 3–5 implementation & SELF_REVIEW ready for Phase 6 — 2026-12-03T14:33+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-05` (`Durable jobs and scheduler`) — Phases 3–5 complete (`REVIEW`, `SELF_REVIEW`), awaiting Phase 6 (`INDEPENDENT_REVIEW`); all 4 target gates (`P04`, `P10.10`, `P08.2`, `P08.10`) are `COMPLETE` / `PENDING` in `gate-register.json`.
+2. **Branch and commit SHA:** `feat/s00-05-durable-jobs` branched cleanly from `origin/main` (`76e0f49`); uncommitted working tree ready for Phase 6 independent review (`no git commit`, `no git push`).
+3. **Working tree and uncommitted changes:** `pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `tools/clean-dist.mjs`, `scripts/check-affected.mjs`, `packages/database/{src/schema.ts,src/roles.ts,drizzle/0002_amusing_colossus.sql,drizzle/meta/*}`, `packages/jobs/`, `apps/worker/{package.json,src/jobs.ts}`, `tests/{unit,security,integration}/*s00-05*`/`jobs-budget-consent-boundary*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{tasks/S00-05.md,backlog.json,backlog.csv}`, `docs/execution/*`, and `poc-results/S00-05/*`. Untouched: `apps/mobile`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Implemented `@azync/jobs` (`pg-boss@12.40.1`, `fromDrizzle(tx, sql)` transactional enqueue, IANA DST daily scheduler + coalescing + manual overlap lock, fenced leases/heartbeats/checkpoints/zombie rejection, wait/resume + consent/approval fencing, payload allowlist/rate-limit/budget checks, bounded concurrency, isolated job workspace, metrics snapshot), Drizzle migration `0002_amusing_colossus.sql`, `migrator`-only `pgboss` schema/grants, `apps/worker/src/jobs.ts`, unit/security/Testcontainers integration tests, and `poc-results/S00-05/*` (`SELF_REVIEW` in `agy-review.md`).
+5. **Remaining work:** Phase 6 independent review (`poc-results/S00-05/agent-review.md`), Phase 7 evidence validation, Phase 8 git checkpoint, and Phase 9 owner acceptance (including `O-02` follow-up pin `pg-boss@12.40.1`).
+6. **Actual test results:** `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`packages/jobs` `4/4`, root `20/20`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`14/14`); `pnpm test:integration` EXIT `0` (`19/19` on Testcontainers `postgres:18.7`); `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check` verified in Phase 7.
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-05/agy-review.md), [report.md](../../poc-results/S00-05/report.md), [pr-summary.md](../../poc-results/S00-05/pr-summary.md), [environment.json](../../poc-results/S00-05/environment.json), [metrics.json](../../poc-results/S00-05/metrics.json), `poc-results/S00-05/results-P*.json`, `poc-results/S00-05/logs/verification-summary.txt`.
+8. **Known blockers:** None (`B-12` `CLOSED`).
+9. **Pending decisions:** `O-02` follow-up pin proposal (`pg-boss@12.40.1`) `PENDING` owner review; all 4 `S00-05` gate decisions (`P04`, `P10.10`, `P08.2`, `P08.10`) `PENDING`; `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Independent reviewer inspects `poc-results/S00-05/agy-review.md` and the `feat/s00-05-durable-jobs` diff for Phase 6 review.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`), worktree `D:\azync` (`feat/s00-05-durable-jobs`).
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-05/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-05 Phase 1–2 intake & delegation to agy — 2026-12-03T14:14+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-05` (`Durable jobs and scheduler`) — Phases 1–2 complete, delegating Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`); target gates `P04`, `P10.10`, `P08.2`, `P08.10`.
+2. **Branch and commit SHA:** `feat/s00-05-durable-jobs` branched cleanly from `origin/main` (`76e0f49`, after PR `#27` merged `S00-09` acceptance).
+3. **Working tree and uncommitted changes:** `docs/execution/*` intake updates and [agy-prompt.md](../../poc-results/S00-05/agy-prompt.md); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` (`76e0f49`), verified Wave `00.1`–`00.2` acceptance, checked `roles.ts` (`migrator` vs `api_runtime`/`worker_runtime` privileges) and `pg-boss@12.40.1` peer compatibility, closed `B-12`, and authored `poc-results/S00-05/agy-prompt.md`.
+5. **Remaining work:** `agy` implements `packages/jobs`, `packages/database` schema/roles/migration `0002_*.sql`, tests, and `poc-results/S00-05/*` (`SELF_REVIEW`), followed by Phase 6–9 review & acceptance.
+6. **Actual test results:** Intake only (`npm view pg-boss` `12.40.1` verified peer-clean against Node `24.18.0`, `pg@8.23.1`, `@opentelemetry/api@1.10.0`).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-05/agy-prompt.md), [S00-05 task card](../sprints/sprint-00/tasks/S00-05.md).
+8. **Known blockers:** None (`B-12` `CLOSED`).
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`; `pg-boss@12.40.1` follow-up `O-02` pin will be proposed upon `S00-05` completion.
+10. **Exact next action:** Run `agy --model gemini-4-hydrogen-medium` on `feat/s00-05-durable-jobs` for Phases 3–5.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium`, worktree `D:\azync` (`feat/s00-05-durable-jobs`).
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
 ## Wave 00.2 DONE / ACCEPTED (`S00-04` + `S00-09`), Wave 00.3 intake ready — 2026-12-03T14:00+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-09` (`Browser sandbox and network boundary`) — **DONE (`Phase 9 ACCEPTED`)** alongside `S00-04` (`DONE` / `ACCEPTED`). Wave `00.1` + `00.2` (`S00-01`–`S00-04`, `S00-09`) are all complete; Wave `00.3` (`S00-05`, `S00-06`, `S00-07`, `S00-11`) is ready for owner task selection.

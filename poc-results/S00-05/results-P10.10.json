@@ -1,0 +1,23 @@
+{
+  "gateId": "P10.10",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "76e0f49",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261202 },
+  "budget": { "paidProviderCalls": 0, "scope": "Testcontainers postgres:18.7 fault-injection harness only" },
+  "criteria": [
+    {
+      "id": "P10.10.fault_injection_crash_and_recovery",
+      "expected": "Before-commit crash leaves zero DB/queue orphans; expired-lease crash recovers cleanly via reclaimExpiredLeases with idempotent checkpoints and zero duplicate logical commits.",
+      "actual": "Verified in tests/integration/s00-05-durable-jobs.spec.ts: SIMULATED_CRASH_BEFORE_COMMIT rolled back job_runs, pgboss.job, rate_limit_buckets, and usage_reservations; worker-A lease expiry reclaimed by worker-B with idempotent checkpointStep deduplication and zombie worker-A rejected; crash after logical commit before pg-boss ack rejected redelivery with TASK_TERMINAL and 0 duplicate commits.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Deterministic in-process fault injection barriers used rather than SIGKILL of separate OS processes."
+  ],
+  "ownerApproval": null
+}

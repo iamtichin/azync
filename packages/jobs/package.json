@@ -1,0 +1,33 @@
+{
+  "name": "@azync/jobs",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node ../../tools/clean-dist.mjs && tsc -p tsconfig.build.json",
+    "test:unit": "vitest run src"
+  },
+  "dependencies": {
+    "@azync/database": "workspace:*",
+    "@azync/observability": "workspace:*",
+    "@azync/security": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "pg-boss": "12.40.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
