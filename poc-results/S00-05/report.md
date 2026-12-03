@@ -1,10 +1,10 @@
 # S00-05 Durable Jobs and Scheduler — PoC Report
 
-- **Task:** `S00-05` (`Durable jobs and scheduler`)
-- **Branch / Base:** `feat/s00-05-durable-jobs` (base `main` `76e0f49`)
-- **Gates:** `P04` (`Q01`–`Q10`), `P10.10`, `P08.2`, `P08.10` (`execution: COMPLETE`, `decision: PENDING`)
+- **Task:** `S00-05` (`Durable jobs and scheduler`, `Status: DONE`)
+- **Branch / Base:** `feat/s00-05-durable-jobs` (base `main` `76e0f49`, HEAD `92a4f60`, PR `#28` 10/10 PASS merged `7e7b84a`)
+- **Gates:** `P04` (`Q01`–`Q10`), `P10.10`, `P08.2`, `P08.10` (`S00-05` scope) — all `execution: COMPLETE`, `decision: ACCEPTED` on `2026-12-03T16:22+07:00` ([owner-acceptance.md](owner-acceptance.md))
 - **Budget & Data:** `paidProviderCalls: 0`, synthetic Testcontainers `postgres:18.7` (`seed: 20261202`), zero live providers or real user data.
-- **Proposed `O-02` Follow-Up Pin:** `pg-boss@12.40.1` (Node `24.18.0`, `pg@8.23.1`, `@opentelemetry/api@1.10.0`).
+- **Accepted `O-02` Follow-Up Pin:** `pg-boss@12.40.1` (Node `24.18.0`, `pg@8.23.1`, `@opentelemetry/api@1.10.0`; `ACCEPTED` `2026-12-03T16:22+07:00`).
 
 ## Architecture & Implementation Summary
 

@@ -1,5 +1,26 @@
 # Active Agent Handoff
 
+## S00-05 Phase 9 owner acceptance (DONE / ACCEPTED) — 2026-12-03T16:22+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-05` (`Durable jobs and scheduler`) — **DONE** (Phases 1–9 complete; owner acceptance recorded after PR [`iamtichin/azync#28`](https://github.com/iamtichin/azync/pull/28) passed 10/10 GitHub Actions checks on `92a4f60a25dc03db5f3a8059c587d2c56be855ca` and merged into `main` at `7e7b84a`).
+2. **Branch and commit SHA:** `feat/s00-05-durable-jobs` (`92a4f60`) merged into `origin/main` (`7e7b84a`); Phase 9 acceptance records staged on `chore/s00-05-acceptance` from `7e7b84a`.
+3. **Working tree and uncommitted changes:** Clean except Phase 9 owner-acceptance metadata updates; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Implemented and owner-accepted `@azync/jobs` (`pg-boss@12.40.1`), Drizzle migration `0002_amusing_colossus.sql`, `migrator`-only `pgboss` schema & grants in `roles.ts`, `apps/worker/src/jobs.ts`, `.gitleaks.toml` (`[allowlist]` update), unit/security/Testcontainers integration tests, plus Phase 9 acceptance updates ([owner-acceptance.md](../../poc-results/S00-05/owner-acceptance.md)).
+5. **Remaining work:** Merge `chore/s00-05-acceptance` into `main`, then begin the next unblocked Wave `00.3` task (`S00-06`, `S00-07`, `S00-08`, `S00-10`, or `S00-11` — all `NOT_STARTED`) per explicit owner intake direction.
+6. **Actual test results (PR `#28` `92a4f60` & local Phase 9 validation):** Live PR `#28` **10/10 PASS** (`Affected Dependency Check` `13s`, `Flutter 3.47.7 Analyze, Test & Debug APK` `5m31s`, `Gitleaks Secret Scan` `7s`, `Lint, Typecheck & Evidence Schema` `50s`, `OSV Dependency Vulnerability Scan` `19s`, `PostgreSQL Integration, Compose Isolation & Security` `3m31s`, `Trivy Filesystem & Config Scan` `28s`, `Unit & Built ESM Smoke` `1m30s`, `Workflow Supply-Chain & Evidence Linter` `14s`, `ci-required` `6s`; `mergeStateStatus: CLEAN`); post-acceptance `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check` EXIT `0`.
+7. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-05/owner-acceptance.md), [agent-review.md](../../poc-results/S00-05/agent-review.md), [agy-review.md](../../poc-results/S00-05/agy-review.md), [report.md](../../poc-results/S00-05/report.md), [pr-summary.md](../../poc-results/S00-05/pr-summary.md), `poc-results/S00-05/results-P*.json`, [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md).
+8. **Known blockers:** None (`S00-05` `DONE`; `O-01` still blocks `S00-12`; `O-03`/`O-04` rights required before live source extraction/real data).
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`; `O-02` (`pg-boss@12.40.1`) & `P04`, `P10.10`, `P08.2`, `P08.10` (`S00-05` scope) are now **`ACCEPTED`**.
+10. **Exact next action:** Merge `chore/s00-05-acceptance` into `main`, then await explicit owner direction for the next Wave `00.3` task (`S00-06`, `S00-07`, `S00-08`, `S00-10`, or `S00-11`).
+
+- **Delegation & Review Status:**
+  - `Checklist state:` Phases 1–9 `[x]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-05/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED` (`IR-S05-01`..`IR-S05-04`, `IR-S05-CI-01` all `RESOLVED`, [agent-review.md](../../poc-results/S00-05/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-05/owner-acceptance.md)).
+
+---
+
 ## S00-05 Phase 8 local checkpoint (INDEPENDENT_REVIEW approved) — 2026-12-03T15:52+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-05` (`Durable jobs and scheduler`) — Phases 1–8 complete (`REVIEW`, `INDEPENDENT_REVIEW` approved after closing `IR-S05-01`..`IR-S05-04`), awaiting owner push/PR authorization and Phase 9 (`OWNER_ACCEPTANCE`); all 4 target gates (`P04`, `P10.10`, `P08.2`, `P08.10`) are `COMPLETE` / `PENDING` in `gate-register.json`.
