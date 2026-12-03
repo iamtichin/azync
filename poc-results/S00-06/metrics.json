@@ -1,0 +1,17 @@
+{
+  "baseCommit": "c8e3b84",
+  "branch": "feat/s00-06-gateway-synthetic",
+  "paidProviderCalls": 0,
+  "newExternalNpmDependencies": 0,
+  "executedChecks": {
+    "check": { "passed": 1, "failed": 0, "unit": "pnpm check (eslint, tsc, flutter check-version & analyze)", "evidence": "report.md#local-verification-results" },
+    "unitTests": { "passed": 49, "failed": 0, "unit": "tests (packages 20 including ai-runtime 6, apps 5, root tests/unit 24 including s00-06-gateway 3)", "evidence": "report.md#local-verification-results" },
+    "compiledEsmSmoke": { "passed": 4, "failed": 0, "unit": "tests", "evidence": "report.md#local-verification-results" },
+    "securityTests": { "passed": 21, "failed": 0, "unit": "tests (gateway-privacy-quota-boundary 7, jobs-budget-consent-boundary 4, browser-ssrf-boundary 3, env-and-secrets 5, telemetry-privacy 2)", "evidence": "report.md#local-verification-results" },
+    "integrationTests": { "passed": 29, "failed": 0, "unit": "tests (s00-06-gateway 7, s00-05-durable-jobs 10, s00-04-telemetry-policy 5, pg-testcontainers 4, s00-09-browser-sandbox 3)", "evidence": "logs/verification-summary.txt" }
+  },
+  "unknowns": [
+    "O-04: Live/production LLM rights, real user CV/PII handling, and Nghimmo production approval remain unapproved downstream",
+    "Real third-party provider latency/streaming/rate-limit behavior outside synthetic loopback HTTP fixtures"
+  ]
+}

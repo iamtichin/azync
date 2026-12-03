@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "seed": 20261203,
+  "syntheticOnly": true,
+  "paidProviderCalls": 0,
+  "scenarios": {
+    "gw01_basic_text": {
+      "promptContains": "GW01_BASIC_TEXT",
+      "anthropicText": "Synthetic basic text response from Anthropic-compatible gateway.",
+      "openaiText": "Synthetic basic text response from OpenAI-compatible gateway.",
+      "usage": { "inputTokens": 18, "outputTokens": 12 }
+    },
+    "gw02_system_echo": {
+      "promptContains": "GW02_SYSTEM_CHECK",
+      "requiredSystemSubstring": "SYNTH_SYSTEM_DIRECTIVE_V1",
+      "usage": { "inputTokens": 24, "outputTokens": 14 }
+    },
+    "gw05_structured_valid": {
+      "promptContains": "GW05_SCHEMA_VALID",
+      "jsonText": "{\"role\":\"backend-engineer\",\"matchScore\":88,\"synthetic\":true}",
+      "usage": { "inputTokens": 30, "outputTokens": 20 }
+    },
+    "gw05_structured_invalid": {
+      "promptContains": "GW05_SCHEMA_INVALID",
+      "jsonText": "{malformed_json_payload",
+      "usage": { "inputTokens": 20, "outputTokens": 5 }
+    },
+    "gw06_dynamic_form_valid": {
+      "promptContains": "GW06_FORM_VALID",
+      "jsonText": "{\"schemaVersion\":\"1.0\",\"formId\":\"clarify_synth_v1\",\"revision\":1,\"title\":\"Clarify Role\",\"fields\":[{\"fieldId\":\"years\",\"type\":\"number\",\"label\":\"Years\",\"required\":true,\"min\":0,\"max\":30}]}",
+      "usage": { "inputTokens": 28, "outputTokens": 32 }
+    },
+    "gw06_dynamic_form_unsupported": {
+      "promptContains": "GW06_FORM_UNSUPPORTED",
+      "jsonText": "{\"schemaVersion\":\"1.0\",\"formId\":\"bad_v1\",\"revision\":1,\"title\":\"Bad\",\"fields\":[{\"fieldId\":\"bad\",\"type\":\"raw_html\",\"label\":\"Bad\",\"required\":true}]}",
+      "usage": { "inputTokens": 22, "outputTokens": 18 }
+    },
+    "gw08_unknown_usage": {
+      "promptContains": "GW08_UNKNOWN_USAGE",
+      "text": "Response with intentionally omitted usage metrics."
+    }
+  }
+}

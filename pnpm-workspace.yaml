@@ -6,6 +6,7 @@ packages:
   - packages/observability
   - packages/browser-sandbox
   - packages/jobs
+  - packages/ai-runtime
 
 allowBuilds:
   esbuild: true

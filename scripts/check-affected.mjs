@@ -18,6 +18,7 @@ export const DEPENDENCY_GRAPH = {
     'packages/security',
     'packages/observability',
     'packages/jobs',
+    'packages/ai-runtime',
     'apps/api',
     'apps/worker',
     'tests/unit',
@@ -28,6 +29,7 @@ export const DEPENDENCY_GRAPH = {
   'packages/observability': [
     'packages/observability',
     'packages/jobs',
+    'packages/ai-runtime',
     'apps/api',
     'apps/worker',
     'tests/unit',
@@ -42,6 +44,14 @@ export const DEPENDENCY_GRAPH = {
     'tests/integration',
     'tests/security',
     'tools/smoke-built.mjs',
+  ],
+  'packages/ai-runtime': [
+    'packages/ai-runtime',
+    'apps/api',
+    'apps/worker',
+    'tests/unit',
+    'tests/integration',
+    'tests/security',
   ],
   'packages/browser-sandbox': [
     'packages/browser-sandbox',
@@ -97,6 +107,7 @@ const ALL_WORKSPACE_TARGETS = [
   'packages/observability',
   'packages/browser-sandbox',
   'packages/jobs',
+  'packages/ai-runtime',
   'tests/integration',
   'tests/security',
   'tests/unit',

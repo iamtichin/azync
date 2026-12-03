@@ -1,0 +1,24 @@
+{
+  "gateId": "GW13",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "c8e3b84",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261203 },
+  "budget": { "paidProviderCalls": 0, "scope": "Testcontainers postgres:18.7 + loopback 127.0.0.1 fake gateway only" },
+  "criteria": [
+    {
+      "id": "GW13.durable_quota_accounting_no_10m_assumption",
+      "expected": "Gateway integrates with PgUsageLedgerRepository (reserveUsage -> reconcileUsage / releaseUsage), enforces canonical quotaLimit, and rejects 10M marketing quota assumptions.",
+      "actual": "Verified in tests/security/gateway-privacy-quota-boundary.spec.ts and tests/integration/s00-06-gateway.spec.ts on Testcontainers postgres:18.7 under api_runtime.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Executed against Testcontainers postgres:18.7 and local 127.0.0.1 fake gateway (paidProviderCalls: 0).",
+    "O-04 live/production LLM rights remain unapproved."
+  ],
+  "ownerApproval": null
+}

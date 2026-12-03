@@ -1,0 +1,24 @@
+{
+  "gateId": "GW03",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "c8e3b84",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261203 },
+  "budget": { "paidProviderCalls": 0, "scope": "Loopback 127.0.0.1 scripted HTTP fake gateway only" },
+  "criteria": [
+    {
+      "id": "GW03.single_tool_and_allowlist_enforcement",
+      "expected": "executeGatewayToolLoop executes allowlisted single-step tool calls with Zod arg validation and rejects unlisted/shell tools with VALIDATION_FAILED.",
+      "actual": "Verified in tests/integration/s00-06-gateway.spec.ts (GW03_SINGLE_TOOL) and tests/security/gateway-privacy-quota-boundary.spec.ts (exec_shell rejected).",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Executed against local 127.0.0.1 scripted fake HTTP gateway only (paidProviderCalls: 0).",
+    "O-04 live/production LLM rights remain unapproved."
+  ],
+  "ownerApproval": null
+}

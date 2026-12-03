@@ -14,6 +14,7 @@ if (
     'packages/observability',
     'packages/browser-sandbox',
     'packages/jobs',
+    'packages/ai-runtime',
   ].includes(relativeApp)
 ) {
   throw new Error(`Refusing to clean outside a known app: ${app}`);

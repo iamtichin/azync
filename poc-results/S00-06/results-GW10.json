@@ -1,0 +1,24 @@
+{
+  "gateId": "GW10",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "c8e3b84",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261203 },
+  "budget": { "paidProviderCalls": 0, "scope": "Loopback 127.0.0.1 scripted HTTP fake gateway only" },
+  "criteria": [
+    {
+      "id": "GW10.timeouts_error_mapping_and_no_auth_quota_fallback",
+      "expected": "Timeouts map to retryable PROVIDER_UNAVAILABLE; 401/403 map to FORBIDDEN, 429 to RATE_LIMITED, and automatic fallback across providers/protocols is blocked on 401/403/429.",
+      "actual": "Verified in tests/security/gateway-privacy-quota-boundary.spec.ts (401/403/429 never invoke fallback) and tests/integration/s00-06-gateway.spec.ts (timeout + 503 fallback).",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Executed against local 127.0.0.1 scripted fake HTTP gateway only (paidProviderCalls: 0).",
+    "O-04 live/production LLM rights remain unapproved."
+  ],
+  "ownerApproval": null
+}

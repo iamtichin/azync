@@ -1,0 +1,34 @@
+S00-06 Verification Summary (2026-12-04T02:15–02:21+07:00, Asia/Saigon — Post-Remediation)
+
+1. pnpm install --frozen-lockfile
+   EXIT: 0 (Scope: all 9 workspace projects, Already up to date)
+
+2. pnpm check
+   EXIT: 0 (eslint ., tsc build + --noEmit across all 8 packages/apps + tests/tsconfig.json, check-flutter-version.mjs 3.47.7, flutter analyze: No issues found!)
+
+3. pnpm test:unit
+   EXIT: 0 (49/49 tests: packages 20 [ai-runtime 6, jobs 4, security 3, browser-sandbox 3, database 2, observability 2], apps 5 [api 3, worker 2], root tests/unit 24 [ci-and-evidence 5, s00-09 9, s00-04 3, s00-05 4, s00-06 3])
+
+4. pnpm test:smoke
+   EXIT: 0 (4/4 built ESM smoke tests passed)
+
+5. pnpm test:security
+   EXIT: 0 (21/21 tests across 5 files: gateway-privacy-quota-boundary 7, jobs-budget-consent-boundary 4, browser-ssrf-boundary 3, env-and-secrets 5, telemetry-privacy 2)
+
+6. pnpm test:integration
+   EXIT: 0 (29/29 tests passed in single run across 5 files: s00-06-gateway 7/7, s00-05-durable-jobs 10/10, s00-04-telemetry-policy 5/5, pg-testcontainers 4/4, s00-09-browser-sandbox 3/3)
+
+7. pnpm poc:validate
+   EXIT: 0 (validated 8 PoC bundle(s) (42 results files) with 0 schema/link/secret errors)
+
+8. python tools/validate_handoff.py
+   EXIT: 0 (22 task cards, acyclic graph, 92 gate records, 22 LV mappings, 4 SHA-pinned workflows)
+
+9. git diff --check
+   EXIT: 0
+
+10. docker ps -a
+    EXIT: 0 (0 leftover test containers; only buildx_buildkit_default)
+
+11. Gitleaks v8.24.3 dir scan on S00-06 paths (packages/ai-runtime/src, tests/security, tests/unit, tests/integration/s00-06-gateway.spec.ts, tests/fixtures/provider, poc-results/S00-06)
+    EXIT: 0 (0 leaks found)

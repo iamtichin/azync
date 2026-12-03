@@ -1,0 +1,25 @@
+{
+  "baseCommit": "c8e3b84",
+  "branch": "feat/s00-06-gateway-synthetic",
+  "dateLocal": "2026-12-04",
+  "os": "Windows 11 x64 + Docker Desktop 29.9.3 (linux/x86_64)",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "python": "3.10.6",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "flutter": "3.47.7",
+  "database": {
+    "engine": "postgres:18.7",
+    "driver": "pg@8.23.1",
+    "orm": "drizzle-orm@0.45.4",
+    "migrations": "drizzle-kit@0.31.11"
+  },
+  "aiRuntime": {
+    "package": "@azync/ai-runtime",
+    "newExternalNpmDependencies": 0,
+    "protocols": ["anthropic_messages (/v1/messages)", "openai_compatible (/v1/chat/completions)"],
+    "fakeGateway": "tests/fixtures/provider/scripted-gateway-server.ts (127.0.0.1 loopback)"
+  },
+  "paidProviderCalls": 0
+}
