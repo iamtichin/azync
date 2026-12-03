@@ -1,0 +1,24 @@
+{
+  "gateId": "GW01",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "c8e3b84",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261203 },
+  "budget": { "paidProviderCalls": 0, "scope": "Loopback 127.0.0.1 scripted HTTP fake gateway only" },
+  "criteria": [
+    {
+      "id": "GW01.basic_text_candidate_and_fallback",
+      "expected": "Anthropic /v1/messages candidate and OpenAI /v1/chat/completions fallback return normalized basic text responses with sanitized metadata and recorded limits.",
+      "actual": "Verified in tests/integration/s00-06-gateway.spec.ts against scripted-gateway-server.ts on 127.0.0.1.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Executed against local 127.0.0.1 scripted fake HTTP gateway only (paidProviderCalls: 0).",
+    "O-04 live/production LLM rights remain unapproved."
+  ],
+  "ownerApproval": null
+}

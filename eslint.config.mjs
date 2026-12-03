@@ -26,6 +26,7 @@ export default tseslint.config(
       'packages/observability/src/**/*.ts',
       'packages/browser-sandbox/src/**/*.ts',
       'packages/jobs/src/**/*.ts',
+      'packages/ai-runtime/src/**/*.ts',
       'tests/**/*.ts',
     ],
     languageOptions: {

@@ -1,5 +1,69 @@
 # Active Agent Handoff
 
+## S00-06 Phase 8 local checkpoint (INDEPENDENT_REVIEW approved) — 2026-12-04T02:28+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-06` (`Gateway compatibility synthetic`) — Phases 1–8 complete (`REVIEW`, `INDEPENDENT_REVIEW` approved after closing `IR-S06-01`..`IR-S06-05`), awaiting owner push/PR authorization and Phase 9 (`OWNER_ACCEPTANCE`); all 14 target gates (`GW01`–`GW14`) are `COMPLETE` / `PENDING` in `gate-register.json`.
+2. **Branch and commit SHA:** `feat/s00-06-gateway-synthetic` branched cleanly from `origin/main` (`c8e3b84`); local scoped Phase 8 commit created (not pushed).
+3. **Working tree and uncommitted changes:** Clean working tree across `S00-06` tracked files after local Phase 8 commit; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Implemented `@azync/ai-runtime` (`0` new external npm deps, Anthropic `/v1/messages` candidate + OpenAI `/v1/chat/completions` fallback, capability/claim registry, strict schema/dynamic form validators, compaction preserving tool pairs, timeouts & auth/quota non-fallback, bounded concurrency, `PgUsageLedgerRepository` quota accounting, privacy/canary/no-CV checks), local HTTP fake gateway (`tests/fixtures/provider/`), unit/security/integration suites, and remediated all 5 Round 1 independent review findings (`IR-S06-01`..`IR-S06-05`).
+5. **Remaining work:** Owner reviews [agent-review.md](../../poc-results/S00-06/agent-review.md) & [report.md](../../poc-results/S00-06/report.md), authorizes pushing `feat/s00-06-gateway-synthetic` to open PR into `main`, and records Phase 9 owner acceptance (`GW01`–`GW14`, noting `O-04` live/production LLM rights remain separate downstream).
+6. **Actual test results (Round 2 independent verification):** `pnpm install --frozen-lockfile` EXIT `0`; `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`49/49`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`21/21`); `pnpm test:integration` EXIT `0` (`29/29` in `51.96s`); `pnpm poc:validate` EXIT `0` (`8` bundles / `42` files); `python tools/validate_handoff.py` EXIT `0` (`22` cards / `92` gates); `git diff --check` EXIT `0`; Gitleaks `v8.24.3` dir scan EXIT `0` (`0` leaks); `docker ps -a` clean.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-06/agent-review.md), [agy-review.md](../../poc-results/S00-06/agy-review.md), [report.md](../../poc-results/S00-06/report.md), [pr-summary.md](../../poc-results/S00-06/pr-summary.md), [environment.json](../../poc-results/S00-06/environment.json), [metrics.json](../../poc-results/S00-06/metrics.json), `poc-results/S00-06/results-GW*.json`, [verification-summary.txt](../../poc-results/S00-06/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-13` `CLOSED`).
+9. **Pending decisions:** `GW01`–`GW14` decisions `PENDING` (`paidProviderCalls: 0`, synthetic fake only); `O-04` (live/production LLM rights & Nghimmo rules), `O-01`, `O-03`, `O-05`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Await owner push/PR authorization for `feat/s00-06-gateway-synthetic` into `main` and Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (implementation & Round 1 remediation); independent reviewer (`Phase 6 Review`).
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-06/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED` (`IR-S06-01`..`IR-S06-05` all `RESOLVED`, [agent-review.md](../../poc-results/S00-06/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-06 Phase 1–2 intake & delegation to agy — 2026-12-03T23:44+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-06` (`Gateway compatibility synthetic`) — Phases 1–2 complete (`B-13` `CLOSED`), delegating Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`); target gates `GW01`–`GW14`.
+2. **Branch and commit SHA:** `feat/s00-06-gateway-synthetic` branched cleanly from `origin/main` (`c8e3b84`).
+3. **Working tree and uncommitted changes:** Intake docs updated (`BLOCKERS.md`, `CURRENT_TASK.md`, `PROJECT_STATUS.md`, `HANDOFF.md`) and [agy-prompt.md](../../poc-results/S00-06/agy-prompt.md) authored; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` (`c8e3b84`), verified prerequisites, closed `B-13` (`2026-12-03T23:43+07:00`: zero-new-dep `@azync/ai-runtime`, `paidProviderCalls: 0` scripted fake HTTP gateway, `poc-results/S00-06/` bundle layout), and authored `poc-results/S00-06/agy-prompt.md`.
+5. **Remaining work:** `agy` implements `packages/ai-runtime/`, workspace wiring, `tests/fixtures/provider/`, unit/security/integration suites, and `poc-results/S00-06/*` (`SELF_REVIEW`), followed by Phase 6–9 review & owner acceptance.
+6. **Actual test results:** Intake only (`validate_handoff.py` & `poc:validate` exited `0` prior to `agy` launch).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-06/agy-prompt.md), [S00-06 task card](../sprints/sprint-00/tasks/S00-06.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** None (`B-13` `CLOSED`; live provider rights remain `O-04` `PENDING` outside synthetic fake scope).
+9. **Pending decisions:** `GW01`–`GW14` (`PENDING`), `O-04` (production/live LLM rights), `O-01`, `O-03`, `O-05`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Run `agy --model gemini-4-hydrogen-medium` on `feat/s00-06-gateway-synthetic` for Phases 3–5.
+
+- **Delegation & Review Status:**
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-06 Phase 1–2 intake (awaiting B-13 owner confirmation) — 2026-12-03T16:44+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-06` (`Gateway compatibility synthetic`) — Phase 1 context recovery complete (`Status: NOT_STARTED`, Phase 2 awaiting `B-13` owner confirmation before delegating Phases 3–5 to `agy`).
+2. **Branch and commit SHA:** `feat/s00-06-gateway-synthetic` branched cleanly from `origin/main` (`c8e3b84`, after PR `#29` merged `S00-05` Phase 9 acceptance).
+3. **Working tree and uncommitted changes:** Intake metadata updates in `docs/execution/{BLOCKERS,CURRENT_TASK,HANDOFF,PROJECT_STATUS}.md` only; zero code/workspace/lockfile edits yet; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` to `c8e3b84`, verified `S00-01`–`S00-05` & `S00-09` `DONE`/`ACCEPTED`, read `S00-06.md`, `GATES.md` (`GW01`–`GW14`), `BASELINE.md`, `DOMAIN_API.md`, `SECURITY.md`, `EVIDENCE.md`, `OPEN_DECISIONS.md`, `@azync/security` ports, and `validate_evidence.mjs` / `validate_handoff.py`; logged `B-13` in `docs/execution/BLOCKERS.md`.
+5. **Remaining work:** Owner confirms `B-13` (`packages/ai-runtime` zero-new-dep workspace wiring, `paidProviderCalls: 0` synthetic HTTP fake vs any explicit live Nghimmo scope, `poc-results/S00-06/` bundle path), then write `poc-results/S00-06/agy-prompt.md` and delegate Phases 3–5 to `agy --model gemini-4-hydrogen-medium`.
+6. **Actual test results:** Intake only (`pnpm poc:validate` & `python tools/validate_handoff.py` run after updating intake docs).
+7. **Evidence file paths:** [S00-06 task card](../sprints/sprint-00/tasks/S00-06.md), [BLOCKERS.md](BLOCKERS.md), [CURRENT_TASK.md](CURRENT_TASK.md).
+8. **Known blockers:** `B-13` (`OPEN` — awaiting owner scope/workspace/synthetic-only confirmation before editing manifests or running `agy`).
+9. **Pending decisions:** `B-13` (`S00-06` Phase 2 sign-off); `O-04` (production LLM rights/privacy remain downstream even after `GW14`), `O-01`, `O-03`, `O-05`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Owner confirms `B-13` (e.g., synthetic HTTP fake `paidProviderCalls: 0` + zero-new-dep `@azync/ai-runtime` -> "làm đi") so `agy` can start `S00-06` implementation.
+
+- **Delegation & Review Status:**
+  - `Checklist state:` Phase 1 `[x]`, Phases 2–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
 ## S00-05 Phase 9 owner acceptance (DONE / ACCEPTED) — 2026-12-03T16:22+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-05` (`Durable jobs and scheduler`) — **DONE** (Phases 1–9 complete; owner acceptance recorded after PR [`iamtichin/azync#28`](https://github.com/iamtichin/azync/pull/28) passed 10/10 GitHub Actions checks on `92a4f60a25dc03db5f3a8059c587d2c56be855ca` and merged into `main` at `7e7b84a`).

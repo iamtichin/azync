@@ -61,8 +61,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW01.json"
   },
   {
     "id": "GW02",
@@ -70,8 +72,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW02.json"
   },
   {
     "id": "GW03",
@@ -79,8 +83,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW03.json"
   },
   {
     "id": "GW04",
@@ -88,8 +94,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW04.json"
   },
   {
     "id": "GW05",
@@ -97,8 +105,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW05.json"
   },
   {
     "id": "GW06",
@@ -106,8 +116,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW06.json"
   },
   {
     "id": "GW07",
@@ -115,8 +127,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW07.json"
   },
   {
     "id": "GW08",
@@ -124,8 +138,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW08.json"
   },
   {
     "id": "GW09",
@@ -133,8 +149,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW09.json"
   },
   {
     "id": "GW10",
@@ -142,8 +160,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW10.json"
   },
   {
     "id": "GW11",
@@ -151,8 +171,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW11.json"
   },
   {
     "id": "GW12",
@@ -160,8 +182,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW12.json"
   },
   {
     "id": "GW13",
@@ -169,8 +193,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW13.json"
   },
   {
     "id": "GW14",
@@ -178,8 +204,10 @@
     "tasks": [
       "S00-06"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-06/report.md",
+    "resultsFile": "poc-results/S00-06/results-GW14.json"
   },
   {
     "id": "F01",

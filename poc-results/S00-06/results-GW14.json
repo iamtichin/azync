@@ -1,0 +1,23 @@
+{
+  "gateId": "GW14",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "c8e3b84",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261203 },
+  "budget": { "paidProviderCalls": 0, "scope": "Synthetic-only privacy/permission verification; O-04 live rights remain unapproved" },
+  "criteria": [
+    {
+      "id": "GW14.privacy_consent_and_no_cv_gate",
+      "expected": "assertGatewayPrivacyAuthorized enforces active consent, workflow permission, syntheticModeOnly (O-04), canary rejection, and real CV/PII rejection, with sanitized logs/traces/audit.",
+      "actual": "Verified in tests/security/gateway-privacy-quota-boundary.spec.ts and tests/integration/s00-06-gateway.spec.ts.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Passing GW14 in synthetic mode does NOT approve live provider keys, real user data, or production LLM usage (O-04 remains PENDING)."
+  ],
+  "ownerApproval": null
+}

@@ -1,0 +1,24 @@
+{
+  "gateId": "GW08",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "c8e3b84",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261203 },
+  "budget": { "paidProviderCalls": 0, "scope": "Loopback 127.0.0.1 scripted HTTP fake gateway only" },
+  "criteria": [
+    {
+      "id": "GW08.usage_accounting_unknown_preserved",
+      "expected": "Integer usage tokens are normalized as reported; omitted usage is preserved as measurementState: 'unknown' with null counts (never coerced to 0).",
+      "actual": "Verified in tests/security/gateway-privacy-quota-boundary.spec.ts and tests/integration/s00-06-gateway.spec.ts.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/verification-summary.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Executed against local 127.0.0.1 scripted fake HTTP gateway only (paidProviderCalls: 0).",
+    "O-04 live/production LLM rights remain unapproved."
+  ],
+  "ownerApproval": null
+}
