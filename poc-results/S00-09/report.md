@@ -4,7 +4,7 @@
 - **Branch:** `feat/s00-09-browser-sandbox` (branched from `main` `e44d588ef102afd8b358834180f408b0671e667a`)
 - **Date:** `2026-12-03` (Asia/Saigon)
 - **Model:** Gemini 4 Hydrogen (Medium)
-- **Target Gates:** `P08.11` (`COMPLETE` / `PENDING`), `P09.4` (`COMPLETE` / `PENDING`)
+- **Target Gates:** `P08.11` (`COMPLETE` / `ACCEPTED` on `2026-12-03T14:00+07:00`), `P09.4` (`COMPLETE` / `ACCEPTED` on `2026-12-03T14:00+07:00`, [owner-acceptance.md](owner-acceptance.md))
 - **Paid Provider Calls:** `0`
 
 ## Summary of Implemented Scope

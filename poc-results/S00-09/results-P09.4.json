@@ -1,7 +1,7 @@
 {
   "gateId": "P09.4",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "e44d588ef102afd8b358834180f408b0671e667a",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": null },
@@ -19,5 +19,10 @@
   "limitations": [
     "Verified against local Docker Desktop 29.9.3 Compose networks using synthetic fixtures only."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-03T14:00+07:00",
+    "record": "owner-acceptance.md"
+  }
 }

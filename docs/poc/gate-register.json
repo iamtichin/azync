@@ -540,7 +540,7 @@
       "S00-09"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-09/results-P08.11.json"
   },
   {
@@ -628,7 +628,7 @@
       "S00-09"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-09/results-P09.4.json"
   },
   {
