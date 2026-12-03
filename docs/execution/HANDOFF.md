@@ -1,5 +1,27 @@
 # Active Agent Handoff
 
+## Wave 00.2 DONE / ACCEPTED (`S00-04` + `S00-09`), Wave 00.3 intake ready — 2026-12-03T14:00+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-09` (`Browser sandbox and network boundary`) — **DONE (`Phase 9 ACCEPTED`)** alongside `S00-04` (`DONE` / `ACCEPTED`). Wave `00.1` + `00.2` (`S00-01`–`S00-04`, `S00-09`) are all complete; Wave `00.3` (`S00-05`, `S00-06`, `S00-07`, `S00-11`) is ready for owner task selection.
+2. **Branch and commit SHA:** `chore/s00-09-acceptance` branched cleanly from merged `origin/main` (`ec8c2747036f2145b1c11509fdca4f9cfe5bf649` PR `#26`).
+3. **Working tree and uncommitted changes:** Only `S00-09` Phase 9 acceptance doc/register updates on `chore/s00-09-acceptance`; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` untouched.
+4. **Completed work:** PR `#26` reached **10/10 PASS** on GitHub Actions (`CI` `47053257650`, `Integration` `47053257814`, `Security` `47053257765`, `Mobile` `47053257672` on `2f09251`) and merged into `main` (`ec8c274`); owner confirmed both `S00-09` and `S00-04` `DONE` (`“okay tôi xác nhận s00 09 và s00 04 done nhé và chuẩn bị cho tiến trình tiếp theo”`); persisted [owner-acceptance.md](../../poc-results/S00-09/owner-acceptance.md), `P08.11` & `P09.4` -> `ACCEPTED`, and `O-02` `S00-09` sandbox addendum.
+5. **Remaining work:** Owner merges `chore/s00-09-acceptance` PR into `main` and chooses the first Wave `00.3` task (recommended: `S00-05` `Durable jobs and scheduler`) plus any required `B-XX` schema/lockfile confirmation.
+6. **Actual test results:** PR `#26` CI 10/10 PASS on `2f09251`; post-acceptance `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check` EXIT `0`.
+7. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-09/owner-acceptance.md), [report.md](../../poc-results/S00-09/report.md), [pr-summary.md](../../poc-results/S00-09/pr-summary.md), [agy-review.md](../../poc-results/S00-09/agy-review.md), [agent-review.md](../../poc-results/S00-09/agent-review.md), `poc-results/S00-09/results-P*.json`.
+8. **Known blockers:** None active (`B-10`, `B-11` `CLOSED`).
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Merge `chore/s00-09-acceptance` PR into `main`, then initiate Wave `00.3` (`S00-05` recommended) per owner direction.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `S00-09` implemented/remediated by `agy --model gemini-4-hydrogen-medium`; reviewed by `Gemini 4 Hydrogen (High)`.
+  - `Checklist state:` `S00-09` Phases 1–9 `[x]` (`DONE`).
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-09/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED` — `IR-S09-01` `RESOLVED` ([agent-review.md](../../poc-results/S00-09/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `ACCEPTED` (`2026-12-03T14:00+07:00`, [owner-acceptance.md](../../poc-results/S00-09/owner-acceptance.md)).
+
+---
+
 ## S00-09 rebased onto main (post-PR #25) ready for verification & PR — 2026-12-03T13:40+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-09` (`Browser sandbox and network boundary`) — Phases 1–8 complete (`INDEPENDENT_REVIEW` approved after `IR-S09-01` remediation), rebased onto `origin/main` (`61c1e0801a6582427b95c2d0b548f88a9e3a1d7d` after `S00-04` PR `#25` merge), awaiting CI + Phase 9 (`OWNER_ACCEPTANCE`); backlog status `REVIEW`, target gates `P08.11`, `P09.4` `COMPLETE` / `PENDING`.

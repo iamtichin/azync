@@ -1,8 +1,8 @@
 # PR Summary — S00-09: Browser Sandbox and Network Boundary
 
-- **Task:** `S00-09` (`Status: REVIEW`)
-- **Branch:** `feat/s00-09-browser-sandbox` (from `main` `e44d588ef102afd8b358834180f408b0671e667a`)
-- **Target Gates:** `P08.11` (`COMPLETE` / `PENDING`), `P09.4` (`COMPLETE` / `PENDING`)
+- **Task:** `S00-09` (`Status: DONE` — Phase 9 owner acceptance recorded `2026-12-03T14:00+07:00`, [owner-acceptance.md](owner-acceptance.md); PR `#26` 10/10 PASS on `2f09251`: `CI` `47053257650`, `Integration` `47053257814`, `Security` `47053257765`, `Mobile` `47053257672`, merged `ec8c274`)
+- **Branch:** `feat/s00-09-browser-sandbox` (rebased onto `main` `61c1e08`, merged at `ec8c274`)
+- **Target Gates:** `P08.11` (`COMPLETE` / `ACCEPTED`), `P09.4` (`COMPLETE` / `ACCEPTED`)
 
 ## Changes
 - `infra/network/egress-policy.json` & `infra/network/seccomp-browser.json`: denied IPv4/IPv6 CIDRs, denied host suffixes, and least-privilege Docker seccomp profile allowing Chromium userns sandbox while denying dangerous kernel syscalls.

@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-09 Browser sandbox and network boundary — 2026-12-03T13:40+07:00
+## S00-09 Browser sandbox and network boundary — 2026-12-03T14:00+07:00
 
-- **Task card:** [S00-09](../sprints/sprint-00/tasks/S00-09.md) (`Priority: P0 before untrusted browsing`, `Status: REVIEW` — Phases 1–8 complete on `feat/s00-09-browser-sandbox`, rebased onto `main` `61c1e08` after `S00-04` PR `#25` merge; pushing to open PR straight into `main` per owner authorization).
+- **Task card:** [S00-09](../sprints/sprint-00/tasks/S00-09.md) (`Priority: P0 before untrusted browsing`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-03T14:00+07:00` in [owner-acceptance.md](../../poc-results/S00-09/owner-acceptance.md) after PR `#26` passed 10/10 GitHub Actions checks on `2f09251` and merged into `main` at `ec8c274`).
 - **Prerequisites verified:** `S00-01` (`2026-12-01`), `S00-02` (`2026-12-02T04:00+07:00`), `S00-03` (`2026-12-02T15:39+07:00`), and `S00-04` (`2026-12-03T13:26+07:00`, `61c1e08` PR `#25`) all `DONE` / `ACCEPTED` on `origin/main`.
-- **Branch/base & working tree:** `feat/s00-09-browser-sandbox` rebased cleanly onto `main` (`61c1e0801a6582427b95c2d0b548f88a9e3a1d7d`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `P08.11` (SSRF/browser and renderer isolation), `P09.4` (private networks and browser/renderer egress) — both `COMPLETE` / `PENDING`.
+- **Branch/base & working tree:** `feat/s00-09-browser-sandbox` (`2f09251`) merged into `main` (`ec8c274`, PR `#26`); Phase 9 owner-acceptance record committed on `chore/s00-09-acceptance`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P08.11` (SSRF/browser and renderer isolation), `P09.4` (private networks and browser/renderer egress) — both `COMPLETE` / `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-09/owner-acceptance.md)).
 - **Host capabilities verified (`2026-12-03T01:08+07:00`):** Docker Desktop `29.9.3` (`linux/x86_64`), `SecurityOptions=[name=seccomp,profile=builtin name=cgroupns]`; `playwright-core@1.65.2` (0 transitive runtime npm deps).
 - **Scoped plan & affected paths (`B-11` lockfile confirmation closed):**
   - `infra/network/` (`seccomp-browser.json`, `egress-policy.json`) & `infra/docker/` (`browser-sandbox.Dockerfile` using pinned `node:24.18.0-bookworm-slim` + non-root `sandboxuser` + Chromium; `compose.sandbox.yml` enforcing isolated `azync_data`, `azync_discovery`, and `internal: true` `azync_renderer` networks, `cap_drop: ALL`, `no-new-privileges: true`, bounded CPU/RAM/pids, zero Docker socket, zero DB/provider secrets).
@@ -20,10 +20,10 @@
 - [x] **5. Self-review:** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-09/agy-review.md).
 - [x] **6. Independent review/remediation:** Round 1 finding `IR-S09-01` remediated by `agy` (`task-1170`) and closed after Round 2 verification (`task-1178`) in [agent-review.md](../../poc-results/S00-09/agent-review.md).
 - [x] **7. Evidence validation:** `pnpm poc:validate` and `python tools/validate_handoff.py` exited `0`; `docker ps -a` clean.
-- [x] **8. Git checkpoint:** Rebased checkpoint committed on `feat/s00-09-browser-sandbox` (`61c1e08` base), pushed to PR into `main` per owner authorization.
-- [ ] **9. Owner acceptance:** pending (`P08.11`, `P09.4`, plus `O-02` follow-up).
+- [x] **8. Git checkpoint:** Rebased checkpoint committed on `feat/s00-09-browser-sandbox` (`2f09251`), pushed to PR `#26` (10/10 green), and merged into `main` (`ec8c274`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-03T14:00+07:00`: `S00-09` -> `DONE`, `P08.11` & `P09.4` + `O-02` sandbox pins -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-09/owner-acceptance.md)).
 
-**Exact next action:** Owner verifies CI checks on the `S00-09` PR, merges into `main`, and records Phase 9 owner acceptance (`P08.11`, `P09.4`, `O-02` sandbox pins).
+**Exact next action:** Merge `chore/s00-09-acceptance` into `main` and begin Wave `00.3` (`S00-05` `Durable jobs and scheduler` / `S00-06` / `S00-07` / `S00-11`) per owner direction.
 
 ## S00-04 Safe telemetry and policy harness — 2026-12-03T13:26+07:00
 
