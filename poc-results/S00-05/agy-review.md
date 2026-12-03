@@ -24,7 +24,7 @@
 - `IR-S05-04`: Added integration test in `tests/integration/s00-05-durable-jobs.spec.ts` proving real `pg-boss` delivery -> `acquireLease` + `completeJobRun` -> simulated crash before `workerBoss.complete` -> queue redelivery triggers `SafeAppError('TASK_TERMINAL', ...)` with 0 duplicate logical commits.
 
 ## CI Remediation (`IR-S05-CI-01`)
-- `IR-S05-CI-01`: Updated `.gitleaks.toml` (gitleaks v8.24.3) to replace the single `[allowlist]` table with two strict `[[allowlists]]` array-of-tables blocks (`condition = "AND"`, `regexTarget = "secret"`):
+- `IR-S05-CI-01`: Updated `.gitleaks.toml` (gitleaks v8.24.3) to use singular `[allowlist]` (`condition = "AND"`, `regexTarget = "secret"`; top-level `[[allowlists]]` is ignored by v8.24.3 for `generic-api-key`) covering both:
   1. Existing S00-01 OpenAPI SHA-256 checksum in `^poc-results/S00-01/metrics\.json$` (`^B134328D04DE911B987296984FF1A8C184369E0DEC873587E89A2A1F082379E5$`).
   2. Synthetic test `idempotencyKey` literals in `^tests/integration/s00-05-durable-jobs\.spec\.ts$` (`^(p10_fault_key|q05_approval_key)$`) falsely flagged by `generic-api-key` in commit `990745f` (PR #28).
 
