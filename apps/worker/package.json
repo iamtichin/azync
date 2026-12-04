@@ -8,10 +8,12 @@
     "build": "node ../../tools/clean-dist.mjs && tsc -p tsconfig.build.json"
   },
   "dependencies": {
+    "@azync/cv-renderer": "workspace:*",
     "@azync/database": "workspace:*",
     "@azync/jobs": "workspace:*",
     "@azync/observability": "workspace:*",
     "@azync/security": "workspace:*",
+    "drizzle-orm": "0.45.4",
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "reflect-metadata": "0.2.2",

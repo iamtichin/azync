@@ -1,5 +1,228 @@
 # Active Agent Handoff
 
+## S00-10 Phase 8 local checkpoint ready for owner review — 2026-12-05T04:38+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — **Phases 1–8 complete (`REVIEW`, awaiting Phase 9 owner acceptance)** on `feat/s00-10-pdf-artifact`.
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` atop `origin/main` (`e8a11a6`); preparing clean local commit on `feat/s00-10-pdf-artifact` (no push, no merge).
+3. **Working tree and uncommitted changes:** `packages/cv-renderer/` (`0` new external npm deps), `apps/worker/src/documents/`, `packages/database/` (`src/schema.ts`, `drizzle/0005_abnormal_doctor_faustus.sql`, `drizzle/meta/*`), `infra/docker/browser-sandbox.Dockerfile`, workspace wiring (`apps/worker/package.json`, `eslint.config.mjs`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `scripts/check-affected.mjs`, `tools/clean-dist.mjs`), `tests/fixtures/cv/cv-fixtures.v1.json`, `tests/{unit,security,integration}/`, `poc-results/S00-10/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,tasks/S00-10.md}`, and `docs/execution/*`; untouched: `packages/browser-sandbox/`, `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Closed all Round 1 (`IR-S10-01`..`IR-S10-04`) and Round 2 (`IR-S10-05` / `B-17` Option B) findings via `agy` + Round 3 independent verification; all static, unit, smoke, security, sequential integration (`8/8` files / `41/41` tests including 5 real Docker Poppler cases + `CvRenderWorker` concurrency/rollback/race/BOLA/purge), and evidence/handoff validators exited `0`.
+5. **Remaining work:** Phase 9 owner review (`S00-10`, `P05` `PARTIAL` due to `BLOCKED` `P05.android_viewer_share` until `S00-12`/`S00-13` & `O-01`, `P10.8` `COMPLETE`, push + PR `#37` authorization).
+6. **Actual test results (Round 3 independent verification):** `pnpm install --frozen-lockfile` (`11` projects), `pnpm check` (`eslint`, `tsc`, `flutter analyze`), `pnpm test:unit` (`8` files / `32` tests), `pnpm test:smoke` (`4/4`), `pnpm test:security` (`8` files / `34` tests), `pnpm exec vitest run tests/integration --fileParallelism=false` (`8` files / `41` tests in `247.90s`; `s00-10` `2/2` with `pdfRenderDurationMs` `697–1103ms`, `sessionDurationMs` `3760–6407ms`, `popplerDurationMs` `253–885ms`, `rssMb` `116.75–117.50MB`), `pnpm poc:validate` (`11` bundles / `51` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), `git diff --check`, and `docker ps -a` (`0` leftover test containers) all `EXIT 0`.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-10/agent-review.md), [agy-review.md](../../poc-results/S00-10/agy-review.md), [report.md](../../poc-results/S00-10/report.md), [pr-summary.md](../../poc-results/S00-10/pr-summary.md), [metrics.json](../../poc-results/S00-10/metrics.json), [results-P05.json](../../poc-results/S00-10/results-P05.json), [results-P10.8.json](../../poc-results/S00-10/results-P10.8.json), [verification-summary.txt](../../poc-results/S00-10/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-16`, `B-17` `CLOSED`; `P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13` & `O-01`; `O-08` remains `PENDING`).
+9. **Pending decisions:** `P05`, `P10.8` (`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14`.
+10. **Exact next action:** Owner reviews local commit on `feat/s00-10-pdf-artifact`, authorizes push + PR `#37`, and records Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) completed implementation & Round 1–2 remediations.
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-10/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED FOR PHASE 8 LOCAL CHECKPOINT (Round 3)` ([agent-review.md](../../poc-results/S00-10/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 B-17 Option B approved by owner — delegated Round 2 remediation to agy — 2026-12-05T04:06+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — **Phase 6 Round 2 remediation (`B-17` `CLOSED` via Option B)**; `agy --model gemini-4-hydrogen-medium` implementing latency metric split and re-running full suite.
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` atop `origin/main` (`e8a11a6`); uncommitted working tree (no push, no merge).
+3. **Working tree and uncommitted changes:** Same `S00-10` working tree + updated `BLOCKERS.md` (`B-17` `CLOSED`); untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Closed `IR-S10-01`..`IR-S10-04`; closed `B-17` with explicit owner approval of Option B (`2026-12-05T04:06+07:00`).
+5. **Remaining work:** `agy` applies Option B (`pdfRenderDurationMs <= 5000/8000` + `sessionDurationMs <= 10000/12000`), updates `poc-results/S00-10/*`, and re-runs full verification -> Round 3 independent verification -> Phase 8 local commit -> Phase 9 owner acceptance.
+6. **Actual test results (pre-Option-B):** `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`, `docker ps -a` clean all `EXIT 0`; `tests/integration` `40/41` (`s00-10` test 1 hit cold-launch `6564ms > 5000ms`).
+7. **Evidence file paths:** [BLOCKERS.md](BLOCKERS.md), [agent-review.md](../../poc-results/S00-10/agent-review.md), [report.md](../../poc-results/S00-10/report.md), [results-P05.json](../../poc-results/S00-10/results-P05.json), [results-P10.8.json](../../poc-results/S00-10/results-P10.8.json).
+8. **Known blockers:** None (`B-17` `CLOSED`; `P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13` & `O-01`; `O-08` remains `PENDING`).
+9. **Pending decisions:** `P05`, `P10.8` (`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14`.
+10. **Exact next action:** Wait for `agy --model gemini-4-hydrogen-medium` to finish `IR-S10-05` (Option B), then execute Round 3 independent verification and Phase 8 local checkpoint.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) implementing Option B (`IR-S10-05`).
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` Pending update after Option B.
+  - `INDEPENDENT_REVIEW:` Round 3 pending after `agy`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 Phase 6 Round 2 complete — blocked on owner decision `B-17` (`P10.8` latency) — 2026-12-05T04:02+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — **Phase 6 Round 2 `INDEPENDENT_REVIEW` complete (`BLOCKED` on `B-17` / `IR-S10-05`)**; Phases 1–5 & Round 1 remediation verified, waiting for owner decision before committing/pushing.
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` atop `origin/main` (`e8a11a6`); uncommitted working tree preserved (no push, no merge).
+3. **Working tree and uncommitted changes:** All `S00-10` code/DB/Docker/test/PoC deliverables including `agy` Round 1 fixes (`gate-register.json`, `cv-render-worker.ts`, `s00-10-pdf-artifact.spec.ts`, `poc-results/S00-10/*`, `docs/execution/*`); untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Closed `IR-S10-01`..`IR-S10-04`; independently verified `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test:unit` (`8` files / `32` tests), `pnpm test:smoke` (`4/4`), `pnpm test:security` (`8` files / `34` tests), `pnpm poc:validate` (`11` bundles / `51` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), `git diff --check`, `docker ps -a` clean, and `40/41` integration tests (`s00-10` `CvRenderWorker` PG/rollback/zombie/race/BOLA/purge test `PASS` `57614ms`); updated `results-P05.json`, `results-P10.8.json`, `report.md`, `logs/verification-summary.txt`, `agent-review.md`, and `BLOCKERS.md` (`B-17`) honestly.
+5. **Remaining work:** Owner decides `B-17` (`IR-S10-05`: Option A warm Chromium context pooling to pass `<=5000ms`, Option B approved split of cold-launch vs warm `page.pdf()` target in `cv-fixtures.v1.json`, or Option C checkpoint documented PoC `FAIL`) -> finalize Phase 8 local commit / CI push if authorized -> Phase 9 owner acceptance (`P05.android_viewer_share` remains `BLOCKED` until `S00-12`/`S00-13` & `O-01`; `O-08` remains `PENDING`).
+6. **Actual test results (Round 2 independent run):** `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test:unit` (`8` files / `32` tests), `pnpm test:smoke` (`4/4`), `pnpm test:security` (`8` files / `34` tests), `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`, `docker ps -a` clean all `EXIT 0`; `vitest run tests/integration --fileParallelism=false` `EXIT 1` (`40/41` across `7/8` files; `s00-10` test 1 `FAIL`: `classic_normal_vi` cold-start `6564ms > 5000ms`, aborting cases 2–5).
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-10/agent-review.md), [agy-review.md](../../poc-results/S00-10/agy-review.md), [report.md](../../poc-results/S00-10/report.md), [results-P05.json](../../poc-results/S00-10/results-P05.json), [results-P10.8.json](../../poc-results/S00-10/results-P10.8.json), [verification-summary.txt](../../poc-results/S00-10/logs/verification-summary.txt), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** **`B-17` `OPEN`** (`P10.8` cold-start Chromium render `6564ms`/`6864ms > 5000ms` pre-run target; `P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13` & `O-01`; `O-08` remains `PENDING`).
+9. **Pending decisions:** **`B-17` (`S00-10` latency target/architecture)**, `P05`, `P10.8` (`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14`.
+10. **Exact next action:** Ask owner to resolve `B-17` (`Option A` / `Option B` / `Option C`) and confirm whether to commit/remediate before PR/push.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) finished Round 1 remediation.
+  - `Checklist state:` Phases 1–5 `[x]`, Phase 6 `[ ]` (`IR-S10-01`..`IR-S10-04` closed, `IR-S10-05` / `B-17` awaiting owner decision), Phase 7 `[x]`, Phases 8–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-10/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `BLOCKED ON B-17 (Round 2)` ([agent-review.md](../../poc-results/S00-10/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 Phase 6 Round 1 review sent to agy — 2026-12-05T03:31+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — **Phase 6 Round 1 `INDEPENDENT_REVIEW` (`CHANGES REQUESTED`)**; `IR-S10-01`..`IR-S10-04` sent to `agy --model gemini-4-hydrogen-medium`.
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` atop `origin/main` (`e8a11a6`); uncommitted working tree (no push, no merge).
+3. **Working tree and uncommitted changes:** Same `S00-10` working tree plus [agent-review.md](../../poc-results/S00-10/agent-review.md) (`Round 1`); `poc-results/S00-01/bluestacks-check.png` & `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Audited `S00-10` diff, `@azync/jobs` callers, `tools/validate_handoff.py`, `tests/{unit,security,integration}/`, and `poc-results/S00-10/*`; recorded 2 Must-fix (`IR-S10-01` missing `evidence` in `gate-register.json`, `IR-S10-02` `CvRenderWorker.processRenderJob` post-commit purge / lease-fencing race / leaked duplicate lease) and 2 Should-fix (`IR-S10-03` missing mid-render consent revoke & `consentVersion` & zombie/race tests, `IR-S10-04` placeholder `logs/verification-summary.txt`).
+5. **Remaining work:** `agy` remediates `IR-S10-01`..`IR-S10-04` -> Round 2 independent verification & full test rerun -> Phase 8 local git checkpoint -> Phase 9 owner acceptance (`P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13` & `O-01`; `O-08` remains `PENDING`).
+6. **Actual test results (Round 1 entry):** `pnpm poc:validate` EXIT `0` (`11` bundles / `51` files), `python tools/validate_handoff.py` EXIT `1` (`KeyError: 'evidence'` -> `IR-S10-01`), `git diff --check` EXIT `0`, `docker ps -a` clean (`0` test containers).
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-10/agent-review.md), [agy-review.md](../../poc-results/S00-10/agy-review.md), [report.md](../../poc-results/S00-10/report.md), [pr-summary.md](../../poc-results/S00-10/pr-summary.md), [metrics.json](../../poc-results/S00-10/metrics.json), [verification-summary.txt](../../poc-results/S00-10/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-16` `CLOSED`; `P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13` & `O-01`; `O-08` remains `PENDING`).
+9. **Pending decisions:** `P05`, `P10.8` (`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** `agy --model gemini-4-hydrogen-medium` remediates `IR-S10-01`..`IR-S10-04`, then receiving agent performs Round 2 independent verification.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) remediating Round 1 findings.
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-10/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `CHANGES REQUESTED (Round 1)` ([agent-review.md](../../poc-results/S00-10/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 paused cleanly at Phase 6 entry — 2026-12-05T00:08+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — **PAUSED cleanly** per owner request (`"tam dung task"`); Phases 3–5 implementation, tests, and `agy-review.md` (`SELF_REVIEW`) finished at `00:07:20+07:00`, ready to begin Phase 6 independent `ponytail-review` upon resume.
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` atop `origin/main` (`e8a11a6`); uncommitted working tree preserved cleanly (no push, no merge).
+3. **Working tree and uncommitted changes:** Same `S00-10` working tree listed in the `23:59+07:00` checkpoint below (`packages/cv-renderer/`, `apps/worker/src/documents/`, `0005_abnormal_doctor_faustus.sql`, `browser-sandbox.Dockerfile`, `tests/fixtures/cv/`, `tests/{unit,security,integration}/`, `poc-results/S00-10/*`, `docs/{poc,sprints,execution}/*`); `poc-results/S00-01/bluestacks-check.png` & `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Cancelled `task-2932` & timer `task-2969` cleanly; verified `docker ps -a` clean (`0` leftover test/sandbox containers) and `pnpm poc:validate` PASS (`11` bundles / `51` results files).
+5. **Remaining work:** On resume, inspect `docs/poc/gate-register.json` (`python tools/validate_handoff.py` failed with `KeyError: 'evidence'`), run Phase 6 independent `ponytail-review` (`poc-results/S00-10/agent-review.md`) + full test re-verification, remediate any findings via `agy`, commit locally (Phase 8), and hand off for Phase 9 owner acceptance.
+6. **Actual test results (on pause check):** `pnpm poc:validate` EXIT `0` (`11` bundles / `51` results files); `python tools/validate_handoff.py` EXIT `1` (`KeyError: 'evidence'` in `gate-register.json` for `S00-10` entry — queue into Phase 6); `git diff --check` EXIT `0`; `docker ps -a` clean (`0` test containers).
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-10/agy-review.md), [report.md](../../poc-results/S00-10/report.md), [pr-summary.md](../../poc-results/S00-10/pr-summary.md), [metrics.json](../../poc-results/S00-10/metrics.json), [verification-summary.txt](../../poc-results/S00-10/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-16` `CLOSED`; `P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13` & `O-01`; `O-08` remains `PENDING`).
+9. **Pending decisions:** `P05`, `P10.8` (`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** When resumed, run Phase 6 independent `ponytail-review` on `feat/s00-10-pdf-artifact` (including fixing `gate-register.json` `evidence` field caught by `validate_handoff.py`).
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) cleanly stopped.
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-10/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `NOT_STARTED` (paused at Phase 6 entry).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 Phases 3–5 complete & ready for Phase 6 independent review — 2026-12-04T23:59+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — Phases 3–5 complete (`REVIEW`, `SELF_REVIEW` in [agy-review.md](../../poc-results/S00-10/agy-review.md)), awaiting Phase 6 independent `ponytail-review`; target gates `P05` (`PARTIAL`/`PENDING`, `P05.android_viewer_share` `BLOCKED` until `S00-12`/`S00-13` & `O-01`), `P10.8` (`COMPLETE`/`PENDING`).
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` atop `origin/main` (`e8a11a6`); uncommitted working tree ready for Phase 6 independent review (no push, no merge).
+3. **Working tree and uncommitted changes:** `packages/cv-renderer/` (`0` new external npm deps), `apps/worker/src/documents/`, `packages/database/` (`src/schema.ts`, `drizzle/0005_abnormal_doctor_faustus.sql`, `drizzle/meta/*`), `infra/docker/browser-sandbox.Dockerfile`, workspace wiring (`apps/worker/package.json`, `eslint.config.mjs`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `scripts/check-affected.mjs`, `tools/clean-dist.mjs`), `tests/fixtures/cv/`, `tests/{unit,security,integration}/`, `poc-results/S00-10/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,tasks/S00-10.md}`, and `docs/execution/*`. Untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Verified & fixed `enqueueCvRenderJob` allowlist payload (`targetId`), `parsePdffonts` (`CID TrueType`), `verifyPopplerOutputs` (`vi-VN` case-insensitive heading match), and `browser-sandbox.Dockerfile` (`Acquire::ForceIPv4=true`, `Acquire::Retries=3`); added DB-rollback-after-storage-failure, stale `approvalVersion`, and concurrent render isolation assertions; ran full verification suite including real Docker Chromium + Poppler + Testcontainers `postgres:18.7`; populated `poc-results/S00-10/*` and `agy-review.md`.
+5. **Remaining work:** Phase 6 independent `ponytail-review` (`poc-results/S00-10/agent-review.md`), Phase 8 local git checkpoint, and Phase 9 owner acceptance (`P05.android_viewer_share` remains `BLOCKED` until `S00-12`/`S00-13` & `O-01`; `O-08` remains `PENDING`).
+6. **Actual test results:** See [verification-summary.txt](../../poc-results/S00-10/logs/verification-summary.txt) and [agy-review.md](../../poc-results/S00-10/agy-review.md) for exact post-final-edit command outputs and counts.
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-10/agy-review.md), [report.md](../../poc-results/S00-10/report.md), [pr-summary.md](../../poc-results/S00-10/pr-summary.md), [environment.json](../../poc-results/S00-10/environment.json), [metrics.json](../../poc-results/S00-10/metrics.json), [results-P05.json](../../poc-results/S00-10/results-P05.json), [results-P10.8.json](../../poc-results/S00-10/results-P10.8.json), [verification-summary.txt](../../poc-results/S00-10/logs/verification-summary.txt).
+8. **Known blockers:** None for `S00-10` server/sandbox/Poppler scope (`B-16` `CLOSED`); `P05.android_viewer_share` (`S00-12`/`S00-13`, `O-01`) and `O-08` remain separate downstream.
+9. **Pending decisions:** `P05`, `P10.8` (`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Receiving agent performs Phase 6 independent `ponytail-review` of `S00-10` on `feat/s00-10-pdf-artifact`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) on `feat/s00-10-pdf-artifact`.
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-10/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `PENDING`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 resumed after machine restart (Phases 3–5 delegated to agy) — 2026-12-04T23:26+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — **RESUMED** Phases 3–5 (`NOT_STARTED` on backlog; `B-16` `CLOSED`; `agy --model gemini-4-hydrogen-medium` continuing from preserved dirty tree on `feat/s00-10-pdf-artifact`).
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` fast-forwarded cleanly onto `origin/main` (`e8a11a6`, merge of PR `#36` `docs/ponytail-workflow`).
+3. **Working tree and uncommitted changes:** Preserved all pre-restart `S00-10` changes (`packages/cv-renderer/`, `apps/worker/src/documents/`, `0005_abnormal_doctor_faustus.sql`, `browser-sandbox.Dockerfile`, `tests/fixtures/cv/`, `tests/{unit,security,integration}/`, workspace wiring, `poc-results/S00-10/agy-prompt.md`, `docs/execution/*`); `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Verified clean working tree & Docker Desktop `29.9.3` (`0` leftover containers), fast-forwarded `feat/s00-10-pdf-artifact` onto `origin/main` `e8a11a6`, and re-launched `agy --model gemini-4-hydrogen-medium` to resume from existing changes.
+5. **Remaining work:** `agy` finishes/refines implementation (applying mandatory Ponytail rules), executes full tests (`install`, `check`, `test:unit`, `test:smoke`, `test:security`, `S00-09` + `S00-10` + sequential `tests/integration` with Docker+Poppler), generates `poc-results/S00-10/*` + `agy-review.md` (`SELF_REVIEW`), followed by Phase 6 independent `ponytail-review`.
+6. **Actual test results:** Pre-resume state validated (`validate_handoff.py` & `poc:validate` exited `0` prior to restart); full test run executing now via resumed `agy`.
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-10/agy-prompt.md), [S00-10 task card](../sprints/sprint-00/tasks/S00-10.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** None for Phases 3–5 (`B-16` `CLOSED`); `O-08` and `P05.android_viewer_share` (`S00-12`/`S00-13`, `O-01`) remain separate downstream.
+9. **Pending decisions:** `P05`, `P10.8` (`NOT_RUN`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Wait for `agy --model gemini-4-hydrogen-medium` to finish Phases 3–5 and produce `poc-results/S00-10/agy-review.md`, then run Phase 6 independent `ponytail-review`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (resumed in `d:\azync` on `feat/s00-10-pdf-artifact`).
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–4 `[/]`, Phases 5–9 `[ ]`.
+  - `SELF_REVIEW:` `IN_PROGRESS`.
+  - `INDEPENDENT_REVIEW:` `PENDING`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 safe pause for machine shutdown (Phase 3–4 dirty-tree checkpoint) — 2026-12-04T16:51+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — **PAUSED cleanly** mid-Phase 3/4 (`NOT_STARTED` on backlog; `B-16` `CLOSED`; `agy` `task-2823` stopped cleanly per owner shutdown request `"bạn ngưng an toàn nhé do tôi sắp đóng máy"`).
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` at base commit `3fd3134` (note: `origin/main` moved to `e8a11a6` via PR `#36` `docs/ponytail-workflow` commit `cc1f009`, zero overlap with `S00-10` files).
+3. **Working tree and uncommitted changes:** Preserved intact on `feat/s00-10-pdf-artifact`:
+   - Modified: `apps/worker/package.json`, `docs/execution/{BLOCKERS.md,CURRENT_TASK.md,HANDOFF.md,PROJECT_STATUS.md}`, `eslint.config.mjs`, `infra/docker/browser-sandbox.Dockerfile`, `package.json`, `packages/database/drizzle/meta/_journal.json`, `packages/database/src/schema.ts`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `scripts/check-affected.mjs`, `tools/clean-dist.mjs`.
+   - Untracked `S00-10`: `apps/worker/src/documents/`, `packages/cv-renderer/`, `packages/database/drizzle/0005_abnormal_doctor_faustus.sql`, `packages/database/drizzle/meta/0005_snapshot.json`, `poc-results/S00-10/agy-prompt.md`, `tests/fixtures/cv/`, `tests/unit/s00-10-pdf-artifact.spec.ts`, `tests/security/cv-pdf-boundary.spec.ts`, `tests/integration/s00-10-pdf-artifact.spec.ts`.
+   - Preserved untouched: `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/`.
+4. **Completed work:** Synced `S00-10` intake (`B-16` closed); `agy` implemented `@azync/cv-renderer`, `apps/worker/src/documents/`, Drizzle `0005_abnormal_doctor_faustus.sql`, `browser-sandbox.Dockerfile` updates, `tests/fixtures/cv/`, and `S00-10` unit/security/integration specs; `agy` verified `pnpm check` PASS; `agy` (`task-2823`), timer `task-2887`, child build/test processes, and Docker Testcontainers (`0` containers) cleanly stopped/verified absent before shutdown.
+5. **Remaining work:** Resume `agy --model gemini-4-hydrogen-medium` (in `d:\azync` on `feat/s00-10-pdf-artifact`) to run `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `S00-09` + `S00-10` + sequential `tests/integration` (Docker + Poppler + Testcontainers PG), generate `poc-results/S00-10/*` + `agy-review.md` (`SELF_REVIEW`), then run Phase 6 independent `ponytail-review`, Phase 7–8 checkpoint, and Phase 9 acceptance (`P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13`).
+6. **Actual test results:** During `task-2823` prior to stop, `agy` reported `pnpm check` PASS (`eslint .`, `tsc`, `flutter analyze`); post-stop verification checked `python tools/validate_handoff.py`, `pnpm poc:validate`, `git diff --check`, and `docker ps -a` clean (`0` test containers). Unit/smoke/security/integration test execution for `S00-10` remains `NOT_RUN` / incomplete pending resume.
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-10/agy-prompt.md), [S00-10 task card](../sprints/sprint-00/tasks/S00-10.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** None for resuming Phases 3–5 (`B-16` `CLOSED`); `O-08` final brand templates/limits and `P05.android_viewer_share` (`S00-12`/`S00-13`, `O-01`) remain separate downstream.
+9. **Pending decisions:** `P05`, `P10.8` (`NOT_RUN`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Resume `agy --model gemini-4-hydrogen-medium --continue` (applying the updated Ponytail rules in `AGENTS.md`/`AGENT_WORKFLOW.md`) on `feat/s00-10-pdf-artifact` to complete testing, `poc-results/S00-10/*`, and `agy-review.md`, followed by Phase 6 `ponytail-review`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (cleanly stopped for shutdown; resume via `--continue` or fresh `-p` referencing `poc-results/S00-10/agy-prompt.md`).
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–4 `[/]`, Phases 5–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN` (paused before `agy-review.md`).
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 Phase 1–2 intake & delegation to agy — 2026-12-04T16:29+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — Phases 1–2 complete (`B-16` `CLOSED`), delegating Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`); target gates `P05`, `P10.8`.
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` branched cleanly from `origin/main` (`3fd3134` merge of PR `#35`).
+3. **Working tree and uncommitted changes:** Intake/delegation edits (`BLOCKERS.md`, `CURRENT_TASK.md`, `PROJECT_STATUS.md`, `HANDOFF.md`) and prepared brief [agy-prompt.md](../../poc-results/S00-10/agy-prompt.md); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` (`3fd3134`), closed `B-16` (`2026-12-04T16:29+07:00`), finalized `S00-10` Phase 2 plan, authored `poc-results/S00-10/agy-prompt.md`, and launched `agy --model gemini-4-hydrogen-medium`.
+5. **Remaining work:** `agy` implements Phases 3–5 (`@azync/cv-renderer`, Drizzle `0005_*.sql` migration, `poppler-utils` in `browser-sandbox.Dockerfile`, `apps/worker/src/documents/`, `tests/fixtures/cv/`, unit/security/integration tests, and `poc-results/S00-10/*` including `SELF_REVIEW` `agy-review.md`), followed by Phase 6–9 independent review & owner acceptance (`P05` Android viewer/share remains `BLOCKED` until `S00-12`/`S00-13`).
+6. **Actual test results:** Intake only (`validate_handoff.py` & `poc:validate` exited `0` prior to `agy` launch).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-10/agy-prompt.md), [S00-10 task card](../sprints/sprint-00/tasks/S00-10.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** None for Phases 3–5 (`B-16` `CLOSED`); `O-08` final brand templates/limits, `O-01` (`S00-12`), and `P05.android_viewer_share` device runtime (`S00-12`/`S00-13`) remain separate downstream.
+9. **Pending decisions:** `P05`, `P10.8` (`NOT_RUN`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Wait for `agy --model gemini-4-hydrogen-medium` to finish Phases 3–5 and produce `poc-results/S00-10/agy-review.md`, then run Phase 6 independent review.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (running Phases 3–5 in `d:\azync` on `feat/s00-10-pdf-artifact`).
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `IN_PROGRESS` (`agy-review.md` pending `agy` completion).
+  - `INDEPENDENT_REVIEW:` `PENDING`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-10 Phase 1–2 intake & pending B-16 owner confirmation — 2026-12-04T16:15+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — Phase 1 complete, Phase 2 prepared (`NOT_STARTED`, blocked at `B-16` awaiting owner scope confirmation before launching `agy`); target gates `P05`, `P10.8`.
+2. **Branch and commit SHA:** `feat/s00-10-pdf-artifact` branched cleanly from `origin/main` (`3fd3134` merge of PR `#35`).
+3. **Working tree and uncommitted changes:** Intake/planning edits in `docs/execution/{BLOCKERS.md,CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}` and prepared brief [agy-prompt.md](../../poc-results/S00-10/agy-prompt.md); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` (`3fd3134`), verified `S00-05`/`S00-08`/`S00-09` acceptance, inspected `@azync/browser-sandbox`, `infra/docker/{browser-sandbox.Dockerfile,compose.sandbox.yml}`, `apps/worker/src/jobs.ts`, verified Docker `29.9.3` (and noted `poppler-utils` absent on Windows host -> install inside Linux `pdf-renderer-sandbox`), recorded `B-16`, and authored `poc-results/S00-10/agy-prompt.md`.
+5. **Remaining work:** Owner confirms `B-16`, receiving agent closes `B-16` and launches `agy --model gemini-4-hydrogen-medium` for Phases 3–5, followed by Phase 6 independent review, Phase 7–8 evidence/checkpoint, and Phase 9 owner acceptance (`P05` Android viewer/share stays `BLOCKED` until `S00-12`/`S00-13`).
+6. **Actual test results:** Intake only (`validate_handoff.py` & `poc:validate` run after writing intake files).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-10/agy-prompt.md), [S00-10 task card](../sprints/sprint-00/tasks/S00-10.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** `B-16` (`OPEN` — awaiting owner confirmation for `@azync/cv-renderer`, `apps/worker/src/documents/`, Drizzle `0005_*.sql`, `poppler-utils` in `browser-sandbox.Dockerfile`, synthetic `O-08` temporary placeholders with `paidProviderCalls: 0`, and keeping `P05` Android viewer/share `BLOCKED` until `S00-12`/`S00-13`).
+9. **Pending decisions:** `B-16` (`S00-10` workspace/schema/Docker/synthetic confirmation), gates `P05`, `P10.8` (`NOT_RUN`/`PENDING`); `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Await owner confirmation of `B-16` in chat, then mark `B-16` `CLOSED` and launch `agy --model gemini-4-hydrogen-medium` on `feat/s00-10-pdf-artifact`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (verified available; not launched yet pending `B-16`).
+  - `Checklist state:` Phase 1 `[x]`, Phases 2–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
 ## S00-08 Phase 9 owner acceptance (DONE / ACCEPTED) — 2026-12-04T16:01+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-08` (`Agent and adaptive form orchestration`) — Phase 9 (`OWNER_ACCEPTANCE`) complete (`DONE`, gates `P03`, `P10.5`, `P08.8`, `P08.9`, and `P07.7` `ACCEPTED` for `S00-08` synthetic scope). Remaining Wave `00.3` unblocked tasks are `S00-07` and `S00-10` (`NOT_STARTED`; `S00-12` still requires `O-01` Step 07 decision).

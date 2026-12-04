@@ -1,11 +1,13 @@
 FROM node:24.18.0-bookworm-slim
 
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends \
+RUN apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 update \
+  && apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 install -y --no-install-recommends \
     chromium \
     ca-certificates \
     fonts-noto-core \
     fonts-liberation \
+    fonts-dejavu-core \
+    poppler-utils \
   && rm -rf /var/lib/apt/lists/*
 
 RUN groupadd --gid 10001 sandboxuser \

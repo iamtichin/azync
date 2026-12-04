@@ -1,0 +1,38 @@
+{
+  "gateId": "P10.8",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "e8a11a6",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261204
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Real Chromium + Poppler (pdfinfo, pdffonts, pdftotext, pdftoppm) inside pdf-renderer-sandbox on synthetic VI CV fixtures"
+  },
+  "criteria": [
+    {
+      "id": "P10.8.poppler_text_fonts_layout",
+      "expected": "Rendered A4 PDFs have selectable Vietnamese UTF-8 text in reading order, 100% embedded Unicode fonts, zero replacement glyphs (U+FFFD), accurate page count/rasterization, and latency/RSS within B-17 Option B owner-approved synthetic targets (pdfRender <= 5000ms/8000ms, cold-launch session <= 10000ms/12000ms, Poppler <= 2000ms, RSS <= 512MB).",
+      "actual": "PASS across all 5 cases after Round 2 remediation under B-17 Option B owner decision: pdfRenderDurationMs 706-1105ms, sessionDurationMs 3778-6509ms, popplerDurationMs 245-855ms, rssMb 116.51-117.19MB, 100% embedded Unicode fonts, 0 U+FFFD, 0 outbound blocked requests.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#poppler-and-performance-measurements",
+        "logs/verification-summary.txt",
+        "agy-review.md"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Latency targets use B-17 Option B owner-approved split (2026-12-05T04:06+07:00): warm page.setContent+page.pdf (<=5000ms/8000ms) vs full cold-launch IsolatedBrowserRunner.runSession (<=10000ms/12000ms), preserving per-session chromium.launchPersistentContext isolation.",
+    "Synthetic fixtures only (seed: 20261204, paidProviderCalls: 0); Poppler verification confirms selectable text, embedded fonts, and A4 layout, NOT universal ATS compatibility."
+  ],
+  "ownerApproval": null
+}

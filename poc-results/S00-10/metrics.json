@@ -1,0 +1,83 @@
+{
+  "taskId": "S00-10",
+  "seed": 20261204,
+  "paidProviderCalls": 0,
+  "preRunTargets": {
+    "singlePagePdfRenderMsMax": 5000,
+    "multiPagePdfRenderMsMax": 8000,
+    "singlePageSessionLatencyMsMax": 10000,
+    "multiPageSessionLatencyMsMax": 12000,
+    "chromiumRendererRssMbMax": 512,
+    "popplerInspectLatencyMsMax": 2000
+  },
+  "measuredSandboxRuns": [
+    {
+      "case": "classic_normal_vi",
+      "templateId": "classic_placeholder_v1",
+      "pages": 1,
+      "rasterizedPages": 1,
+      "byteSize": 44460,
+      "pdfRenderDurationMs": 1099,
+      "sessionDurationMs": 6509,
+      "popplerDurationMs": 447,
+      "rssMb": 116.51
+    },
+    {
+      "case": "modern_normal_vi",
+      "templateId": "modern_placeholder_v1",
+      "pages": 1,
+      "rasterizedPages": 1,
+      "byteSize": 44504,
+      "pdfRenderDurationMs": 1004,
+      "sessionDurationMs": 4211,
+      "popplerDurationMs": 451,
+      "rssMb": 117.19
+    },
+    {
+      "case": "long_multipage_vi",
+      "templateId": "classic_placeholder_v1",
+      "pages": 2,
+      "rasterizedPages": 2,
+      "byteSize": 55678,
+      "pdfRenderDurationMs": 1105,
+      "sessionDurationMs": 4284,
+      "popplerDurationMs": 855,
+      "rssMb": 116.89
+    },
+    {
+      "case": "missing_optional_sections",
+      "templateId": "modern_placeholder_v1",
+      "pages": 1,
+      "rasterizedPages": 1,
+      "byteSize": 19991,
+      "pdfRenderDurationMs": 708,
+      "sessionDurationMs": 3778,
+      "popplerDurationMs": 245,
+      "rssMb": 117.1
+    },
+    {
+      "case": "hostile_escaped_input",
+      "templateId": "classic_placeholder_v1",
+      "pages": 1,
+      "rasterizedPages": 1,
+      "byteSize": 33570,
+      "pdfRenderDurationMs": 706,
+      "sessionDurationMs": 4049,
+      "popplerDurationMs": 287,
+      "rssMb": 116.75
+    }
+  ],
+  "securityInvariants": {
+    "missingGlyphTofuCount": 0,
+    "unembeddedFontCount": 0,
+    "outboundBlockedRequests": 0,
+    "escapedHostileMarkupFailures": 0,
+    "fabricatedKitClaimAccepted": 0,
+    "orphanArtifactsAfterSimulatedFailure": 0,
+    "duplicateLogicalArtifactCommits": 0,
+    "crossAccountBolaReads": 0,
+    "zombieLeaseCommits": 0,
+    "postCommitCompleteFailurePreservedPdf": true,
+    "midRenderConsentRevocationBlockedCommit": true
+  }
+}

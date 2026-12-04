@@ -66,6 +66,15 @@ export const DEPENDENCY_GRAPH = {
   ],
   'packages/browser-sandbox': [
     'packages/browser-sandbox',
+    'packages/cv-renderer',
+    'apps/worker',
+    'tests/unit',
+    'tests/security',
+    'tests/integration',
+  ],
+  'packages/cv-renderer': [
+    'packages/cv-renderer',
+    'apps/worker',
     'tests/unit',
     'tests/security',
     'tests/integration',
@@ -119,6 +128,7 @@ const ALL_WORKSPACE_TARGETS = [
   'packages/security',
   'packages/observability',
   'packages/browser-sandbox',
+  'packages/cv-renderer',
   'packages/jobs',
   'packages/ai-runtime',
   'tests/integration',
