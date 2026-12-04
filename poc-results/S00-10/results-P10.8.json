@@ -1,7 +1,7 @@
 {
   "gateId": "P10.8",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "e8a11a6",
   "environment": {
     "file": "environment.json"
@@ -34,5 +34,10 @@
     "Latency targets use B-17 Option B owner-approved split (2026-12-05T04:06+07:00): warm page.setContent+page.pdf (<=5000ms/8000ms) vs full cold-launch IsolatedBrowserRunner.runSession (<=10000ms/12000ms), preserving per-session chromium.launchPersistentContext isolation.",
     "Synthetic fixtures only (seed: 20261204, paidProviderCalls: 0); Poppler verification confirms selectable text, embedded fonts, and A4 layout, NOT universal ATS compatibility."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-05T04:46+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted under B-17 Option B split latency targets after PR #37 merged into main (d705d32); synthetic fixtures only, no universal ATS claim."
+  }
 }
