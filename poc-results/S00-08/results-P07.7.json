@@ -1,7 +1,7 @@
 {
   "gateId": "P07.7",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "8f0c71d",
   "environment": {
     "file": "environment.json"
@@ -33,5 +33,10 @@
   "limitations": [
     "S00-08 scope covers synthetic eval runner and rubric separation; S00-16 integrated platform evals remain separate downstream."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-04T16:01+07:00",
+    "record": "owner-acceptance.md"
+  }
 }

@@ -1,8 +1,8 @@
 # S00-08 PoC Report — Agent and Adaptive Form Orchestration
 
-- **Task:** `S00-08` (`Agent and adaptive form orchestration`)
-- **Branch:** `feat/s00-08-agent-orchestration` (base `main` `8f0c71d`)
-- **Target Gates:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`execution: COMPLETE`, `decision: PENDING`)
+- **Task:** `S00-08` (`Agent and adaptive form orchestration`, `Status: DONE`)
+- **Branch:** `feat/s00-08-agent-orchestration` (`48e33e9`, merged into `main` `1cdf201` via PR `#34`; base `main` `8f0c71d`)
+- **Target Gates:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`execution: COMPLETE`, `decision: ACCEPTED` for `S00-08` synthetic scope in [owner-acceptance.md](owner-acceptance.md) `2026-12-04T16:01+07:00`)
 - **Budget:** `paidProviderCalls: 0` (synthetic-only: scripted local `127.0.0.1` HTTP fake gateway + Testcontainers `postgres:18.7`)
 
 ## Hypothesis & Scope
@@ -37,4 +37,4 @@ See [verification-summary.txt](logs/verification-summary.txt) for full command o
 ## Limitations & Owner Decisions
 - Executed against synthetic fixtures (`seed: 20261204`), local `127.0.0.1` scripted HTTP fake gateway, and Testcontainers `postgres:18.7` (`paidProviderCalls: 0`).
 - `O-04` live/production LLM rights, `S00-16` integrated platform evals, and human review of [useful-questions-rubric.md](useful-questions-rubric.md) remain separate.
-- All S00-08 gate decisions (`P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7`) remain **`PENDING`** owner acceptance.
+- All S00-08 gate decisions (`P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` for `S00-08` synthetic scope) are **`ACCEPTED`** by the owner (`2026-12-04T16:01+07:00`, [owner-acceptance.md](owner-acceptance.md)).

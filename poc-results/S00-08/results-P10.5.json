@@ -1,7 +1,7 @@
 {
   "gateId": "P10.5",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "8f0c71d",
   "environment": {
     "file": "environment.json"
@@ -33,5 +33,10 @@
     "Executed against local 127.0.0.1 scripted HTTP fake gateway only (paidProviderCalls: 0).",
     "O-04 live/production LLM rights remain separate downstream."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-04T16:01+07:00",
+    "record": "owner-acceptance.md"
+  }
 }

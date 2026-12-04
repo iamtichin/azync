@@ -1,7 +1,7 @@
 {
   "gateId": "P08.8",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "8f0c71d",
   "environment": {
     "file": "environment.json"
@@ -32,5 +32,10 @@
   "limitations": [
     "Executed against synthetic workflow tool handlers in Testcontainers postgres:18.7."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-04T16:01+07:00",
+    "record": "owner-acceptance.md"
+  }
 }

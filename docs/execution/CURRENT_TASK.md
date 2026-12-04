@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-08 Agent and adaptive form orchestration — 2026-12-04T15:25+07:00
+## S00-08 Agent and adaptive form orchestration — 2026-12-04T16:01+07:00
 
-- **Task card:** [S00-08](../sprints/sprint-00/tasks/S00-08.md) (`Priority: P0`, `Status: REVIEW` — Phases 1–8 complete on `feat/s00-08-agent-orchestration` after Round 1 remediation `IR-S08-01`..`IR-S08-03` & Round 2 independent verification; awaiting owner push/PR authorization and Phase 9 owner acceptance).
+- **Task card:** [S00-08](../sprints/sprint-00/tasks/S00-08.md) (`Priority: P0`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-04T16:01+07:00` in [owner-acceptance.md](../../poc-results/S00-08/owner-acceptance.md) after PR `#34` passed 10/10 GitHub Actions checks on `48e33e9` and merged into `main` at `1cdf201`).
 - **Prerequisites verified:** `S00-04` (`PR #25`), `S00-05` (`PR #28`/`PR #29`), `S00-06` (`PR #30`/`PR #31`), and `S00-11` (`PR #32`/`PR #33` `8f0c71d`) all `DONE` / `ACCEPTED` on `origin/main`.
-- **Branch/base & working tree:** `feat/s00-08-agent-orchestration` branched cleanly from `main` (`8f0c71d`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `P03` (paired profiles/JD, adequate/missing/conflicting evidence, dynamic forms answer/skip/edit/stale, malformed schema & injection fallback preserving valid prior answers, zero unsupported controls/silent writes/fabrication/repeated known facts, human useful-questions rubric), `P10.5` (real orchestrator + scripted fake HTTP model/tool/SSE stream/PostgreSQL usage accounting via `@azync/ai-runtime` + `@azync/jobs` + `@azync/security`), `P08.8` (strict per-workflow tool capability allowlist, Zod arg validation, forbidden tools blocked, pre-execution consent/approval/budget recheck), `P08.9` (untrusted indirect prompt injection in JD/tool/form/memory blocked fail-closed), `P07.7` (synthetic eval deterministic policy gate cleanly separated from semantic/rubric scoring; `S00-16` integrated platform checks remain downstream).
+- **Branch/base & working tree:** `feat/s00-08-agent-orchestration` (`48e33e9`) merged into `main` (`1cdf201`, PR `#34`); Phase 9 owner-acceptance record committed on `chore/s00-08-acceptance`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` — all `COMPLETE` / `ACCEPTED` for `S00-08` synthetic scope ([owner-acceptance.md](../../poc-results/S00-08/owner-acceptance.md); `O-04` & `S00-16` remain separate downstream).
 - **Proposed narrow scope & affected paths (pending `B-15` owner confirmation):**
   - `packages/contracts/` (`@azync/contracts`, **0 new external npm deps**, reusing `zod@4.6.7`): canonical boundary error codes (`VALIDATION_FAILED`..`UNSUPPORTED_FORM`), workflow capability manifests, paired profile/JD evidence citation & provenance schemas, adaptive form checkpoint (`answer`/`skip`/`edit`/`stale`) DTOs, and synthetic eval rubric schema; wired into `pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `scripts/check-affected.mjs`.
   - `packages/database/` (`src/schema.ts`, `drizzle/0004_*.sql`): additive `agent_form_checkpoints` & `agent_tool_executions` tables linked to `accounts.id` and `job_runs.id`, `migrator`-owned with `api_runtime`/`worker_runtime` (`NOSUPERUSER`) DML grants.
@@ -21,10 +21,10 @@
 - [x] **5. Self-review:** `agy` wrote [agy-review.md](../../poc-results/S00-08/agy-review.md) with `SELF_REVIEW` and uncommitted working tree reference (`feat/s00-08-agent-orchestration`).
 - [x] **6. Independent review/remediation:** Round 1 audit (`2026-12-04T15:02+07:00`) recorded `IR-S08-01`..`IR-S08-03` in [agent-review.md](../../poc-results/S00-08/agent-review.md); `agy` (`task-2597`) remediated all 3 findings and Round 2 (`2026-12-04T15:46+07:00`) closed all findings (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`).
 - [x] **7. Evidence validation:** `pnpm poc:validate` (`10` bundles / `49` files) and `python tools/validate_handoff.py` (`22` cards / `92` gates) exited `0`; `apps/mobile/` untouched.
-- [x] **8. Git checkpoint:** Local scoped checkpoint committed on `feat/s00-08-agent-orchestration` and scanned with Gitleaks `v8.24.3` (`0` leaks); awaiting owner push/PR authorization.
-- [ ] **9. Owner acceptance:** pending (`P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7`, plus `O-02` `S00-08` `@azync/contracts` / `eval:agent` zero-new-external-dep addendum; `O-04` live LLM rights & `S00-16` remain separate downstream).
+- [x] **8. Git checkpoint:** Pushed `feat/s00-08-agent-orchestration` (`48e33e9`), passed 10/10 GitHub Actions checks on PR `#34`, and merged into `main` (`1cdf201`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-04T16:01+07:00`: `S00-08` -> `DONE`, `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`S00-08` scope) + `O-02` zero-new-external-dep addendum -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-08/owner-acceptance.md); `O-04` & `S00-16` remain separate downstream).
 
-**Exact next action:** Owner reviews [agent-review.md](../../poc-results/S00-08/agent-review.md), [report.md](../../poc-results/S00-08/report.md), [useful-questions-rubric.md](../../poc-results/S00-08/useful-questions-rubric.md), and authorizes pushing `feat/s00-08-agent-orchestration` -> PR into `main`.
+**Exact next action:** Merge `chore/s00-08-acceptance` into `main` and begin the next unblocked Wave `00.3` task (`S00-07` `Source rights and discovery extraction`, `S00-10` `PDF artifact and document feasibility`, or decide `O-01` Step 07 to unlock `S00-12`) per owner direction.
 
 ---
 

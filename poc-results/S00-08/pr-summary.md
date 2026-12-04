@@ -1,7 +1,7 @@
 # PR Summary — `S00-08` (`Agent and adaptive form orchestration`)
 
-- **Branch:** `feat/s00-08-agent-orchestration` (base `main` `8f0c71d`)
-- **Target Gates:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`execution: COMPLETE`, `decision: PENDING`)
+- **Task / Branch:** `S00-08` (`Status: DONE`), `feat/s00-08-agent-orchestration` (`48e33e9`, merged into `main` `1cdf201` via PR `#34`; base `main` `8f0c71d`)
+- **Target Gates:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`execution: COMPLETE`, `decision: ACCEPTED` for `S00-08` synthetic scope in [owner-acceptance.md](owner-acceptance.md))
 - **Dependencies:** `0` new external npm dependencies (`@azync/contracts` reuses `zod@4.6.7`, `typescript@6.0.3`, `vitest@5.1.2`). `apps/mobile/` untouched.
 
 ## Summary of Changes
