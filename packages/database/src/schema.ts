@@ -249,6 +249,72 @@ export const authVerifications = pgTable('auth_verification', {
   updatedAt: timestamp('updated_at', { withTimezone: true }),
 });
 
+export type AgentFormCheckpointStatus =
+  | 'waiting_input'
+  | 'answered'
+  | 'stale'
+  | 'unsupported_fallback';
+
+export type AgentToolExecutionOutcome = 'succeeded' | 'denied' | 'failed';
+
+export const agentFormCheckpoints = pgTable(
+  'agent_form_checkpoints',
+  {
+    id: text('id').primaryKey(),
+    jobRunId: text('job_run_id')
+      .notNull()
+      .references(() => jobRuns.id, { onDelete: 'cascade' }),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    formId: text('form_id').notNull(),
+    schemaVersion: text('schema_version').notNull(),
+    revision: integer('revision').notNull().default(1),
+    profileVersion: integer('profile_version').notNull().default(1),
+    status: text('status').$type<AgentFormCheckpointStatus>().notNull(),
+    formSchema: jsonb('form_schema').$type<Record<string, unknown>>().notNull(),
+    knownFacts: jsonb('known_facts').$type<Record<string, unknown>>().notNull(),
+    answers: jsonb('answers').$type<Record<string, unknown>>().notNull(),
+    skippedFieldIds: jsonb('skipped_field_ids').$type<string[]>().notNull(),
+    staleReason: text('stale_reason'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('agent_form_checkpoints_run_form_idx').on(table.jobRunId, table.formId),
+  ],
+);
+
+export const agentToolExecutions = pgTable(
+  'agent_tool_executions',
+  {
+    id: text('id').primaryKey(),
+    jobRunId: text('job_run_id')
+      .notNull()
+      .references(() => jobRuns.id, { onDelete: 'cascade' }),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    idempotencyKey: text('idempotency_key').notNull(),
+    workflow: text('workflow').notNull(),
+    toolName: text('tool_name').notNull(),
+    payloadHash: text('payload_hash').notNull(),
+    outcome: text('outcome').$type<AgentToolExecutionOutcome>().notNull(),
+    reasonCode: text('reason_code'),
+    approvalVersion: integer('approval_version').notNull().default(0),
+    consentVersion: integer('consent_version').notNull().default(1),
+    maskedArgs: jsonb('masked_args').$type<Record<string, unknown>>().notNull(),
+    maskedOutput: jsonb('masked_output').$type<Record<string, unknown>>(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('agent_tool_executions_account_idempotency_idx').on(
+      table.accountId,
+      table.idempotencyKey,
+    ),
+  ],
+);
+
 export type AccountRow = typeof accounts.$inferSelect;
 export type NewAccountRow = typeof accounts.$inferInsert;
 export type SyntheticItemRow = typeof syntheticItems.$inferSelect;
@@ -277,3 +343,7 @@ export type AuthAccountRow = typeof authAccounts.$inferSelect;
 export type NewAuthAccountRow = typeof authAccounts.$inferInsert;
 export type AuthVerificationRow = typeof authVerifications.$inferSelect;
 export type NewAuthVerificationRow = typeof authVerifications.$inferInsert;
+export type AgentFormCheckpointRow = typeof agentFormCheckpoints.$inferSelect;
+export type NewAgentFormCheckpointRow = typeof agentFormCheckpoints.$inferInsert;
+export type AgentToolExecutionRow = typeof agentToolExecutions.$inferSelect;
+export type NewAgentToolExecutionRow = typeof agentToolExecutions.$inferInsert;

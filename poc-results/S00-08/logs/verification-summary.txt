@@ -1,0 +1,16 @@
+S00-08 Verification Summary — feat/s00-08-agent-orchestration (base main 8f0c71d)
+Timestamp: 2026-12-04T15:25+07:00 (Asia/Saigon)
+Paid Provider Calls: 0 (synthetic-only: scripted 127.0.0.1 HTTP fake gateway + Testcontainers postgres:18.7)
+
+1. pnpm install --frozen-lockfile -> EXIT 0 (1.2s)
+2. pnpm check (eslint . && check:ts && mobile:check-version && mobile:analyze) -> EXIT 0
+3. pnpm test:unit -> EXIT 0 (39 workspace package tests + 29 root tests/unit tests across 7 files = 68/68 PASS)
+4. pnpm test:smoke -> EXIT 0 (4/4 PASS in 39.20s)
+5. pnpm test:security -> EXIT 0 (7 files, 30/30 PASS in 16.58s)
+6. pnpm eval:agent -> EXIT 0 (18/18 PASS: 10 dev + 8 held-out, seed=20261204, paidProviderCalls=0, deterministicGatePassed=true)
+7. pnpm poc:validate -> EXIT 0 (validated 10 PoC bundles / 49 results files, 0 errors)
+8. python tools/validate_handoff.py -> EXIT 0 (22 task cards, acyclic graph, 92 gate records, 22 LV mappings, 4 SHA-pinned workflows)
+9. git diff --check -> EXIT 0
+10. pnpm exec vitest run tests/integration/s00-08-orchestrator.spec.ts -> EXIT 0 (5/5 PASS in 36.61s)
+11. pnpm exec vitest run tests/integration --fileParallelism=false -> EXIT 0 (7 files, 39/39 PASS in 236.91s; note: parallel default run hit 5s testTimeout in s00-05/s00-09/s00-11 under concurrent Docker/Chromium load, whereas sequential --fileParallelism=false passed 39/39)
+12. docker ps -a -> 0 leftover Testcontainers or Compose containers (only pre-existing buildx_buildkit_default)

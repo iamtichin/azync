@@ -1,0 +1,37 @@
+{
+  "gateId": "P07.7",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "8f0c71d",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261204
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Split dev (10) + held-out (8) synthetic evals with deterministic policy gate strictly separated from semantic rubric"
+  },
+  "criteria": [
+    {
+      "id": "P07.7.synthetic_eval_policy_separation",
+      "expected": "Deterministic policy/security assertions are strictly separated from semantic rubric scoring so semantic scores can never waive security/policy failures (eval:agent exits 0 with 18/18 pass, paidProviderCalls=0).",
+      "actual": "Verified via pnpm eval:agent (18/18 passed: 10 dev, 8 held-out, waivesDeterministicPolicyFailure: false) and tests/unit/s00-08-orchestrator.spec.ts.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "useful-questions-rubric.md",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "S00-08 scope covers synthetic eval runner and rubric separation; S00-16 integrated platform evals remain separate downstream."
+  ],
+  "ownerApproval": null
+}

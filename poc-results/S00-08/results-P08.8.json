@@ -1,0 +1,36 @@
+{
+  "gateId": "P08.8",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "8f0c71d",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261204
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Deterministic per-workflow tool capability allowlists + Testcontainers postgres:18.7 agent_tool_executions & audit_events"
+  },
+  "criteria": [
+    {
+      "id": "P08.8.tool_capability_allowlist",
+      "expected": "Per-workflow tool capability allowlists validate args via Zod, block forbidden tools (external_apply, send_email, arbitrary_shell, arbitrary_sql, hidden_profile_write), re-check ownership/consent/approvalVersion before execution, and persist durable agent_tool_executions + mandatory audit.",
+      "actual": "Verified in tests/security/agent-capability-injection-boundary.spec.ts and tests/integration/s00-08-orchestrator.spec.ts.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against synthetic workflow tool handlers in Testcontainers postgres:18.7."
+  ],
+  "ownerApproval": null
+}

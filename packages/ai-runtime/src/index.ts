@@ -8,3 +8,4 @@ export * from './privacy.js';
 export * from './adapters/anthropic.js';
 export * from './adapters/openai.js';
 export * from './gateway.js';
+export * from './orchestrator/index.js';

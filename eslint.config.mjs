@@ -21,12 +21,14 @@ export default tseslint.config(
     files: [
       'apps/api/src/**/*.ts',
       'apps/worker/src/**/*.ts',
+      'packages/contracts/src/**/*.ts',
       'packages/database/src/**/*.ts',
       'packages/security/src/**/*.ts',
       'packages/observability/src/**/*.ts',
       'packages/browser-sandbox/src/**/*.ts',
       'packages/jobs/src/**/*.ts',
       'packages/ai-runtime/src/**/*.ts',
+      'evals/**/*.ts',
       'tests/**/*.ts',
     ],
     languageOptions: {
