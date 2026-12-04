@@ -1,10 +1,10 @@
 # PoC Report — `S00-11`: Authentication Integration (`AUTH`, `P08.1`)
 
-- **Task:** `S00-11` (`Priority: P0`, `Status: REVIEW`)
-- **Branch / Base:** `feat/s00-11-auth-integration` (base `main` `25125bf`)
-- **Gates:** `AUTH`, `P08.1` (`execution: COMPLETE`, `decision: PENDING`, `ownerApproval: null`)
+- **Task:** `S00-11` (`Priority: P0`, `Status: DONE`)
+- **Branch / Base:** `feat/s00-11-auth-integration` (`f70a66f`, merged into `main` `e690045` via PR `#32`; base `main` `25125bf`)
+- **Gates:** `AUTH`, `P08.1` (`execution: COMPLETE`, `decision: ACCEPTED`, `ownerApproval:` [owner-acceptance.md](owner-acceptance.md) `2026-12-04T13:59+07:00`)
 - **Budget:** `paidProviderCalls: 0` (in-memory `FakeAuthMailer`, Testcontainers `postgres:18.7`, loopback `127.0.0.1` Nest Express only)
-- **Proposed `O-02` Pin:** `better-auth@1.7.29` in `apps/api/package.json` (`zod@4.6.7` also listed directly in `apps/api/package.json`)
+- **Accepted `O-02` Pin:** `better-auth@1.7.29` in `apps/api/package.json` (`zod@4.6.7` also listed directly in `apps/api/package.json`; accepted for dev/CI/synthetic scope in [OPEN_DECISIONS.md](../../docs/decisions/OPEN_DECISIONS.md#o-02--tested-developmentsynthetic-toolchain-and-package-versions))
 
 ## Architecture & Implementation Summary
 

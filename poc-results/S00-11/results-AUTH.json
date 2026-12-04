@@ -1,7 +1,7 @@
 {
   "gateId": "AUTH",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "25125bf",
   "environment": {
     "file": "environment.json"
@@ -45,5 +45,10 @@
     "O-07 production email delivery and session policy decisions remain separate downstream.",
     "S00-12 Flutter secure token storage tests remain separate downstream."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-04T13:59+07:00",
+    "record": "owner-acceptance.md"
+  }
 }

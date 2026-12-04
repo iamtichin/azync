@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-11 Authentication integration — 2026-12-04T04:22+07:00
+## S00-11 Authentication integration — 2026-12-04T13:59+07:00
 
-- **Task card:** [S00-11](../sprints/sprint-00/tasks/S00-11.md) (`Priority: P0`, `Status: REVIEW` — Phases 1–8 complete on `feat/s00-11-auth-integration` after Round 1 remediation `IR-S11-01`..`IR-S11-03` & Round 2 independent verification; awaiting owner push/PR authorization and Phase 9 owner acceptance).
+- **Task card:** [S00-11](../sprints/sprint-00/tasks/S00-11.md) (`Priority: P0`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-04T13:59+07:00` in [owner-acceptance.md](../../poc-results/S00-11/owner-acceptance.md) after PR `#32` passed 10/10 GitHub Actions checks on `f70a66f` and merged into `main` at `e690045`).
 - **Prerequisites verified:** `S00-01`–`S00-06` (`PR #31` `25125bf`) and `S00-09` all `DONE` / `ACCEPTED` on `origin/main`.
-- **Branch/base & working tree:** `feat/s00-11-auth-integration` branched cleanly from `main` (`25125bf`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `AUTH` (Better Auth mounted Nest routes `/api/auth/*`, DB sessions via Drizzle, Bearer transport, expiry/revocation, verification & recovery fake mail, auth rate limit, no invented JWT refresh flow), `P08.1` (auth/session/BOLA/property/mass-assignment authorization, generic non-enumerating errors; Flutter secure token storage separately `S00-12`, production email/session policy separately `O-07`).
+- **Branch/base & working tree:** `feat/s00-11-auth-integration` (`f70a66f`) merged into `main` (`e690045`, PR `#32`); Phase 9 owner-acceptance record committed on `chore/s00-11-acceptance`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `AUTH` (Better Auth mounted Nest routes `/api/auth/*`, DB sessions via Drizzle, Bearer transport, expiry/revocation, verification & recovery fake mail, auth rate limit, no invented JWT refresh flow), `P08.1` (auth/session/BOLA/property/mass-assignment authorization, generic non-enumerating errors; Flutter secure token storage separately `S00-12`, production email/session policy separately `O-07`) — both `COMPLETE` / `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-11/owner-acceptance.md)).
 - **Proposed narrow scope & affected paths (pending `B-14` owner confirmation):**
   - `packages/database/` (`src/schema.ts`, `drizzle/0003_*.sql`, `src/roles.ts` DML parity checks): Better Auth Drizzle tables (`auth_user`, `auth_session`, `auth_account`, `auth_verification` or cleanly scoped auth tables linked safely without colliding with domain `accounts` + migration `0003_*.sql`, runnable under `api_runtime` `NOSUPERUSER`).
   - `apps/api/` (`package.json` adding `better-auth@1.7.29`, `src/main.ts` body-parser-safe mount for `/api/auth` `toNodeHandler(auth)` + global Nest routes, `src/auth/` Better Auth config with `drizzleAdapter`, `bearer()` plugin, synthetic fake mail capture for verification & password reset, fail-closed auth rate limit + scoped principal guard, `/me` + scoped protected routes rejecting mass assignment & cross-account BOLA with generic errors).
@@ -20,10 +20,10 @@
 - [x] **5. Self-review:** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-11/agy-review.md) (`better-auth@1.7.29` `O-02` follow-up pin proposed).
 - [x] **6. Independent review/remediation:** Round 1 found `IR-S11-01`..`IR-S11-03` ([agent-review.md](../../poc-results/S00-11/agent-review.md)); `agy` (`task-2264`) remediated all 3 findings and Round 2 closed all findings (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`).
 - [x] **7. Evidence validation:** `pnpm poc:validate` (`9` bundles / `44` results files) and `python tools/validate_handoff.py` (`22` cards, `92` gate records) exited `0`; `docker ps -a` clean.
-- [x] **8. Git checkpoint:** Local scoped checkpoint committed on `feat/s00-11-auth-integration` (not pushed; awaiting owner push/PR authorization).
-- [ ] **9. Owner acceptance:** pending (`AUTH`, `P08.1`, plus `O-02` `better-auth@1.7.29` follow-up; `O-07` & `S00-12` remain separate downstream).
+- [x] **8. Git checkpoint:** Pushed `feat/s00-11-auth-integration` (`f70a66f`), passed 10/10 GitHub Actions checks on PR `#32`, and merged into `main` (`e690045`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-04T13:59+07:00`: `S00-11` -> `DONE`, `AUTH` & `P08.1` -> `ACCEPTED`, plus `O-02` `better-auth@1.7.29` addendum -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-11/owner-acceptance.md); `O-07` & `S00-12` remain separate downstream).
 
-**Exact next action:** Owner reviews [agent-review.md](../../poc-results/S00-11/agent-review.md), [report.md](../../poc-results/S00-11/report.md), and authorizes pushing `feat/s00-11-auth-integration` -> PR into `main` + Phase 9 acceptance.
+**Exact next action:** Merge `chore/s00-11-acceptance` into `main` and begin the next unblocked Wave `00.3` task (`S00-08` `Agent and adaptive form orchestration`, `S00-07` `Source rights and discovery extraction`, or `S00-10` `PDF artifact and document feasibility`; `S00-12` still requires `O-01` Step 07 approval) per owner direction.
 
 ---
 
