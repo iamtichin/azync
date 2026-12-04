@@ -1,7 +1,7 @@
 {
   "gateId": "P03",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "8f0c71d",
   "environment": {
     "file": "environment.json"
@@ -44,5 +44,10 @@
     "Executed against synthetic dev/held-out corpora and scripted local HTTP fake gateway (paidProviderCalls: 0).",
     "Human useful-questions rubric review in useful-questions-rubric.md remains PENDING owner sign-off."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "decision": "ACCEPTED",
+    "owner": "Human Owner",
+    "date": "2026-12-04T16:01+07:00",
+    "record": "owner-acceptance.md"
+  }
 }
