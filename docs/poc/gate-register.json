@@ -45,8 +45,10 @@
     "tasks": [
       "S00-10"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "PARTIAL",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-10/report.md",
+    "resultsFile": "poc-results/S00-10/results-P05.json"
   },
   {
     "id": "AUTH",
@@ -848,8 +850,10 @@
     "tasks": [
       "S00-10"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-10/report.md",
+    "resultsFile": "poc-results/S00-10/results-P10.8.json"
   },
   {
     "id": "P10.9",

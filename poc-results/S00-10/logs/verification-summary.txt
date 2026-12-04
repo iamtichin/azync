@@ -1,0 +1,26 @@
+S00-10 Verification Summary (feat/s00-10-pdf-artifact atop main e8a11a6)
+Date: 2026-12-05T04:23+07:00 (Asia/Saigon)
+Paid Provider Calls: 0
+Model: Gemini 4 Hydrogen (Medium)
+Owner Decision Reference: B-17 CLOSED via Option B (2026-12-05T04:06+07:00)
+
+Post-final-edit verification results:
+1. pnpm install --frozen-lockfile -> EXIT 0 (Already up to date, 1.1s, 11 workspace projects)
+2. pnpm check -> EXIT 0 (eslint ., tsc --noEmit across 10 workspace packages + tests/tsconfig.json, Flutter 3.47.7 version check, flutter analyze: No issues found)
+3. pnpm test:unit -> EXIT 0 (all workspace package unit suites + tests/unit: 8 files / 32 tests passed)
+4. pnpm test:smoke -> EXIT 0 (node --test tools/smoke-built.mjs: 4/4 passed)
+5. pnpm test:security -> EXIT 0 (vitest run tests/security: 8 files / 34 tests passed)
+6. pnpm exec vitest run tests/integration --fileParallelism=false -> EXIT 0 (8 files / 41 tests passed in 251.52s)
+   - s00-10-pdf-artifact.spec.ts (2/2):
+     * test 1 (5 Poppler/glyph cases): PASS (33136ms)
+       - classic_normal_vi: pdfRender=1099ms (<=5000), session=6509ms (<=10000), poppler=447ms (<=2000), rss=116.51MB (<=512)
+       - modern_normal_vi: pdfRender=1004ms (<=5000), session=4211ms (<=10000), poppler=451ms (<=2000), rss=117.19MB (<=512)
+       - long_multipage_vi: pdfRender=1105ms (<=8000), session=4284ms (<=12000), poppler=855ms (<=2000), rss=116.89MB (<=512)
+       - missing_optional_sections: pdfRender=708ms (<=5000), session=3778ms (<=10000), poppler=245ms (<=2000), rss=117.10MB (<=512)
+       - hostile_escaped_input: pdfRender=706ms (<=5000), session=4049ms (<=10000), poppler=287ms (<=2000), rss=116.75MB (<=512)
+     * test 2 (CvRenderWorker + pg-boss + Testcontainers postgres:18.7): PASS (59454ms)
+   - All other integration specs: s00-09 (3/3), s00-05 (10/10), s00-11 (5/5), s00-08 (5/5), pg-testcontainers (4/4), s00-06 (7/7), s00-04 (5/5) all PASSED.
+7. pnpm poc:validate -> EXIT 0 (validated 11 PoC bundle(s), 51 results files, 0 errors)
+8. python tools/validate_handoff.py -> EXIT 0 (22 task cards, acyclic graph, 92 gate records, 22 LV mappings, 4 SHA-pinned workflows)
+9. git diff --check -> EXIT 0
+10. docker ps -a -> EXIT 0 (0 leftover test containers; only buildx_buildkit_default active)

@@ -1,0 +1,89 @@
+{
+  "gateId": "P05",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "baseCommitSha": "e8a11a6",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261204
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic CV/JD fixtures + isolated Docker Chromium pdf-renderer-sandbox + Poppler + Testcontainers postgres:18.7"
+  },
+  "criteria": [
+    {
+      "id": "P05.fixed_templates_and_vi_rendering",
+      "expected": "Two fixed synthetic placeholder templates (classic_placeholder_v1, modern_placeholder_v1) render clean A4 PDFs with Vietnamese diacritics, long multi-page layout, and omitted missing optional sections.",
+      "actual": "Unit tests in tests/unit/s00-10-pdf-artifact.spec.ts PASS; integration test 1 in tests/integration/s00-10-pdf-artifact.spec.ts PASS across all 5 Poppler/glyph cases after Round 2 remediation (B-17 Option B owner decision: pdfRenderDurationMs 706-1105ms <= 5000/8000ms, sessionDurationMs 3778-6509ms <= 10000/12000ms).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "report.md#poppler-and-performance-measurements",
+        "logs/verification-summary.txt",
+        "agy-review.md"
+      ]
+    },
+    {
+      "id": "P05.jd_tailored_kit_verified_facts_only",
+      "expected": "JD-tailored document kit assembly requires every claim to cite verified evidenceIds and rejects fabricated/unverified claims.",
+      "actual": "Verified in packages/cv-renderer/src/cv-renderer.spec.ts, tests/unit/s00-10-pdf-artifact.spec.ts, and tests/security/cv-pdf-boundary.spec.ts.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P05.same_revision_checksum_preview_export",
+      "expected": "Preview and export serve identical PDF bytes from the exact approved revision & checksums; mismatches fail closed with VERSION_CONFLICT.",
+      "actual": "Verified in tests/security/cv-pdf-boundary.spec.ts and tests/integration/s00-10-pdf-artifact.spec.ts.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P05.isolated_renderer_and_xss_ssrf_escaping",
+      "expected": "Hostile HTML/JS/CSS url() payloads escape cleanly as literal text and pdf-renderer-sandbox runs with internal: true (no internet) and CSP default-src 'none'.",
+      "actual": "Verified in tests/security/cv-pdf-boundary.spec.ts, tests/integration/s00-09-browser-sandbox.spec.ts, and tests/integration/s00-10-pdf-artifact.spec.ts.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P05.idempotent_worker_rollback_bola_purge",
+      "expected": "pg-boss + PostgreSQL render commit enforces leases, consent/approval fencing, storage/DB failure rollback with zero orphans, duplicate redelivery dedup, concurrent isolation, cross-account NOT_FOUND, and deletion purge.",
+      "actual": "Verified in tests/integration/s00-10-pdf-artifact.spec.ts against Testcontainers postgres:18.7 (migration 0005_abnormal_doctor_faustus.sql).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P05.android_viewer_share",
+      "expected": "Android PDF viewer and share integration.",
+      "actual": "BLOCKED until S00-12 / S00-13 & O-01 (Step 07 mobile architecture decision); apps/mobile/ left untouched.",
+      "result": "BLOCKED",
+      "evidence": [
+        "report.md#limitations-and-owner-decisions"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "P05.android_viewer_share is BLOCKED until S00-12 / S00-13 & O-01; apps/mobile/ was not modified.",
+    "Templates are labeled SYNTHETIC_TEMPORARY_PLACEHOLDER pending O-08 brand template/license approval.",
+    "Executed against synthetic fixtures only (paidProviderCalls: 0); no universal ATS compatibility claim is made."
+  ],
+  "ownerApproval": null
+}

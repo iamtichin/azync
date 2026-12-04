@@ -315,6 +315,99 @@ export const agentToolExecutions = pgTable(
   ],
 );
 
+export type CvArtifactStatus = 'ready' | 'purged' | 'failed';
+
+export const cvDrafts = pgTable('cv_drafts', {
+  id: text('id').primaryKey(),
+  accountId: text('account_id')
+    .notNull()
+    .references(() => accounts.id, { onDelete: 'cascade' }),
+  templateId: text('template_id').notNull(),
+  templateVersion: text('template_version').notNull(),
+  title: text('title').notNull(),
+  profileData: jsonb('profile_data').$type<Record<string, unknown>>().notNull(),
+  revisionCounter: integer('revision_counter').notNull().default(1),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+});
+
+export const documentKits = pgTable('document_kits', {
+  id: text('id').primaryKey(),
+  accountId: text('account_id')
+    .notNull()
+    .references(() => accounts.id, { onDelete: 'cascade' }),
+  jobRunId: text('job_run_id').references(() => jobRuns.id, { onDelete: 'set null' }),
+  targetRole: text('target_role').notNull(),
+  targetCompany: text('target_company').notNull(),
+  verifiedEvidence: jsonb('verified_evidence').$type<Record<string, unknown>[]>().notNull(),
+  claims: jsonb('claims').$type<Record<string, unknown>[]>().notNull(),
+  kitChecksum: text('kit_checksum').notNull(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+});
+
+export const cvRevisions = pgTable(
+  'cv_revisions',
+  {
+    id: text('id').primaryKey(),
+    draftId: text('draft_id')
+      .notNull()
+      .references(() => cvDrafts.id, { onDelete: 'cascade' }),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    kitId: text('kit_id').references(() => documentKits.id, { onDelete: 'set null' }),
+    jobRunId: text('job_run_id').references(() => jobRuns.id, { onDelete: 'set null' }),
+    revisionNumber: integer('revision_number').notNull(),
+    templateId: text('template_id').notNull(),
+    templateVersion: text('template_version').notNull(),
+    snapshotData: jsonb('snapshot_data').$type<Record<string, unknown>>().notNull(),
+    snapshotChecksum: text('snapshot_checksum').notNull(),
+    approvalVersion: integer('approval_version').notNull().default(0),
+    consentVersion: integer('consent_version').notNull().default(1),
+    isApproved: boolean('is_approved').notNull().default(false),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [uniqueIndex('cv_revisions_draft_rev_idx').on(table.draftId, table.revisionNumber)],
+);
+
+export const cvArtifacts = pgTable(
+  'cv_artifacts',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    revisionId: text('revision_id')
+      .notNull()
+      .references(() => cvRevisions.id, { onDelete: 'cascade' }),
+    jobRunId: text('job_run_id').references(() => jobRuns.id, { onDelete: 'set null' }),
+    idempotencyKey: text('idempotency_key').notNull(),
+    templateId: text('template_id').notNull(),
+    templateVersion: text('template_version').notNull(),
+    revisionNumber: integer('revision_number').notNull(),
+    snapshotChecksum: text('snapshot_checksum').notNull(),
+    pdfChecksum: text('pdf_checksum').notNull(),
+    byteSize: integer('byte_size').notNull(),
+    pageCount: integer('page_count').notNull(),
+    storageKey: text('storage_key').notNull(),
+    status: text('status').$type<CvArtifactStatus>().notNull(),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('cv_artifacts_account_idempotency_idx').on(
+      table.accountId,
+      table.idempotencyKey,
+    ),
+    uniqueIndex('cv_artifacts_revision_idx').on(table.revisionId),
+  ],
+);
+
 export type AccountRow = typeof accounts.$inferSelect;
 export type NewAccountRow = typeof accounts.$inferInsert;
 export type SyntheticItemRow = typeof syntheticItems.$inferSelect;
@@ -347,3 +440,11 @@ export type AgentFormCheckpointRow = typeof agentFormCheckpoints.$inferSelect;
 export type NewAgentFormCheckpointRow = typeof agentFormCheckpoints.$inferInsert;
 export type AgentToolExecutionRow = typeof agentToolExecutions.$inferSelect;
 export type NewAgentToolExecutionRow = typeof agentToolExecutions.$inferInsert;
+export type CvDraftRow = typeof cvDrafts.$inferSelect;
+export type NewCvDraftRow = typeof cvDrafts.$inferInsert;
+export type DocumentKitRow = typeof documentKits.$inferSelect;
+export type NewDocumentKitRow = typeof documentKits.$inferInsert;
+export type CvRevisionRow = typeof cvRevisions.$inferSelect;
+export type NewCvRevisionRow = typeof cvRevisions.$inferInsert;
+export type CvArtifactRow = typeof cvArtifacts.$inferSelect;
+export type NewCvArtifactRow = typeof cvArtifacts.$inferInsert;

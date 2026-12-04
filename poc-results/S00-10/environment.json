@@ -1,0 +1,27 @@
+{
+  "baseCommit": "e8a11a6",
+  "branch": "feat/s00-10-pdf-artifact",
+  "dateLocal": "2026-12-04",
+  "os": "Windows 11 x64 + Docker Desktop 29.9.3 (linux/x86_64)",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "python": "3.10.6",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "flutter": "3.47.7",
+  "database": {
+    "engine": "postgres:18.7",
+    "driver": "pg@8.23.1",
+    "orm": "drizzle-orm@0.45.4",
+    "migrations": "drizzle-kit@0.31.11",
+    "jobQueue": "pg-boss@12.40.1"
+  },
+  "pdfRenderer": {
+    "package": "@azync/cv-renderer (0 new external npm deps)",
+    "sandboxImage": "node:24.18.0-bookworm-slim + chromium + poppler-utils + fonts-noto-core + fonts-liberation + fonts-dejavu-core",
+    "playwrightCore": "1.65.2",
+    "networkMode": "internal: true (azync_renderer, zero outbound)",
+    "fixtureSeed": 20261204
+  },
+  "paidProviderCalls": 0
+}
