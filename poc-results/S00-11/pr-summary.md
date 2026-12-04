@@ -1,9 +1,9 @@
 # PR Summary — `S00-11` (`Authentication integration`)
 
-- **Task:** `S00-11` (`Status: REVIEW` — pending Phase 6 independent review & Phase 9 owner acceptance)
-- **Branch:** `feat/s00-11-auth-integration` (base `main` `25125bf`)
-- **Gates:** `AUTH`, `P08.1` (`COMPLETE` / `PENDING`; `paidProviderCalls: 0`; `O-07` production email/session policies & `S00-12` Flutter secure token storage separate downstream)
-- **Added Package Pin (`O-02` follow-up proposal):** `better-auth@1.7.29` in `apps/api/package.json` (`zod@4.6.7` also listed directly in `apps/api/package.json`)
+- **Task:** `S00-11` (`Status: DONE` — `INDEPENDENT_REVIEW` approved on PR `#32` `f70a66f`, merged `e690045`, and Phase 9 `OWNER_ACCEPTANCE` recorded in [owner-acceptance.md](owner-acceptance.md))
+- **Branch:** `feat/s00-11-auth-integration` (`f70a66f`, merged `e690045` via PR `#32`; base `main` `25125bf`)
+- **Gates:** `AUTH`, `P08.1` (`COMPLETE` / `ACCEPTED` for `S00-11` scope; `paidProviderCalls: 0`; `O-07` production email/session policies & `S00-12` Flutter secure token storage separate downstream)
+- **Accepted Package Pin (`O-02` follow-up addendum):** `better-auth@1.7.29` in `apps/api/package.json` (`zod@4.6.7` also listed directly in `apps/api/package.json`)
 
 ## Summary of Changes
 - `packages/database/`: Added Better Auth Drizzle tables (`auth_user`, `auth_session`, `auth_account`, `auth_verification`) in `src/schema.ts` and generated Drizzle migration `drizzle/0003_amusing_genesis.sql` cleanly separated from domain `accounts` and runnable under non-owner `api_runtime` (`NOSUPERUSER`).

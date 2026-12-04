@@ -53,7 +53,7 @@
       "S00-11"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-11/report.md",
     "resultsFile": "poc-results/S00-11/results-AUTH.json"
   },
@@ -479,7 +479,7 @@
       "S00-11"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-11/report.md",
     "resultsFile": "poc-results/S00-11/results-P08.1.json"
   },
