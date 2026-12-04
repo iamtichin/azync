@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-10 PDF artifact and document feasibility — 2026-12-05T04:38+07:00
+## S00-10 PDF artifact and document feasibility — 2026-12-05T04:46+07:00
 
-- **Task card:** [S00-10](../sprints/sprint-00/tasks/S00-10.md) (`Priority: P0 dependent`, `Status: REVIEW` — **Phases 1–8 complete** on `feat/s00-10-pdf-artifact` atop `origin/main` `e8a11a6`: Round 3 `INDEPENDENT_REVIEW` approved for Phase 8 local checkpoint in [agent-review.md](../../poc-results/S00-10/agent-review.md); `B-17` `CLOSED`; awaiting Phase 9 owner acceptance & push/PR `#37` authorization).
+- **Task card:** [S00-10](../sprints/sprint-00/tasks/S00-10.md) (`Priority: P0 dependent`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-05T04:46+07:00` in [owner-acceptance.md](../../poc-results/S00-10/owner-acceptance.md) after PR `#37` passed 10/10 GitHub Actions checks on `97c336a` and merged into `main` at `d705d32`).
 - **Prerequisites verified:** `S00-05` (`PR #28`/`PR #29`) and `S00-09` (`PR #26`/`PR #27`) — plus `S00-08` (`PR #34`/`PR #35` `3fd3134`) — all `DONE` / `ACCEPTED` on `origin/main`.
-- **Branch/base & working tree:** `feat/s00-10-pdf-artifact` branched cleanly from `main` (`3fd3134`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `P05` (two fixed synthetic placeholder templates, Vietnamese glyphs/embedded fonts/reading order, long & missing sections, JD-tailored kit citing verified facts only, same approved revision preview & export via checksum/revision ID, isolated no-internet Chromium `pdf-renderer-sandbox`, concurrent render/crash/duplicate commit/storage failure/cross-account BOLA/consent-approval revoke/deletion/HTML-SSRF injection escaping/CI; Android viewer/share subcriteria marked `BLOCKED` until `S00-12`/`S00-13`), `P10.8` (actual Poppler `pdfinfo`/`pdftotext`/`pdffonts`/`pdftoppm` selectable text, embedded fonts, page count/layout & measured pre-run latency/RSS targets, no universal ATS claim).
+- **Branch/base & working tree:** `feat/s00-10-pdf-artifact` (`97c336a`) merged into `main` (`d705d32`, PR `#37`); Phase 9 owner-acceptance record committed on `chore/s00-10-acceptance`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P05` (`PARTIAL` / `ACCEPTED` for server/sandbox/Poppler/DB/security scope; `P05.android_viewer_share` stays explicitly `BLOCKED` until `S00-12`/`S00-13` & `O-01`), `P10.8` (`COMPLETE` / `ACCEPTED` under `B-17` Option B) ([owner-acceptance.md](../../poc-results/S00-10/owner-acceptance.md); `O-08` remains `PENDING`).
 - **Proposed narrow scope & affected paths (pending `B-16` owner confirmation):**
   - `packages/cv-renderer/` (`@azync/cv-renderer`, **0 new external npm deps**): trusted two-template fixed renderer (`classic_placeholder_v1`, `modern_placeholder_v1`, explicitly tagged synthetic temporary placeholders pending `O-08`), strict HTML/CSS escaping preventing XSS/SSRF/outbound assets, JD-tailored kit builder citing verified `evidenceId`s (no fabricated facts), private local artifact storage adapter (checksum verification, atomic write, failure simulation, orphan cleanup & deletion purge), and Poppler verification runner (`pdfinfo`/`pdftotext`/`pdffonts`/`pdftoppm`); wired into workspace manifests, `eslint.config.mjs`, `tools/clean-dist.mjs`, `scripts/check-affected.mjs`.
   - `packages/database/` (`src/schema.ts`, `drizzle/0005_*.sql`): additive `cv_drafts`, `cv_revisions`, `cv_artifacts`, `document_kits` tables linked to `accounts.id` and `job_runs.id`, `migrator`-owned with `api_runtime`/`worker_runtime` (`NOSUPERUSER`) DML parity and unique idempotency/revision constraints.
@@ -22,10 +22,10 @@
 - [x] **5. Self-review:** `agy` wrote [agy-review.md](../../poc-results/S00-10/agy-review.md) with `SELF_REVIEW` (`ponytail-review` order, `shortcut:` notes, first failures, skipped/risks) and uncommitted working tree reference (`feat/s00-10-pdf-artifact` atop `e8a11a6`).
 - [x] **6. Independent review/remediation:** Round 1 (`IR-S10-01`..`IR-S10-04`) closed in Round 2; Round 2 `IR-S10-05` (`B-17` Option B) remediated by `agy` and **CLOSED** in Round 3 ([agent-review.md](../../poc-results/S00-10/agent-review.md): `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`).
 - [x] **7. Evidence validation:** `pnpm poc:validate` (`11` bundles / `51` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), `git diff --check`, and `docker ps -a` all exited `0`.
-- [x] **8. Git checkpoint:** Preparing local commit + Docker `gitleaks` scan on `feat/s00-10-pdf-artifact`; no unauthorized push/merge; `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
-- [ ] **9. Owner acceptance:** owner reviews Round 3 evidence and records `S00-10` / `P05` (`PARTIAL`) / `P10.8` acceptance (plus push/PR authorization).
+- [x] **8. Git checkpoint:** Pushed `feat/s00-10-pdf-artifact` (`97c336a`), passed 10/10 GitHub Actions checks on PR `#37`, and merged into `main` (`d705d32`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-05T04:46+07:00`: `S00-10` -> `DONE`, `P05` `PARTIAL`/`ACCEPTED`, `P10.8` `COMPLETE`/`ACCEPTED`, `O-02` zero-new-external-dep `@azync/cv-renderer` addendum -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-10/owner-acceptance.md); `P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13` & `O-01`, `O-08` remains `PENDING`).
 
-**Exact next action:** Owner reviews Phase 8 checkpoint on `feat/s00-10-pdf-artifact`, authorizes push + PR `#37` (or records Phase 9 `S00-10` / `P05` / `P10.8` acceptance; `P05.android_viewer_share` stays `BLOCKED` until `S00-12`/`S00-13` & `O-01`).
+**Exact next action:** Merge `chore/s00-10-acceptance` into `main` and begin `S00-07` (`Source rights and discovery extraction`) on `feat/s00-07-job-discovery` per owner direction.
 
 ---
 

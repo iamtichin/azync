@@ -46,7 +46,7 @@
       "S00-10"
     ],
     "execution": "PARTIAL",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-10/report.md",
     "resultsFile": "poc-results/S00-10/results-P05.json"
   },
@@ -851,7 +851,7 @@
       "S00-10"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-10/report.md",
     "resultsFile": "poc-results/S00-10/results-P10.8.json"
   },

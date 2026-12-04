@@ -1,7 +1,7 @@
 {
   "gateId": "P05",
   "execution": "PARTIAL",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "e8a11a6",
   "environment": {
     "file": "environment.json"
@@ -85,5 +85,10 @@
     "Templates are labeled SYNTHETIC_TEMPORARY_PLACEHOLDER pending O-08 brand template/license approval.",
     "Executed against synthetic fixtures only (paidProviderCalls: 0); no universal ATS compatibility claim is made."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-05T04:46+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted PARTIAL S00-10 scope after PR #37 merged into main (d705d32); P05.android_viewer_share stays explicitly BLOCKED until S00-12/S00-13 and O-01; O-08 templates remain PENDING."
+  }
 }
