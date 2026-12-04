@@ -6,6 +6,10 @@
 - **Repository as single source of truth:** All durable task state, decisions, evidence, blockers, and handoffs live in Git-tracked files (`docs/execution/`, `docs/poc/`, `poc-results/`, `docs/sprints/`). An incoming agent must recover state solely from the repository and never assume access to any prior agent's conversation history.
 - **Preservation of prior work:** When resuming an interrupted task or remediation, verify and build upon existing commits and uncommitted evidence; never discard, reset, or clean prior evidence without explicit owner approval.
 - **Human authority:** Only the human owner approves `OPEN_DECISIONS.md` gates, accepts PoC gates in `docs/poc/gate-register.json`, authorizes pushes/deployments, and merges to `main`.
+- **Mandatory Ponytail discipline (`full` default):** All agents (receiving, `agy`, reviewer) apply Ponytail (`full` unless owner specifies `lite`/`ultra`/`off`):
+  - **Before writing:** read the task and touched code, list every caller, test, fixture, config, and export impacted, and identify breakage/exposure risks.
+  - **Smallest complete change:** reuse existing repo helpers/packages, platform/stdlib features, or already-pinned dependencies before adding code or packages; reject unasked features, speculative abstractions, duplicate logic, or wrapper layers; record intentional bounded trade-offs with `shortcut: <limit>, <when to upgrade>`; never cut trust-boundary validation, error handling against data loss, security, accessibility, or required checks.
+  - **Concluding summaries:** state any skipped/unchecked items and material risks concisely so a busy human gets the decision in one read.
 
 ---
 
@@ -38,15 +42,15 @@ Every task executes through the following sequential lifecycle. Phases may loop 
 - **Exit criterion:** All runnable task checks executed and raw outputs/summaries captured for sanitization.
 
 ### Phase 5 — Self-Review
-- **Actions:** `agy` audits its diff, negative tests, security boundaries, architecture rules, acceptance criteria, and limitations. Before declaring its work ready for review, it writes `poc-results/<task-id>/agy-review.md` using the contract in [HANDOFF_PROTOCOL.md](HANDOFF_PROTOCOL.md), with findings, actual checks, and remaining limits.
+- **Actions:** `agy` audits its diff, connected callers, negative tests, security boundaries, architecture rules, acceptance criteria, `shortcut:` limits, and lean opportunities (`ponytail-review` order: **correctness → safety → scale → risky-code tests → speed → lean**). Before declaring its work ready for review, it writes `poc-results/<task-id>/agy-review.md` using the contract in [HANDOFF_PROTOCOL.md](HANDOFF_PROTOCOL.md), with findings, lean/skipped notes, actual checks, and remaining limits.
 - **Rules:** Always classify this step as `SELF_REVIEW`. **Never classify self-review as independent review.** A different platform that merely repeats the prior agent's claims without independent verification also does not qualify as `INDEPENDENT_REVIEW`.
 - **Exit criterion:** `agy-review.md` exists with self-review findings and actual test evidence; the receiving agent performs phase 6 even if `agy` reports no findings.
 
 ### Phase 6 — Remediation & Iterative Re-Review Loop
 - **Mandatory loop:** Throughout review, follow the iterative cycle:
-  `Independent review of agy-review.md, diff, and fresh checks -> send actionable findings to agy -> agy remediates and updates evidence -> independent re-review`
+  `Independent review of agy-review.md, diff, connected code, and fresh checks -> send actionable findings to agy -> agy remediates and updates evidence -> independent re-review`
   Repeat until all actionable findings are resolved or explicitly recorded as accepted limitations/blockers.
-- **Actions:** The receiving agent (or a fresh agent on any platform) reads `agy-review.md`, inspects the actual diff, runs task-specific checks, and writes `poc-results/<task-id>/agent-review.md` with finding IDs, severity, file/line, reproduction, and status. It sends unresolved findings to `agy` on the same task branch. `agy` fixes them, reruns affected checks, and updates `agy-review.md` and the phase checklist. The reviewer rechecks the updated diff/evidence without restarting the task.
+- **Actions:** The receiving agent (or a fresh agent on any platform) reads `agy-review.md`, inspects the actual diff plus connected callers/tests/fixtures (applying `ponytail-review`: **correct -> safe -> holds under load -> tested -> fast -> lean**), runs task-specific checks, and writes `poc-results/<task-id>/agent-review.md` with finding IDs, severity (`Must fix` / `Should fix` / `Nice to have` or `HIGH`/`MEDIUM`/`LOW`), concrete reproduction case, file/line, smallest working fix, impact if skipped, lean line-reduction count when applicable, and status. Wait-for-remediation sends unresolved findings to `agy` on the same task branch. `agy` fixes them using the smallest complete change, reruns affected checks, and updates `agy-review.md` and the phase checklist. The reviewer rechecks the updated diff/evidence without restarting the task.
 - **Rules:** The reviewer does not treat `agy` self-review as independent evidence and does not approve its own implementation. Track each finding as `RESOLVED`, `PARTIALLY_RESOLVED`, `UNRESOLVED`, or `NOT_VERIFIED`; record blockers honestly. Update `docs/execution/CURRENT_TASK.md`, `docs/execution/HANDOFF.md`, and `docs/execution/BLOCKERS.md` after each round. No arbitrary retry limit replaces the review gate.
 - **Exit criterion:** A clean re-review confirms all actionable findings are addressed or explicitly documented as blockers/limitations.
 
