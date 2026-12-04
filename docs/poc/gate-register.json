@@ -23,8 +23,10 @@
     "tasks": [
       "S00-08"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-08/report.md",
+    "resultsFile": "poc-results/S00-08/results-P03.json"
   },
   {
     "id": "P04",
@@ -440,8 +442,10 @@
       "S00-08",
       "S00-16"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-08/report.md",
+    "resultsFile": "poc-results/S00-08/results-P07.7.json"
   },
   {
     "id": "P07.8",
@@ -547,8 +551,10 @@
     "tasks": [
       "S00-08"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-08/report.md",
+    "resultsFile": "poc-results/S00-08/results-P08.8.json"
   },
   {
     "id": "P08.9",
@@ -556,8 +562,10 @@
     "tasks": [
       "S00-08"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-08/report.md",
+    "resultsFile": "poc-results/S00-08/results-P08.9.json"
   },
   {
     "id": "P08.10",
@@ -809,8 +817,10 @@
     "tasks": [
       "S00-08"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-08/report.md",
+    "resultsFile": "poc-results/S00-08/results-P10.5.json"
   },
   {
     "id": "P10.6",

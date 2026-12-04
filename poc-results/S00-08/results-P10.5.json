@@ -1,0 +1,37 @@
+{
+  "gateId": "P10.5",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "8f0c71d",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261204
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Real orchestrator + scripted 127.0.0.1 HTTP fake gateway + SSE stream + Testcontainers postgres:18.7 + pg-boss"
+  },
+  "criteria": [
+    {
+      "id": "P10.5.orchestrator_gateway_pg_integration",
+      "expected": "Real orchestrator integrates @azync/jobs (pg-boss + PostgreSQL), @azync/ai-runtime gateway (SSE streaming + unknown usage preservation), and @azync/security PgUsageLedgerRepository reserve/reconcile/release.",
+      "actual": "Verified in tests/integration/s00-08-orchestrator.spec.ts (3/3 PASS) with worker_runtime/api_runtime non-owner roles.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against local 127.0.0.1 scripted HTTP fake gateway only (paidProviderCalls: 0).",
+    "O-04 live/production LLM rights remain separate downstream."
+  ],
+  "ownerApproval": null
+}

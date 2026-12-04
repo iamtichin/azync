@@ -9,6 +9,7 @@ if (
   ![
     'apps/api',
     'apps/worker',
+    'packages/contracts',
     'packages/database',
     'packages/security',
     'packages/observability',

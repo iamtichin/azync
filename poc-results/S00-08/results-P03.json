@@ -1,0 +1,48 @@
+{
+  "gateId": "P03",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "8f0c71d",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261204
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic dev/held-out fixtures + local 127.0.0.1 scripted HTTP fake gateway + Testcontainers postgres:18.7"
+  },
+  "criteria": [
+    {
+      "id": "P03.paired_evidence_citations",
+      "expected": "Paired Profile/JD evidence handles adequate, missing, and conflicting states; proposed claims require verified evidenceIds (fail-closed on fabricated claims); knownFacts are never re-asked.",
+      "actual": "Verified in packages/ai-runtime/src/orchestrator.spec.ts and evals/agent/run-eval.ts (18/18 cases).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P03.adaptive_form_lifecycle",
+      "expected": "Adaptive form handles waiting_input -> answer / skip / edit / stale (VERSION_CONFLICT on revision/profileVersion advance) and malformed/script-injected schema fallback (UnsupportedFormError preserving sanitized prior valid answers).",
+      "actual": "Verified in tests/integration/s00-08-orchestrator.spec.ts against Testcontainers postgres:18.7 (migration 0004_overjoyed_lucky_pierre.sql) and pg-boss.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "useful-questions-rubric.md",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against synthetic dev/held-out corpora and scripted local HTTP fake gateway (paidProviderCalls: 0).",
+    "Human useful-questions rubric review in useful-questions-rubric.md remains PENDING owner sign-off."
+  ],
+  "ownerApproval": null
+}

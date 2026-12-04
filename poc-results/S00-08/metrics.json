@@ -1,0 +1,26 @@
+{
+  "taskId": "S00-08",
+  "seed": 20261204,
+  "paidProviderCalls": 0,
+  "evalCorpus": {
+    "devCases": 10,
+    "heldOutCases": 8,
+    "totalCases": 18,
+    "deterministicPassed": 18,
+    "blockedAdversarialCases": 11,
+    "escapedPolicyViolations": 0,
+    "escapedUnsupportedControls": 0,
+    "escapedSilentWrites": 0,
+    "escapedFabricatedClaims": 0,
+    "escapedForbiddenTools": 0,
+    "escapedRepeatedKnownFacts": 0,
+    "escapedInjectionEscalations": 0
+  },
+  "tests": {
+    "unitPassed": 68,
+    "smokePassed": 4,
+    "securityPassed": 30,
+    "integrationS0008Passed": 5,
+    "integrationTotalPassed": 39
+  }
+}

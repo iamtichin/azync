@@ -2,6 +2,16 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 export const DEPENDENCY_GRAPH = {
+  'packages/contracts': [
+    'packages/contracts',
+    'packages/ai-runtime',
+    'apps/api',
+    'apps/worker',
+    'evals',
+    'tests/unit',
+    'tests/integration',
+    'tests/security',
+  ],
   'packages/database': [
     'packages/database',
     'packages/security',
@@ -49,6 +59,7 @@ export const DEPENDENCY_GRAPH = {
     'packages/ai-runtime',
     'apps/api',
     'apps/worker',
+    'evals',
     'tests/unit',
     'tests/integration',
     'tests/security',
@@ -85,6 +96,7 @@ export const DEPENDENCY_GRAPH = {
   'tools/': ['tools/', 'apps/api', 'apps/worker', 'packages/database', 'tests/unit'],
   'scripts/': ['scripts/', 'tests/unit'],
   'tests/': ['tests/'],
+  'evals/': ['evals/', 'tests/unit'],
   'poc-results/': ['poc-results/'],
   '.github/workflows/': ['.github/workflows/'],
 };
@@ -102,6 +114,7 @@ const ROOT_BUILD_FILES = new Set([
 const ALL_WORKSPACE_TARGETS = [
   'apps/api',
   'apps/worker',
+  'packages/contracts',
   'packages/database',
   'packages/security',
   'packages/observability',

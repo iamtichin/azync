@@ -1,5 +1,115 @@
 # Active Agent Handoff
 
+## S00-08 Phase 8 local checkpoint (INDEPENDENT_REVIEW approved) — 2026-12-04T15:46+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-08` (`Agent and adaptive form orchestration`) — Phases 1–8 complete (`REVIEW`, `INDEPENDENT_REVIEW` approved after closing `IR-S08-01`..`IR-S08-03`), awaiting owner push/PR authorization and Phase 9 (`OWNER_ACCEPTANCE`); target gates `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`COMPLETE` / `PENDING`).
+2. **Branch and commit SHA:** `feat/s00-08-agent-orchestration` branched cleanly from `origin/main` (`8f0c71d`); local scoped Phase 8 checkpoint created (not pushed).
+3. **Working tree and uncommitted changes:** Clean working tree across `S00-08` tracked files after local Phase 8 commit; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Implemented `@azync/contracts` (`0` new external npm deps), Drizzle tables `agent_form_checkpoints` & `agent_tool_executions` (`0004_overjoyed_lucky_pierre.sql`), `@azync/ai-runtime` orchestrator (`firewall`, `guards`, `capabilities`, `evidence`, `forms`, `runner`), split `dev`/`held-out` synthetic fixtures, `evals/agent/run-eval.ts` (`pnpm eval:agent`), unit/security/integration tests, and closed all 3 Round 1 findings (`IR-S08-01`..`IR-S08-03`) in Round 2 independent verification.
+5. **Remaining work:** Owner reviews [agent-review.md](../../poc-results/S00-08/agent-review.md), [report.md](../../poc-results/S00-08/report.md), and [useful-questions-rubric.md](../../poc-results/S00-08/useful-questions-rubric.md), authorizes pushing `feat/s00-08-agent-orchestration` -> PR into `main`, and records Phase 9 acceptance (`P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7`, plus `O-02` zero-new-external-dep addendum; `O-04` & `S00-16` remain separate downstream).
+6. **Actual test results (Round 2 independent verification):** `pnpm install --frozen-lockfile` EXIT `0`; `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0`; `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`30/30` across `7` files); `pnpm eval:agent` EXIT `0` (`18/18`, `paidProviderCalls: 0`); `tests/integration/s00-08-orchestrator.spec.ts` `5/5` parallel PASS & `pnpm exec vitest run tests/integration --fileParallelism=false` EXIT `0` (`39/39` across `7` files); `pnpm poc:validate` EXIT `0` (`10` bundles / `49` files); `python tools/validate_handoff.py` EXIT `0` (`22` cards / `92` gates); `git diff --check` EXIT `0`.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-08/agent-review.md), [agy-review.md](../../poc-results/S00-08/agy-review.md), [report.md](../../poc-results/S00-08/report.md), [pr-summary.md](../../poc-results/S00-08/pr-summary.md), [useful-questions-rubric.md](../../poc-results/S00-08/useful-questions-rubric.md), [environment.json](../../poc-results/S00-08/environment.json), [metrics.json](../../poc-results/S00-08/metrics.json), [results-P03.json](../../poc-results/S00-08/results-P03.json), [results-P10.5.json](../../poc-results/S00-08/results-P10.5.json), [results-P08.8.json](../../poc-results/S00-08/results-P08.8.json), [results-P08.9.json](../../poc-results/S00-08/results-P08.9.json), [results-P07.7.json](../../poc-results/S00-08/results-P07.7.json), [verification-summary.txt](../../poc-results/S00-08/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-15` `CLOSED`).
+9. **Pending decisions:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`PENDING`); `O-02` `S00-08` addendum (`@azync/contracts` + `eval:agent` zero new external deps) `PENDING`; `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Await owner push/PR authorization for `feat/s00-08-agent-orchestration` into `main` and Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (implementation & Round 1 remediation); independent reviewer (`Phase 6 Round 2 Review`).
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-08/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED` (`IR-S08-01`..`IR-S08-03` all `RESOLVED`, [agent-review.md](../../poc-results/S00-08/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-08 Phase 6 Round 1 review & remediation sent to agy — 2026-12-04T15:02+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-08` (`Agent and adaptive form orchestration`) — Phase 6 Round 1 `INDEPENDENT_REVIEW` identified `IR-S08-01`..`IR-S08-03`; delegating Round 1 remediation to `agy --model gemini-4-hydrogen-medium`.
+2. **Branch and commit SHA:** `feat/s00-08-agent-orchestration` (base `main` `8f0c71d`); implementation uncommitted on branch pending remediation & Phase 8 checkpoint.
+3. **Working tree and uncommitted changes:** Uncommitted `S00-08` files (`@azync/contracts`, Drizzle `0004_overjoyed_lucky_pierre.sql`, `@azync/ai-runtime` orchestrator, `evals/agent/`, `tests/fixtures/agent/`, tests, and partial `poc-results/S00-08/*`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** `agy` (`task-2495`) implemented the core architecture (`0` new external npm deps); Round 1 independent code audit ([agent-review.md](../../poc-results/S00-08/agent-review.md)) opened `IR-S08-01`..`IR-S08-03`.
+5. **Remaining work:** `agy` fixes `IR-S08-01`..`IR-S08-03`, reruns full local verification suite (`pnpm install --frozen-lockfile`, `pnpm check`, `test:unit`, `test:smoke`, `test:security`, `test:integration`, `eval:agent`, `poc:validate`, `validate_handoff.py`, `git diff --check`), writes `agy-review.md` (`SELF_REVIEW`), `report.md`, `pr-summary.md`, `logs/verification-summary.txt`, and updates `gate-register.json` / `backlog.*` / `S00-08.md` (`REVIEW`), followed by Round 2 independent re-review.
+6. **Actual test results:** Round 1 audit read-only against code; verification suite will run cleanly post-remediation.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-08/agent-review.md), [useful-questions-rubric.md](../../poc-results/S00-08/useful-questions-rubric.md), [results-P03.json](../../poc-results/S00-08/results-P03.json), [results-P10.5.json](../../poc-results/S00-08/results-P10.5.json), [results-P08.8.json](../../poc-results/S00-08/results-P08.8.json), [results-P08.9.json](../../poc-results/S00-08/results-P08.9.json), [results-P07.7.json](../../poc-results/S00-08/results-P07.7.json).
+8. **Known blockers:** None (`B-15` `CLOSED`); Round 1 findings `IR-S08-01`..`IR-S08-03` tracked in `agent-review.md`.
+9. **Pending decisions:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`PENDING`); `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Wait for `agy --model gemini-4-hydrogen-medium` to finish Round 1 remediation of `IR-S08-01`..`IR-S08-03` and run Round 2 independent re-review.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (Round 1 remediation in `d:\azync` on `feat/s00-08-agent-orchestration`).
+  - `Checklist state:` Phases 1–3 `[x]`, Phases 4 & 6 `[/]`, Phases 5, 7–9 `[ ]`.
+  - `SELF_REVIEW:` `PENDING` (`agy-review.md` queued under `IR-S08-01`).
+  - `INDEPENDENT_REVIEW:` `CHANGES_REQUESTED` (Round 1 findings `IR-S08-01`..`IR-S08-03` in [agent-review.md](../../poc-results/S00-08/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-08 Phase 3–5 implementation & Round 1 remediation ready for Phase 6 re-review — 2026-12-04T15:25+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-08` (`Agent and adaptive form orchestration`) — Phases 3–5 & Round 1 remediation (`IR-S08-01`..`IR-S08-03`) complete (`REVIEW`, `SELF_REVIEW`), awaiting Phase 6 independent re-review; target gates `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`execution: COMPLETE`, `decision: PENDING`).
+2. **Branch and commit SHA:** `feat/s00-08-agent-orchestration` branched cleanly from `origin/main` (`8f0c71d`); uncommitted working tree ready for Phase 6 re-review (no push, no merge).
+3. **Working tree and uncommitted changes:** `packages/contracts/`, `packages/database/` (`schema.ts`, `drizzle/0004_overjoyed_lucky_pierre.sql`, `drizzle/meta/*`), `packages/ai-runtime/` (`package.json`, `src/index.ts`, `src/orchestrator/*`, `src/orchestrator.spec.ts`), `tests/fixtures/agent/*`, `evals/agent/run-eval.ts`, `tests/{unit,security,integration}/*`, workspace wiring (`pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `tools/clean-dist.mjs`, `scripts/check-affected.mjs`), `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,tasks/S00-08.md}`, `docs/execution/*`, and `poc-results/S00-08/*`. Untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Remediated `IR-S08-01` (added `report.md`, `logs/verification-summary.txt`, `pr-summary.md`, `agy-review.md`, updated registers/docs), `IR-S08-02` (exported pure guards in `guards.ts` and wired them + `normalizeUsageMeasurement` into `evals/agent/run-eval.ts` + clarified `metrics.json`), and `IR-S08-03` (streamed `text_delta` firewall scan in `runner.ts`, `partial` + `UNSUPPORTED_FORM` run completion on `unsupported_fallback` in `forms.ts`, and e2e + partial `edit` + repeated-known-fact integration tests).
+5. **Remaining work:** Phase 6 independent re-review (`poc-results/S00-08/agent-review.md`), Phase 8 local git checkpoint, and Phase 9 owner acceptance (`O-04` live LLM rights & `S00-16` remain separate downstream).
+6. **Actual test results:** `pnpm install --frozen-lockfile` EXIT `0`; `pnpm check` EXIT `0`; `pnpm test:unit` EXIT `0` (`68/68`); `pnpm test:smoke` EXIT `0` (`4/4`); `pnpm test:security` EXIT `0` (`30/30`); `pnpm eval:agent` EXIT `0` (`18/18`, `paidProviderCalls: 0`); `pnpm poc:validate` EXIT `0` (`10` bundles / `49` files); `python tools/validate_handoff.py` EXIT `0`; `git diff --check` EXIT `0`; `pnpm exec vitest run tests/integration/s00-08-orchestrator.spec.ts` EXIT `0` (`5/5`); `pnpm exec vitest run tests/integration --fileParallelism=false` EXIT `0` (`39/39` across `7` files); `docker ps -a` clean.
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-08/agy-review.md), [report.md](../../poc-results/S00-08/report.md), [pr-summary.md](../../poc-results/S00-08/pr-summary.md), [useful-questions-rubric.md](../../poc-results/S00-08/useful-questions-rubric.md), [environment.json](../../poc-results/S00-08/environment.json), [metrics.json](../../poc-results/S00-08/metrics.json), `poc-results/S00-08/results-P*.json`, [verification-summary.txt](../../poc-results/S00-08/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-15` `CLOSED`; `O-04` live/production LLM rights & `S00-16` integrated platform eval remain downstream).
+9. **Pending decisions:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`COMPLETE`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Receiving agent performs Phase 6 independent re-review of `S00-08` Round 1 remediation (`IR-S08-01`..`IR-S08-03`) on `feat/s00-08-agent-orchestration`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) on `feat/s00-08-agent-orchestration`.
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-08/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `RE_REVIEW_PENDING` (`IR-S08-01`..`IR-S08-03` remediated; awaiting Round 2 verification).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-08 Phase 1–2 intake & delegation to agy — 2026-12-04T14:20+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-08` (`Agent and adaptive form orchestration`) — Phases 1–2 complete (`B-15` `CLOSED`), delegating Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`); target gates `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7`.
+2. **Branch and commit SHA:** `feat/s00-08-agent-orchestration` branched cleanly from `origin/main` (`8f0c71d` merge of PR `#33`).
+3. **Working tree and uncommitted changes:** Intake/delegation edits (`BLOCKERS.md`, `CURRENT_TASK.md`, `PROJECT_STATUS.md`, `HANDOFF.md`) and prepared brief [agy-prompt.md](../../poc-results/S00-08/agy-prompt.md); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` (`8f0c71d`), closed `B-15` (`2026-12-04T14:20+07:00`), finalized `S00-08` Phase 2 plan, authored `poc-results/S00-08/agy-prompt.md`, and launched `agy --model gemini-4-hydrogen-medium`.
+5. **Remaining work:** `agy` implements Phases 3–5 (`@azync/contracts`, Drizzle `0004_*.sql` migration, `@azync/ai-runtime` orchestrator + `P08.8`/`P08.9`/`P03`/`P10.5`, `tests/fixtures/agent/`, `evals/agent/` + `"eval:agent"`, unit/security/integration tests, and `poc-results/S00-08/*` including `SELF_REVIEW` `agy-review.md`), followed by Phase 6–9 independent review & owner acceptance.
+6. **Actual test results:** Intake only (`validate_handoff.py` & `poc:validate` exited `0` prior to `agy` launch).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-08/agy-prompt.md), [S00-08 task card](../sprints/sprint-00/tasks/S00-08.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** None (`B-15` `CLOSED`; `O-04` live/production LLM rights & `S00-16` integrated platform eval remain downstream).
+9. **Pending decisions:** `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`NOT_RUN`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Wait for `agy --model gemini-4-hydrogen-medium` to finish Phases 3–5 and produce `poc-results/S00-08/agy-review.md`, then run Phase 6 independent review.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (running Phases 3–5 in `d:\azync` on `feat/s00-08-agent-orchestration`).
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `IN_PROGRESS` (`agy-review.md` pending `agy` completion).
+  - `INDEPENDENT_REVIEW:` `PENDING`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-08 Phase 1–2 intake & pending B-15 owner confirmation — 2026-12-04T14:18+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-08` (`Agent and adaptive form orchestration`) — Phase 1 complete, Phase 2 prepared (`NOT_STARTED`, blocked at `B-15` awaiting owner scope confirmation before launching `agy`); target gates `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7`.
+2. **Branch and commit SHA:** `feat/s00-08-agent-orchestration` branched cleanly from `origin/main` (`8f0c71d` merge of PR `#33`).
+3. **Working tree and uncommitted changes:** Intake/planning edits in `docs/execution/{BLOCKERS.md,CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}` and prepared brief [agy-prompt.md](../../poc-results/S00-08/agy-prompt.md); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Synced `main` (`8f0c71d`), verified `S00-04`/`S00-05`/`S00-06`/`S00-11` acceptance, inspected `@azync/ai-runtime`, `@azync/jobs`, `@azync/security`, `@azync/database`, `scripts/check-affected.mjs`, `eslint.config.mjs`, `GATES.md`, verified `agy` (`1.5.23`, `gemini-4-hydrogen-medium`), recorded `B-15`, and authored `poc-results/S00-08/agy-prompt.md`.
+5. **Remaining work:** Owner confirms `B-15`, receiving agent closes `B-15` and launches `agy --model gemini-4-hydrogen-medium` for Phases 3–5, followed by Phase 6 independent review, Phase 7–8 evidence/checkpoint, and Phase 9 owner acceptance.
+6. **Actual test results:** Intake only (`validate_handoff.py` & `poc:validate` run after writing intake files).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-08/agy-prompt.md), [S00-08 task card](../sprints/sprint-00/tasks/S00-08.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** `B-15` (`OPEN` — awaiting owner confirmation for `@azync/contracts`, `evals/` + `eval:agent`, Drizzle `0004_*.sql` checkpoint/tool-execution tables, and synthetic-only `paidProviderCalls: 0` scope).
+9. **Pending decisions:** `B-15` (`S00-08` workspace/schema/synthetic confirmation), gates `P03`, `P10.5`, `P08.8`, `P08.9`, `P07.7` (`NOT_RUN`/`PENDING`); `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` `PENDING`.
+10. **Exact next action:** Await owner confirmation of `B-15` in chat, then mark `B-15` `CLOSED` and launch `agy --model gemini-4-hydrogen-medium` on `feat/s00-08-agent-orchestration`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (verified available; not launched yet pending `B-15`).
+  - `Checklist state:` Phase 1 `[x]`, Phases 2–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_RUN`.
+  - `INDEPENDENT_REVIEW:` `NOT_RUN`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
 ## S00-11 Phase 9 owner acceptance (DONE / ACCEPTED) — 2026-12-04T13:59+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-11` (`Authentication integration`) — Phase 9 (`OWNER_ACCEPTANCE`) complete (`DONE`, gates `AUTH` and `P08.1` `ACCEPTED` for `S00-11` synthetic server auth scope). Next unblocked Wave `00.3` tasks are `S00-08`, `S00-07`, and `S00-10` (`NOT_STARTED`; `S00-12` still requires `O-01` Step 07 owner decision).
