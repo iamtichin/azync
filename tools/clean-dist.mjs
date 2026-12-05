@@ -15,6 +15,7 @@ if (
     'packages/observability',
     'packages/browser-sandbox',
     'packages/cv-renderer',
+    'packages/job-discovery',
     'packages/jobs',
     'packages/ai-runtime',
   ].includes(relativeApp)

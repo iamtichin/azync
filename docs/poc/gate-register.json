@@ -5,8 +5,10 @@
     "tasks": [
       "S00-07"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-07/report.md",
+    "resultsFile": "poc-results/S00-07/results-P01.json"
   },
   {
     "id": "P02",
@@ -14,8 +16,10 @@
     "tasks": [
       "S00-07"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-07/report.md",
+    "resultsFile": "poc-results/S00-07/results-P02.json"
   },
   {
     "id": "P03",

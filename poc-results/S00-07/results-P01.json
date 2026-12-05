@@ -1,0 +1,57 @@
+{
+  "gateId": "P01",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "082e6a3",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261205
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Frozen 5-role/location Vietnamese IT query matrix on local 127.0.0.1 synthetic fixture server ($0 cost, zero live provider calls)"
+  },
+  "criteria": [
+    {
+      "id": "P01.frozen_five_role_location_matrix",
+      "expected": "Five Vietnamese IT role x location queries (Backend HCM, Frontend HN, Data Analyst DN, QA HCM, DevOps HN) are frozen with preapproved budgets and source rights.",
+      "actual": "Verified 5/5 frozen queries in SourceRightsRegistry and tests/fixtures/jobs/jobs-fixtures.v1.json (seed 20261205, paidProviderCalls: 0, maxCostUsd: 0).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt",
+        "agy-review.md"
+      ]
+    },
+    {
+      "id": "P01.annotated_relevance_and_unique_active_yield",
+      "expected": "Measure annotated relevance, unique active yield, and per-source coverage without fabricated coverage.",
+      "actual": "100 candidates evaluated across 5 queries: 65 unique active postings (13 per query), 100% annotated relevance (65/65), per-source active yield: synth_ats_jsonld=35, synth_board_semantic=20, synth_js_spa=10, synth_blocked_board=0; costUsd=0.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p01-query-matrix-results",
+        "metrics.json",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P01.preapproved_permissions_and_budgets_enforced",
+      "expected": "Unapproved source keys, blocked sources, and exceeded per-source/per-run budgets fail closed.",
+      "actual": "Verified in tests/security/discovery-rights-ssrf-boundary.spec.ts (unapproved source -> FORBIDDEN, budget exceeded -> QUOTA_EXCEEDED, blocked source -> source_rights_blocked with 0 network calls).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against synthetic 127.0.0.1 fixtures only (paidProviderCalls: 0, zero live Tavily/job-board/ATS calls); O-03 and O-05 live/production source rights and budgets remain PENDING downstream."
+  ]
+}

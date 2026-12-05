@@ -1,0 +1,15 @@
+S00-07 Post-Edit Verification Summary (feat/s00-07-job-discovery atop 082e6a3, Round 1 Remediation)
+Timestamp: 2026-12-05T15:12+07:00
+Model: Gemini 4 Hydrogen (Medium)
+Paid Provider Calls: 0
+
+1. pnpm install --frozen-lockfile -> EXIT 0 (12 workspace projects, 0 new external npm deps)
+2. pnpm check -> EXIT 0 (eslint ., check:ts across 11 packages + tests/tsconfig.json, mobile:check-version 3.47.7, flutter analyze)
+3. pnpm test:unit -> EXIT 0 (all package unit suites incl. @azync/job-discovery 6/6 + tests/unit 9/9 files / 33/33 tests)
+4. pnpm test:smoke -> EXIT 0 (4/4 built API & worker ESM smoke checks)
+5. pnpm test:security -> EXIT 0 (9/9 files / 39/39 tests incl. discovery-rights-ssrf-boundary.spec.ts 5/5)
+6. pnpm exec vitest run tests/integration --fileParallelism=false -> EXIT 0 (9/9 files / 42/42 tests in 340.41s; s00-07-job-discovery.spec.ts 1/1 in 86.25s with Docker discovery-sandbox + Testcontainers postgres:18.7)
+7. pnpm poc:validate -> EXIT 0 (12 PoC bundles / 53 results files)
+8. python tools/validate_handoff.py -> EXIT 0 (22 task cards, acyclic graph, 92 gate records, 22 LV mappings, 4 SHA-pinned workflows)
+9. git diff --check -> EXIT 0
+10. docker ps -a -> 0 leftover test containers (only buildx_buildkit_default)

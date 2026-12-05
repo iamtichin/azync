@@ -1,0 +1,29 @@
+{
+  "baseCommit": "082e6a3",
+  "branch": "feat/s00-07-job-discovery",
+  "dateLocal": "2026-12-05",
+  "os": "Windows 11 x64 + Docker Desktop 29.9.3 (linux/x86_64)",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "python": "3.10.6",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "flutter": "3.47.7",
+  "database": {
+    "engine": "postgres:18.7",
+    "driver": "pg@8.23.1",
+    "orm": "drizzle-orm@0.45.4",
+    "migrations": "drizzle-kit@0.31.11",
+    "migrationFile": "0006_perpetual_princess_powerful.sql"
+  },
+  "jobDiscovery": {
+    "package": "@azync/job-discovery (0 new external npm deps)",
+    "sandboxImage": "node:24.18.0-bookworm-slim + chromium (discovery-sandbox)",
+    "playwrightCore": "1.65.2",
+    "networkMode": "azync_discovery (isolated from azync_data, SSRF-guarded)",
+    "fixtureSeed": 20261205,
+    "fixtureCount": 100,
+    "queryMatrixCount": 5
+  },
+  "paidProviderCalls": 0
+}

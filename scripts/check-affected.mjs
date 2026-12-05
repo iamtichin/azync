@@ -79,6 +79,13 @@ export const DEPENDENCY_GRAPH = {
     'tests/security',
     'tests/integration',
   ],
+  'packages/job-discovery': [
+    'packages/job-discovery',
+    'apps/worker',
+    'tests/unit',
+    'tests/security',
+    'tests/integration',
+  ],
   'infra/docker/': [
     'infra/docker/',
     'packages/browser-sandbox',
@@ -129,6 +136,7 @@ const ALL_WORKSPACE_TARGETS = [
   'packages/observability',
   'packages/browser-sandbox',
   'packages/cv-renderer',
+  'packages/job-discovery',
   'packages/jobs',
   'packages/ai-runtime',
   'tests/integration',
