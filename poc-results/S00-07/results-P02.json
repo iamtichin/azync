@@ -1,7 +1,7 @@
 {
   "gateId": "P02",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "082e6a3",
   "environment": {
     "file": "environment.json"
@@ -53,5 +53,11 @@
   },
   "limitations": [
     "Executed against synthetic 127.0.0.1 fixtures only (paidProviderCalls: 0); live external site extraction and O-03/O-05 approvals remain PENDING downstream."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-05T16:28+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted synthetic P02 scope after PR #39 merged into main (b67d511); O-03 and O-05 remain PENDING downstream."
+  }
 }
