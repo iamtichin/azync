@@ -1,5 +1,115 @@
 # Active Agent Handoff
 
+## S00-07 Phase 8 local checkpoint ready for owner review — 2026-12-05T15:28+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-07` (`Source rights and discovery extraction`) — **Phases 1–8 complete (`REVIEW`, awaiting Phase 9 owner acceptance)** on `feat/s00-07-job-discovery`.
+2. **Branch and commit SHA:** `feat/s00-07-job-discovery` atop `origin/main` (`082e6a3`); local commit prepared cleanly (no push, no merge).
+3. **Working tree and uncommitted changes:** `@azync/job-discovery` (`0` new external npm deps), Drizzle `0006_perpetual_princess_powerful.sql`, workspace wiring (`pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `tools/clean-dist.mjs`, `scripts/check-affected.mjs`), `tests/fixtures/jobs/`, unit/security/integration tests, `poc-results/S00-07/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,tasks/S00-07.md}`, and `docs/execution/*`; untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Closed all 5 Round 1 findings (`IR-S07-01`..`IR-S07-05`) via `agy` + Round 2 independent verification (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT` in [agent-review.md](../../poc-results/S00-07/agent-review.md)).
+5. **Remaining work:** Owner reviews local commit on `feat/s00-07-job-discovery`, authorizes push + PR `#39` (and records Phase 9 `S00-07` / `P01` / `P02` acceptance after CI passes).
+6. **Actual test results (Round 2 independent verification):** `pnpm install --frozen-lockfile` (`12` projects), `pnpm check` (`eslint`, `tsc`, `flutter analyze`), `pnpm test:unit` (`@azync/job-discovery` `6/6`, `tests/unit` `9/9` files / `33/33` tests), `pnpm test:smoke` (`4/4`), `pnpm test:security` (`9/9` files / `39/39` tests), `pnpm exec vitest run tests/integration --fileParallelism=false` (`9/9` files / `42/42` tests in `358.38s`; `s00-07` `1/1` in `89.98s`), `pnpm poc:validate` (`12` bundles / `53` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), `git diff --check`, and `docker ps -a` (`0` leftover test containers) all `EXIT 0`.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-07/agent-review.md), [agy-review.md](../../poc-results/S00-07/agy-review.md), [report.md](../../poc-results/S00-07/report.md), [pr-summary.md](../../poc-results/S00-07/pr-summary.md), [metrics.json](../../poc-results/S00-07/metrics.json), [results-P01.json](../../poc-results/S00-07/results-P01.json), [results-P02.json](../../poc-results/S00-07/results-P02.json), [verification-summary.txt](../../poc-results/S00-07/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-18` `CLOSED`; `O-03` & `O-05` live/production policies stay `PENDING` downstream).
+9. **Pending decisions:** `P01`, `P02` (`COMPLETE`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14`.
+10. **Exact next action:** Owner reviews Phase 8 local commit on `feat/s00-07-job-discovery`, authorizes push + PR `#39`, and records Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) completed implementation & Round 1 remediation.
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-07/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED FOR PHASE 8 LOCAL CHECKPOINT (Round 2)` ([agent-review.md](../../poc-results/S00-07/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING` (`P01`, `P02`).
+
+---
+
+## S00-07 Phase 6 Round 1 review sent to agy — 2026-12-05T14:46+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-07` (`Source rights and discovery extraction`) — **Phase 6 Round 1 `INDEPENDENT_REVIEW` (`CHANGES REQUESTED`)**; `IR-S07-01`..`IR-S07-05` delegated to `agy --model gemini-4-hydrogen-medium`.
+2. **Branch and commit SHA:** `feat/s00-07-job-discovery` atop `origin/main` (`082e6a3`); uncommitted working tree (no push, no merge).
+3. **Working tree and uncommitted changes:** Same `S00-07` deliverables plus [agent-review.md](../../poc-results/S00-07/agent-review.md) (`Round 1`); untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Audited `@azync/job-discovery`, Drizzle `0006_perpetual_princess_powerful.sql`, `tests/fixtures/jobs/`, unit/security/integration specs, and `poc-results/S00-07/*`; recorded 2 Must-fix (`IR-S07-01` malformed/non-HTTP canonical URL crash & `javascript:` persistence, `IR-S07-02` non-atomic `SELECT`+`INSERT` race in `PgJobDiscoveryRepository.persistRun`) and 3 Should-fix (`IR-S07-03` `<meta>`/`<link>` attribute order + nested-tag truncation, `IR-S07-04` enforce `allowedFields`, `IR-S07-05` regression + concurrent persistence tests).
+5. **Remaining work:** `agy` remediates `IR-S07-01`..`IR-S07-05` -> Round 2 independent verification -> Phase 8 local commit -> Phase 9 owner acceptance (`P01`, `P02`).
+6. **Actual test results (pre-remediation):** `agy` reported `check`, `test:unit` (`9/9` files / `33/33`), `test:smoke` (`4/4`), `test:security` (`9/9` files / `37/37`), `tests/integration --fileParallelism=false` (`9/9` files / `42/42`), `poc:validate`, `validate_handoff.py`, `git diff --check` all `EXIT 0`; independent Round 2 suite will run after remediation.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-07/agent-review.md), [agy-review.md](../../poc-results/S00-07/agy-review.md), [report.md](../../poc-results/S00-07/report.md), [metrics.json](../../poc-results/S00-07/metrics.json), [verification-summary.txt](../../poc-results/S00-07/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-18` `CLOSED`; `O-03` & `O-05` remain `PENDING` downstream).
+9. **Pending decisions:** `P01`, `P02` (`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14`.
+10. **Exact next action:** Wait for `agy --model gemini-4-hydrogen-medium` to fix `IR-S07-01`..`IR-S07-05`, then run Round 2 independent verification.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) remediating Round 1 findings.
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-07/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `CHANGES REQUESTED (Round 1)` ([agent-review.md](../../poc-results/S00-07/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING` (`P01`, `P02`).
+
+---
+
+## S00-07 Phases 3–5 complete — awaiting Phase 6 independent review — 2026-12-05T14:32+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-07` (`Source rights and discovery extraction`) — **Phases 3–5 complete (`REVIEW`, awaiting Phase 6 independent `ponytail-review`)** (`B-18` `CLOSED` at `2026-12-05T13:51+07:00`).
+2. **Branch and commit SHA:** `feat/s00-07-job-discovery` aligned cleanly onto `origin/main` (`082e6a3`, PR `#38` merged; uncommitted Phases 3–5 implementation).
+3. **Working tree and uncommitted changes:** `packages/job-discovery/` (`0` new external deps), `packages/database/` (`src/schema.ts`, `drizzle/0006_perpetual_princess_powerful.sql`, `drizzle/meta/*`), workspace wiring (`pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `tools/clean-dist.mjs`, `scripts/check-affected.mjs`), `tests/fixtures/jobs/`, `tests/{unit,security,integration}/`, `poc-results/S00-07/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,tasks/S00-07.md}`, and `docs/execution/*`; untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Implemented `@azync/job-discovery`, Drizzle `0006_perpetual_princess_powerful.sql`, 5-role/location Vietnamese IT query matrix + 100-URL synthetic corpus (`seed: 20261205`, `paidProviderCalls: 0`), unit/security/integration tests (real Docker `discovery-sandbox` Chromium + Testcontainers `postgres:18.7` under `worker_runtime`), PoC evidence (`poc-results/S00-07/*`), and `SELF_REVIEW` (`agy-review.md`).
+5. **Remaining work:** Phase 6 independent `ponytail-review` -> Phase 8 local checkpoint commit -> Phase 9 owner acceptance (`P01`, `P02`).
+6. **Actual test results:** See [verification-summary.txt](../../poc-results/S00-07/logs/verification-summary.txt) (`pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `vitest run tests/integration --fileParallelism=false`, `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`, `docker ps -a` clean).
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-07/agy-review.md), [report.md](../../poc-results/S00-07/report.md), [pr-summary.md](../../poc-results/S00-07/pr-summary.md), [results-P01.json](../../poc-results/S00-07/results-P01.json), [results-P02.json](../../poc-results/S00-07/results-P02.json), [metrics.json](../../poc-results/S00-07/metrics.json), [verification-summary.txt](../../poc-results/S00-07/logs/verification-summary.txt).
+8. **Known blockers:** None (`B-18` `CLOSED`; `O-03` & `O-05` live/production policies stay `PENDING` downstream).
+9. **Pending decisions:** `P01`, `P02` (`COMPLETE`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14`.
+10. **Exact next action:** Run Phase 6 independent `ponytail-review` on `feat/s00-07-job-discovery` and `poc-results/S00-07/agy-review.md`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) completed Phases 3–5.
+  - `Checklist state:` Phases 1–5 `[x]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-07/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `NOT_STARTED`.
+  - `OWNER_ACCEPTANCE:` `PENDING` (`P01`, `P02`).
+
+---
+
+## S00-07 B-18 closed — Phases 3–5 delegated to agy — 2026-12-05T13:52+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-07` (`Source rights and discovery extraction`) — **Phases 3–5 delegated to `agy --model gemini-4-hydrogen-medium`** (`B-18` `CLOSED` at `2026-12-05T13:51+07:00`).
+2. **Branch and commit SHA:** `feat/s00-07-job-discovery` aligned cleanly onto `origin/main` (`082e6a3`, PR `#38` merged).
+3. **Working tree and uncommitted changes:** `poc-results/S00-07/agy-prompt.md` + `docs/execution/{BLOCKERS.md,CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`; untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Confirmed PR `#38` merged (`082e6a3`), aligned `feat/s00-07-job-discovery` onto `origin/main`, closed `B-18`, verified Docker Desktop `29.9.3` clean, and wrote `poc-results/S00-07/agy-prompt.md`.
+5. **Remaining work:** `agy` implements `S00-07` (zero-new-dep `@azync/job-discovery`, Drizzle `0006_*.sql`, 5-role/location + 100-URL synthetic fixtures, unit/security/integration tests with local server + Docker `discovery-sandbox` + Testcontainers PG, `poc-results/S00-07/*`, `agy-review.md`) -> Phase 6 `ponytail-review` -> Phase 8 checkpoint -> Phase 9 owner acceptance.
+6. **Actual test results:** Pre-delegation Docker `29.9.3` (`0` test containers), `validate_handoff.py` & `poc:validate` clean (`EXIT 0`).
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-07/agy-prompt.md), [S00-07 task card](../sprints/sprint-00/tasks/S00-07.md), [BLOCKERS.md](BLOCKERS.md), [CURRENT_TASK.md](CURRENT_TASK.md).
+8. **Known blockers:** None (`B-18` `CLOSED`; `O-03` & `O-05` live/production policies stay `PENDING` downstream).
+9. **Pending decisions:** `P01`, `P02` (`NOT_RUN`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14`.
+10. **Exact next action:** Wait for `agy --model gemini-4-hydrogen-medium` to finish Phases 3–5 and produce `poc-results/S00-07/agy-review.md`, then start Phase 6 independent `ponytail-review`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) running Phases 3–5.
+  - `Checklist state:` Phases 1–2 `[x]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `IN_PROGRESS`.
+  - `INDEPENDENT_REVIEW:` `NOT_STARTED`.
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## S00-07 Phase 1–2 intake prepared (awaiting B-18 owner confirmation) — 2026-12-05T04:49+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-07` (`Source rights and discovery extraction`) — **Phase 1–2 (`PLANNING`) prepared**, awaiting owner confirmation of `B-18` ([BLOCKERS.md](BLOCKERS.md)).
+2. **Branch and commit SHA:** `feat/s00-07-job-discovery` branched from `chore/s00-10-acceptance` (`aaa12b2`, which records `S00-10` Phase 9 acceptance atop merged `main` `d705d32`).
+3. **Working tree and uncommitted changes:** `S00-07` Phase 1–2 intake updates in `docs/execution/{BLOCKERS.md,CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`; untouched: `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Synced `main` to `d705d32` (PR `#37` merged), recorded `S00-10` Phase 9 acceptance on `chore/s00-10-acceptance` (`aaa12b2`), verified `S00-07` prerequisites (`S00-03`, `S00-04`, `S00-09`, plus `S00-10`) all `DONE`/`ACCEPTED`, audited `@azync/browser-sandbox` (`GuardedFetchClient`, `IsolatedBrowserRunner` `mode: 'discovery'`) & `@azync/contracts` (`discovery` workflow), and wrote `S00-07` scope & `B-18`.
+5. **Remaining work:** Owner reviews `B-18` (and authorizes pushing `chore/s00-10-acceptance` PR `#38` if desired) -> delegate `S00-07` Phases 3–5 to `agy --model gemini-4-hydrogen-medium` -> Phase 6 `ponytail-review` -> Phase 8 checkpoint -> Phase 9 acceptance.
+6. **Actual test results:** `pnpm poc:validate` & `python tools/validate_handoff.py` & `git diff --check` re-run cleanly after `S00-07` intake doc updates (`EXIT 0`).
+7. **Evidence file paths:** [S00-07 task card](../sprints/sprint-00/tasks/S00-07.md), [BLOCKERS.md](BLOCKERS.md), [CURRENT_TASK.md](CURRENT_TASK.md), [owner-acceptance.md](../../poc-results/S00-10/owner-acceptance.md).
+8. **Known blockers:** **`B-18` (`OPEN`)** awaiting owner confirmation of `S00-07` synthetic 5-role query matrix, 100-URL corpus, `@azync/job-discovery`, and Drizzle `0006_*.sql` before implementation.
+9. **Pending decisions:** `B-18` (`S00-07` synthetic PoC scope), `P01`, `P02` (`NOT_RUN`/`PENDING`), `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14`.
+10. **Exact next action:** Owner confirms `B-18` (`S00-07` intake) so we can delegate implementation to `agy --model gemini-4-hydrogen-medium`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` Ready to delegate `S00-07` Phases 3–5 to `agy` (`Gemini 4 Hydrogen (Medium)`) upon `B-18` approval.
+  - `Checklist state:` Phase 1 `[x]`, Phase 2 `[~]`, Phases 3–9 `[ ]`.
+  - `SELF_REVIEW:` `NOT_STARTED`.
+  - `INDEPENDENT_REVIEW:` `NOT_STARTED`.
+  - `OWNER_ACCEPTANCE:` `PENDING` (`P01`, `P02`).
+
+---
+
 ## S00-10 Phase 9 owner acceptance recorded (`PR #37` merged `d705d32`) — 2026-12-05T04:46+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-10` (`PDF artifact and document feasibility`) — **Phase 9 (`OWNER_ACCEPTANCE`) complete** (`DONE`, `P05` `PARTIAL`/`ACCEPTED` with `P05.android_viewer_share` `BLOCKED` until `S00-12`/`S00-13` & `O-01`, `P10.8` `COMPLETE`/`ACCEPTED` under `B-17` Option B). Remaining unblocked Wave `00.3` task is `S00-07` (`NOT_STARTED`; owner directed intake/prep next).

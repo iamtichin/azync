@@ -43,6 +43,13 @@
       "when": 1796376951412,
       "tag": "0005_abnormal_doctor_faustus",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796455236850,
+      "tag": "0006_perpetual_princess_powerful",
+      "breakpoints": true
     }
   ]
 }

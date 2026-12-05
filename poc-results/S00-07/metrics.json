@@ -1,0 +1,61 @@
+{
+  "taskId": "S00-07",
+  "seed": 20261205,
+  "paidProviderCalls": 0,
+  "costUsd": 0,
+  "preRunTargets": {
+    "p01": {
+      "queriesCount": 5,
+      "paidProviderCalls": 0,
+      "maxCostUsd": 0
+    },
+    "p02": {
+      "eligibleReadRateMin": 0.8,
+      "annotatedFieldAccuracyMin": 0.9,
+      "provenanceRateRequired": 1.0,
+      "fabricatedJdMax": 0
+    }
+  },
+  "measuredP01": {
+    "totalQueries": 5,
+    "totalCandidates": 100,
+    "totalUniqueActiveYield": 65,
+    "overallRelevanceRate": 1.0,
+    "perSourceActiveYield": {
+      "synth_ats_jsonld": 35,
+      "synth_board_semantic": 20,
+      "synth_js_spa": 10
+    },
+    "paidProviderCalls": 0,
+    "costUsd": 0
+  },
+  "measuredP02": {
+    "totalCorpusUrls": 100,
+    "eligibleCount": 85,
+    "eligibleReadCount": 85,
+    "eligibleReadRate": 1.0,
+    "annotatedFieldChecks": 425,
+    "annotatedFieldMatches": 425,
+    "annotatedFieldAccuracy": 1.0,
+    "provenanceCompleteCount": 100,
+    "provenanceRate": 1.0,
+    "fabricatedJdCount": 0,
+    "activeObservations": 75,
+    "uniqueActivePostings": 65,
+    "duplicateMergedCount": 10,
+    "expiredCount": 10,
+    "blockedCount": 12,
+    "missingCount": 3,
+    "errorCount": 0
+  },
+  "securityInvariants": {
+    "unapprovedSourceRejectedFailClosed": true,
+    "budgetExhaustionRejectedFailClosed": true,
+    "captchaAndPaywallZeroBypass": true,
+    "robotsDisallowedZeroBypass": true,
+    "ssrfAndMetadataRedirectBlocked": 2,
+    "indirectInjectionQuarantined": 5,
+    "secretCanaryLeaks": 0,
+    "fabricatedJdsOnBlockedOrMissing": 0
+  }
+}

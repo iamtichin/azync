@@ -27,6 +27,7 @@ export default tseslint.config(
       'packages/observability/src/**/*.ts',
       'packages/browser-sandbox/src/**/*.ts',
       'packages/cv-renderer/src/**/*.ts',
+      'packages/job-discovery/src/**/*.ts',
       'packages/jobs/src/**/*.ts',
       'packages/ai-runtime/src/**/*.ts',
       'evals/**/*.ts',

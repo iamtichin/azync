@@ -1,0 +1,57 @@
+{
+  "gateId": "P02",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "082e6a3",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261205
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "100-URL synthetic corpus served on 127.0.0.1 + real Docker Chromium discovery-sandbox + Testcontainers postgres:18.7"
+  },
+  "criteria": [
+    {
+      "id": "P02.eligible_read_rate_and_field_accuracy",
+      "expected": "Eligible URL read rate >= 80% and annotated field extraction accuracy >= 90% across JSON-LD, semantic HTML, and isolated Chromium JS-rendered pages.",
+      "actual": "85/85 eligible URLs read (100% >= 80%); 425/425 annotated field checks matched (100% >= 90%) across JSON-LD, semantic HTML, and Docker Chromium discovery-sandbox SPA hydration.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p02-corpus-extraction-results",
+        "metrics.json",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P02.complete_provenance_and_zero_fabrication",
+      "expected": "100% provenance (sourceKey, fetchedAt, canonicalUrl, rawHash) and 0 fabricated JDs on blocked/missing URLs.",
+      "actual": "100/100 observations recorded complete provenance (100%); 0 fabricated JDs across 12 blocked and 3 missing URLs.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p02-corpus-extraction-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P02.dedup_and_separate_blocked_expired_missing",
+      "expected": "Canonical URL and content-hash duplicates merge while preserving provenance; expired, blocked (robots/403/CAPTCHA/paywall/SSRF), and missing URLs are reported separately with zero bypass.",
+      "actual": "10 duplicates merged (65 unique active from 75 active observations), 10 expired, 12 blocked (5 source_rights_blocked, 2 captcha_challenge, 1 paywall, 1 robots_disallowed, 1 http_403, 2 ssrf_blocked), and 3 missing_404 reported separately and persisted via non-owner worker_runtime in Testcontainers postgres:18.7.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p02-corpus-extraction-results",
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against synthetic 127.0.0.1 fixtures only (paidProviderCalls: 0); live external site extraction and O-03/O-05 approvals remain PENDING downstream."
+  ]
+}

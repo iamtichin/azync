@@ -28,6 +28,9 @@ importers:
       '@azync/database':
         specifier: workspace:*
         version: link:packages/database
+      '@azync/job-discovery':
+        specifier: workspace:*
+        version: link:packages/job-discovery
       '@azync/jobs':
         specifier: workspace:*
         version: link:packages/jobs
@@ -284,6 +287,37 @@ importers:
       drizzle-kit:
         specifier: 0.31.11
         version: 0.31.11
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@24.19.4)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/job-discovery:
+    dependencies:
+      '@azync/browser-sandbox':
+        specifier: workspace:*
+        version: link:../browser-sandbox
+      '@azync/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@azync/database':
+        specifier: workspace:*
+        version: link:../database
+      '@azync/security':
+        specifier: workspace:*
+        version: link:../security
+      drizzle-orm:
+        specifier: 0.45.4
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 24.19.4
+        version: 24.19.4
       typescript:
         specifier: 6.0.3
         version: 6.0.3

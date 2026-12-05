@@ -448,3 +448,118 @@ export type CvRevisionRow = typeof cvRevisions.$inferSelect;
 export type NewCvRevisionRow = typeof cvRevisions.$inferInsert;
 export type CvArtifactRow = typeof cvArtifacts.$inferSelect;
 export type NewCvArtifactRow = typeof cvArtifacts.$inferInsert;
+
+export type JobSourceRightsStatus = 'permitted' | 'blocked';
+export type JobSourceFetchMode = 'json_ld' | 'semantic_html' | 'sandbox_browser';
+export type JobPostingStatus = 'active' | 'expired';
+export type JobObservationOutcome = 'active' | 'expired' | 'blocked' | 'missing' | 'error';
+
+export const jobSources = pgTable('job_sources', {
+  sourceKey: text('source_key').primaryKey(),
+  displayName: text('display_name').notNull(),
+  rightsStatus: text('rights_status').$type<JobSourceRightsStatus>().notNull(),
+  fetchMode: text('fetch_mode').$type<JobSourceFetchMode>().notNull(),
+  allowedFields: jsonb('allowed_fields').$type<string[]>().notNull(),
+  maxPagesPerRun: integer('max_pages_per_run').notNull(),
+  maxCostUsd: integer('max_cost_usd').notNull().default(0),
+  paidProviderCallsAllowed: integer('paid_provider_calls_allowed').notNull().default(0),
+  termsNote: text('terms_note').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+});
+
+export const discoveryRuns = pgTable('discovery_runs', {
+  id: text('id').primaryKey(),
+  accountId: text('account_id')
+    .notNull()
+    .references(() => accounts.id, { onDelete: 'cascade' }),
+  jobRunId: text('job_run_id').references(() => jobRuns.id, { onDelete: 'set null' }),
+  queryMatrixVersion: text('query_matrix_version').notNull(),
+  status: text('status').notNull(),
+  paidProviderCalls: integer('paid_provider_calls').notNull().default(0),
+  costUsd: integer('cost_usd').notNull().default(0),
+  totalCandidates: integer('total_candidates').notNull().default(0),
+  uniqueActiveCount: integer('unique_active_count').notNull().default(0),
+  expiredCount: integer('expired_count').notNull().default(0),
+  blockedCount: integer('blocked_count').notNull().default(0),
+  missingCount: integer('missing_count').notNull().default(0),
+  errorCount: integer('error_count').notNull().default(0),
+  startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+});
+
+export const jobPostings = pgTable(
+  'job_postings',
+  {
+    id: text('id').primaryKey(),
+    primarySourceKey: text('primary_source_key')
+      .notNull()
+      .references(() => jobSources.sourceKey, { onDelete: 'restrict' }),
+    canonicalUrl: text('canonical_url').notNull(),
+    contentHash: text('content_hash').notNull(),
+    status: text('status').$type<JobPostingStatus>().notNull(),
+    title: text('title').notNull(),
+    company: text('company').notNull(),
+    location: text('location').notNull(),
+    salaryText: text('salary_text'),
+    employmentType: text('employment_type'),
+    postedAt: text('posted_at'),
+    validThrough: text('valid_through'),
+    description: text('description').notNull(),
+    quarantinedDirectives: jsonb('quarantined_directives').$type<string[]>().notNull(),
+    mergedFromCount: integer('merged_from_count').notNull().default(1),
+    firstSeenAt: timestamp('first_seen_at', { withTimezone: true }).notNull(),
+    lastSeenAt: timestamp('last_seen_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('job_postings_canonical_url_idx').on(table.canonicalUrl),
+    uniqueIndex('job_postings_source_canonical_idx').on(table.primarySourceKey, table.canonicalUrl),
+  ],
+);
+
+export const jobObservations = pgTable(
+  'job_observations',
+  {
+    id: text('id').primaryKey(),
+    discoveryRunId: text('discovery_run_id')
+      .notNull()
+      .references(() => discoveryRuns.id, { onDelete: 'cascade' }),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    sourceKey: text('source_key')
+      .notNull()
+      .references(() => jobSources.sourceKey, { onDelete: 'restrict' }),
+    postingId: text('posting_id').references(() => jobPostings.id, { onDelete: 'set null' }),
+    queryId: text('query_id').notNull(),
+    candidateId: text('candidate_id').notNull(),
+    fetchedUrl: text('fetched_url').notNull(),
+    canonicalUrl: text('canonical_url').notNull(),
+    rawHash: text('raw_hash').notNull(),
+    fetchMode: text('fetch_mode').$type<JobSourceFetchMode>().notNull(),
+    outcome: text('outcome').$type<JobObservationOutcome>().notNull(),
+    blockedReason: text('blocked_reason'),
+    errorCode: text('error_code'),
+    fetchedAt: timestamp('fetched_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('job_observations_run_candidate_idx').on(
+      table.discoveryRunId,
+      table.candidateId,
+    ),
+    uniqueIndex('job_observations_source_fetched_run_idx').on(
+      table.sourceKey,
+      table.fetchedUrl,
+      table.discoveryRunId,
+    ),
+  ],
+);
+
+export type JobSourceRow = typeof jobSources.$inferSelect;
+export type NewJobSourceRow = typeof jobSources.$inferInsert;
+export type DiscoveryRunRow = typeof discoveryRuns.$inferSelect;
+export type NewDiscoveryRunRow = typeof discoveryRuns.$inferInsert;
+export type JobPostingRow = typeof jobPostings.$inferSelect;
+export type NewJobPostingRow = typeof jobPostings.$inferInsert;
+export type JobObservationRow = typeof jobObservations.$inferSelect;
+export type NewJobObservationRow = typeof jobObservations.$inferInsert;
