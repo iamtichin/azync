@@ -1,0 +1,28 @@
+{
+  "gateId": "F04",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic adaptive form contract and validation tests"
+  },
+  "criteria": [
+    {
+      "id": "F04.valid_unknown_skip_stale_form",
+      "expected": "AdaptiveFormController and AdaptiveFormView handle question/single_choice/multi_choice/confirm, auto-skip unknown fields safely, reject non-skippable required skips, and reject stale revision with VERSION_CONFLICT.",
+      "actual": "PASS: build_runner codegen (3 outputs) and flutter test (28/28 across 7 suites) verified AdaptiveFormController/AdaptiveFormView in apps/mobile/test/f04_p10_4_contracts_forms_test.dart.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Host widget/unit verification complete against synthetic contract fixtures (seed: 20261207)."
+  ]
+}

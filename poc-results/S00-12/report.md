@@ -1,0 +1,38 @@
+# S00-12 PoC Report — Mobile Architecture and Native Lifecycle
+
+- **Task:** `S00-12` (`Mobile architecture and native lifecycle`)
+- **Worktree / Branch:** `D:\azync-s00-12` (`feat/s00-12-mobile-arch` atop `main` `9c3c1a1`)
+- **Decision Context:** `O-01` Candidate A (`ACCEPTED` `2026-12-07T07:43+07:00`), `B-20` (`CLOSED`), `paidProviderCalls: 0`
+- **Target Gates:** `F01`–`F10`, `P08.7`, `P10.3`, `P10.4`, `P10.7`, `P10.13` (all `decision: "PENDING"` until Phase 9 owner acceptance)
+
+## Implemented Architecture & Deliverables
+1. **Dependencies & Contracts (`F10`, `P10.4`):**
+   - Pinned Flutter `3.47.7` / Dart `^3.13.5` and Candidate A packages in `apps/mobile/pubspec.yaml`.
+   - Implemented Freezed/json_serializable DTOs in `apps/mobile/lib/core/contracts/mobile_contracts.dart` matching `@azync/contracts` (`SafeBoundaryErrorResponse`, `OrchestrationTaskState`, `AdaptiveFormField`, `AdaptiveFormSchema`, `AdaptiveFormSubmission`, `TaskSnapshot`, `SseEventEnvelope`).
+   - Added synthetic contract fixtures in `tests/fixtures/mobile/contracts_fixtures.json` (`seed: 20261207`, `paidProviderCalls: 0`).
+2. **Navigation & Root Overlay (`F02`):**
+   - Implemented 5-branch `StatefulShellRoute.indexedStack` (`today`, `jobs`, `documents`, `activity`, `profile`) with nested child routes, deep-link resolution, and `RootTaskOverlay` in `apps/mobile/lib/core/router/app_router.dart` and `apps/mobile/lib/features/shell/root_task_overlay.dart`.
+3. **Riverpod, Account Epoch Fence & Idempotent Writes (`F01`, `F03`, `F08`):**
+   - Implemented `AccountEpochNotifier` (`apps/mobile/lib/core/auth/account_epoch.dart`) and `EpochHttpClient` (`apps/mobile/lib/core/network/epoch_http_client.dart`) with stale-epoch response discard and in-flight `Idempotency-Key` deduplication.
+4. **Adaptive Form Registry (`F04`):**
+   - Implemented `AdaptiveFormController` and `AdaptiveFormView` (`apps/mobile/lib/features/forms/form_registry.dart`) supporting `question`, `single_choice`, `multi_choice`, `confirm`, unknown-field safe skip, required non-skippable validation, and stale `revision` rejection (`VERSION_CONFLICT`).
+5. **Lifecycle, Polling, Kill/Resume & Optional SSE (`F05`, `F06`, `F07`):**
+   - Implemented `PersistedTaskUiState` / `InMemoryTaskStateStore` (`apps/mobile/lib/core/lifecycle/task_state_store.dart`), `ForegroundPollingCoordinator` (`apps/mobile/lib/core/lifecycle/foreground_poller.dart`), and `SseStreamDecoder` (`apps/mobile/lib/core/sse/sse_stream_decoder.dart`).
+6. **Secure Storage, Android Manifest & Localization/Theme/Goldens (`P08.7`, `F09`, `P10.7`, `P10.13`):**
+   - Implemented `SecureTokenStore` / `FlutterSecureStorageTokenStore` (`apps/mobile/lib/core/storage/secure_token_store.dart`), `AndroidManifest.xml` (`allowBackup="false"`, `fullBackupContent="false"`, `dataExtractionRules`, `POST_NOTIFICATIONS`, `singleTop`), and `AzyncTheme` / `AzyncStringsVi` (`apps/mobile/lib/core/theme/app_theme.dart`).
+   - Authored unit/widget/golden tests in `apps/mobile/test/` and integration harness in `apps/mobile/integration_test/app_test.dart`.
+
+## Local Verification Results
+- **Execution Status:** Host build, codegen, static analysis, unit/widget/golden tests, and debug APK build **`PASS`** (`2026-12-07T08:23+07:00`); native Android device runtime **`BLOCKED`** (`adb devices` returned `0` attached devices/emulators).
+  - `node tools/check-flutter-version.mjs`: `EXIT 0` (`Flutter SDK check PASS: 3.47.7 (matches apps/mobile/pubspec.yaml)`)
+  - `flutter pub get` (in `apps/mobile`): `EXIT 0` (`freezed 4.0.3`, `freezed_annotation 3.1.0`, `json_serializable 6.15.2`, `json_annotation 4.12.0`, `build_runner 2.17.1`, `analyzer 14.7.0`)
+  - `dart run build_runner build` (in `apps/mobile`): `EXIT 0` (`3` outputs generated cleanly: `mobile_contracts.freezed.dart`, `mobile_contracts.g.dart`)
+  - `flutter analyze` (in `apps/mobile`): `EXIT 0` (`No issues found! (ran in 13.2s)`)
+  - `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (in `apps/mobile`): `EXIT 0` (`2/2` passed; generated `today_shell_light.png`, `today_shell_dark.png`)
+  - `flutter test` (in `apps/mobile`): `EXIT 0` (`28/28` tests passed across all 7 suites: `f01_f03_f08`, `f02`, `f04_p10_4`, `f05_f06_f07`, `f09_f10_p08_7_p10_13`, `main_test`, `goldens/p10_7`)
+  - `flutter build apk --debug` (in `apps/mobile`): `EXIT 0` (`Running Gradle task 'assembleDebug'... 502.3s` -> `Built build\app\outputs\flutter-apk\app-debug.apk`)
+  - `adb devices`: `EXIT 0` (`List of devices attached` empty -> `0` devices/emulators attached)
+
+## Headless Execution Limitations
+- Physical/emulator Android device runtime (`F05.native_android_os_kill_resume`, `P10.3.s00_12_android_device_integration_harness`, `P10.13.native_android_device_runtime`) remains **`BLOCKED`** because `adb devices` returned `0` attached devices.
+- Golden PNG baselines (`today_shell_light.png`, `today_shell_dark.png`) were generated and verified on Windows 11 x64 / Flutter `3.47.7` (`390x844 @ 1.0x`); Linux CI font/rasterizer pixel-diff caveat applies if golden comparison runs on Linux.

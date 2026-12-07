@@ -1,0 +1,28 @@
+{
+  "gateId": "P10.4",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Dart Freezed/json_serializable decoding against tests/fixtures/mobile/contracts_fixtures.json"
+  },
+  "criteria": [
+    {
+      "id": "P10.4.dart_contract_decoding_and_drift",
+      "expected": "Dart DTOs decode validFormSchema, unknownFieldFormSchema, and boundaryErrorSample, and reject malformedTaskSnapshotMissingRequired.",
+      "actual": "PASS: dart run build_runner build (3 outputs) and flutter test (28/28 across 7 suites) verified decoding validFormSchema, unknownFieldFormSchema, boundaryErrorSample, and rejecting malformedTaskSnapshotMissingRequired in apps/mobile/test/f04_p10_4_contracts_forms_test.dart.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Verified against synthetic contract fixtures (seed: 20261207); cross-runtime TypeScript/OpenAPI drift check remains in S00-16."
+  ]
+}

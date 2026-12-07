@@ -1,0 +1,28 @@
+{
+  "gateId": "F08",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "In-flight mutation mutex & Idempotency-Key deduplication tests"
+  },
+  "criteria": [
+    {
+      "id": "F08.session_concurrency_idempotent_writes",
+      "expected": "EpochHttpClient.postIdempotent deduplicates concurrent double-tap writes with the same Idempotency-Key so only 1 HTTP request is dispatched.",
+      "actual": "PASS: flutter test (28/28 across 7 suites) verified EpochHttpClient.postIdempotent deduplication and Idempotency-Key header in apps/mobile/test/f01_f03_f08_providers_epoch_test.dart.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Host unit verification complete using synthetic Dio adapter; live server idempotency replay tested separately in S00-05/S00-11."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "gateId": "F01",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic Riverpod ProviderScope overrides only"
+  },
+  "criteria": [
+    {
+      "id": "F01.provider_overrides_and_fakes",
+      "expected": "Riverpod provider graph supports clean ProviderScope overrides for SecureTokenStore and Dio in unit/widget tests.",
+      "actual": "PASS: flutter test (28/28 across 7 suites) verified ProviderScope overrides for SecureTokenStore and Dio in apps/mobile/test/f01_f03_f08_providers_epoch_test.dart; flutter analyze exited 0 (13.2s).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Host unit/widget verification complete; physical/emulator Android device runtime remains BLOCKED (adb devices returned 0 devices)."
+  ]
+}

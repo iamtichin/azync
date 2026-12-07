@@ -1,0 +1,38 @@
+{
+  "gateId": "P10.3",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "S00-12 Flutter unit/widget/integration harness (S00-01 bootstrap scope separately ACCEPTED)"
+  },
+  "criteria": [
+    {
+      "id": "P10.3.s00_12_flutter_unit_widget_harness",
+      "expected": "All S00-12 unit and widget tests in apps/mobile/test/ pass under Flutter 3.47.7.",
+      "actual": "PASS: flutter test (28/28 across all 7 suites: f01_f03_f08, f02, f04_p10_4, f05_f06_f07, f09_f10_p08_7_p10_13, main_test, goldens/p10_7) passed under Flutter 3.47.7.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P10.3.s00_12_android_device_integration_harness",
+      "expected": "apps/mobile/integration_test/app_test.dart runs on an attached Android device or emulator via adb devices.",
+      "actual": "BLOCKED: adb devices returned 0 attached physical/emulator Android devices.",
+      "result": "BLOCKED",
+      "evidence": [
+        "report.md#headless-execution-limitations",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "S00-01 bootstrap P10.3 remains ACCEPTED; S00-12 host unit/widget/golden suite passed (28/28), while Android device integration_test remains BLOCKED (adb devices returned 0 devices)."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "gateId": "F06",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Optional synthetic SSE client stream decoder tests"
+  },
+  "criteria": [
+    {
+      "id": "F06.optional_sse_split_utf8_duplicate_disconnect",
+      "expected": "SseStreamDecoder reassembles split UTF-8 Vietnamese byte chunks, deduplicates event IDs, and triggers polling fallback on disconnect.",
+      "actual": "PASS: flutter test (28/28 across 7 suites) verified SseStreamDecoder split UTF-8 byte reassembly, event ID deduplication, error disconnect fallback, and clean-EOF fallback in apps/mobile/test/f05_f06_f07_lifecycle_test.dart.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Optional gate (REST remains canonical); verified on synthetic byte stream in host flutter test."
+  ]
+}

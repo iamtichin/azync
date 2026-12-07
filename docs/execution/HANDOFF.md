@@ -1,5 +1,93 @@
 # Active Agent Handoff
 
+## S00-12 Phase 8 local checkpoint ready for owner review — 2026-12-07T08:27+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-12` (`Mobile architecture and native lifecycle`) — **Phases 1–8 complete (`Status: REVIEW`, Round 5 `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`)** inside isolated worktree `D:\azync-s00-12` on `feat/s00-12-mobile-arch`.
+2. **Branch and commit SHA:** `feat/s00-12-mobile-arch` in `D:\azync-s00-12` atop `main` (`9c3c1a1`, PR `#40` merged `2026-12-07`); local Phase 8 checkpoint commit created on `feat/s00-12-mobile-arch` (no push, no merge).
+3. **Working tree and uncommitted changes:** Clean scoped checkpoint commit covering `apps/mobile/`, `tests/fixtures/mobile/`, `poc-results/S00-12/*`, `docs/decisions/OPEN_DECISIONS.md` (`O-01` Candidate A `ACCEPTED`), `docs/poc/gate-register.json`, `docs/sprints/sprint-00/`, and `docs/execution/{BLOCKERS.md,CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`. Untouched: `D:\azync`, `packages/database/`, `packages/security/`, `apps/api/`, `packages/contracts/`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`.
+4. **Completed work:** Implemented `O-01` Candidate A architecture, closed all 7 Round 1–4 review findings (`IR-S12-01`..`IR-S12-07`), validated `node tools/validate_evidence.mjs`, `python tools/validate_handoff.py`, and `git diff --check`, and recorded Round 5 independent approval in [agent-review.md](../../poc-results/S00-12/agent-review.md).
+5. **Remaining work:** Owner reviews `feat/s00-12-mobile-arch` (`D:\azync-s00-12`), authorizes push + PR (reconciling shared metadata files if `S00-15` merges first), and records Phase 9 owner acceptance (`S00-12` -> `DONE`).
+6. **Actual test results (Verified Rounds 4–5):** `node tools/check-flutter-version.mjs` (`3.47.7`), `flutter pub get`, `dart run build_runner build` (`3` outputs), `flutter analyze` (`0` issues in `13.2s`), `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (`2/2`), `flutter test` (`28/28` across 7 suites), `flutter build apk --debug` (`502.3s`), `node tools/validate_evidence.mjs` (`13` bundles / `68` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), and `git diff --check` all exited `0`; `adb devices` returned `0` devices (`BLOCKED`).
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-12/agent-review.md), [agy-review.md](../../poc-results/S00-12/agy-review.md), [report.md](../../poc-results/S00-12/report.md), [verification-summary.txt](../../poc-results/S00-12/logs/verification-summary.txt), [pr-summary.md](../../poc-results/S00-12/pr-summary.md).
+8. **Known blockers:** Physical/emulator Android device runtime (`adb devices` returned `0` devices -> `F05.native_android_os_kill_resume`, `P10.3.s00_12_android_device_integration_harness`, `P10.13.native_android_device_runtime` stay `BLOCKED`).
+9. **Pending decisions:** `F01`–`F10`, `P08.7`, `P10.3` (`S00-12` scope), `P10.4`, `P10.7`, `P10.13` (`PENDING` owner acceptance).
+10. **Exact next action:** Owner reviews local commit on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`), authorizes push + PR when ready, and records Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (`1.5.25`) — implementation + Rounds 1–4 remediations complete.
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-12/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT (Round 5)`** ([agent-review.md](../../poc-results/S00-12/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING` (`F01`–`F10`, `P08.7`, `P10.3` `S00-12` scope, `P10.4`, `P10.7`, `P10.13`).
+
+---
+
+## S00-12 Round 4 remediation complete (IR-S12-04) — awaiting Round 5 validation — 2026-12-07T08:25+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-12` (`Mobile architecture and native lifecycle`) — **Phase 6 Round 4 `IR-S12-04` evidence sync complete (`Status: REVIEW`), awaiting Round 5 validator run** inside isolated worktree `D:\azync-s00-12` on `feat/s00-12-mobile-arch`.
+2. **Branch and commit SHA:** `feat/s00-12-mobile-arch` in `D:\azync-s00-12` atop `main` (`9c3c1a1`, PR `#40` merged `2026-12-07`; uncommitted working tree, no commit/push).
+3. **Working tree and uncommitted changes:** `apps/mobile/`, `tests/fixtures/mobile/`, `poc-results/S00-12/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`. Untouched: `D:\azync`, `packages/database/`, `packages/security/`, `apps/api/`, `packages/contracts/`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`.
+4. **Completed work:** Synced `poc-results/S00-12/{environment.json,metrics.json,results-*.json,report.md,pr-summary.md,logs/verification-summary.txt,agy-review.md}`, `docs/poc/gate-register.json`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}` with exact Round 4 verified outputs (`3.47.7`, `pub get`, `build_runner` `3` outputs, `flutter analyze` `0` issues `13.2s`, `flutter test` `28/28`, `flutter build apk --debug` `502.3s`, `adb devices` `0` devices -> `BLOCKED`), keeping all `S00-12` gate `decision` values `"PENDING"` and `P10.3` `"ACCEPTED"` intact for `S00-01`.
+5. **Remaining work:** Independent reviewer runs `node tools/validate_evidence.mjs`, `python tools/validate_handoff.py`, and `git diff --check` for Round 5 approval, followed by Phase 8 local git checkpoint and Phase 9 owner acceptance.
+6. **Actual test results (Round 4):** `node tools/check-flutter-version.mjs` (`3.47.7`), `flutter pub get`, `dart run build_runner build` (`3` outputs), `flutter analyze` (`0` issues in `13.2s`), `flutter test` (`28/28` across 7 suites), and `flutter build apk --debug` (`502.3s`) all exited `0`; `adb devices` returned `0` devices (`BLOCKED`).
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-12/agent-review.md), [agy-review.md](../../poc-results/S00-12/agy-review.md), [report.md](../../poc-results/S00-12/report.md), [verification-summary.txt](../../poc-results/S00-12/logs/verification-summary.txt), [pr-summary.md](../../poc-results/S00-12/pr-summary.md).
+8. **Known blockers:** Physical/emulator Android device runtime (`adb devices` returned `0` devices -> `F05.native_android_os_kill_resume`, `P10.3.s00_12_android_device_integration_harness`, `P10.13.native_android_device_runtime` stay `BLOCKED`).
+9. **Pending decisions:** `F01`–`F10`, `P08.7`, `P10.3` (`S00-12` scope), `P10.4`, `P10.7`, `P10.13` (`PENDING` owner acceptance).
+10. **Exact next action:** Independent reviewer runs `node tools/validate_evidence.mjs`, `python tools/validate_handoff.py`, and `git diff --check` in `D:\azync-s00-12` for Round 5 approval.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) — Round 4 `IR-S12-04` file-only remediation complete.
+  - `Checklist state:` Phases 1–5 `[x]`, Phase 6 `[~]`, Phases 7–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-12/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` Round 4 `CHANGES_REQUESTED (EVIDENCE_ONLY)` ([agent-review.md](../../poc-results/S00-12/agent-review.md)); awaiting Round 5 validation.
+  - `OWNER_ACCEPTANCE:` `PENDING` (`F01`–`F10`, `P08.7`, `P10.3`, `P10.4`, `P10.7`, `P10.13`).
+
+---
+
+## S00-12 Phases 3 & 5 authored — awaiting Phase 6 verification — 2026-12-07T07:55+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-12` (`Mobile architecture and native lifecycle`) — **Phases 3 & 5 authored (`Status: REVIEW`), Phase 4 CLI execution `NOT_RUN` (`run_command` exited `-1073741502`), awaiting Phase 6 verification & independent review** inside isolated worktree `D:\azync-s00-12` on `feat/s00-12-mobile-arch`.
+2. **Branch and commit SHA:** `feat/s00-12-mobile-arch` in `D:\azync-s00-12` atop `main` (`9c3c1a1`, PR `#40` merged `2026-12-07`; uncommitted working tree, no commit/push).
+3. **Working tree and uncommitted changes:** `apps/mobile/` (`pubspec.yaml`, `android/`, `lib/`, `test/`, `integration_test/`), `tests/fixtures/mobile/contracts_fixtures.json`, `poc-results/S00-12/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,tasks/S00-12.md}`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`. Untouched: `D:\azync`, `packages/database/`, `packages/security/`, `apps/api/`, `packages/contracts/`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`.
+4. **Completed work:** Implemented Candidate A mobile architecture (`Riverpod`, `GoRouter` 5-branch shell + `RootTaskOverlay`, `EpochHttpClient` with `AccountEpoch` fence + `Idempotency-Key` mutex, `AdaptiveFormController`/`AdaptiveFormView`, `ForegroundPollingCoordinator`, `PersistedTaskUiState`, `SseStreamDecoder`, `FlutterSecureStorageTokenStore`, `AndroidManifest.xml` `allowBackup="false"` + `data_extraction_rules.xml`, `AzyncTheme`/`AzyncStringsVi`), authored 6 test files + `integration_test/app_test.dart`, and prepared `poc-results/S00-12/*` + [agy-review.md](../../poc-results/S00-12/agy-review.md).
+5. **Remaining work:** Run Phase 6 verification commands listed in [agy-review.md](../../poc-results/S00-12/agy-review.md) (`flutter pub get`, `build_runner`, `flutter analyze`, `flutter test --update-goldens`, `flutter test`, `flutter build apk --debug`, `adb devices`, `validate_evidence.mjs`, `validate_handoff.py`, `git diff --check`) and record `agent-review.md`.
+6. **Actual test results:** `NOT_RUN` (`run_command` exited `-1073741502` in headless session); native Android device `integration_test` `BLOCKED` until `adb devices` confirms an attached device.
+7. **Evidence file paths:** [agy-review.md](../../poc-results/S00-12/agy-review.md), [report.md](../../poc-results/S00-12/report.md), [verification-summary.txt](../../poc-results/S00-12/logs/verification-summary.txt), [pr-summary.md](../../poc-results/S00-12/pr-summary.md).
+8. **Known blockers:** Headless `run_command` exited `-1073741502`; physical/emulator Android device runtime `BLOCKED` until `adb devices` check.
+9. **Pending decisions:** `F01`–`F10`, `P08.7`, `P10.3` (`S00-12` scope), `P10.4`, `P10.7`, `P10.13` (`PENDING` owner acceptance after Phase 6).
+10. **Exact next action:** Independent reviewer runs the unrun Phase 6 commands in [agy-review.md](../../poc-results/S00-12/agy-review.md) inside `D:\azync-s00-12` and records `poc-results/S00-12/agent-review.md`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy` (`Gemini 4 Hydrogen (Medium)`) — Phases 3 & 5 complete, Phase 4 `NOT_RUN` (headless `-1073741502`).
+  - `Checklist state:` Phases 1–3 & 5 `[x]`, Phase 4 `[~]`, Phases 6–9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-12/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` Pending (`poc-results/S00-12/agent-review.md`).
+  - `OWNER_ACCEPTANCE:` `PENDING` (`F01`–`F10`, `P08.7`, `P10.3`, `P10.4`, `P10.7`, `P10.13`).
+
+---
+
+## S00-12 Phase 2 complete — O-01 Candidate A approved & parallel agy launched — 2026-12-07T07:45+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-12` (`Mobile architecture and native lifecycle`) — **Phases 1–2 complete, Phase 3 in progress** (delegated to 2nd parallel `agy --model gemini-4-hydrogen-medium` inside isolated worktree `D:\azync-s00-12` on `feat/s00-12-mobile-arch`, concurrent with `S00-15` in `D:\azync`).
+2. **Branch and commit SHA:** `feat/s00-12-mobile-arch` in `D:\azync-s00-12` atop `main` (`9c3c1a1`, PR `#40` merged `2026-12-07`).
+3. **Working tree and uncommitted changes:** `docs/decisions/OPEN_DECISIONS.md` (`O-01` Candidate A `ACCEPTED`), `docs/execution/{BLOCKERS.md,CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`, `poc-results/S00-12/agy-prompt.md` (`agy` executing Phases 3–5).
+4. **Completed work:** Created isolated worktree `D:\azync-s00-12` (`feat/s00-12-mobile-arch`), recorded owner `O-01` Candidate A approval and closed `B-20`, prepared [agy-prompt.md](../../poc-results/S00-12/agy-prompt.md), and launched 2nd parallel `agy --model gemini-4-hydrogen-medium`.
+5. **Remaining work:** `agy` completes `S00-12` Phases 3–5 in `apps/mobile/`, `tests/fixtures/mobile/`, `poc-results/S00-12/` + `agy-review.md`, followed by Phase 6 independent review, Phases 7–8 validation/checkpoint, and Phase 9 owner acceptance (reconciling shared docs with `S00-15` at merge order).
+6. **Actual test results:** Validation runs pending on `D:\azync-s00-12` pre-launch check; `S00-12` Flutter analyze/test/build pending `agy` run.
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-12/agy-prompt.md), [S00-12.md](../sprints/sprint-00/tasks/S00-12.md), [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md#o-01--step-07-mobile-architecture-selection-candidate-a), [CURRENT_TASK.md](CURRENT_TASK.md), [BLOCKERS.md](BLOCKERS.md).
+8. **Known blockers:** None (`O-01` Candidate A `ACCEPTED`, `B-20` `CLOSED`; any unavailable physical/emulator Android device checks in `S00-12` must stay reported `BLOCKED` honestly).
+9. **Pending decisions:** `F01`–`F10`, `P08.7`, `P10.3`, `P10.4`, `P10.7`, `P10.13` (`PENDING` owner acceptance after review); `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` (`PENDING`).
+10. **Exact next action:** Parallel `agy` (`Gemini 4 Hydrogen (Medium)`) completes `S00-12` Phases 3–5 in `D:\azync-s00-12` and writes `poc-results/S00-12/agy-review.md`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (`1.5.25`) — parallel session in `D:\azync-s00-12`.
+  - `Checklist state:` Phases 1–2 `[x]`, Phase 3 `[~]`, Phases 4–9 `[ ]`.
+  - `SELF_REVIEW:` Pending `agy` (`poc-results/S00-12/agy-review.md`).
+  - `INDEPENDENT_REVIEW:` Pending (`poc-results/S00-12/agent-review.md`).
+  - `OWNER_ACCEPTANCE:` `PENDING` (`F01`–`F10`, `P08.7`, `P10.3`, `P10.4`, `P10.7`, `P10.13`).
+
+---
+
 ## S00-07 Phase 9 owner acceptance recorded (`PR #39` merged `b67d511`) — 2026-12-05T16:28+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-07` (`Source rights and discovery extraction`) — **Phase 9 (`OWNER_ACCEPTANCE`) complete (`DONE`)**, `P01` & `P02` `COMPLETE`/`ACCEPTED` for synthetic `127.0.0.1` scope; `S00-01`–`S00-11` are now all `DONE`/`ACCEPTED` (except `S00-12`/`S00-13`/`S00-14` awaiting `O-01`). Next unblocked Wave `00.4` task is `S00-15` (`Data security and deletion integration`).

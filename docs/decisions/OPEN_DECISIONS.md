@@ -1,7 +1,7 @@
 # Open decisions — owner gates
 | O | Question / resolution point |
 |---|---|
-| O-01 | Explicit Step07 choice before dependent mobile implementation. Candidate A Riverpod + GoRouter + Dio + selective MVVM; BLoC/Cubit fallback. Native harness first allowed. |
+| O-01 | Explicit Step07 choice before dependent mobile implementation. Candidate A Riverpod + GoRouter + Dio + selective MVVM; BLoC/Cubit fallback. Native harness first allowed. — **ACCEPTED Candidate A (Step 07 dev/synthetic scope, 2026-12-07)** |
 | O-02 | Exact toolchain and package versions from tested combination, not guessed latest — **ACCEPTED (dev/synthetic scope, 2026-12-01)** |
 | O-03 | Permitted source rights, fields, coverage, search budget before live discovery |
 | O-04 | Production LLM/provider privacy/rights, identity/capability; Nghimmo always synthetic-only |
@@ -109,3 +109,23 @@ Revert the `O-02` approval record in `docs/decisions/OPEN_DECISIONS.md` and alig
 
 ### Rollback
 Upgrade `iamtichin/azync` to GitHub Pro (or change visibility only after owner privacy/security review) to enable server-side branch protection on `main`, and update `O-12` accordingly.
+
+---
+
+## O-01 — Step 07 Mobile Architecture Selection (`Candidate A`)
+
+- **Decision ID:** `O-01`
+- **Owner:** Human Owner (`"tôi chốt O-01 nhé và bash cho agy thứ 2 chạy s00 12"`, `2026-12-07T07:43+07:00`, Asia/Saigon)
+- **Status:** `ACCEPTED` (Candidate A approved for Step 07 mobile architecture & `S00-12` development/synthetic implementation; production telemetry/FCM/release decisions `O-10`, `O-11`, `O-13` remain `PENDING` downstream)
+- **Linked Task:** [`S00-12`](../sprints/sprint-00/tasks/S00-12.md)
+
+### Options Considered
+1. **Candidate A (Selected):** Feature-first selective MVVM + `Riverpod` + `GoRouter` + `Dio` + `Freezed` / `json_serializable` (+ `flutter_secure_storage` for `P08.7`, pinned in `apps/mobile/pubspec.lock`).
+2. **Candidate B (Fallback, not selected):** `BLoC` / `Cubit`.
+
+### Scope & Controls
+- Unblocks dependent Flutter architecture and `F01`–`F10`, `P08.7`, `P10.3`, `P10.4`, `P10.7`, `P10.13` implementation in `apps/mobile/` on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`).
+- Keep synthetic-only backends/fixtures (`paidProviderCalls: 0`, zero live production endpoints/credentials), preserve Flutter `3.47.7` / Dart `^3.13.5` toolchain pin (`O-02`), and keep any missing physical/emulator Android device checks transparently `BLOCKED` (`GATES.md`, `S00-12.md`).
+
+### Rollback
+Revert `apps/mobile/` to the bare SDK harness commit (`9c3c1a1`), mark `O-01` `PENDING`, or switch to Candidate B (`BLoC/Cubit`) in a dedicated ADR/PR if `F01`–`F10` uncovers blocking framework limitations.

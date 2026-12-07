@@ -1,0 +1,28 @@
+{
+  "gateId": "P08.7",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "FlutterSecureStorageTokenStore, AndroidManifest allowBackup=false, data_extraction_rules.xml, and logout wipe tests"
+  },
+  "criteria": [
+    {
+      "id": "P08.7.mobile_secure_storage_backup_logout_wipe",
+      "expected": "Tokens use FlutterSecureStorage (EncryptedSharedPreferences), AndroidManifest sets allowBackup=false + fullBackupContent=false + dataExtractionRules, and signOut/switchAccount wipes stored credentials.",
+      "actual": "PASS: flutter test (28/28 across 7 suites) verified FlutterSecureStorageTokenStore, AndroidManifest allowBackup=false/fullBackupContent=false/dataExtractionRules, and signOut/switchAccount wipe in apps/mobile/test/f09_f10_p08_7_p10_13_platform_test.dart.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Host unit/manifest verification complete; on-device Android Keystore/EncryptedSharedPreferences verification remains BLOCKED (adb devices returned 0 devices)."
+  ]
+}

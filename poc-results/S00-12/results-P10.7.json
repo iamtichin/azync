@@ -1,0 +1,28 @@
+{
+  "gateId": "P10.7",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Widget golden tests for light/dark Today shell (Windows 11 x64, Flutter 3.47.7, 390x844)"
+  },
+  "criteria": [
+    {
+      "id": "P10.7.reviewed_goldens_reference_env",
+      "expected": "Golden tests in apps/mobile/test/goldens/p10_7_golden_test.dart generate and match today_shell_light.png and today_shell_dark.png in documented Windows 11 x64 / Flutter 3.47.7 reference environment.",
+      "actual": "PASS: flutter test --update-goldens test/goldens/p10_7_golden_test.dart (2/2) generated today_shell_light.png and today_shell_dark.png, and flutter test (28/28 across 7 suites) matched both golden PNGs on Windows 11 x64 / Flutter 3.47.7.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Golden baselines generated and verified on Windows 11 x64 / Flutter 3.47.7 reference environment; Linux CI font/rasterizer pixel-diff caveat applies if golden comparison runs on Linux."
+  ]
+}

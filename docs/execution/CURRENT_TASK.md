@@ -1,5 +1,31 @@
 # Current Task
 
+## S00-12 Mobile architecture and native lifecycle — 2026-12-07T08:27+07:00
+
+- **Task card:** [S00-12](../sprints/sprint-00/tasks/S00-12.md) (`Priority: P0 dependent / O-01 required`, `Status: REVIEW` — **Round 5 `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`** on `feat/s00-12-mobile-arch` in `D:\azync-s00-12`: `node tools/check-flutter-version.mjs` `3.47.7`, `flutter pub get`, `dart run build_runner build` `3` outputs, `flutter analyze` `0` issues in `13.2s`, `flutter test` `28/28` across 7 suites, `flutter build apk --debug` `502.3s`, `validate_evidence.mjs` `13` bundles / `68` files, `validate_handoff.py` `22` cards / `92` gates, `git diff --check` `EXIT 0`; `adb devices` `0` attached devices -> native device runtime `BLOCKED`).
+- **Prerequisites verified:** `S00-01` (`PR #19` `DONE`), `S00-03` (`PR #23`/`PR #24` `DONE`), `S00-11` (`PR #32`/`PR #33` `DONE`), and `O-01` Candidate A (`Riverpod + GoRouter + Dio + Freezed + selective MVVM`, `ACCEPTED` `2026-12-07`).
+- **Branch/base & working tree:** `feat/s00-12-mobile-arch` in `D:\azync-s00-12` atop `main` (`9c3c1a1`). Running concurrently with `S00-15` in `D:\azync` (`feat/s00-15-security-deletion`) — keep `packages/database/`, `packages/security/`, `apps/api/`, and `pnpm-lock.yaml` untouched.
+- **Target gates:** `F01`–`F10` (`F06` optional synthetic SSE client test), `P08.7` (mobile secure storage/backup/cache/logout), `P10.3` (Flutter unit/widget/integration harness), `P10.4` (Dart contract/OpenAPI decoding), `P10.7` (reviewed goldens/reference env), `P10.13` (native Android permission/push/lifecycle). Any unavailable physical/emulator Android device subcriterion must be reported explicitly as `BLOCKED`.
+- **Proposed narrow scope & affected paths:**
+  - `apps/mobile/` (`pubspec.yaml`, `pubspec.lock`, `lib/`, `test/`, `integration_test/`, `android/` manifest/backup config): Candidate A architecture (`Riverpod` providers/overrides, `GoRouter` 5 independent branches + nested stacks + root task overlay + back/deep-links, `Dio` client with `AccountEpoch` response fence + fake/synthetic adapter, `Freezed`/`json_serializable` contract models & typed form registry, `flutter_secure_storage` + `allowBackup="false"` / logout purge, `vi` localization, light/dark themes, text scaling, `SavedState`/kill-resume & foreground-only polling lifecycle, and widget/golden tests).
+  - `tests/fixtures/mobile/` & `poc-results/S00-12/`: synthetic fixture JSON contracts (zero real user data, `paidProviderCalls: 0`), golden artifacts/environment notes, and PoC gate bundles + `agy-review.md`.
+- **Negative & boundary cases planned:** stale `AccountEpoch` response dropped on logout/switch (`F03`); unknown/skipped/stale `formVersion` handled fail-safe (`F04`, `P10.4`); hidden/paused lifecycle cancels active timers/polling (`F07`); double-tap/concurrent submit deduplicated (`F08`); `allowBackup="false"` & logout clears secure store (`P08.7`); contract drift/malformed JSON rejected cleanly (`P10.4`).
+
+### S00-12 Phase Checklist
+- [x] **1. Context recovery:** task card (`S00-12.md`), prerequisites (`S00-01`, `S00-03`, `S00-11` all `DONE`/`ACCEPTED`), `GATES.md` (`F01`–`F10`, `P08.7`, `P10.3`, `P10.4`, `P10.7`, `P10.13`), `OPEN_DECISIONS.md` (`O-01` Candidate A `ACCEPTED`), `apps/mobile/pubspec.yaml` (Flutter `3.47.7`), `@azync/contracts` shapes, and isolated worktree `D:\azync-s00-12` (`feat/s00-12-mobile-arch`) verified.
+- [x] **2. Planning and delegation:** `O-01` & `B-20` recorded; scope, negative cases, gates, worktree isolation, and [agy-prompt.md](../../poc-results/S00-12/agy-prompt.md) recorded; launching parallel `agy --model gemini-4-hydrogen-medium` in `D:\azync-s00-12`.
+- [x] **3. Implementation:** `agy` completed scoped changes on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`) across `apps/mobile/`, `tests/fixtures/mobile/`, `poc-results/S00-12/`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/`, and `docs/execution/*`.
+- [x] **4. Testing:** `node tools/check-flutter-version.mjs` (`3.47.7`), `flutter pub get`, `dart run build_runner build` (`3` outputs), `flutter analyze` (`0` issues in `13.2s`), `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (`2/2`), `flutter test` (`28/28` across all 7 suites), and `flutter build apk --debug` (`502.3s`) all exited `0`; `adb devices` returned `0` attached devices (`BLOCKED`).
+- [x] **5. Self-review:** `agy` wrote [agy-review.md](../../poc-results/S00-12/agy-review.md) with `SELF_REVIEW` (`ponytail-review` order) and Rounds 1–4 remediation records.
+- [x] **6. Independent review/remediation:** Rounds 1–4 findings (`IR-S12-01`..`IR-S12-07`) resolved and closed in Round 5 (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT` in [agent-review.md](../../poc-results/S00-12/agent-review.md)).
+- [x] **7. Evidence validation:** Final evidence and status records reconciled; `node tools/validate_evidence.mjs` (`13` bundles / `68` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), and `git diff --check` all exited `0`.
+- [x] **8. Git checkpoint:** Local scoped commit created on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`, no push, no merge).
+- [ ] **9. Owner acceptance:** owner records task/gate decision (`F01`–`F10`, `P08.7`, `P10.3` `S00-12` scope, `P10.4`, `P10.7`, `P10.13`); dependent work (`S00-13`) starts only after `S00-12` owner acceptance.
+
+**Exact next action:** Owner reviews Phase 8 local commit on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`), authorizes push + PR when ready (coordinating shared state files if `S00-15` merges first), and records Phase 9 acceptance (`S00-12` -> `DONE`).
+
+---
+
 ## S00-07 Source rights and discovery extraction — 2026-12-05T16:28+07:00
 
 - **Task card:** [S00-07](../sprints/sprint-00/tasks/S00-07.md) (`Priority: P0 dependent`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-05T16:28+07:00` in [owner-acceptance.md](../../poc-results/S00-07/owner-acceptance.md) after PR `#39` passed 10/10 GitHub Actions checks on `89d325b` and merged into `main` at `b67d511`).
