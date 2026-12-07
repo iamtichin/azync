@@ -1,5 +1,27 @@
 # Active Agent Handoff
 
+## S00-07 Phase 9 owner acceptance recorded (`PR #39` merged `b67d511`) — 2026-12-05T16:28+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-07` (`Source rights and discovery extraction`) — **Phase 9 (`OWNER_ACCEPTANCE`) complete (`DONE`)**, `P01` & `P02` `COMPLETE`/`ACCEPTED` for synthetic `127.0.0.1` scope; `S00-01`–`S00-11` are now all `DONE`/`ACCEPTED` (except `S00-12`/`S00-13`/`S00-14` awaiting `O-01`). Next unblocked Wave `00.4` task is `S00-15` (`Data security and deletion integration`).
+2. **Branch and commit SHA:** `chore/s00-07-acceptance` from `main` (`b67d511`, merge commit of `PR #39` / `89d325b`).
+3. **Working tree and uncommitted changes:** Acceptance record changes (`poc-results/S00-07/owner-acceptance.md`, `results-P01.json`, `results-P02.json`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,BACKLOG.md,tasks/S00-07.md}`, `docs/decisions/OPEN_DECISIONS.md`, `docs/execution/{PROJECT_STATUS.md,CURRENT_TASK.md,HANDOFF.md}`); untouched: `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Recorded Phase 9 owner acceptance (`2026-12-05T16:28+07:00`), updated `S00-07` -> `DONE`, `P01`/`P02` -> `ACCEPTED`, and added `O-02` zero-new-external-dep `@azync/job-discovery` addendum.
+5. **Remaining work:** Merge `chore/s00-07-acceptance` into `main`, and prepare `S00-15` (`feat/s00-15-security-deletion`) Phase 1–2 intake (`B-19` confirmation).
+6. **Actual test results:** `PR #39` passed 10/10 GitHub Actions checks on `89d325b`; `pnpm poc:validate`, `python tools/validate_handoff.py`, and `git diff --check` re-run after acceptance doc edits (`EXIT 0`).
+7. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-07/owner-acceptance.md), [report.md](../../poc-results/S00-07/report.md), [agent-review.md](../../poc-results/S00-07/agent-review.md), [agy-review.md](../../poc-results/S00-07/agy-review.md), [PROJECT_STATUS.md](PROJECT_STATUS.md).
+8. **Known blockers:** None for `S00-07` (`DONE`); `O-03` & `O-05` stay `PENDING` downstream; `O-01` still gates `S00-12`.
+9. **Pending decisions:** `O-01`, `O-03`–`O-11`, `O-12` (VPS/budget/RPO/RTO), `O-13`–`O-14` (`PENDING`).
+10. **Exact next action:** Commit `chore/s00-07-acceptance` locally and prepare `S00-15` (`feat/s00-15-security-deletion`) Phase 1–2 intake (`B-19`).
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` Phase 9 acceptance recorded by receiving agent.
+  - `Checklist state:` Phases 1–9 `[x]` for `S00-07`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-07/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `APPROVED (Round 2)` ([agent-review.md](../../poc-results/S00-07/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `ACCEPTED` ([owner-acceptance.md](../../poc-results/S00-07/owner-acceptance.md)).
+
+---
+
 ## S00-07 Phase 8 local checkpoint ready for owner review — 2026-12-05T15:28+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-07` (`Source rights and discovery extraction`) — **Phases 1–8 complete (`REVIEW`, awaiting Phase 9 owner acceptance)** on `feat/s00-07-job-discovery`.

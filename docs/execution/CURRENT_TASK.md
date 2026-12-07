@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-07 Source rights and discovery extraction — 2026-12-05T15:28+07:00
+## S00-07 Source rights and discovery extraction — 2026-12-05T16:28+07:00
 
-- **Task card:** [S00-07](../sprints/sprint-00/tasks/S00-07.md) (`Priority: P0 dependent`, `Status: REVIEW` — **Phases 1–8 complete** on `feat/s00-07-job-discovery` atop `origin/main` `082e6a3`: Round 2 `INDEPENDENT_REVIEW` approved for Phase 8 local checkpoint in [agent-review.md](../../poc-results/S00-07/agent-review.md); awaiting Phase 9 owner acceptance of `P01`/`P02` & push/PR `#39` authorization).
-- **Prerequisites verified:** `S00-03` (`PR #23`/`PR #24`), `S00-04` (`PR #25`/`PR #26`), and `S00-09` (`PR #26`/`PR #27`) — plus `S00-10` (`PR #37` `d705d32`, acceptance `PR #38` `082e6a3`) — all `DONE` / `ACCEPTED` on `origin/main`.
-- **Branch/base & working tree:** `feat/s00-07-job-discovery` aligned cleanly onto `origin/main` (`082e6a3`); pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `P01` (approved 5-role/location Vietnamese IT query matrix; annotated relevance, unique active yield, per-source coverage & `$0` cost; permissions/budgets frozen before run; zero fabricated coverage), `P02` (approved 100 eligible URL candidate + reference labels; JSON-LD `JobPosting` / permitted HTTP / `@azync/browser-sandbox` `discovery`; `>=80%` eligible read, `>=90%` annotated field accuracy, `100%` provenance, zero fabricated JD; `blocked`/`expired`/`missing` reported separately; zero bypass of robots/CAPTCHA/paywall).
+- **Task card:** [S00-07](../sprints/sprint-00/tasks/S00-07.md) (`Priority: P0 dependent`, `Status: DONE` — Phase 9 owner acceptance recorded `2026-12-05T16:28+07:00` in [owner-acceptance.md](../../poc-results/S00-07/owner-acceptance.md) after PR `#39` passed 10/10 GitHub Actions checks on `89d325b` and merged into `main` at `b67d511`).
+- **Prerequisites verified:** `S00-03` (`PR #23`/`PR #24`), `S00-04` (`PR #25`/`PR #26`), and `S00-09` (`PR #26`/`PR #27`) — plus `S00-10` (`PR #37`/`PR #38`) — all `DONE` / `ACCEPTED` on `origin/main`.
+- **Branch/base & working tree:** `feat/s00-07-job-discovery` (`89d325b`) merged into `main` (`b67d511`, PR `#39`); Phase 9 owner-acceptance record committed on `chore/s00-07-acceptance`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P01` (`COMPLETE` / `ACCEPTED`), `P02` (`COMPLETE` / `ACCEPTED`) for synthetic `127.0.0.1` scope ([owner-acceptance.md](../../poc-results/S00-07/owner-acceptance.md); `O-03` & `O-05` remain `PENDING` downstream).
 - **Proposed narrow scope & affected paths (pending `B-18` owner confirmation):**
   - `packages/job-discovery/` (`@azync/job-discovery`, **0 new external npm deps** reusing Node `24.18.0`, `zod@4.6.7`, `@azync/{contracts,database,security,browser-sandbox}`): frozen 5-role/location query matrix runner, allowlisted source registry (`rightsStatus: permitted | blocked`, `fetchMode: json_ld | semantic_html | sandbox_browser`), JSON-LD `JobPosting` + deterministic semantic HTML extractor, provenance tracker, canonical URL/content deduplicator + `expired`/`blocked` state preservation, untrusted-JD text sanitizer (`@azync/security` / indirect injection quarantine), and `GuardedFetchClient` / `IsolatedBrowserRunner({ mode: 'discovery' })` integration; wired into workspace manifests (`pnpm-workspace.yaml`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `tools/clean-dist.mjs`, `scripts/check-affected.mjs`).
   - `packages/database/` (`src/schema.ts`, `drizzle/0006_*.sql`): additive `job_sources`, `discovery_runs`, `job_postings`, `job_observations` tables linked safely to `accounts.id` / `job_runs.id`, `migrator`-owned with `api_runtime`/`worker_runtime` (`NOSUPERUSER`) DML parity and unique `(source_key, canonical_url)` / dedup indexes.
@@ -20,10 +20,10 @@
 - [x] **5. Self-review:** `SELF_REVIEW` recorded in [agy-review.md](../../poc-results/S00-07/agy-review.md) (`ponytail-review` order, `shortcut:` notes, first failures, skipped/risks).
 - [x] **6. Independent review/remediation:** Round 1 (`IR-S07-01`..`IR-S07-05`) remediated by `agy` and **CLOSED** in Round 2 ([agent-review.md](../../poc-results/S00-07/agent-review.md): `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`).
 - [x] **7. Evidence validation:** `pnpm poc:validate` (`12` bundles / `53` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), `git diff --check`, and `docker ps -a` (`0` leftover test containers) all exited `0`.
-- [x] **8. Git checkpoint:** Preparing local commit + Docker `gitleaks` scan on `feat/s00-07-job-discovery`; no unauthorized push/merge; `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, and `Azync_Final_Handoff/` preserved untouched.
-- [ ] **9. Owner acceptance:** owner reviews Round 2 evidence and records `S00-07` / `P01` / `P02` acceptance (plus push/PR `#39` authorization).
+- [x] **8. Git checkpoint:** Pushed `feat/s00-07-job-discovery` (`89d325b`), passed 10/10 GitHub Actions checks on PR `#39`, and merged into `main` (`b67d511`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-05T16:28+07:00`: `S00-07` -> `DONE`, `P01` & `P02` -> `ACCEPTED`, `O-02` zero-new-external-dep `@azync/job-discovery` addendum -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-07/owner-acceptance.md); `O-03` & `O-05` live/production policies remain `PENDING` downstream).
 
-**Exact next action:** Owner reviews Phase 8 checkpoint on `feat/s00-07-job-discovery`, authorizes push + PR `#39` (and Phase 9 `S00-07` / `P01` / `P02` acceptance after CI passes).
+**Exact next action:** Commit `chore/s00-07-acceptance` (for PR `#40`) and prepare `S00-15` (`Data security and deletion integration`) Phase 1–2 intake (`feat/s00-15-security-deletion`).
 
 ---
 

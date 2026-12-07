@@ -6,7 +6,7 @@
       "S00-07"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-07/report.md",
     "resultsFile": "poc-results/S00-07/results-P01.json"
   },
@@ -17,7 +17,7 @@
       "S00-07"
     ],
     "execution": "COMPLETE",
-    "decision": "PENDING",
+    "decision": "ACCEPTED",
     "evidence": "poc-results/S00-07/report.md",
     "resultsFile": "poc-results/S00-07/results-P02.json"
   },

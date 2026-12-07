@@ -1,7 +1,7 @@
 {
   "gateId": "P01",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "082e6a3",
   "environment": {
     "file": "environment.json"
@@ -53,5 +53,11 @@
   },
   "limitations": [
     "Executed against synthetic 127.0.0.1 fixtures only (paidProviderCalls: 0, zero live Tavily/job-board/ATS calls); O-03 and O-05 live/production source rights and budgets remain PENDING downstream."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-05T16:28+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted synthetic P01 scope after PR #39 merged into main (b67d511); O-03 and O-05 remain PENDING downstream."
+  }
 }
