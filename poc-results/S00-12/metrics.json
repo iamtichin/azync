@@ -36,8 +36,8 @@
       "status": "PASS",
       "command": "flutter analyze",
       "exitCode": 0,
-      "durationSeconds": 13.2,
-      "output": "No issues found! (ran in 13.2s)"
+      "durationSeconds": 19.6,
+      "output": "No issues found! (ran in 19.6s on Windows 11 x64; also No issues found! ran in 54.0s inside Linux AMD64 Debian Bookworm Flutter 3.47.7 container)"
     },
     "flutterTest": {
       "status": "PASS",
@@ -46,7 +46,7 @@
       "passed": 28,
       "failed": 0,
       "suites": 7,
-      "output": "28/28 tests passed across all 7 suites (f01_f03_f08, f02, f04_p10_4, f05_f06_f07, f09_f10_p08_7_p10_13, main_test, goldens/p10_7)"
+      "output": "Windows 11 x64: 28/28 tests passed across all 7 suites (f01_f03_f08, f02, f04_p10_4, f05_f06_f07, f09_f10_p08_7_p10_13, main_test, goldens/p10_7); Linux AMD64 Docker container (Flutter 3.47.7): 28/28 tests passed + today_shell_{light,dark}_linux.png generated & verified"
     },
     "flutterBuildApkDebug": {
       "status": "PASS",
@@ -63,12 +63,13 @@
       "reason": "List of devices attached empty (0 devices/emulators attached); native Android device runtime stays BLOCKED"
     },
     "validateEvidenceAndHandoff": {
-      "status": "NOT_RUN",
-      "reason": "Awaiting Round 5 independent reviewer execution of node tools/validate_evidence.mjs, python tools/validate_handoff.py, and git diff --check after IR-S12-04 evidence sync"
+      "status": "PASS",
+      "command": "node tools/validate_evidence.mjs && python tools/validate_handoff.py && git diff --check",
+      "exitCode": 0,
+      "output": "PASS: validated 13 PoC bundles (68 results files), 22 task cards, 92 gate records, clean diff"
     }
   },
   "unknowns": [
-    "Physical/emulator Android device runtime (adb devices returned 0 attached devices) remains BLOCKED.",
-    "Post-edit Round 5 validator run (validate_evidence.mjs, validate_handoff.py, git diff --check) awaits reviewer execution."
+    "Physical/emulator Android device runtime (adb devices returned 0 attached devices) remains BLOCKED."
   ]
 }

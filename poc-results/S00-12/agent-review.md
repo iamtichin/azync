@@ -164,3 +164,14 @@ Send `IR-S12-04` to `agy --model gemini-4-hydrogen-medium` (file-only edit) in `
 
 ### Next Action
 Commit local Phase 8 checkpoint on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`, no push/merge without owner authorization) and await owner review (`Phase 9`).
+
+---
+
+## Round 6 Dual-OS Golden Baseline Update & CI Sync (`2026-12-07T10:42+07:00`, `INDEPENDENT_REVIEW`)
+- **Trigger:** After PR `#41` (`51f1def`) passed `Affected Dependency Check`, `Lint/Typecheck/Evidence`, `Unit/Smoke`, `Gitleaks`, `Trivy`, `OSV`, `Workflow Linter`, and `ci-required`, Linux CI (`ubuntu-latest`) failed on `p10_7_golden_test.dart` due to deterministic `0.93%` (`3069px` / `3075px`) Windows-vs-Linux font/Skia rasterization diff. At `2026-12-07T08:34+07:00`, owner approved dual-OS golden baseline update and pushing back to PR `#41`.
+- **Changes Verified:**
+  - Renamed Windows baselines to `today_shell_{light,dark}_windows.png`.
+  - Updated [p10_7_golden_test.dart](../../apps/mobile/test/goldens/p10_7_golden_test.dart) (`_goldenPlatformSuffix()`) preserving strict `0%`-tolerance `matchesGoldenFile('today_shell_{light,dark}_$suffix.png')`.
+  - Generated & verified Linux baselines (`today_shell_light_linux.png`, `today_shell_dark_linux.png`) inside Debian Bookworm AMD64 Docker container (`Flutter 3.47.7`): `flutter analyze --no-fatal-infos` (`0` issues in `54.0s`), `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (`2/2`), `flutter test` (`28/28` PASS).
+  - Re-verified locally on Windows 11 x64 (`apps/mobile`): `flutter analyze` (`0` issues in `19.6s`), `flutter test` (`28/28` PASS).
+- **Verdict:** **`APPROVED FOR PR #41 PUSH`** (`node tools/validate_evidence.mjs`, `python tools/validate_handoff.py`, `git diff --check` re-run after doc updates).

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,9 +8,15 @@ import 'package:mobile/core/router/app_router.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
 
 /// Golden reference tests (`P10.7`).
-/// Reference host environment: Windows 11 x64, Flutter 3.47.7, surface 390x844.
-/// Generate/verify baselines with:
-/// `flutter test --update-goldens test/goldens/p10_7_golden_test.dart`
+/// Reviewed OS reference baselines (owner-approved 2026-12-07T08:34+07:00):
+/// - Windows 11 x64 (`today_shell_{light,dark}_windows.png`)
+/// - Linux AMD64 CI `ubuntu-latest` (`today_shell_{light,dark}_linux.png`)
+/// Surface: 390x844 @ 1.0x, Flutter 3.47.7.
+String _goldenPlatformSuffix() {
+  if (Platform.isLinux) return 'linux';
+  if (Platform.isWindows) return 'windows';
+  return Platform.operatingSystem;
+}
 void main() {
   testWidgets('Today shell light theme matches golden', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -34,7 +42,7 @@ void main() {
 
     await expectLater(
       find.byType(AzyncApp),
-      matchesGoldenFile('today_shell_light.png'),
+      matchesGoldenFile('today_shell_light_${_goldenPlatformSuffix()}.png'),
     );
   });
 
@@ -62,7 +70,7 @@ void main() {
 
     await expectLater(
       find.byType(AzyncApp),
-      matchesGoldenFile('today_shell_dark.png'),
+      matchesGoldenFile('today_shell_dark_${_goldenPlatformSuffix()}.png'),
     );
   });
 }

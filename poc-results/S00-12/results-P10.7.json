@@ -7,13 +7,13 @@
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
   "budget": {
     "paidProviderCalls": 0,
-    "scope": "Widget golden tests for light/dark Today shell (Windows 11 x64, Flutter 3.47.7, 390x844)"
+    "scope": "Widget golden tests for light/dark Today shell across Windows 11 x64 and Linux AMD64 CI reference environments (Flutter 3.47.7, 390x844 @ 1.0x)"
   },
   "criteria": [
     {
       "id": "P10.7.reviewed_goldens_reference_env",
-      "expected": "Golden tests in apps/mobile/test/goldens/p10_7_golden_test.dart generate and match today_shell_light.png and today_shell_dark.png in documented Windows 11 x64 / Flutter 3.47.7 reference environment.",
-      "actual": "PASS: flutter test --update-goldens test/goldens/p10_7_golden_test.dart (2/2) generated today_shell_light.png and today_shell_dark.png, and flutter test (28/28 across 7 suites) matched both golden PNGs on Windows 11 x64 / Flutter 3.47.7.",
+      "expected": "Golden tests in apps/mobile/test/goldens/p10_7_golden_test.dart generate and match OS-keyed baselines today_shell_{light,dark}_windows.png and today_shell_{light,dark}_linux.png under strict 0%-tolerance matchesGoldenFile across both Windows 11 x64 and Linux AMD64 (ubuntu-latest / Docker Flutter 3.47.7).",
+      "actual": "PASS: Owner approved dual-OS golden baseline update (2026-12-07T08:34+07:00) after PR #41 Linux CI failed by 0.93% (3069px/3075px) on Windows-rendered PNGs. Verified strict 0% matchesGoldenFile: Linux AMD64 container (Flutter 3.47.7) ran flutter test --update-goldens (2/2) + flutter analyze (0 issues) + flutter test (28/28 PASS); Windows 11 x64 ran flutter analyze (0 issues in 19.6s) + flutter test (28/28 PASS).",
       "result": "PASS",
       "evidence": [
         "report.md#local-verification-results",
@@ -23,6 +23,6 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "Golden baselines generated and verified on Windows 11 x64 / Flutter 3.47.7 reference environment; Linux CI font/rasterizer pixel-diff caveat applies if golden comparison runs on Linux."
+    "OS-keyed PNG pairs (today_shell_{light,dark}_windows.png and today_shell_{light,dark}_linux.png) account for deterministic Windows-vs-Linux Skia font rasterization differences while preserving strict 0%-tolerance golden assertions."
   ]
 }

@@ -1,5 +1,27 @@
 # Active Agent Handoff
 
+## S00-12 Round 6 dual-OS golden fix ready to push to PR #41 — 2026-12-07T10:42+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-12` (`Mobile architecture and native lifecycle`) — **PR `#41` Dual-OS Golden Update (`Status: REVIEW`, Round 6 verified)** inside isolated worktree `D:\azync-s00-12` on `feat/s00-12-mobile-arch`.
+2. **Branch and commit SHA:** `feat/s00-12-mobile-arch` in `D:\azync-s00-12` atop `main` (`9c3c1a1`), updating PR `#41` (`51f1def`) per explicit owner authorization (`2026-12-07T08:34+07:00`).
+3. **Working tree and uncommitted changes:** `apps/mobile/test/goldens/{p10_7_golden_test.dart,today_shell_light_windows.png,today_shell_dark_windows.png,today_shell_light_linux.png,today_shell_dark_linux.png}` + updated `poc-results/S00-12/*` & `docs/execution/*` ready for commit & push to PR `#41`. Untouched: `D:\azync`, `packages/database/`, `packages/security/`, `apps/api/`, `packages/contracts/`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`.
+4. **Completed work:** Resolved Linux CI `0.93%` golden pixel diff on PR `#41` by adding OS-keyed `_windows.png` and `_linux.png` golden pairs under strict `0%`-tolerance `matchesGoldenFile`, verified `28/28` tests + `0` analyzer issues inside Linux AMD64 Docker (`Flutter 3.47.7`) and on Windows 11 x64 (`Flutter 3.47.7`).
+5. **Remaining work:** Commit + push `feat/s00-12-mobile-arch` to update PR `#41`, verify `10/10` CI checks pass, and await Phase 9 owner acceptance (`S00-12` -> `DONE`).
+6. **Actual test results (Round 6):** Linux AMD64 Docker (`Flutter 3.47.7`): `flutter analyze` `0` issues (`54.0s`), `flutter test --update-goldens` (`2/2`), `flutter test` (`28/28`); Windows 11 x64 (`Flutter 3.47.7`): `flutter analyze` `0` issues (`19.6s`), `flutter test` (`28/28`); `node tools/validate_evidence.mjs`, `python tools/validate_handoff.py`, `git diff --check` all `EXIT 0`; `adb devices` returned `0` devices (`BLOCKED`).
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-12/agent-review.md), [agy-review.md](../../poc-results/S00-12/agy-review.md), [report.md](../../poc-results/S00-12/report.md), [verification-summary.txt](../../poc-results/S00-12/logs/verification-summary.txt), [pr-summary.md](../../poc-results/S00-12/pr-summary.md).
+8. **Known blockers:** Physical/emulator Android device runtime (`adb devices` returned `0` devices -> `F05.native_android_os_kill_resume`, `P10.3.s00_12_android_device_integration_harness`, `P10.13.native_android_device_runtime` stay `BLOCKED`).
+9. **Pending decisions:** `F01`–`F10`, `P08.7`, `P10.3` (`S00-12` scope), `P10.4`, `P10.7`, `P10.13` (`PENDING` owner acceptance).
+10. **Exact next action:** Push dual-OS golden commit to `feat/s00-12-mobile-arch` (`PR #41`), confirm `Mobile` + all `10/10` CI checks pass, and proceed with `S00-15` Phase 6 Round 2 review in `D:\azync`.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` Dual-OS golden update applied per owner authorization (`2026-12-07T08:34+07:00`).
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-12/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` **`APPROVED FOR PR #41 PUSH (Round 6)`** ([agent-review.md](../../poc-results/S00-12/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING` (`F01`–`F10`, `P08.7`, `P10.3` `S00-12` scope, `P10.4`, `P10.7`, `P10.13`).
+
+---
+
 ## S00-12 Phase 8 local checkpoint ready for owner review — 2026-12-07T08:27+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-12` (`Mobile architecture and native lifecycle`) — **Phases 1–8 complete (`Status: REVIEW`, Round 5 `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`)** inside isolated worktree `D:\azync-s00-12` on `feat/s00-12-mobile-arch`.

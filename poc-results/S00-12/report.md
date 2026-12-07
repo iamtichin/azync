@@ -23,16 +23,16 @@
    - Authored unit/widget/golden tests in `apps/mobile/test/` and integration harness in `apps/mobile/integration_test/app_test.dart`.
 
 ## Local Verification Results
-- **Execution Status:** Host build, codegen, static analysis, unit/widget/golden tests, and debug APK build **`PASS`** (`2026-12-07T08:23+07:00`); native Android device runtime **`BLOCKED`** (`adb devices` returned `0` attached devices/emulators).
+- **Execution Status:** Host build, codegen, static analysis, unit/widget/golden tests across Windows 11 x64 and Linux AMD64 Docker (`Flutter 3.47.7`), and debug APK build **`PASS`** (`2026-12-07T10:41+07:00`); native Android device runtime **`BLOCKED`** (`adb devices` returned `0` attached devices/emulators).
   - `node tools/check-flutter-version.mjs`: `EXIT 0` (`Flutter SDK check PASS: 3.47.7 (matches apps/mobile/pubspec.yaml)`)
   - `flutter pub get` (in `apps/mobile`): `EXIT 0` (`freezed 4.0.3`, `freezed_annotation 3.1.0`, `json_serializable 6.15.2`, `json_annotation 4.12.0`, `build_runner 2.17.1`, `analyzer 14.7.0`)
   - `dart run build_runner build` (in `apps/mobile`): `EXIT 0` (`3` outputs generated cleanly: `mobile_contracts.freezed.dart`, `mobile_contracts.g.dart`)
-  - `flutter analyze` (in `apps/mobile`): `EXIT 0` (`No issues found! (ran in 13.2s)`)
-  - `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (in `apps/mobile`): `EXIT 0` (`2/2` passed; generated `today_shell_light.png`, `today_shell_dark.png`)
-  - `flutter test` (in `apps/mobile`): `EXIT 0` (`28/28` tests passed across all 7 suites: `f01_f03_f08`, `f02`, `f04_p10_4`, `f05_f06_f07`, `f09_f10_p08_7_p10_13`, `main_test`, `goldens/p10_7`)
-  - `flutter build apk --debug` (in `apps/mobile`): `EXIT 0` (`Running Gradle task 'assembleDebug'... 502.3s` -> `Built build\app\outputs\flutter-apk\app-debug.apk`)
+  - `flutter analyze` (Windows 11 x64 in `apps/mobile`): `EXIT 0` (`No issues found! (ran in 19.6s)`)
+  - `flutter test` (Windows 11 x64 in `apps/mobile`): `EXIT 0` (`28/28` tests passed across all 7 suites matching `today_shell_{light,dark}_windows.png`)
+  - Linux AMD64 Debian Bookworm container (`node:24.18.0-bookworm-slim` + Flutter `3.47.7`): `flutter analyze` (`0` issues in `54.0s`), `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (`2/2` generated `today_shell_{light,dark}_linux.png`), and `flutter test` (`28/28` PASS) all exited `0` (owner-approved dual-OS golden baseline update `2026-12-07T08:34+07:00` after PR `#41` Linux CI `0.93%` pixel diff)
+  - `flutter build apk --debug` (in `apps/mobile` on `51f1def` code): `EXIT 0` (`Running Gradle task 'assembleDebug'... 502.3s` -> `Built build\app\outputs\flutter-apk\app-debug.apk`)
   - `adb devices`: `EXIT 0` (`List of devices attached` empty -> `0` devices/emulators attached)
 
 ## Headless Execution Limitations
 - Physical/emulator Android device runtime (`F05.native_android_os_kill_resume`, `P10.3.s00_12_android_device_integration_harness`, `P10.13.native_android_device_runtime`) remains **`BLOCKED`** because `adb devices` returned `0` attached devices.
-- Golden PNG baselines (`today_shell_light.png`, `today_shell_dark.png`) were generated and verified on Windows 11 x64 / Flutter `3.47.7` (`390x844 @ 1.0x`); Linux CI font/rasterizer pixel-diff caveat applies if golden comparison runs on Linux.
+- Golden PNG baselines use OS-keyed pairs (`today_shell_{light,dark}_windows.png` on Windows 11 x64 and `today_shell_{light,dark}_linux.png` on Linux AMD64, Flutter `3.47.7`, `390x844 @ 1.0x`) under strict `0%`-tolerance `matchesGoldenFile`.
