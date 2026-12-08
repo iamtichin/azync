@@ -1,5 +1,33 @@
 # Current Task
 
+## S00-13 Notification and REST recovery — 2026-12-09T04:36+07:00
+
+- **Task card:** [S00-13](../sprints/sprint-00/tasks/S00-13.md) (`Priority: P0 dependent`, `Status: NOT_STARTED` — **Phase 1 Context Recovery Complete & Phase 2 Intake Prepared; waiting on owner `B-21` confirmation before Phase 3 implementation**).
+- **Prerequisites verified:** `S00-05` (`PR #28`/`#29` `7e7b84a`), `S00-11` (`PR #32`/`#33` `e690045`), and `S00-12` (`PR #41` `ca212f1` + BlueStacks `PR #45` `87453ea` + [owner-acceptance.md](../../poc-results/S00-12/owner-acceptance.md)) — plus `S00-15` (`PR #42`/`#43` `10e4cf6`) and BlueStacks workflow standardization (`PR #44` `af89e27`) — all `DONE` / `ACCEPTED` on `origin/main` (`87453ea`).
+- **Tooling & model readiness verified:** `agy --version` (`1.5.26`), `agy models` confirms `gemini-4-hydrogen-medium` (`Gemini 4 Hydrogen (Medium)`), and standardized BlueStacks 5 Pie64 runner `tools/bluestacks-dev.mjs` (`pnpm mobile:bs:{ensure,test,smoke,run,stop}`) + `org.gradle.caching=true` are active on `main`.
+- **Proposed branch/worktree:** `feat/s00-13-notifications-recovery` atop merged `main` (recommended isolated worktree `D:\azync-s00-13` or sequential branch off `main` after PR `#46` merges).
+- **Target gates:** `P06.1` (FCM/FID compatibility & register/unregister/reinstall), `P06.2` (Android foreground/background/terminated/permission denied/force-stop), `P06.3` (ownership/logout/switch/multi-device/stale invalid deletion), `P06.4` (transactional dispatch / single outbox / retry / crash / dedup), `P06.5` (generic payload, authorized deep link, expired session), `P06.6` (REST durable recovery / polling / zero duplicate task), plus carried-forward `S00-12` upgrade of `F05` (`TaskStateStore` encrypted local storage via pinned `flutter_secure_storage@9.2.4`).
+- **Proposed narrow scope & negative cases (gated by `B-21` in [BLOCKERS.md](BLOCKERS.md)):**
+  - `packages/database/` (`0008_*.sql` additive Drizzle migration under `migrator` + `FORCE ROW LEVEL SECURITY` in `RLS_ENABLED_TABLES` with `api_runtime`/`worker_runtime` `NOBYPASSRLS` parity) + `@azync/contracts`: `device_bindings` (`active|revoked|stale`, `accountEpoch`, `lastSeenAt`, TTL fence), `notifications`, and `notification_deliveries` / outbox (`dedupKey`, generic allowlisted event type + route target, zero private PII).
+  - `apps/api/src/notifications/` + `apps/worker/src/notification/` + `AccountDeletionService`: `PushTransportPort` with `FakeCapturingPushSink` (`paidProviderCalls: 0`, zero dual send), atomic transactional outbox + `@azync/jobs` delivery dedup/retry, fail-closed revocation on logout/switch/deletion/stale TTL (`404`/`403` cross-account hijack), and REST cursor/revision durable recovery endpoint.
+  - `apps/mobile/`: wire REST recovery, binding lifecycle, unauthorized/expired deep-link guard, OS permission vs consent separation, upgrade `InMemoryTaskStateStore` (`F05` `shortcut:`) to pinned `flutter_secure_storage@9.2.4` (`0` new pubspec dependencies in synthetic pass), and verify on BlueStacks 5 (`pnpm mobile:bs:test` & `pnpm mobile:bs:smoke`).
+  - Ready delegation prompt staged at [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md).
+
+### S00-13 Phase Checklist
+- [x] **1. Context recovery:** task card (`S00-13.md`), prerequisites (`S00-05`, `S00-11`, `S00-12` `DONE`/`ACCEPTED`, plus `S00-15` `10e4cf6` & `PR #44` `af89e27`), `GATES.md` (`P06.1`–`P06.6`), `OPEN_DECISIONS.md` (`O-01`, `O-02`, `O-07`, `O-10`), existing `packages/database/src/schema.ts` / `packages/contracts/src/index.ts` (0 notification tables yet), `apps/mobile/pubspec.yaml`, and `agy 1.5.26` (`gemini-4-hydrogen-medium`) verified.
+- [~] **2. Planning and delegation:** narrow scope, negative cases, gates (`P06.1`–`P06.6` + `F05` encrypted store), synthetic defaults, [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), and blocker `B-21` recorded in [BLOCKERS.md](BLOCKERS.md); awaiting owner confirmation of `B-21` before delegating to `agy --model gemini-4-hydrogen-medium`.
+- [ ] **3. Implementation:** `agy` completes scoped changes on the assigned branch/worktree.
+- [ ] **4. Testing:** `agy` records exact commands, exit codes, first failures and blocked checks.
+- [ ] **5. Self-review:** `agy` writes `poc-results/S00-13/agy-review.md` (`SELF_REVIEW`) covering diff, tests, lean/skipped notes and risks.
+- [ ] **6. Independent review/remediation:** receiving agent reviews `agy-review.md`, diff and fresh checks, writes `poc-results/S00-13/agent-review.md`, and loops fixes back to `agy` until closed.
+- [ ] **7. Evidence validation:** evidence files, `gate-register.json`, `docs/sprints/sprint-00/`, `docs/execution/` and `python tools/validate_handoff.py` pass cleanly.
+- [ ] **8. Git checkpoint:** clean scoped local commit created (push/PR only if authorized).
+- [ ] **9. Owner acceptance:** owner records task/gate decision (`ACCEPTED`, etc.); dependent tasks wait until acceptance.
+
+**Exact next action:** Owner merges `chore/s00-12-acceptance` PR and confirms **`B-21`** in [BLOCKERS.md](BLOCKERS.md) (Option A synthetic `FakeCapturingPushSink` first + `0008_*.sql` + `0`-new-deps scope + synthetic TTL/poll defaults) so `agy --model gemini-4-hydrogen-medium` starts Phase 3 on `feat/s00-13-notifications-recovery`.
+
+---
+
 ## S00-15 Data security and deletion integration — 2026-12-09T02:35+07:00
 
 - **Task card:** [S00-15](../sprints/sprint-00/tasks/S00-15.md) (`Priority: P0 capability by dependency`, `Status: DONE` — **Phase 9 owner acceptance recorded `2026-12-09T02:35+07:00` in [owner-acceptance.md](../../poc-results/S00-15/owner-acceptance.md)** after PR [`#42`](https://github.com/iamtichin/azync/pull/42) passed 10/10 GitHub Actions checks on `f965496` and merged into `main` at `964f0dc`).
@@ -22,9 +50,9 @@
 
 ---
 
-## S00-12 Mobile architecture and native lifecycle — 2026-12-07T10:42+07:00
+## S00-12 Mobile architecture and native lifecycle — 2026-12-09T04:36+07:00
 
-- **Task card:** [S00-12](../sprints/sprint-00/tasks/S00-12.md) (`Priority: P0 dependent / O-01 required`, `Status: REVIEW` — **Round 6 Dual-OS Golden Baseline Update Verified** on `feat/s00-12-mobile-arch` in `D:\azync-s00-12`: owner approved updating `today_shell_{light,dark}_{windows,linux}.png` at `2026-12-07T08:34+07:00` after PR `#41` Linux CI `0.93%` pixel diff; Windows 11 x64 `flutter analyze` `0` issues (`19.6s`) & `flutter test` `28/28`, Linux AMD64 Docker Flutter `3.47.7` `flutter analyze` `0` issues (`54.0s`) & `flutter test` `28/28`, `validate_evidence.mjs` `13` bundles / `68` files, `validate_handoff.py` `22` cards / `92` gates, `git diff --check` `EXIT 0`; `adb devices` `0` attached devices -> native device runtime `BLOCKED`).
+- **Task card:** [S00-12](../sprints/sprint-00/tasks/S00-12.md) (`Priority: P0 dependent / O-01 required`, `Status: DONE` — **Phase 9 owner acceptance recorded `2026-12-09T04:36+07:00` in [owner-acceptance.md](../../poc-results/S00-12/owner-acceptance.md)** after PR [`#41`](https://github.com/iamtichin/azync/pull/41) (`ca212f1`) and BlueStacks 5 Pie64 verification PR [`#45`](https://github.com/iamtichin/azync/pull/45) (`87453ea`) merged into `main`).
 - **Prerequisites verified:** `S00-01` (`PR #19` `DONE`), `S00-03` (`PR #23`/`PR #24` `DONE`), `S00-11` (`PR #32`/`PR #33` `DONE`), and `O-01` Candidate A (`Riverpod + GoRouter + Dio + Freezed + selective MVVM`, `ACCEPTED` `2026-12-07`).
 - **Branch/base & working tree:** `feat/s00-12-mobile-arch` in `D:\azync-s00-12` atop `main` (`9c3c1a1`). Running concurrently with `S00-15` in `D:\azync` (`feat/s00-15-security-deletion`) — keep `packages/database/`, `packages/security/`, `apps/api/`, and `pnpm-lock.yaml` untouched.
 - **Target gates:** `F01`–`F10` (`F06` optional synthetic SSE client test), `P08.7` (mobile secure storage/backup/cache/logout), `P10.3` (Flutter unit/widget/integration harness), `P10.4` (Dart contract/OpenAPI decoding), `P10.7` (reviewed goldens/reference env), `P10.13` (native Android permission/push/lifecycle). Any unavailable physical/emulator Android device subcriterion must be reported explicitly as `BLOCKED`.
@@ -40,11 +68,11 @@
 - [x] **4. Testing:** `node tools/check-flutter-version.mjs` (`3.47.7`), `flutter pub get`, `dart run build_runner build` (`3` outputs), `flutter analyze` (`0` issues in `13.2s`), `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (`2/2`), `flutter test` (`28/28` across all 7 suites), and `flutter build apk --debug` (`502.3s`) all exited `0`; `adb devices` returned `0` attached devices (`BLOCKED`).
 - [x] **5. Self-review:** `agy` wrote [agy-review.md](../../poc-results/S00-12/agy-review.md) with `SELF_REVIEW` (`ponytail-review` order) and Rounds 1–4 remediation records.
 - [x] **6. Independent review/remediation:** Rounds 1–4 findings (`IR-S12-01`..`IR-S12-07`) resolved and closed in Round 5 (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT` in [agent-review.md](../../poc-results/S00-12/agent-review.md)).
-- [x] **7. Evidence validation:** Final evidence and status records reconciled; `node tools/validate_evidence.mjs` (`13` bundles / `68` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), and `git diff --check` all exited `0`.
-- [x] **8. Git checkpoint:** Local scoped commit created on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`, no push, no merge).
-- [ ] **9. Owner acceptance:** owner records task/gate decision (`F01`–`F10`, `P08.7`, `P10.3` `S00-12` scope, `P10.4`, `P10.7`, `P10.13`); dependent work (`S00-13`) starts only after `S00-12` owner acceptance.
+- [x] **7. Evidence validation:** Final evidence and status records reconciled across PR `#41` and BlueStacks PR `#45` (`bluestacks-device-test-redacted.txt`, `pnpm poc:validate` `14` bundles / `72` files, `python tools/validate_handoff.py` `22` cards / `92` gates, `git diff --check` `EXIT 0`).
+- [x] **8. Git checkpoint:** Merged `feat/s00-12-mobile-arch` (`ca212f1`, PR `#41`) and `chore/s00-12-bluestacks-evidence` (`87453ea`, PR `#45`) into `main`.
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-09T04:36+07:00`: `S00-12` -> `DONE`; `F01`–`F04`, `F06`–`F10`, `P08.7`, `P10.3`, `P10.4`, `P10.7`, `P10.13` (API 28) -> `COMPLETE`/`ACCEPTED`; `F05` -> `PARTIAL`/`ACCEPTED` carrying encrypted local persistence + `API 33+` `POST_NOTIFICATIONS` dialog testing forward to `S00-13`).
 
-**Exact next action:** Owner reviews Phase 8 local commit on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`), authorizes push + PR when ready (coordinating shared state files if `S00-15` merges first), and records Phase 9 acceptance (`S00-12` -> `DONE`).
+**Exact next action:** Proceed with **`S00-13`** Phase 2 confirmation (`B-21`) or **`S00-17`**.
 
 ---
 

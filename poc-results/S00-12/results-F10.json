@@ -1,7 +1,7 @@
 {
   "gateId": "F10",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -24,5 +24,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Debug APK built, installed (adb install -r Success), launched, am force-stop tested, and relaunched with 0 crashes on BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28); integration_test/app_test.dart passed 1/1."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 F10 scope after PR #41 (ca212f1) and BlueStacks PR #45 (87453ea) merged into main."
+  }
 }

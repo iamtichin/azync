@@ -1,7 +1,7 @@
 {
   "gateId": "P10.4",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -24,5 +24,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Verified against synthetic contract fixtures (seed: 20261207); cross-runtime TypeScript/OpenAPI drift check remains in S00-16."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 P10.4 Dart decoding scope; cross-runtime TypeScript/OpenAPI check remains in S00-16."
+  }
 }

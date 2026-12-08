@@ -1,7 +1,7 @@
 {
   "gateId": "F08",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -24,5 +24,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Host unit verification complete using synthetic Dio adapter; live server idempotency replay tested separately in S00-05/S00-11."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 F08 scope after PR #41 (ca212f1) and BlueStacks PR #45 (87453ea) merged into main."
+  }
 }

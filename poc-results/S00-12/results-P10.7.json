@@ -1,7 +1,7 @@
 {
   "gateId": "P10.7",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -24,5 +24,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "OS-keyed PNG pairs (today_shell_{light,dark}_windows.png and today_shell_{light,dark}_linux.png) account for deterministic Windows-vs-Linux Skia font rasterization differences while preserving strict 0%-tolerance golden assertions."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 P10.7 dual-OS golden baseline scope; full integrated screen baselines stay in S00-16."
+  }
 }

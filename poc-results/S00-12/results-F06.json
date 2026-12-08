@@ -1,7 +1,7 @@
 {
   "gateId": "F06",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -24,5 +24,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Optional gate (REST remains canonical); verified on synthetic byte stream in host flutter test."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 F06 optional synthetic SSE client decoder scope; end-to-end SSE checkpoint/proxy remains S00-14."
+  }
 }

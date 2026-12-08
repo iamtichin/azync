@@ -1,7 +1,7 @@
 {
   "gateId": "P10.13",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -35,5 +35,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Verified on BlueStacks 5 Pie64 (Android 9 / API 28, x86_64): debug APK install, cold launch, am force-stop, relaunch (mResumedActivity), integration_test/app_test.dart, and 0-crash logcat check passed. Android 13+ (API 33+) runtime POST_NOTIFICATIONS permission dialog is not triggered on API 28 and remains for an API 33+ target in S00-13."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 P10.13 Android 9 / API 28 BlueStacks runtime scope; API 33+ POST_NOTIFICATIONS dialog testing carries forward to S00-13."
+  }
 }
