@@ -1,23 +1,24 @@
 # Active Agent Handoff
 
-## S00-15 Phase 8 local checkpoint ready for owner review (`ca212f1` merged) — 2026-12-08T14:07+07:00 (Asia/Saigon)
+## S00-15 Phase 8 local checkpoint ready for owner review (Section-1 hardening complete) — 2026-12-08T16:15+07:00 (Asia/Saigon)
 
-1. **Current task ID and lifecycle phase:** `S00-15` (`Data security and deletion integration`) — **Phases 1–8 complete (`Status: REVIEW`, Round 3 `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`)** on `feat/s00-15-security-deletion`.
-2. **Branch and commit SHA:** `feat/s00-15-security-deletion` merged atop `origin/main` (`ca212f1`, PR `#41` `S00-12` merged); local Phase 8 checkpoint commit created (no push, no merge).
-3. **Working tree and clean scope:** Clean scoped checkpoint covering `packages/security/`, `packages/database/` (`0007_gorgeous_sumo.sql`, `18`-table `FORCE ROW LEVEL SECURITY`), `packages/jobs/`, `packages/ai-runtime/`, `packages/job-discovery/`, `apps/api/`, `apps/worker/`, `tests/`, `poc-results/S00-15/`, and merged `docs/` metadata (`S00-12` + `S00-15`). Untouched: `apps/mobile/`, `tests/fixtures/mobile/`, `poc-results/S00-12/`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
-4. **Completed work:** Implemented AES-256-GCM AEAD + rotation/recovery (`@azync/security`), Drizzle `0007_gorgeous_sumo.sql` `18`-table `FORCE ROW LEVEL SECURITY` + `deletion_ledger`, `AccountDeletionService` + `POST /me/delete` + session/job/schedule/restore fences, closed all Round 1–2 findings (`IR-S15-01`..`IR-S15-06`), and verified cleanly atop merged `ca212f1`.
-5. **Remaining work:** Owner reviews local commit on `feat/s00-15-security-deletion`, authorizes push + PR when ready, and records Phase 9 acceptance (`P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice).
-6. **Actual test results (Round 3 Independent Verification `task-4395`):** `pnpm check` (`flutter analyze` `0` issues `7.9s`), `pnpm test:unit` (`10/10` files, `35/35` tests in `10.86s`), `pnpm test:smoke` (`4/4` in `28614.85ms`), `pnpm test:security` (`10/10` files, `41/41` tests in `11.37s`), `pnpm exec vitest run tests/integration --fileParallelism=false` (**`10/10` files, `45/45` tests in `362.10s`**; `s00-15` `3/3` in `11.68s`), `pnpm poc:validate` (`14` bundles / `72` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), and `git diff --check` all `EXIT 0`; `docker ps -a` `0` leftover test containers.
+1. **Current task ID and lifecycle phase:** `S00-15` (`Data security and deletion integration`) — **Phases 1–8 complete (`Status: REVIEW`, Round 6 `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`)** on `feat/s00-15-security-deletion`.
+2. **Branch and commit SHA:** `feat/s00-15-security-deletion` atop `origin/main` (`ca212f1`, PR `#41` `S00-12` merged) and baseline `cf808a8`; local Section-1 hardening checkpoint commit created (no push, no merge).
+3. **Working tree and clean scope:** Clean scoped checkpoint covering `packages/security/src/aead.ts`, `apps/api/src/security/deletion-coordinator.ts`, `apps/worker/src/documents/cv-render-worker.ts`, `tests/{security,integration}/`, `poc-results/S00-15/*`, and `docs/execution/*` atop `cf808a8`. Untouched: `apps/mobile/`, `tests/fixtures/mobile/`, `poc-results/S00-12/`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `packages/database/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Baseline `cf808a8` (`18`-table `FORCE ROW LEVEL SECURITY`, AEAD, `POST /me/delete`, `@azync/jobs` + Better Auth fences) PLUS Round 4–6 Section-1 deep hardening: (a) Gap 1.1 hard-delete of `auth_*`/`cv_*` PII, scrubbed `accounts`/`job_runs`/`schedule_definitions`/`CvRenderWorker`, and `sanitizeDeletionReason`; (b) Gap 1.2 SHA-256 `FileDeletionTombstoneJournal` + `reconcileFromTombstoneJournal()` with idempotency & monotonic `accountEpoch`; (c) Gap 1.3 `LocalSyntheticKmsAdapter` / `AeadKeyring.fromWrappedKeys` & bounded `reconcilePendingDeletions({ limit })`, closing `IR-S15-01`..`IR-S15-09`.
+5. **Remaining work:** Owner reviews local commits on `feat/s00-15-security-deletion`, authorizes push + PR when ready, and records Phase 9 acceptance (`P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice).
+6. **Actual test results (Round 6 Independent Verification `task-4624`):** `pnpm check` (`flutter analyze` `0` issues `9.9s`), `pnpm test:unit` (`10/10` files, `35/35` tests in `10.34s`), `pnpm test:smoke` (`4/4` in `29104.94ms`), `pnpm test:security` (`10/10` files, `43/43` tests in `15.46s`), `pnpm exec vitest run tests/integration --fileParallelism=false` (**`10/10` files, `45/45` tests in `468.91s`**; `s00-15` `3/3` in `19814ms`), `pnpm poc:validate` (`14` bundles / `72` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), and `git diff --check` all `EXIT 0`; `docker ps -a` `0` leftover test containers.
 7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-15/agent-review.md), [agy-review.md](../../poc-results/S00-15/agy-review.md), [report.md](../../poc-results/S00-15/report.md), [verification-summary.txt](../../poc-results/S00-15/logs/verification-summary.txt), [pr-summary.md](../../poc-results/S00-15/pr-summary.md), [metrics.json](../../poc-results/S00-15/metrics.json).
 8. **Known blockers:** None (`B-19` & `B-20` `CLOSED`; `O-09` live legal/encryption/KMS lifecycle & `S00-19` PITR remain downstream).
 9. **Pending decisions:** `P08.4`, `P08.5`, `P08.12`, `P08.10` (`S00-15` slice `COMPLETE`/`PENDING`), plus merged `S00-12` gates (`PENDING` owner acceptance).
-10. **Exact next action:** Owner reviews Phase 8 local commit on `feat/s00-15-security-deletion`, authorizes push + PR, and records Phase 9 acceptance.
+10. **Exact next action:** Owner reviews Phase 8 local commits on `feat/s00-15-security-deletion`, authorizes push + PR, and records Phase 9 acceptance.
 
 - **Delegation & Review Status:**
-  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (`1.5.25`) — implementation + Round 1–2 remediations complete.
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (`1.5.25`) — baseline + Section-1 hardening & `IR-S15-01`..`IR-S15-09` complete.
   - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
   - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-15/agy-review.md)).
-  - `INDEPENDENT_REVIEW:` **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT (Round 3)`** ([agent-review.md](../../poc-results/S00-15/agent-review.md)).
+  - `INDEPENDENT_REVIEW:` **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT (Round 6)`** ([agent-review.md](../../poc-results/S00-15/agent-review.md)).
+
   - `OWNER_ACCEPTANCE:` `PENDING` (`P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice).
 
 ---

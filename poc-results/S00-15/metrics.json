@@ -16,6 +16,7 @@
     "ivBytes": 12,
     "tagBytes": 16,
     "keyBytes": 32,
+    "kmsEnvelopeWrapping": true,
     "backupRecordsVerified": 2,
     "backupRecordsRotated": 1,
     "backupRecoveryFailures": 0,
@@ -27,6 +28,9 @@
     "sessionsRevokedCount": 1,
     "jobRunsFencedCount": 1,
     "schedulesRevokedCount": 1,
+    "hardPurgedPiiTablesVerified": true,
+    "tombstoneJournalReconcileVerified": true,
+    "boundedReconcileSweepVerified": true,
     "restoredDeletedAccountBlocked": true
   }
 }

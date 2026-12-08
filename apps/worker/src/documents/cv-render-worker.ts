@@ -461,19 +461,26 @@ export class CvRenderWorker {
     await withAccountRls(this.db, accountId, async (tx) => {
       await tx
         .update(cvArtifacts)
-        .set({ status: 'purged', deletedAt: now, updatedAt: now })
+        .set({ status: 'purged', storageKey: '[PURGED]', deletedAt: now, updatedAt: now })
         .where(eq(cvArtifacts.accountId, accountId));
       await tx
         .update(cvRevisions)
-        .set({ deletedAt: now })
+        .set({ snapshotData: {}, deletedAt: now })
         .where(eq(cvRevisions.accountId, accountId));
       await tx
         .update(cvDrafts)
-        .set({ deletedAt: now, updatedAt: now })
+        .set({ title: '[PURGED]', profileData: {}, deletedAt: now, updatedAt: now })
         .where(eq(cvDrafts.accountId, accountId));
       await tx
         .update(documentKits)
-        .set({ deletedAt: now, updatedAt: now })
+        .set({
+          targetRole: '[PURGED]',
+          targetCompany: '[PURGED]',
+          verifiedEvidence: [],
+          claims: [],
+          deletedAt: now,
+          updatedAt: now,
+        })
         .where(eq(documentKits.accountId, accountId));
       await tx
         .update(jobRuns)

@@ -38,8 +38,8 @@
     },
     {
       "id": "P08.5.key_rotation_and_synthetic_recovery",
-      "expected": "Zero-downtime multi-key decryption, re-encryption to active keyVersion, and synthetic backup recovery verification.",
-      "actual": "Verified v1 -> v2 rotation and verifySyntheticBackupRecovery (2/2 verified, 1 rotated, 0 failed) with account_encrypted_payloads PG persistence.",
+      "expected": "Zero-downtime multi-key decryption, re-encryption to active keyVersion, KMS envelope DEK wrapping port, and synthetic backup recovery verification.",
+      "actual": "Verified LocalSyntheticKmsAdapter + AeadKeyring.fromWrappedKeys (paidProviderCalls: 0, fail-closed on tampering/keyVersion swap/revoked KEK), v1 -> v2 rotation, and verifySyntheticBackupRecovery (2/2 verified, 1 rotated, 0 failed) with account_encrypted_payloads PG persistence.",
       "result": "PASS",
       "evidence": [
         "report.md#p085-aead-encryption-rotation-and-recovery",

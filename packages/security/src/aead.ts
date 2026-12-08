@@ -115,9 +115,188 @@ export function parseAeadKeyMaterial(raw: Buffer | string, keyVersion: string): 
   return decoded;
 }
 
+export const WrappedDekRecordSchema = z
+  .object({
+    v: z.literal(1),
+    alg: z.literal(AEAD_ALGORITHM),
+    kekId: z.string().trim().min(1).max(64),
+    keyVersion: z.string().trim().min(1).max(64),
+    iv: z.string().min(1),
+    tag: z.string().min(1),
+    wrappedKey: z.string().min(1),
+  })
+  .strict();
+
+export type WrappedDekRecord = z.infer<typeof WrappedDekRecordSchema>;
+
+export interface KmsKeyWrapPort {
+  readonly paidProviderCalls: 0;
+  wrapDek(input: {
+    keyVersion: string;
+    plaintextDek: Buffer | string;
+    kekId?: string;
+  }): Promise<WrappedDekRecord>;
+  unwrapDek(input: { keyVersion: string; record: unknown }): Promise<Buffer>;
+}
+
+export interface LocalSyntheticKmsAdapterConfig {
+  activeKekId: string;
+  keks: Record<string, Buffer | string>;
+  revokedKekIds?: readonly string[];
+}
+
+function buildDekWrapAad(keyVersion: string, kekId: string): Buffer {
+  const safeVersion = assertAadSegment(keyVersion, 'keyVersion');
+  const safeKek = assertAadSegment(kekId, 'kekId');
+  return Buffer.from(`azync-dek-wrap|${safeVersion}|${safeKek}`, 'utf8');
+}
+
+export class LocalSyntheticKmsAdapter implements KmsKeyWrapPort {
+  public readonly paidProviderCalls = 0 as const;
+  private readonly activeKekId: string;
+  private readonly keks = new Map<string, Buffer>();
+  private readonly revokedKekIds = new Set<string>();
+
+  constructor(config: LocalSyntheticKmsAdapterConfig) {
+    this.activeKekId = assertAadSegment(config.activeKekId, 'activeKekId');
+    for (const revoked of config.revokedKekIds ?? []) {
+      this.revokedKekIds.add(assertAadSegment(revoked, 'revokedKekId'));
+    }
+    const entries = Object.entries(config.keks ?? {});
+    if (entries.length === 0) {
+      throw new SafeAppError('VALIDATION_FAILED', 'KMS adapter requires at least one KEK');
+    }
+    for (const [kekId, rawKek] of entries) {
+      const safeKekId = assertAadSegment(kekId, 'kekId');
+      this.keks.set(safeKekId, parseAeadKeyMaterial(rawKek, safeKekId));
+    }
+    if (!this.keks.has(this.activeKekId)) {
+      throw new SafeAppError(
+        'VALIDATION_FAILED',
+        `Active KEK "${this.activeKekId}" is not present in KMS adapter`,
+      );
+    }
+  }
+
+  private getUsableKek(kekId: string): Buffer {
+    const safeKekId = assertAadSegment(kekId, 'kekId');
+    if (this.revokedKekIds.has(safeKekId)) {
+      throw new SafeAppError('FORBIDDEN', `KMS KEK "${safeKekId}" is revoked`);
+    }
+    const kek = this.keks.get(safeKekId);
+    if (!kek) {
+      throw new SafeAppError('FORBIDDEN', `Unknown KMS KEK "${safeKekId}"`);
+    }
+    return kek;
+  }
+
+  async wrapDek(input: {
+    keyVersion: string;
+    plaintextDek: Buffer | string;
+    kekId?: string;
+  }): Promise<WrappedDekRecord> {
+    const safeKeyVersion = assertAadSegment(input.keyVersion, 'keyVersion');
+    const safeKekId = assertAadSegment(input.kekId ?? this.activeKekId, 'kekId');
+    const kek = this.getUsableKek(safeKekId);
+    const dek = parseAeadKeyMaterial(input.plaintextDek, safeKeyVersion);
+
+    try {
+      const iv = randomBytes(AEAD_IV_BYTES);
+      const aad = buildDekWrapAad(safeKeyVersion, safeKekId);
+      const cipher = createCipheriv(AEAD_ALGORITHM, kek, iv, {
+        authTagLength: AEAD_TAG_BYTES,
+      });
+      cipher.setAAD(aad);
+      const wrapped = Buffer.concat([cipher.update(dek), cipher.final()]);
+      const tag = cipher.getAuthTag();
+      return {
+        v: 1,
+        alg: AEAD_ALGORITHM,
+        kekId: safeKekId,
+        keyVersion: safeKeyVersion,
+        iv: iv.toString('base64url'),
+        tag: tag.toString('base64url'),
+        wrappedKey: wrapped.toString('base64url'),
+      };
+    } finally {
+      dek.fill(0);
+    }
+  }
+
+  async unwrapDek(input: { keyVersion: string; record: unknown }): Promise<Buffer> {
+    const safeKeyVersion = assertAadSegment(input.keyVersion, 'keyVersion');
+    const parsed = WrappedDekRecordSchema.safeParse(input.record);
+    if (!parsed.success) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid wrapped DEK record');
+    }
+
+    const rec = parsed.data;
+    if (rec.keyVersion !== safeKeyVersion) {
+      throw new SafeAppError('FORBIDDEN', 'Wrapped DEK keyVersion mismatch');
+    }
+
+    const kek = this.getUsableKek(rec.kekId);
+    const iv = Buffer.from(rec.iv, 'base64url');
+    const tag = Buffer.from(rec.tag, 'base64url');
+    const wrappedKey = Buffer.from(rec.wrappedKey, 'base64url');
+
+    if (iv.byteLength !== AEAD_IV_BYTES || tag.byteLength !== AEAD_TAG_BYTES) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid wrapped DEK nonce or auth tag length');
+    }
+
+    const aad = buildDekWrapAad(safeKeyVersion, rec.kekId);
+    try {
+      const decipher = createDecipheriv(AEAD_ALGORITHM, kek, iv, {
+        authTagLength: AEAD_TAG_BYTES,
+      });
+      decipher.setAAD(aad);
+      decipher.setAuthTag(tag);
+      const unwrapped = Buffer.concat([decipher.update(wrappedKey), decipher.final()]);
+      if (unwrapped.byteLength !== AEAD_KEY_BYTES) {
+        unwrapped.fill(0);
+        throw new SafeAppError('FORBIDDEN', 'Unwrapped DEK has invalid key length');
+      }
+      return unwrapped;
+    } catch (err) {
+      if (err instanceof SafeAppError) {
+        throw err;
+      }
+      throw new SafeAppError('FORBIDDEN', 'Wrapped DEK authentication failed');
+    }
+  }
+}
+
 export class AeadKeyring {
   private readonly activeKeyVersion: string;
   private readonly keys = new Map<string, Buffer>();
+
+  static async fromWrappedKeys(
+    kms: KmsKeyWrapPort,
+    config: { activeKeyVersion: string; wrappedKeys: Record<string, unknown> },
+  ): Promise<AeadKeyring> {
+    const entries = Object.entries(config.wrappedKeys ?? {});
+    if (entries.length === 0) {
+      throw new SafeAppError('VALIDATION_FAILED', 'AEAD keyring requires at least one wrapped key');
+    }
+    const unwrappedKeys: Record<string, Buffer> = {};
+    try {
+      for (const [version, record] of entries) {
+        const safeVersion = assertAadSegment(version, 'keyVersion');
+        unwrappedKeys[safeVersion] = await kms.unwrapDek({
+          keyVersion: safeVersion,
+          record,
+        });
+      }
+      return new AeadKeyring({
+        activeKeyVersion: config.activeKeyVersion,
+        keys: unwrappedKeys,
+      });
+    } finally {
+      for (const buf of Object.values(unwrappedKeys)) {
+        buf.fill(0);
+      }
+    }
+  }
 
   constructor(config: AeadKeyringConfig) {
     this.activeKeyVersion = assertAadSegment(config.activeKeyVersion, 'activeKeyVersion');

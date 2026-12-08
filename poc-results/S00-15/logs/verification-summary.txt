@@ -1,13 +1,13 @@
 S00-15 Verification Summary (feat/s00-15-security-deletion atop main ca212f1)
 Date: 2026-12-08 (Asia/Saigon)
-Scope: Synthetic-only (paidProviderCalls: 0, 0 new external npm dependencies)
+Scope: Synthetic-only (paidProviderCalls: 0, 0 new external npm dependencies, 0 DB migrations vs cf808a8)
 
-Commands & Results (sequential post-IR-S15-05/IR-S15-06 run):
-- pnpm check (eslint ., pnpm check:ts, mobile:check-version 3.47.7, flutter analyze 0 issues in 98.1s) -> EXIT 0 (4m22s)
-- pnpm test:unit -> EXIT 0 (all workspace packages + tests/unit 10/10 files, 35/35 tests in 11.80s)
-- pnpm test:smoke -> EXIT 0 (4/4 in 28734.89ms)
-- pnpm test:security -> EXIT 0 (10/10 files, 41/41 tests in 12.36s)
-- pnpm exec vitest run tests/integration --fileParallelism=false -> EXIT 0 (10/10 files, 45/45 tests in 382.38s; s00-15-security-deletion.spec.ts 3/3 in 11488ms)
+Commands & Results (sequential Round 6 post-Section-1-hardening & IR-S15-07..09 run):
+- pnpm check (eslint ., pnpm check:ts, mobile:check-version 3.47.7, flutter analyze 0 issues in 9.9s) -> EXIT 0
+- pnpm test:unit -> EXIT 0 (all workspace packages + tests/unit 10/10 files, 35/35 tests in 10.34s)
+- pnpm test:smoke -> EXIT 0 (4/4 in 29104.9411ms)
+- pnpm test:security -> EXIT 0 (10/10 files, 43/43 tests in 15.46s)
+- pnpm exec vitest run tests/integration --fileParallelism=false -> EXIT 0 (10/10 files, 45/45 tests in 468.91s; s00-15-security-deletion.spec.ts 3/3 in 19814ms)
 - pnpm poc:validate -> EXIT 0 (14 PoC bundles / 72 results files, 0 schema/link/secret errors)
 - python tools/validate_handoff.py -> EXIT 0 (22 task cards, acyclic graph, 92 gate records, 22 LV mappings, 4 SHA-pinned workflows)
 - git diff --check -> EXIT 0

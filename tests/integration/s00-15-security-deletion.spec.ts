@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -11,9 +11,17 @@ import {
   agentFormCheckpoints,
   agentToolExecutions,
   auditEvents,
+  authAccounts,
   authSessions,
+  authUsers,
+  authVerifications,
   createPoolFromUrl,
   createRuntimeDbConnection,
+  cvArtifacts,
+  cvDrafts,
+  cvRevisions,
+  deletionLedger,
+  documentKits,
   jobCheckpoints,
   jobRuns,
   RLS_ENABLED_TABLES,
@@ -50,6 +58,7 @@ import {
   AccountDeletionService,
   assertAccountActiveAndNotDeleted,
   FakeProcessorDeletionSink,
+  FileDeletionTombstoneJournal,
 } from '../../apps/api/src/security/index.js';
 import { ControlledClock } from '../support/clock.js';
 import { startIsolatedPostgres, type IsolatedPostgresHarness } from '../support/pg-testcontainer.js';
@@ -296,7 +305,15 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
     const mailer = new FakeAuthMailer();
     const storage = new LocalPrivateArtifactStorage(storageRoot);
     const processorSink = new FakeProcessorDeletionSink();
-    const deletionService = new AccountDeletionService(apiConn.db, storage, processorSink);
+    const journalDir = mkdtempSync(path.join(tmpdir(), 'azync-s0015-journal-'));
+    const journalPath = path.join(journalDir, 'tombstones.ndjson');
+    const tombstoneJournal = new FileDeletionTombstoneJournal(journalPath);
+    const deletionService = new AccountDeletionService(
+      apiConn.db,
+      storage,
+      processorSink,
+      tombstoneJournal,
+    );
     const auditRepo = new PgAuditTrailRepository(apiConn.db);
 
     const tempServer = await startAzyncApiServer({ db: apiConn.db, auditRepo, deletionService });
@@ -373,6 +390,7 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
           version: 1,
           idempotencyKey: 'idem-del-1',
           payloadAllowlist: { targetId: 'rev_del_1' },
+          resultSummary: { note: 'synthetic-summary' },
           createdAt: clock.now(),
           updatedAt: clock.now(),
         });
@@ -428,7 +446,90 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
           createdAt: clock.now(),
           updatedAt: clock.now(),
         });
+        await tx.insert(cvDrafts).values({
+          id: 'draft_del_1',
+          accountId: targetAccountId,
+          templateId: 'classic_placeholder_v1',
+          templateVersion: '1.0.0',
+          title: 'Synthetic Private CV',
+          profileData: { fullName: 'Delete Target', email },
+          revisionCounter: 1,
+          createdAt: clock.now(),
+          updatedAt: clock.now(),
+        });
+        await tx.insert(documentKits).values({
+          id: 'kit_del_1',
+          accountId: targetAccountId,
+          jobRunId: 'run_del_1',
+          targetRole: 'Backend Engineer',
+          targetCompany: 'Synthetic Corp',
+          verifiedEvidence: [{ evidenceId: 'ev_1' }],
+          claims: [{ claim: 'synthetic' }],
+          kitChecksum: 'kit_sum_del_1',
+          createdAt: clock.now(),
+          updatedAt: clock.now(),
+        });
+        await tx.insert(cvRevisions).values({
+          id: 'rev_del_1',
+          draftId: 'draft_del_1',
+          accountId: targetAccountId,
+          kitId: 'kit_del_1',
+          jobRunId: 'run_del_1',
+          revisionNumber: 1,
+          templateId: 'classic_placeholder_v1',
+          templateVersion: '1.0.0',
+          snapshotData: { fullName: 'Delete Target', email },
+          snapshotChecksum: 'snap_sum_del_1',
+          approvalVersion: 1,
+          consentVersion: 1,
+          isApproved: true,
+          createdAt: clock.now(),
+        });
+        await tx.insert(cvArtifacts).values({
+          id: 'art_del_1',
+          accountId: targetAccountId,
+          revisionId: 'rev_del_1',
+          jobRunId: 'run_del_1',
+          idempotencyKey: 'art-idem-del-1',
+          templateId: 'classic_placeholder_v1',
+          templateVersion: '1.0.0',
+          revisionNumber: 1,
+          snapshotChecksum: 'snap_sum_del_1',
+          pdfChecksum: artifactReceipt.pdfChecksum,
+          byteSize: artifactReceipt.byteSize,
+          pageCount: 1,
+          storageKey: artifactReceipt.storageKey,
+          status: 'ready',
+          createdAt: clock.now(),
+          updatedAt: clock.now(),
+        });
       });
+
+      await apiConn.db.insert(authVerifications).values({
+        id: 'verif_del_1',
+        identifier: email,
+        value: meBeforeJson.userId,
+        expiresAt: new Date(clock.now().getTime() + 3600_000),
+        createdAt: clock.now(),
+        updatedAt: clock.now(),
+      });
+
+      // Capture pre-deletion auth_user, auth_account, and account rows for snapshot-restore simulation
+      const [preDeleteAccount] = await apiConn.db
+        .select()
+        .from(accounts)
+        .where(eq(accounts.id, targetAccountId));
+      const [preDeleteAuthUser] = await apiConn.db
+        .select()
+        .from(authUsers)
+        .where(eq(authUsers.id, meBeforeJson.userId));
+      const preDeleteAuthAccounts = await apiConn.db
+        .select()
+        .from(authAccounts)
+        .where(eq(authAccounts.userId, meBeforeJson.userId));
+      expect(preDeleteAccount).toBeDefined();
+      expect(preDeleteAuthUser).toBeDefined();
+      expect(preDeleteAuthAccounts.length).toBeGreaterThanOrEqual(1);
 
       // IR-S15-03: Cross-tenant read of newly RLS-protected tables returns 0 rows
       const crossFormChk = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
@@ -445,6 +546,7 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
       expect(crossJobChk).toHaveLength(0);
 
       // 1. Simulate processor failure -> MUST fail closed with reconcile_required (no false success!)
+      // Also pass free-text PII + canary in reason -> must sanitize to 'user_requested' with 0 canary leaks
       processorSink.simulateFailure = true;
       const failedDeleteRes = await fetch(`${serverHandle.baseUrl}/me/delete`, {
         method: 'POST',
@@ -452,13 +554,20 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
           Authorization: `Bearer ${token}`,
           'content-type': 'application/json',
         },
-        body: JSON.stringify({ reason: 'user_requested_synthetic' }),
+        body: JSON.stringify({
+          reason: 'Delete user alice@example.com SYNTH_CANARY_TOKEN_DELETE_REASON',
+        }),
       });
       expect(failedDeleteRes.status).toBe(503);
 
       const ledgerAfterFail = await deletionService.getDeletionStatus(targetAccountId);
       expect(ledgerAfterFail?.status).toBe('reconcile_required');
       expect(ledgerAfterFail?.reconcileErrorCode).toBe('PROVIDER_UNAVAILABLE');
+      expect(ledgerAfterFail?.reason).toBe('user_requested');
+      expect(() => assertNoSecretCanaries(ledgerAfterFail, 'deletion.ledgerAfterFail')).not.toThrow();
+      expect(() =>
+        assertNoSecretCanaries(readFileSync(journalPath, 'utf8'), 'deletion.journalFile'),
+      ).not.toThrow();
 
       // Session & private routes MUST ALREADY be blocked immediately
       const meAfterFail = await fetch(`${serverHandle.baseUrl}/me`, {
@@ -484,16 +593,81 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
       );
       expect(revokedSched?.status).toBe('revoked');
 
-      // 2. Clear processor failure and reconcile via service retry
+      // 2. Test bounded reconcilePendingDeletions while failure persists, then after clearing failure
+      const failedSweep = await deletionService.reconcilePendingDeletions({ limit: 10 });
+      expect(failedSweep.scanned).toBe(1);
+      expect(failedSweep.completed).toBe(0);
+      expect(failedSweep.failed).toBe(1);
+      expect(failedSweep.paidProviderCalls).toBe(0);
+      expect((await deletionService.getDeletionStatus(targetAccountId))?.status).toBe(
+        'reconcile_required',
+      );
+
       processorSink.simulateFailure = false;
-      const reconciledReceipt = await deletionService.requestAccountDeletion({
-        accountId: targetAccountId,
-        actorRole: 'system',
-        reason: 'reconcile_retry',
-      });
-      expect(reconciledReceipt.status).toBe('completed');
-      expect(reconciledReceipt.paidProviderCalls).toBe(0);
+      const okSweep = await deletionService.reconcilePendingDeletions({ limit: 10 });
+      expect(okSweep.scanned).toBe(1);
+      expect(okSweep.completed).toBe(1);
+      expect(okSweep.failed).toBe(0);
+      expect(okSweep.paidProviderCalls).toBe(0);
+      expect((await deletionService.getDeletionStatus(targetAccountId))?.status).toBe('completed');
       expect(processorSink.purgedAccounts.some((p) => p.accountId === targetAccountId)).toBe(true);
+
+      // Verify complete DB PII & credential erasure across auth + CV + jobs + schedules + accounts
+      expect(
+        await apiConn.db
+          .select()
+          .from(authSessions)
+          .where(eq(authSessions.userId, meBeforeJson.userId)),
+      ).toHaveLength(0);
+      expect(
+        await apiConn.db
+          .select()
+          .from(authAccounts)
+          .where(eq(authAccounts.userId, meBeforeJson.userId)),
+      ).toHaveLength(0);
+      expect(
+        await apiConn.db.select().from(authUsers).where(eq(authUsers.accountId, targetAccountId)),
+      ).toHaveLength(0);
+      expect(
+        await apiConn.db
+          .select()
+          .from(authVerifications)
+          .where(eq(authVerifications.identifier, email)),
+      ).toHaveLength(0);
+      expect(
+        await withAccountRls(apiConn.db, targetAccountId, (tx) => tx.select().from(cvArtifacts)),
+      ).toHaveLength(0);
+      expect(
+        await withAccountRls(apiConn.db, targetAccountId, (tx) => tx.select().from(cvRevisions)),
+      ).toHaveLength(0);
+      expect(
+        await withAccountRls(apiConn.db, targetAccountId, (tx) => tx.select().from(cvDrafts)),
+      ).toHaveLength(0);
+      expect(
+        await withAccountRls(apiConn.db, targetAccountId, (tx) => tx.select().from(documentKits)),
+      ).toHaveLength(0);
+
+      const [scrubbedAccount] = await apiConn.db
+        .select()
+        .from(accounts)
+        .where(eq(accounts.id, targetAccountId));
+      expect(scrubbedAccount?.status).toBe('deleted');
+      expect(scrubbedAccount?.displayName).toBe('[DELETED]');
+      expect(scrubbedAccount?.email.endsWith('@deleted.invalid')).toBe(true);
+      expect(scrubbedAccount?.slug.startsWith('deleted-')).toBe(true);
+
+      const [scrubbedSched] = await withAccountRls(apiConn.db, targetAccountId, (tx) =>
+        tx.select().from(scheduleDefinitions).where(eq(scheduleDefinitions.id, 'sched_del_1')),
+      );
+      expect(scrubbedSched?.status).toBe('revoked');
+      expect(scrubbedSched?.name).toBe('[DELETED]');
+
+      const [scrubbedRun] = await withAccountRls(apiConn.db, targetAccountId, (tx) =>
+        tx.select().from(jobRuns).where(eq(jobRuns.id, 'run_del_1')),
+      );
+      expect(scrubbedRun?.status).toBe('cancelled');
+      expect(scrubbedRun?.resultSummary).toBeNull();
+      expect(scrubbedRun?.payloadAllowlist).toEqual({});
 
       // IR-S15-03: Verify agent_form_checkpoints, agent_tool_executions, job_checkpoints were purged
       const remainingFormChks = await withAccountRls(apiConn.db, targetAccountId, (tx) =>
@@ -509,13 +683,19 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
       );
       expect(remainingJobChks).toHaveLength(0);
 
-      // 3. Synthetic DB snapshot restore simulation:
-      // Restore accounts.status = 'active' and resurrect a queued job_run as if an older snapshot was restored,
-      // while deletion_ledger survives
+      // 3A. Synthetic DB snapshot restore simulation (Scenario A: deletion_ledger survives,
+      // accounts + auth_user + auth_account + job_runs + schedule_definitions resurrected)
       await apiConn.db
         .update(accounts)
-        .set({ status: 'active' })
+        .set({
+          status: 'active',
+          displayName: preDeleteAccount!.displayName,
+          email: preDeleteAccount!.email,
+          slug: preDeleteAccount!.slug,
+        })
         .where(eq(accounts.id, targetAccountId));
+      await apiConn.db.insert(authUsers).values(preDeleteAuthUser!).onConflictDoNothing();
+      await apiConn.db.insert(authAccounts).values(preDeleteAuthAccounts).onConflictDoNothing();
 
       await withAccountRls(apiConn.db, targetAccountId, (tx) =>
         tx.insert(jobRuns).values({
@@ -602,18 +782,136 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
         .where(eq(authSessions.userId, meBeforeJson.userId));
       expect(sessionsAfterRestoredSignIn).toHaveLength(0);
 
-      // IR-S15-02: Re-running deletion on snapshot-restored deleted account MUST re-purge & reset status = 'deleted'
-      const rePurgeReceipt = await deletionService.requestAccountDeletion({
+      // IR-S15-08: forceRepurge: true must re-purge resurrected artifact storage & processor
+      // even when deletion_ledger survived with status = 'completed' and non-null tier timestamps
+      const restoredArtifactReceiptA = storage.writeArtifactAtomically(
+        targetAccountId,
+        'rev_restored_a',
+        Buffer.from('%PDF-1.4 restored-scenario-a', 'utf8'),
+      );
+      const restoredArtifactPathA = path.join(storageRoot, restoredArtifactReceiptA.storageKey);
+      expect(existsSync(restoredArtifactPathA)).toBe(true);
+
+      const repurgeReceiptA = await deletionService.requestAccountDeletion({
         accountId: targetAccountId,
         actorRole: 'system',
         reason: 'post_restore_repurge',
+        forceRepurge: true,
+        now: clock.now(),
       });
-      expect(rePurgeReceipt.status).toBe('completed');
+      expect(repurgeReceiptA.purgedArtifactFiles).toBeGreaterThanOrEqual(1);
+      expect(existsSync(restoredArtifactPathA)).toBe(false);
+
+      // 3B. Scenario B: True pre-deletion DB snapshot restore where deletion_ledger row itself is MISSING in PG
+      await apiConn.db
+        .delete(deletionLedger)
+        .where(eq(deletionLedger.accountId, targetAccountId));
+      await apiConn.db
+        .update(accounts)
+        .set({
+          status: 'active',
+          displayName: preDeleteAccount!.displayName,
+          email: preDeleteAccount!.email,
+          slug: preDeleteAccount!.slug,
+          accountEpoch: preDeleteAccount!.accountEpoch,
+        })
+        .where(eq(accounts.id, targetAccountId));
+      await apiConn.db.insert(authUsers).values(preDeleteAuthUser!).onConflictDoNothing();
+      await apiConn.db.insert(authAccounts).values(preDeleteAuthAccounts).onConflictDoNothing();
+      const restoredArtifactReceipt = storage.writeArtifactAtomically(
+        targetAccountId,
+        'rev_restored_b',
+        Buffer.from('%PDF-1.4 restored-snapshot', 'utf8'),
+      );
+      const restoredArtifactPath = path.join(storageRoot, restoredArtifactReceipt.storageKey);
+      expect(existsSync(restoredArtifactPath)).toBe(true);
+
+      await withAccountRls(apiConn.db, targetAccountId, async (tx) => {
+        await tx.insert(cvDrafts).values({
+          id: 'draft_restored_b',
+          accountId: targetAccountId,
+          templateId: 'classic_placeholder_v1',
+          templateVersion: '1.0.0',
+          title: 'Restored Snapshot PII CV',
+          profileData: { fullName: 'Delete Target', email },
+          revisionCounter: 1,
+          createdAt: clock.now(),
+          updatedAt: clock.now(),
+        });
+        await tx.insert(jobRuns).values({
+          id: 'run_restored_b',
+          accountId: targetAccountId,
+          runType: 'cv_render_pdf',
+          status: 'queued',
+          version: 1,
+          idempotencyKey: 'idem-restored-b',
+          payloadAllowlist: { targetId: 'rev_restored_b' },
+          createdAt: clock.now(),
+          updatedAt: clock.now(),
+        });
+      });
+
+      const journalReconcile = await deletionService.reconcileFromTombstoneJournal({
+        now: clock.now(),
+      });
+      expect(journalReconcile.rehydratedLedgers).toBeGreaterThanOrEqual(1);
+      expect(journalReconcile.repurgedAccounts).toBeGreaterThanOrEqual(1);
+      expect(journalReconcile.failed).toBe(0);
+      expect(journalReconcile.paidProviderCalls).toBe(0);
+
+      const rehydratedLedger = await deletionService.getDeletionStatus(targetAccountId);
+      expect(rehydratedLedger?.status).toBe('completed');
+      expect(rehydratedLedger?.accountEpoch).toBeGreaterThanOrEqual(3);
+      expect(
+        await apiConn.db.select().from(authUsers).where(eq(authUsers.accountId, targetAccountId)),
+      ).toHaveLength(0);
+      expect(
+        await apiConn.db
+          .select()
+          .from(authAccounts)
+          .where(eq(authAccounts.userId, meBeforeJson.userId)),
+      ).toHaveLength(0);
+      expect(
+        await withAccountRls(apiConn.db, targetAccountId, (tx) => tx.select().from(cvDrafts)),
+      ).toHaveLength(0);
+      expect(existsSync(restoredArtifactPath)).toBe(false);
+
+      const [cancelledRestoredRun] = await withAccountRls(apiConn.db, targetAccountId, (tx) =>
+        tx.select().from(jobRuns).where(eq(jobRuns.id, 'run_restored_b')),
+      );
+      expect(cancelledRestoredRun?.status).toBe('cancelled');
+
       const [rePurgedAccount] = await apiConn.db
-        .select({ status: accounts.status })
+        .select({
+          status: accounts.status,
+          displayName: accounts.displayName,
+          accountEpoch: accounts.accountEpoch,
+        })
         .from(accounts)
         .where(eq(accounts.id, targetAccountId));
       expect(rePurgedAccount?.status).toBe('deleted');
+      expect(rePurgedAccount?.displayName).toBe('[DELETED]');
+      expect(rePurgedAccount?.accountEpoch).toBeGreaterThanOrEqual(3);
+
+      await expect(assertAccountActiveAndNotDeleted(apiConn.db, targetAccountId)).rejects.toMatchObject(
+        { code: 'FORBIDDEN' },
+      );
+
+      // IR-S15-07: Repeated reconcileFromTombstoneJournal() must skip already-reconciled accounts
+      // without growing the NDJSON tombstone journal
+      const journalLinesBeforeRepeat = readFileSync(journalPath, 'utf8')
+        .trim()
+        .split(/\r?\n/).length;
+      const repeatJournalReconcile = await deletionService.reconcileFromTombstoneJournal({
+        now: clock.now(),
+      });
+      expect(repeatJournalReconcile.alreadyReconciled).toBeGreaterThanOrEqual(1);
+      expect(repeatJournalReconcile.repurgedAccounts).toBe(0);
+      expect(repeatJournalReconcile.rehydratedLedgers).toBe(0);
+      expect(repeatJournalReconcile.failed).toBe(0);
+      expect(readFileSync(journalPath, 'utf8').trim().split(/\r?\n/).length).toBe(
+        journalLinesBeforeRepeat,
+      );
 
       // Verify mandatory redacted audit events exist and contain no secret canaries
       const audits = await withAccountRls(apiConn.db, targetAccountId, (tx) =>
@@ -623,6 +921,7 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
       expect(() => assertNoSecretCanaries(audits, 'deletion.audits')).not.toThrow();
     } finally {
       await serverHandle.close();
+      rmSync(journalDir, { recursive: true, force: true });
     }
   });
 });

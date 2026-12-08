@@ -123,3 +123,83 @@ Send [agy-remediation-r2.md](agy-remediation-r2.md) (`IR-S15-05` + `IR-S15-06`) 
 
 ### Next Action
 Create clean Phase 8 local commit on `feat/s00-15-security-deletion` (`D:\azync`, no push or merge without owner authorization) and await Phase 9 owner review (`P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice).
+
+---
+
+## Round 4 Section-1 Hardening Review (`2026-12-08T15:01+07:00`, `INDEPENDENT_REVIEW`)
+- **Scope:** owner-requested deep hardening of Section 1 (residual PII/credentials, pre-deletion snapshot restore, KMS envelope wrapping, bounded reconciliation) per [agy-section1-hardening.md](agy-section1-hardening.md); `agy` (`gemini-4-hydrogen-medium`, `task-4487`) diff atop `cf808a8` (`12` files, `+1213/-96`).
+- **Overall Round 4 Verdict:** `CHANGES_REQUESTED` — Gap 1.1/1.2/1.3 implemented and tests pass, but connected-code review found **2 actionable `MEDIUM` findings** (`IR-S15-07`, `IR-S15-08`).
+
+### Scope & Integrity
+- `git diff --name-only origin/main -- apps/mobile tests/fixtures/mobile poc-results/S00-12 package.json pnpm-lock.yaml pnpm-workspace.yaml` → **empty** (`0` new npm deps, `S00-12` untouched); `packages/database/{src/schema.ts,drizzle/*}` unchanged (`0` migrations).
+
+### Checks Independently Executed (`task-4536`)
+| Command | Exit | Result |
+|---|---|---|
+| `pnpm check` | `0` | `eslint`, `tsc` all workspaces/tests, Flutter `3.47.7`, `flutter analyze` `0` issues (`9.1s`) |
+| `pnpm test:unit` | `0` | `tests/unit` `10/10` files, `35/35` tests (`10.88s`) |
+| `pnpm test:security` | `0` | `10/10` files, `43/43` tests (`12.03s`; `rls-aead-deletion-boundary` `4/4`) |
+| `pnpm exec vitest run tests/integration/s00-15-security-deletion.spec.ts` | `0` | `3/3` (`12972ms`) |
+
+### Findings
+- **`IR-S15-07` — `MEDIUM` — Scale/idempotency (`reconcileFromTombstoneJournal`):** [deletion-coordinator.ts:771-869](../../apps/api/src/security/deletion-coordinator.ts#L771-L869) re-runs `requestAccountDeletion({ forceRepurge: true })` for every journaled account on every call, even when PG ledger is already `completed` at `>=` epoch and the account row is scrubbed. Concrete case: a periodic/startup reconcile with N deleted accounts appends `2N` fsynced NDJSON lines and `2N` audit rows per run (unbounded journal growth). **Fix:** skip already-reconciled accounts unless `forceRepurgeAll`; report `alreadyReconciled`; test that a second call does not grow the journal. **Status:** `UNRESOLVED`
+- **`IR-S15-08` — `MEDIUM` — Correctness (`forceRepurge` skips storage/processor tiers):** [deletion-coordinator.ts:406-432](../../apps/api/src/security/deletion-coordinator.ts#L406-L432) keeps `existingLedger.storagePurgedAt/processorPurgedAt` on upsert even when `forceRepurge: true`, so [`:595`/`:607`](../../apps/api/src/security/deletion-coordinator.ts#L595-L621) skip `purgeAccountArtifacts` and `processorSink.purgeAccount`. Concrete case: ledger survived restore (`completed`) but artifact files were restored from a file backup → `forceRepurge` (or journal reconcile) reports `completed` while PDFs remain on disk. **Fix:** reset both timestamps when `forceRepurge`; drop unnecessary `forceRepurge: true` in `reconcilePendingDeletions`; add Scenario A test with a resurrected artifact file. **Status:** `UNRESOLVED`
+
+### Next Action
+Send [agy-remediation-r4.md](agy-remediation-r4.md) (`IR-S15-07`, `IR-S15-08`) to `agy --model gemini-4-hydrogen-medium`, then run Round 5 full independent verification.
+
+---
+
+## Round 5 Independent Verification (`2026-12-08T15:36+07:00`, `INDEPENDENT_REVIEW`)
+- **Overall Round 5 Verdict:** `CHANGES_REQUESTED` — `IR-S15-07` & `IR-S15-08` fixes were present in `deletion-coordinator.ts` and `s00-15-security-deletion.spec.ts`, and `pnpm check`, `test:unit` (`35/35`), `test:smoke` (`4/4`), `test:security` (`43/43`), and `9/10` integration suites (`44/45` tests) passed; however `s00-15-security-deletion.spec.ts` (`line 902`) **failed cleanly and caught a genuine epoch-regression bug (`IR-S15-09`)**, and `agy` (`task-4583`) had not updated `agy-review.md`.
+
+### Checks Independently Executed (`task-4597`)
+| Command | Exit | Result |
+|---|---|---|
+| `pnpm check` | `0` | `eslint`, `tsc`, Flutter `3.47.7`, `flutter analyze` `0` issues (`10.0s`) |
+| `pnpm test:unit` | `0` | `tests/unit` `10/10` files, `35/35` tests (`12.44s`) |
+| `pnpm test:smoke` | `0` | `4/4` built ESM checks (`32381.59ms`) |
+| `pnpm test:security` | `0` | `10/10` files, `43/43` tests (`13.58s`) |
+| `pnpm exec vitest run tests/integration --fileParallelism=false` | `1` | `9/10` files (`44/45` tests) passed (`s00-10`, `s00-07`, `s00-09`, `s00-05`, `s00-11`, `s00-08`, `s00-06`, `pg-testcontainers`, `s00-04`); `s00-15` Test 3 failed at `s00-15-security-deletion.spec.ts:902` (`expected 0 to be greater than or equal to 1`) |
+
+### Finding `IR-S15-09` — `HIGH` — Correctness (Monotonic `accountEpoch` regression on `reconcileFromTombstoneJournal` / `requestAccountDeletion`)
+- **Concrete failure case:** After Scenario A bumped `accountEpoch` to `3` in `tombstones.ndjson`, Scenario B rolled `accounts.accountEpoch` back to `1` (`active`) and deleted `deletion_ledger`. First `reconcileFromTombstoneJournal()` correctly seeded `deletionLedger.accountEpoch = 3`, but [deletion-coordinator.ts:392-393](../../apps/api/src/security/deletion-coordinator.ts#L392-L393) (`requestAccountDeletion`) computed `nextEpoch` solely from `account.accountEpoch` (`1 + 1 = 2`), **downgrading** `deletionLedger.accountEpoch` (`3 -> 2`) and `accounts.accountEpoch` (`3 -> 2`). Consequently `verifyAndDedupeTombstoneRecords` still kept `entry.accountEpoch = 3`, causing `existingLedger.accountEpoch >= entry.accountEpoch` (`2 >= 3`) to evaluate `false` forever (`alreadyReconciled === 0` at `s00-15-security-deletion.spec.ts:902`).
+- **Smallest working fix:**
+  1. In [deletion-coordinator.ts:392-393](../../apps/api/src/security/deletion-coordinator.ts#L392-L393), enforce monotonic epoch: `const nextEpoch = Math.max(account.status === 'deleted' ? account.accountEpoch : account.accountEpoch + 1, existingLedger?.accountEpoch ?? 0);`.
+  2. Assert monotonic `accountEpoch` preservation (`>= 3`) in `tests/integration/s00-15-security-deletion.spec.ts` Scenario B.
+  3. Update `poc-results/S00-15/agy-review.md` (`IR-S15-07`..`IR-S15-09`) and re-run verification.
+- **Status:** `UNRESOLVED`
+
+### Next Action
+Send [agy-remediation-r5.md](agy-remediation-r5.md) (`IR-S15-09` + `agy-review.md` sync) to `agy --model gemini-4-hydrogen-medium`, then run Round 6 full sequential verification.
+
+---
+
+## Round 6 Final Section-1 Hardening Validation (`2026-12-08T16:14+07:00`, `INDEPENDENT_REVIEW`)
+- **Overall Round 6 Verdict:** **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`** — `IR-S15-07`, `IR-S15-08`, and `IR-S15-09` are **`RESOLVED`** (`0` remaining issues), completing deep Section-1 hardening (`P08.5`, `P08.12`, `P08.10`) with **0** new external npm dependencies and **0** new DB migrations atop `cf808a8`.
+
+### Scope & Integrity Verification
+- `git diff --name-only origin/main -- apps/mobile tests/fixtures/mobile poc-results/S00-12` -> **empty** (`S00-12` untouched).
+- `git diff --name-only origin/main -- package.json pnpm-lock.yaml pnpm-workspace.yaml` -> **empty** (`0` new external npm dependencies).
+- `git diff --name-only cf808a8 -- packages/database` -> **empty** (`0` schema/migration changes since baseline checkpoint `cf808a8`).
+
+### Checks Independently Executed in Round 6 (`task-4624`)
+| Command (in `d:\azync`) | Exit Code | Observed Result |
+|---|---|---|
+| `pnpm check` | `0` | `eslint .`, `tsc` across 11 workspaces & tests, `check-flutter-version` (`3.47.7`), `flutter analyze` (`0` issues in `9.9s`) |
+| `pnpm test:unit` | `0` | All workspace package unit tests + `tests/unit` `10/10` files (`35/35` tests in `10.34s`) |
+| `pnpm test:smoke` | `0` | Built workspace artifacts + `4/4` worker/API ESM smoke checks (`29104.9411ms`) |
+| `pnpm test:security` | `0` | `10/10` files (`43/43` tests in `15.46s`; `rls-aead-deletion-boundary` `4/4` covering KMS wrap/unwrap, fail-closed tamper/revoked/version-swap, `sanitizeDeletionReason`, and tampered NDJSON journal) |
+| `pnpm exec vitest run tests/integration --fileParallelism=false` | `0` | **`10/10` files, `45/45` tests in `468.91s`** (`s00-10` `117884ms`, `s00-07` `105848ms`, `s00-09` `47138ms`, `s00-05` `22535ms`, **`s00-15` `3/3` in `19814ms`**, `s00-11` `17121ms`, `s00-08` `12412ms`, `s00-04` `15363ms`, `s00-06` `15375ms`, `pg-testcontainers` `12724ms`) |
+| `pnpm poc:validate` | `0` | `14` PoC bundles / `72` results files, `0` errors |
+| `python tools/validate_handoff.py` | `0` | `22` task cards, acyclic graph, `92` gate records, `22` LV mappings, `4` SHA-pinned workflows |
+| `git diff --check` | `0` | Clean whitespace |
+| `docker ps -a` | `0` | `0` leftover test containers (only `buildx_buildkit_default`) |
+
+### Finding Resolution Ledger (`IR-S15-07`..`IR-S15-09`)
+- **`IR-S15-07` (`MEDIUM`):** **`RESOLVED`** — [deletion-coordinator.ts:782-826](../../apps/api/src/security/deletion-coordinator.ts#L782-L826) skips already-reconciled accounts (`completed`, monotonic `accountEpoch >= entry.accountEpoch`, scrubbed `accounts` row) unless `forceRepurgeAll`, reporting `alreadyReconciled`; [s00-15-security-deletion.spec.ts:894-908](../../tests/integration/s00-15-security-deletion.spec.ts#L894-L908) verifies zero NDJSON growth on repeat calls.
+- **`IR-S15-08` (`MEDIUM`):** **`RESOLVED`** — [deletion-coordinator.ts:407-443](../../apps/api/src/security/deletion-coordinator.ts#L407-L443) resets `storagePurgedAt` and `processorPurgedAt` to `null` when `forceRepurge: true` (and `reconcilePendingDeletions` omits `forceRepurge` so failed-sink retries preserve completed steps); Scenario A ([s00-15-security-deletion.spec.ts:785-803](../../tests/integration/s00-15-security-deletion.spec.ts#L785-L803)) verifies resurrected artifact files are purged on `forceRepurge`.
+- **`IR-S15-09` (`HIGH`):** **`RESOLVED`** — [deletion-coordinator.ts:392-395](../../apps/api/src/security/deletion-coordinator.ts#L392-L395) computes `nextEpoch = Math.max(account.status === 'deleted' ? account.accountEpoch : account.accountEpoch + 1, existingLedger?.accountEpoch ?? 0)` so snapshot rollback cannot downgrade `accountEpoch`; [s00-15-security-deletion.spec.ts:864-889](../../tests/integration/s00-15-security-deletion.spec.ts#L864-L889) verifies `accountEpoch >= 3` preservation alongside `alreadyReconciled >= 1`.
+
+### Next Action
+Update `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`, create a local Phase 8 checkpoint commit on `feat/s00-15-security-deletion` (`D:\azync`, no push or merge without owner authorization), and await Phase 9 owner review.

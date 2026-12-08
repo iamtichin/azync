@@ -3,9 +3,9 @@
 - **Classification:** `SELF_REVIEW`
 - **Task ID:** `S00-15`
 - **Branch / Base:** `feat/s00-15-security-deletion` atop `main` (`ca212f1`, PR `#41` merged), uncommitted working tree
-- **Timestamp:** `2026-12-08T13:52+07:00` (Asia/Saigon)
+- **Timestamp:** `2026-12-08T16:14+07:00` (Asia/Saigon)
 - **Model:** `Gemini 4 Hydrogen (Medium)`
-- **Phase Checklist:** Phases 1–5 `[x]`, Phases 6–9 `[ ]`
+- **Phase Checklist:** Phases 1–6 `[x]`, Phases 7–9 `[ ]`
 
 ## Changed Paths
 - `packages/security/src/{aead.ts,index.ts,ports.ts}`
@@ -38,7 +38,7 @@
 5. **Speed & Lean:**
    - `0` new external npm dependencies; reused `node:crypto`, `zod@4.6.7`, `drizzle-orm@0.45.4`, `better-auth@1.7.29`, and `AccountArtifactPurgePort` structural interface (avoiding a new package dependency in `apps/api/package.json`).
 
-## Round 1 & Round 2 Remediation Summary
+## Round 1, Round 2, Round 4 Section-1 Hardening & Round 5–6 Remediation Summary
 - **Round 1 (`IR-S15-01`..`IR-S15-04`):**
   - `IR-S15-01`: Updated `audit_events` `WITH CHECK` in `0007_gorgeous_sumo.sql` to permit `account_id IS NULL` system inserts while keeping `USING` strictly tenant-isolated; removed `.returning()` from `PgAuditTrailRepository` insert and added integration coverage under `api_runtime`.
   - `IR-S15-02`: Added `assertAccountActiveAndNotDeletedInTx` across `acquireLease`, `checkpointStep`, `completeJobRun`, `assertExecutionAuthorized`, and `deletion_ledger` exclusion in `reclaimExpiredLeases` (`packages/jobs/src/runs.ts`), plus `account.status === 'deleted'` guard on `alreadyCompleted` in `deletion-coordinator.ts`.
@@ -48,21 +48,31 @@
   - `IR-S15-05`: Added `discovery_runs` to `RLS_ENABLED_TABLES` (`17` -> `18` tables) and `0007_gorgeous_sumo.sql`, wrapped `discovery_runs` read in `tests/integration/s00-07-job-discovery.spec.ts` with `withAccountRls`, added `isNull(deletionLedger.accountId)` filter to `evaluateDueSchedules` (`packages/jobs/src/scheduler.ts`), and enforced `assertAccountActiveAndNotDeletedInTx` on `enqueueJobRun`, `approveJobRun`, `resumeJobRun` (`runs.ts`) and `triggerManualScheduleRun` (`scheduler.ts`) with negative tests in `rls-aead-deletion-boundary.spec.ts` and `s00-15-security-deletion.spec.ts`.
   - `IR-S15-06`: Synced `18`-table counts and `ca212f1` base commit metadata across `poc-results/S00-15/{environment.json,report.md,pr-summary.md,results-P08.4.json,results-P08.5.json,results-P08.12.json,results-P08.10.json,agy-review.md,logs/verification-summary.txt}` and executed full clean sequential post-edit verification without reverting `S00-12` metadata.
 
+- **Round 4 (Section-1 Hardening):**
+  - **Gap 1.1 (Complete PII, Credential & Private Content Purge):** Added `sanitizeDeletionReason`, deterministic tombstoned `accounts` scrub (`[DELETED]`, `buildDeletedAccountEmail`, `buildDeletedAccountSlug`), `forceRepurge` support, hard-delete of `auth_verification`, `auth_session`, `auth_account`, `auth_user`, `cv_artifacts`, `cv_revisions`, `cv_drafts`, and `document_kits`, full `job_runs` & `schedule_definitions` scrubbing (`deletion-coordinator.ts`), and in-place PII column scrubbing in `CvRenderWorker.purgeAccountCvData` (`cv-render-worker.ts`).
+  - **Gap 1.2 (Off-DB Tombstone Journal & Pre-Deletion Snapshot Restore Reconciler):** Added `DeletionTombstoneRecordSchema`, `DeletionTombstoneJournalPort`, `InMemoryDeletionTombstoneJournal`, `FileDeletionTombstoneJournal` (NDJSON + fsync + fail-closed SHA-256 verification), and `AccountDeletionService.reconcileFromTombstoneJournal()` (`deletion-coordinator.ts`).
+  - **Gap 1.3 (KMS Envelope Key-Wrapping Port & Bounded Reconciliation Sweep):** Added `WrappedDekRecordSchema`, `KmsKeyWrapPort`, `LocalSyntheticKmsAdapter` (`paidProviderCalls: 0`), and `AeadKeyring.fromWrappedKeys` (`packages/security/src/aead.ts`), plus `AccountDeletionService.reconcilePendingDeletions({ limit })` (`deletion-coordinator.ts`).
+  - **Tests:** Added KMS wrapping, `sanitizeDeletionReason`, and `FileDeletionTombstoneJournal` tamper tests in `tests/security/rls-aead-deletion-boundary.spec.ts`, and complete DB/credential purge, `reconcilePendingDeletions`, and Scenario A + Scenario B snapshot-restore tests in `tests/integration/s00-15-security-deletion.spec.ts`.
+- **Round 5–6 (`IR-S15-07`..`IR-S15-09`):**
+  - `IR-S15-07`: In `AccountDeletionService.reconcileFromTombstoneJournal` (`apps/api/src/security/deletion-coordinator.ts`), added `accountAlreadyScrubbed` check and skipped accounts where `!options?.forceRepurgeAll && existingLedger?.status === 'completed' && existingLedger.accountEpoch >= entry.accountEpoch && accountAlreadyScrubbed`, incrementing `alreadyReconciled` in `TombstoneJournalReconcileReport` to avoid redundant re-purge calls and NDJSON/audit growth on repeat runs.
+  - `IR-S15-08`: In `AccountDeletionService.requestAccountDeletion` (`apps/api/src/security/deletion-coordinator.ts`), reset `preservedStoragePurgedAt` and `preservedProcessorPurgedAt` to `null` when `input.forceRepurge` is true so storage and processor purge steps re-run on `forceRepurge`, while `reconcilePendingDeletions` omits `forceRepurge` so failed-sink retries preserve completed steps.
+  - `IR-S15-09`: In `AccountDeletionService.requestAccountDeletion` (`apps/api/src/security/deletion-coordinator.ts`), enforced monotonic `accountEpoch` via `Math.max(account.status === 'deleted' ? account.accountEpoch : account.accountEpoch + 1, existingLedger?.accountEpoch ?? 0)` so snapshot rollbacks cannot downgrade `accountEpoch` below `existingLedger.accountEpoch` (preserving `accountEpoch >= 3` and `alreadyReconciled >= 1` on subsequent journal reconciliation).
+
 ## Skipped / Unchecked & Risks
 - `O-09` (production legal retention, encrypted field list, KMS/key lifecycle) and `S00-19` (production `pgBackRest`/PITR restore drill) remain downstream and untested against live infrastructure.
 - `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, and `Azync_Final_Handoff/` were not touched.
-- Round 3 independent review (`agent-review.md`) and Phase 9 owner acceptance are pending.
+- Round 6 independent review (`agent-review.md`) approved for Phase 8 local checkpoint; `docs/execution/*` sync, Phase 8 local commit, and Phase 9 owner acceptance remain.
 
-## Final Verification Results (Sequential Post-Edit Run)
-- `pnpm check` -> `EXIT 0` (`4m22s`: `eslint .`, `pnpm check:ts`, `mobile:check-version` `3.47.7`, `flutter analyze` `0` issues in `98.1s`)
-- `pnpm test:unit` -> `EXIT 0` (workspace packages + `tests/unit` `10/10` files, `35/35` tests in `11.80s`)
-- `pnpm test:smoke` -> `EXIT 0` (`4/4` in `28734.89ms`)
-- `pnpm test:security` -> `EXIT 0` (`10/10` files, `41/41` tests in `12.36s`)
-- `pnpm exec vitest run tests/integration --fileParallelism=false` -> `EXIT 0` (`10/10` files, `45/45` tests in `382.38s`; `s00-15-security-deletion.spec.ts` `3/3` in `11488ms`)
+## Final Verification Results (Sequential Round 6 Post-Section-1-Hardening & `IR-S15-07`..`09` Run)
+- `pnpm check` -> `EXIT 0` (`eslint .`, `pnpm check:ts`, `mobile:check-version` `3.47.7`, `flutter analyze` `0` issues in `9.9s`)
+- `pnpm test:unit` -> `EXIT 0` (all workspace packages + `tests/unit` `10/10` files, `35/35` tests in `10.34s`)
+- `pnpm test:smoke` -> `EXIT 0` (`4/4` in `29104.9411ms`)
+- `pnpm test:security` -> `EXIT 0` (`10/10` files, `43/43` tests in `15.46s`)
+- `pnpm exec vitest run tests/integration --fileParallelism=false` -> `EXIT 0` (`10/10` files, `45/45` tests in `468.91s`; `s00-15-security-deletion.spec.ts` `3/3` in `19814ms`)
 - `pnpm poc:validate` -> `EXIT 0` (`14` PoC bundles / `72` results files, `0` schema/link/secret errors)
 - `python tools/validate_handoff.py` -> `EXIT 0` (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings, `4` SHA-pinned workflows)
 - `git diff --check` -> `EXIT 0`
 - `docker ps -a` -> `0` leftover test containers (only `buildx_buildkit_default`)
 
 ## Exact Next Action
-- Receiving agent performs Round 3 independent `ponytail-review` of `feat/s00-15-security-deletion` (`poc-results/S00-15/agent-review.md`) before Phase 8 local checkpoint commit.
+- Update `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`, create a Phase 8 local checkpoint commit on `feat/s00-15-security-deletion` (no push/merge without owner authorization), and await Phase 9 owner acceptance.
