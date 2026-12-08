@@ -1,7 +1,7 @@
 {
   "gateId": "P08.4",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ca212f1",
   "environment": {
     "file": "environment.json"
@@ -53,5 +53,11 @@
   },
   "limitations": [
     "Executed against synthetic Testcontainers postgres:18.7 only; O-09 production retention/field policy remains PENDING downstream."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T02:35+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted synthetic P08.4 scope after PR #42 passed 10/10 checks (f965496) and merged into main (964f0dc); O-09 remains PENDING downstream."
+  }
 }

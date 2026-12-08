@@ -1,7 +1,7 @@
 {
   "gateId": "P08.12",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ca212f1",
   "environment": {
     "file": "environment.json"
@@ -52,5 +52,11 @@
   },
   "limitations": [
     "Uses FakeProcessorDeletionSink (paidProviderCalls: 0) and synthetic snapshot simulation; production VPS pgBackRest/PITR restore drill belongs to S00-19 and legal retention policy to O-09."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T02:35+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted synthetic P08.12 scope after PR #42 passed 10/10 checks (f965496) and merged into main (964f0dc); O-09 and S00-19 remain PENDING downstream."
+  }
 }

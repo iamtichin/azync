@@ -1,7 +1,7 @@
 {
   "gateId": "P08.10",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ca212f1",
   "environment": {
     "file": "environment.json"
@@ -31,6 +31,12 @@
     "file": "metrics.json"
   },
   "limitations": [
-    "S00-05 P08.10 slice is already ACCEPTED; this S00-15 integration slice remains PENDING owner acceptance."
-  ]
+    "S00-05 P08.10 slice and this S00-15 integration slice are both ACCEPTED (paidProviderCalls: 0, synthetic only); O-09 remains PENDING downstream."
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T02:35+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-15 P08.10 slice after PR #42 passed 10/10 checks (f965496) and merged into main (964f0dc)."
+  }
 }

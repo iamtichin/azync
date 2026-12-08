@@ -1,5 +1,20 @@
 # Active Agent Handoff
 
+## S00-15 Phase 9 owner acceptance recorded (`DONE` / `964f0dc`) — 2026-12-09T02:35+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-15` (`Data security and deletion integration`) — **Phases 1–9 complete (`Status: DONE`, `Acceptance: ACCEPTED`)**; ready to start Wave `00.4` task `S00-17` (`Staging proxy and immutable build proof`) or confirm `S00-12` Phase 9 acceptance (`S00-13`).
+2. **Branch and commit SHA:** `chore/s00-15-acceptance` from `origin/main` (`964f0dc`, merged PR [`#42`](https://github.com/iamtichin/azync/pull/42) `f965496`).
+3. **Working tree and clean scope:** Phase 9 owner-acceptance documentation/status updates across `poc-results/S00-15/{owner-acceptance.md,results-*.json}`, `docs/poc/gate-register.json`, `docs/decisions/OPEN_DECISIONS.md` (`O-02` `S00-15` addendum), `docs/sprints/sprint-00/`, and `docs/execution/`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Recorded owner acceptance ([owner-acceptance.md](../../poc-results/S00-15/owner-acceptance.md)) for `S00-15` (`P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice) and `O-02` `S00-15` addendum after PR `#42` passed 10/10 GitHub Actions checks and merged into `main` (`964f0dc`).
+5. **Remaining work:** Merge acceptance PR (`chore/s00-15-acceptance`) and start **`S00-17`** (`Staging proxy and immutable build proof`), or accept **`S00-12`** (`REVIEW`) to unblock **`S00-13`**.
+6. **Actual check results:** `pnpm poc:validate` (`14` bundles / `72` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), and `git diff --check` verified cleanly on `chore/s00-15-acceptance`.
+7. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-15/owner-acceptance.md), [report.md](../../poc-results/S00-15/report.md), [agent-review.md](../../poc-results/S00-15/agent-review.md), [agy-review.md](../../poc-results/S00-15/agy-review.md), [results-P08.4.json](../../poc-results/S00-15/results-P08.4.json), [results-P08.5.json](../../poc-results/S00-15/results-P08.5.json), [results-P08.12.json](../../poc-results/S00-15/results-P08.12.json), [results-P08.10.json](../../poc-results/S00-15/results-P08.10.json).
+8. **Known blockers:** None (`S00-17` unblocked; `S00-12` gates remain `PENDING` explicit owner acceptance to unlock `S00-13`; `O-09` & `S00-19` downstream).
+9. **Pending decisions:** `S00-12` Phase 9 acceptance (`F01`–`F10`, `P08.7`, `P10.4`, `P10.7`, `P10.13` with native device runtime `BLOCKED`) and downstream `O-09` / `O-10` / `O-12` VPS/RPO/RTO.
+10. **Exact next action:** Owner authorizes pushing `chore/s00-15-acceptance` and specifies whether to begin **`S00-17`** (`Staging proxy and immutable build proof`) or accept `S00-12` (`REVIEW`) first to unlock **`S00-13`**.
+
+---
+
 ## S00-15 PR #42 post-CI fix (`IR-S15-10`) verified locally — 2026-12-09T02:18+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-15` (`Data security and deletion integration`) — **Phases 1–8 complete (`Status: REVIEW`, Round 8 `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`)** on `feat/s00-15-security-deletion` (PR `#42`).
