@@ -19,6 +19,7 @@
 - `tests/security/{rls-aead-deletion-boundary.spec.ts,auth-bola-session-boundary.spec.ts}`
 - `tests/support/seed.ts`
 - `tests/integration/{s00-15-security-deletion.spec.ts,pg-testcontainers.spec.ts,s00-04-telemetry-policy.spec.ts,s00-05-durable-jobs.spec.ts,s00-07-job-discovery.spec.ts,s00-08-orchestrator.spec.ts,s00-10-pdf-artifact.spec.ts,s00-11-auth.spec.ts}`
+- `tools/verify-compose-isolation.mjs`
 - `poc-results/S00-15/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,tasks/S00-15.md}`, `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md,BLOCKERS.md}`
 
 ## `ponytail-review` Self-Audit (correctness → safety → scale → risky-code tests → speed → lean)
@@ -57,8 +58,11 @@
   - `IR-S15-07`: In `AccountDeletionService.reconcileFromTombstoneJournal` (`apps/api/src/security/deletion-coordinator.ts`), added `accountAlreadyScrubbed` check and skipped accounts where `!options?.forceRepurgeAll && existingLedger?.status === 'completed' && existingLedger.accountEpoch >= entry.accountEpoch && accountAlreadyScrubbed`, incrementing `alreadyReconciled` in `TombstoneJournalReconcileReport` to avoid redundant re-purge calls and NDJSON/audit growth on repeat runs.
   - `IR-S15-08`: In `AccountDeletionService.requestAccountDeletion` (`apps/api/src/security/deletion-coordinator.ts`), reset `preservedStoragePurgedAt` and `preservedProcessorPurgedAt` to `null` when `input.forceRepurge` is true so storage and processor purge steps re-run on `forceRepurge`, while `reconcilePendingDeletions` omits `forceRepurge` so failed-sink retries preserve completed steps.
   - `IR-S15-09`: In `AccountDeletionService.requestAccountDeletion` (`apps/api/src/security/deletion-coordinator.ts`), enforced monotonic `accountEpoch` via `Math.max(account.status === 'deleted' ? account.accountEpoch : account.accountEpoch + 1, existingLedger?.accountEpoch ?? 0)` so snapshot rollbacks cannot downgrade `accountEpoch` below `existingLedger.accountEpoch` (preserving `accountEpoch >= 3` and `alreadyReconciled >= 1` on subsequent journal reconciliation).
+- **Round 7 Post-CI (`IR-S15-10`, `2026-12-09T02:09+07:00`):**
+  - `IR-S15-10`: In `tools/verify-compose-isolation.mjs` (`verifyP095ConcurrentWorktrees`), imported `withAccountRls` from `../packages/database/dist/index.js`, wrapped `syntheticItems` inserts and selects for `acct_alpha` (`connA`) and `acct_beta` (`connB`, `connBCheck`) in `withAccountRls(..., (tx) => ...)`, and added a cross-account isolation assertion (`withAccountRls(connA.db, 'acct_beta', (tx) => tx.select().from(syntheticItems))` returns `[]`), without modifying `poc-results/S00-02/compose-isolation-summary.json`.
 
 ## Skipped / Unchecked & Risks
+- Round 7 (`IR-S15-10`) edits in `tools/verify-compose-isolation.mjs` were applied without running shell/terminal commands per remediation instructions; `pnpm check`, `pnpm build:ts`, and `node tools/verify-compose-isolation.mjs` remain to be executed by the receiving agent.
 - `O-09` (production legal retention, encrypted field list, KMS/key lifecycle) and `S00-19` (production `pgBackRest`/PITR restore drill) remain downstream and untested against live infrastructure.
 - `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, and `Azync_Final_Handoff/` were not touched.
 - Round 6 independent review (`agent-review.md`) approved for Phase 8 local checkpoint; `docs/execution/*` sync, Phase 8 local commit, and Phase 9 owner acceptance remain.

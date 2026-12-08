@@ -11,6 +11,7 @@
 - `apps/api/src/{security/deletion-coordinator.ts,security/index.ts,auth/guard.ts,auth/controller.ts,auth/index.ts,auth/mount.ts,app.module.ts}`: `AccountDeletionService` (hard PII/credential/CV purge, `sanitizeDeletionReason`, `reconcilePendingDeletions`, `reconcileFromTombstoneJournal`), `FileDeletionTombstoneJournal` / `InMemoryDeletionTombstoneJournal`, `FakeProcessorDeletionSink` (`paidProviderCalls: 0`), `assertAccountActiveAndNotDeleted`, `POST /me/delete`, and `AuthSessionGuard` deletion-ledger/account-status enforcement.
 - `packages/jobs/src/{runs.ts,scheduler.ts}`, `packages/job-discovery/src/repository.ts`, `apps/worker/src/documents/cv-render-worker.ts`: `withAccountRls` / `setAccountRlsInTx` wiring under non-owner runtime roles and in-place PII column scrubbing in `CvRenderWorker.purgeAccountCvData`.
 - `tests/{unit,security,integration,support}/`: `S00-15` unit, security, and Testcontainers `postgres:18.7` integration tests plus RLS updates to existing integration suites.
+- `tools/verify-compose-isolation.mjs`: `IR-S15-10` — wrapped `syntheticItems` inserts/selects in `verifyP095ConcurrentWorktrees` with `withAccountRls` (`acct_alpha` / `acct_beta`) and added cross-account isolation assertion (`connA` + `acct_beta` returns `[]`).
 - `poc-results/S00-15/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/*`, `docs/execution/*`: PoC evidence bundle and `REVIEW` status updates.
 
 ## Rollback Notes

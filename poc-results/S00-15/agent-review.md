@@ -203,3 +203,37 @@ Send [agy-remediation-r5.md](agy-remediation-r5.md) (`IR-S15-09` + `agy-review.m
 
 ### Next Action
 Update `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`, create a local Phase 8 checkpoint commit on `feat/s00-15-security-deletion` (`D:\azync`, no push or merge without owner authorization), and await Phase 9 owner review.
+
+---
+
+## Round 7 Post-CI Review — PR `#42` Integration Workflow (`2026-12-09T02:08+07:00`, `INDEPENDENT_REVIEW`)
+- **Context:** On PR `#42` (`2346979`), 9/10 GitHub Actions checks passed (`CI`, `Mobile`, `Security`), and inside `Integration` (`run 48032284157`), `tests/security` (`43/43`) and `tests/integration` (`10/10` files, `45/45` tests in `242.00s`) all **PASSED** on Ubuntu Linux; the job failed exclusively in the subsequent step `node tools/verify-compose-isolation.mjs` (`line 177`).
+
+### Finding `IR-S15-10` — `HIGH` — Connected Caller (`P08.4` / `P09.5`): `tools/verify-compose-isolation.mjs` queries RLS-protected `synthetic_items` without `withAccountRls`
+- **Concrete failure case:** Migration `0007_gorgeous_sumo.sql` enabled `FORCE ROW LEVEL SECURITY` on `synthetic_items` (`RLS_ENABLED_TABLES`). In [verify-compose-isolation.mjs:177-228](../../tools/verify-compose-isolation.mjs#L177-L228), `connA` and `connB` connect as `api_runtime` (`NOBYPASSRLS`) and execute `connA.db.insert(syntheticItems)...` (`:177`), `connB.db.insert(syntheticItems)...` (`:197`), and `.select().from(syntheticItems)` (`:208-209`, `:227`) without transaction-scoped `app.account_id`, failing closed with PostgreSQL error `42501: new row violates row-level security policy for table "synthetic_items"`. (`git grep` confirmed `tools/verify-compose-isolation.mjs` is the only script across `tools/`, `scripts/`, `infra/`, and `evals/` touching an RLS-enabled table without `withAccountRls`.)
+- **Smallest working fix:** Import `withAccountRls` from `../packages/database/dist/index.js` in `tools/verify-compose-isolation.mjs` and wrap the `syntheticItems` inserts and selects for `acct_alpha` (`connA`) and `acct_beta` (`connB`, `connBCheck`) in `withAccountRls(..., 'acct_alpha' | 'acct_beta', (tx) => ...)` (plus assert `withAccountRls(connA.db, 'acct_beta', (tx) => tx.select().from(syntheticItems))` returns `[]`), without altering `poc-results/S00-02/compose-isolation-summary.json`.
+- **Status:** `UNRESOLVED`
+
+### Next Action
+Delegate [agy-remediation-r6.md](agy-remediation-r6.md) (`IR-S15-10`) to `agy --model gemini-4-hydrogen-medium`, then independently run `pnpm check`, `pnpm build:ts`, and `node tools/verify-compose-isolation.mjs` locally.
+
+---
+
+## Round 8 Final Post-CI Validation (`2026-12-09T02:18+07:00`, `INDEPENDENT_REVIEW`)
+- **Overall Round 8 Verdict:** **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`** — **`IR-S15-10` is `RESOLVED`** (`0` open findings across `IR-S15-01`..`IR-S15-10`).
+
+### Checks Independently Executed (`task-4762`)
+| Command (in `d:\azync`) | Exit Code | Observed Result |
+|---|---|---|
+| `pnpm check` | `0` | `eslint .`, `tsc` across all 11 workspaces & tests, `check-flutter-version` (`3.47.7`), `flutter analyze` (`0` issues in `106.5s`) |
+| `pnpm build:ts` | `0` | Built all 11 TypeScript workspace packages cleanly |
+| `node tools/verify-compose-isolation.mjs` | `0` | **`PASS: infra:up -> db:migrate -> infra:down, P09.3 Compose lifecycle/persistence/shutdown, and P09.5 concurrent worktree isolation`** under `api_runtime` (`NOBYPASSRLS`) with `withAccountRls` + cross-account `[]` check (`poc-results/S00-02/compose-isolation-summary.json` left unmodified) |
+| `pnpm poc:validate` | `0` | `14` PoC bundles (`72` results files), `0` errors |
+| `python tools/validate_handoff.py` | `0` | `22` task cards, acyclic graph, `92` gate records, `22` LV mappings, `4` SHA-pinned workflows |
+| `git diff --check` & `docker ps -a` | `0` | Clean whitespace; `0` leftover test containers |
+
+### Finding Resolution
+- **`IR-S15-10` (`HIGH`):** **`RESOLVED`** — [verify-compose-isolation.mjs:178-243](../../tools/verify-compose-isolation.mjs#L178-L243) wraps `syntheticItems` inserts and selects in `withAccountRls` and verifies cross-account empty read (`[]`).
+
+### Next Action
+Commit `IR-S15-10` fix locally on `feat/s00-15-security-deletion` and push to PR `#42` upon owner authorization.
