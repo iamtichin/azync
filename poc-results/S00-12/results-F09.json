@@ -1,7 +1,7 @@
 {
   "gateId": "F09",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -24,5 +24,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Host widget verification (28/28, light/dark, 1.0x/1.3x/2.0x text scale) and BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28) shell integration_test/app_test.dart (1/1) and APK cold-launch/relaunch passed with synthetic data."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 F09 scope after PR #41 (ca212f1) and BlueStacks PR #45 (87453ea) merged into main."
+  }
 }

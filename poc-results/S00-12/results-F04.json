@@ -1,7 +1,7 @@
 {
   "gateId": "F04",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -24,5 +24,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Host widget/unit verification complete against synthetic contract fixtures (seed: 20261207)."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 F04 scope after PR #41 (ca212f1) and BlueStacks PR #45 (87453ea) merged into main."
+  }
 }

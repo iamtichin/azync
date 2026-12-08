@@ -1,5 +1,22 @@
 # Active Agent Handoff
 
+## S00-12 Phase 9 acceptance recorded (DONE) + S00-13 Phase 1–2 intake prepared — 2026-12-09T04:36+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:**
+   - `S00-12` (`Mobile architecture and native lifecycle`) — **Phases 1–9 complete (`Status: DONE`, `Acceptance: ACCEPTED`)** ([owner-acceptance.md](../../poc-results/S00-12/owner-acceptance.md)).
+   - `S00-13` (`Notification and REST recovery`) — **Phase 1 Context Recovery Complete; Phase 2 Intake Prepared (`B-21` OPEN)** awaiting owner confirmation before delegating Phase 3 to `agy --model gemini-4-hydrogen-medium`.
+2. **Branch and commit SHA:** `chore/s00-12-acceptance` atop `origin/main` (`87453ea`, after PR `#43` `10e4cf6`, PR `#44` `af89e27`, and PR `#45` `87453ea`).
+3. **Working tree and clean scope:** Phase 9 owner-acceptance updates across `poc-results/S00-12/{owner-acceptance.md,results-*.json}`, `docs/poc/gate-register.json`, `docs/decisions/OPEN_DECISIONS.md` (`O-02` `S00-12` addendum), `docs/sprints/sprint-00/`, plus `S00-13` Phase 1–2 intake in `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md,BLOCKERS.md}` and `poc-results/S00-13/agy-prompt.md`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Recorded `S00-12` `DONE` / `ACCEPTED`, verified `agy 1.5.26` (`gemini-4-hydrogen-medium`), verified zero pre-existing notification tables in `packages/database/src/schema.ts` / `packages/contracts/src/index.ts`, verified standardized BlueStacks tooling (`tools/bluestacks-dev.mjs`), and prepared `B-21` + [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md).
+5. **Remaining work:** Owner merges `chore/s00-12-acceptance` PR and confirms **`B-21`** in [BLOCKERS.md](BLOCKERS.md) (`FakeCapturingPushSink` first vs live Firebase test project, `0008_*.sql` + RLS + `@azync/contracts` + mobile encrypted `TaskStateStore` `0`-new-deps scope, synthetic TTL/poll/retry defaults) before starting `agy` on `feat/s00-13-notifications-recovery`.
+6. **Actual check results:** `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`, and `cmd /c "agy models"` (confirmed `gemini-4-hydrogen-medium`).
+7. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-12/owner-acceptance.md), [bluestacks-device-test-redacted.txt](../../poc-results/S00-12/logs/bluestacks-device-test-redacted.txt), [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), [BLOCKERS.md](BLOCKERS.md), [CURRENT_TASK.md](CURRENT_TASK.md).
+8. **Known blockers:** `B-21` (`OPEN` — `S00-13` synthetic-first scope / shared schema `0008_*.sql` / synthetic TTL+poll defaults; owner confirmation required per `AGENTS.md` and `S00-13.md`).
+9. **Pending decisions:** `B-21` (`S00-13` synthetic scope & TTL/poll defaults), `O-10` (FCM/FID/TTL/optional SSE production policy), `O-07`, `O-09`, `O-12` VPS/RPO/RTO.
+10. **Exact next action:** Owner authorizes pushing `chore/s00-12-acceptance`, merges it, and confirms **`B-21`** so `agy --model gemini-4-hydrogen-medium` starts `S00-13` on `feat/s00-13-notifications-recovery`.
+
+---
+
 ## S00-15 Phase 9 owner acceptance recorded (`DONE` / `964f0dc`) — 2026-12-09T02:35+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-15` (`Data security and deletion integration`) — **Phases 1–9 complete (`Status: DONE`, `Acceptance: ACCEPTED`)**; ready to start Wave `00.4` task `S00-17` (`Staging proxy and immutable build proof`) or confirm `S00-12` Phase 9 acceptance (`S00-13`).

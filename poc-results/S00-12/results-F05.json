@@ -1,7 +1,7 @@
 {
   "gateId": "F05",
   "execution": "PARTIAL",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -35,5 +35,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Host simulation test passed (28/28) and BlueStacks am force-stop + relaunch succeeded with 0 crashes; cross-process task-draft persistence on Android OS kill/resume remains BLOCKED until InMemoryTaskStateStore is upgraded to encrypted local persistence in S00-13."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T04:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-12 F05 partial scope (host save/restore + BlueStacks 0-crash force-stop/relaunch); encrypted cross-process draft persistence carried forward to S00-13."
+  }
 }
