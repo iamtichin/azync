@@ -1,8 +1,8 @@
 # Delegation Prompt — `S00-13` (`Notification and REST recovery`)
 
-> **STATUS: READY AFTER `B-21` OWNER CONFIRMATION** — Do NOT start `agy` implementation until `B-21` in [BLOCKERS.md](../../docs/execution/BLOCKERS.md) is explicitly confirmed `CLOSED` by the human owner.
+> **STATUS: ACTIVE (`B-21` CLOSED `2026-12-09T04:39+07:00`)** — Execute Phases 3–5 on `feat/s00-13-notifications-recovery` in `D:\azync`.
 
-Run inside a clean task worktree/branch (`feat/s00-13-notifications-recovery`, e.g. `git worktree add -b feat/s00-13-notifications-recovery ../azync-s00-13 main` or a clean branch off updated `main`) using `cmd`:
+Run inside `D:\azync` (`feat/s00-13-notifications-recovery`, keeping `apps/mobile/build/` warm for BlueStacks `pnpm mobile:bs:*`) using `cmd`:
 
 ```cmd
 agy --model gemini-4-hydrogen-medium
@@ -22,7 +22,9 @@ Apply the Ponytail discipline (full default):
 - Reuse existing workspace packages and already-pinned dependencies (Node 24.18.0, Zod, pg-boss, Better Auth, Riverpod, GoRouter, Dio, Freezed, flutter_secure_storage@9.2.4). Add 0 unapproved external dependencies and make 0 paid/live external calls (`paidProviderCalls: 0`, synthetic-only scope per B-21 owner decision).
 - Tag any bounded synthetic trade-off cleanly with `shortcut: <limit>, <when to upgrade>`, and never weaken RLS/epoch/ownership fences, validation, fail-closed deletion fencing, error handling, or tests.
 
-Approved S00-13 Scope & Negative Cases:
+Approved S00-13 Scope, Synthetic Constants (`B-21` CLOSED) & Negative Cases:
+- Fixed synthetic PoC parameters (`shortcut: synthetic defaults per S00-13.md pending O-10`): `bindingStaleTtlDays=30`, `deliveryDedupWindowHours=24`, `restRecoveryPollIntervalSec=15`, `outboxMaxAttempts=5`.
+- Push provider scope: synthetic-first (`paidProviderCalls: 0`, `PushTransportPort` + `FakeCapturingPushSink`, no live Firebase project / `google-services.json`, keeping `O-10` & Android 13+ `API 33+` runtime permission dialog noted in limitations if Pie64 API 28 is tested).
 1. Database & Contracts (packages/database + packages/contracts):
    - Additive Drizzle migration `0008_*.sql` under `migrator` ownership with `ENABLE` + `FORCE ROW LEVEL SECURITY` (`app.account_id` session-scoped) and `api_runtime`/`worker_runtime` (`NOBYPASSRLS`) DML parity for:
      - `device_bindings` (provider-neutral push token / FID / device metadata, binding status `active|revoked|stale`, `accountEpoch` / `deletedAt` / `lastSeenAt` / stale TTL boundary),

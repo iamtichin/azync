@@ -2,10 +2,10 @@
 
 ## S00-13 Notification and REST recovery — 2026-12-09T04:36+07:00
 
-- **Task card:** [S00-13](../sprints/sprint-00/tasks/S00-13.md) (`Priority: P0 dependent`, `Status: NOT_STARTED` — **Phase 1 Context Recovery Complete & Phase 2 Intake Prepared; waiting on owner `B-21` confirmation before Phase 3 implementation**).
+- **Task card:** [S00-13](../sprints/sprint-00/tasks/S00-13.md) (`Priority: P0 dependent`, `Status: IN_PROGRESS` — **Phase 2 Approved (`B-21` CLOSED `2026-12-09T04:39+07:00`); delegating Phase 3 implementation to `agy --model gemini-4-hydrogen-medium` on `feat/s00-13-notifications-recovery`**).
 - **Prerequisites verified:** `S00-05` (`PR #28`/`#29` `7e7b84a`), `S00-11` (`PR #32`/`#33` `e690045`), and `S00-12` (`PR #41` `ca212f1` + BlueStacks `PR #45` `87453ea` + [owner-acceptance.md](../../poc-results/S00-12/owner-acceptance.md)) — plus `S00-15` (`PR #42`/`#43` `10e4cf6`) and BlueStacks workflow standardization (`PR #44` `af89e27`) — all `DONE` / `ACCEPTED` on `origin/main` (`87453ea`).
 - **Tooling & model readiness verified:** `agy --version` (`1.5.26`), `agy models` confirms `gemini-4-hydrogen-medium` (`Gemini 4 Hydrogen (Medium)`), and standardized BlueStacks 5 Pie64 runner `tools/bluestacks-dev.mjs` (`pnpm mobile:bs:{ensure,test,smoke,run,stop}`) + `org.gradle.caching=true` are active on `main`.
-- **Proposed branch/worktree:** `feat/s00-13-notifications-recovery` atop merged `main` (recommended isolated worktree `D:\azync-s00-13` or sequential branch off `main` after PR `#46` merges).
+- **Active branch/workspace:** `feat/s00-13-notifications-recovery` in `D:\azync` atop `chore/s00-12-acceptance` (`5dbff13`, PR `#46` preserving warm `apps/mobile/build/` cache for BlueStacks `pnpm mobile:bs:*`).
 - **Target gates:** `P06.1` (FCM/FID compatibility & register/unregister/reinstall), `P06.2` (Android foreground/background/terminated/permission denied/force-stop), `P06.3` (ownership/logout/switch/multi-device/stale invalid deletion), `P06.4` (transactional dispatch / single outbox / retry / crash / dedup), `P06.5` (generic payload, authorized deep link, expired session), `P06.6` (REST durable recovery / polling / zero duplicate task), plus carried-forward `S00-12` upgrade of `F05` (`TaskStateStore` encrypted local storage via pinned `flutter_secure_storage@9.2.4`).
 - **Proposed narrow scope & negative cases (gated by `B-21` in [BLOCKERS.md](BLOCKERS.md)):**
   - `packages/database/` (`0008_*.sql` additive Drizzle migration under `migrator` + `FORCE ROW LEVEL SECURITY` in `RLS_ENABLED_TABLES` with `api_runtime`/`worker_runtime` `NOBYPASSRLS` parity) + `@azync/contracts`: `device_bindings` (`active|revoked|stale`, `accountEpoch`, `lastSeenAt`, TTL fence), `notifications`, and `notification_deliveries` / outbox (`dedupKey`, generic allowlisted event type + route target, zero private PII).
@@ -15,7 +15,7 @@
 
 ### S00-13 Phase Checklist
 - [x] **1. Context recovery:** task card (`S00-13.md`), prerequisites (`S00-05`, `S00-11`, `S00-12` `DONE`/`ACCEPTED`, plus `S00-15` `10e4cf6` & `PR #44` `af89e27`), `GATES.md` (`P06.1`–`P06.6`), `OPEN_DECISIONS.md` (`O-01`, `O-02`, `O-07`, `O-10`), existing `packages/database/src/schema.ts` / `packages/contracts/src/index.ts` (0 notification tables yet), `apps/mobile/pubspec.yaml`, and `agy 1.5.26` (`gemini-4-hydrogen-medium`) verified.
-- [~] **2. Planning and delegation:** narrow scope, negative cases, gates (`P06.1`–`P06.6` + `F05` encrypted store), synthetic defaults, [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), and blocker `B-21` recorded in [BLOCKERS.md](BLOCKERS.md); awaiting owner confirmation of `B-21` before delegating to `agy --model gemini-4-hydrogen-medium`.
+- [x] **2. Planning and delegation:** `B-21` closed (`2026-12-09T04:39+07:00`); narrow scope, negative cases, gates (`P06.1`–`P06.6` + `F05` encrypted `flutter_secure_storage@9.2.4` upgrade), synthetic constants (`bindingStaleTtlDays=30`, `deliveryDedupWindowHours=24`, `restRecoveryPollIntervalSec=15`, `outboxMaxAttempts=5`), and [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md) recorded; delegating Phases 3–5 to `agy --model gemini-4-hydrogen-medium`.
 - [ ] **3. Implementation:** `agy` completes scoped changes on the assigned branch/worktree.
 - [ ] **4. Testing:** `agy` records exact commands, exit codes, first failures and blocked checks.
 - [ ] **5. Self-review:** `agy` writes `poc-results/S00-13/agy-review.md` (`SELF_REVIEW`) covering diff, tests, lean/skipped notes and risks.
@@ -24,7 +24,7 @@
 - [ ] **8. Git checkpoint:** clean scoped local commit created (push/PR only if authorized).
 - [ ] **9. Owner acceptance:** owner records task/gate decision (`ACCEPTED`, etc.); dependent tasks wait until acceptance.
 
-**Exact next action:** Owner merges `chore/s00-12-acceptance` PR and confirms **`B-21`** in [BLOCKERS.md](BLOCKERS.md) (Option A synthetic `FakeCapturingPushSink` first + `0008_*.sql` + `0`-new-deps scope + synthetic TTL/poll defaults) so `agy --model gemini-4-hydrogen-medium` starts Phase 3 on `feat/s00-13-notifications-recovery`.
+**Exact next action:** Run `agy --model gemini-4-hydrogen-medium` on `feat/s00-13-notifications-recovery` in `D:\azync` to execute Phases 3–5 per [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), then perform Phase 6 independent review.
 
 ---
 

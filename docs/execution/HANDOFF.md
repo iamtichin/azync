@@ -1,5 +1,20 @@
 # Active Agent Handoff
 
+## S00-13 Phase 2 approved (`B-21` CLOSED) — delegating to `agy` (`gemini-4-hydrogen-medium`) — 2026-12-09T04:41+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-13` (`Notification and REST recovery`) — **Phase 2 complete (`B-21` CLOSED `2026-12-09T04:39+07:00`); starting Phase 3 implementation via `agy --model gemini-4-hydrogen-medium`** (`PR #46` `chore/s00-12-acceptance` pushed at `https://github.com/iamtichin/azync/pull/46`).
+2. **Branch and commit SHA:** `feat/s00-13-notifications-recovery` in `D:\azync` atop `chore/s00-12-acceptance` (`5dbff13`).
+3. **Working tree and clean scope:** Phase 2 `B-21` closure and `S00-13` prompt updates in `docs/execution/*` and `poc-results/S00-13/agy-prompt.md`. Pre-existing `apps/mobile/build/` cache preserved for fast BlueStacks testing; `poc-results/S00-01/bluestacks-check.png` & `Azync_Final_Handoff/` untouched.
+4. **Completed work:** Pushed `chore/s00-12-acceptance` (`PR #46`), branched `feat/s00-13-notifications-recovery`, recorded owner `B-21` approval in [BLOCKERS.md](BLOCKERS.md), and confirmed `agy` (`1.5.26`) `gemini-4-hydrogen-medium` availability.
+5. **Remaining work:** `agy --model gemini-4-hydrogen-medium` completes Phases 3–5 (implementation, unit/security/integration + BlueStacks `pnpm mobile:bs:test` & `smoke`, `poc-results/S00-13/agy-review.md`), followed by Phase 6 independent review & Phase 7–9.
+6. **Actual check results:** `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`, and `PR #46` push verified prior to Phase 3 launch.
+7. **Evidence file paths:** [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), [BLOCKERS.md](BLOCKERS.md), [CURRENT_TASK.md](CURRENT_TASK.md), [S00-13.md](../sprints/sprint-00/tasks/S00-13.md).
+8. **Known blockers:** None (`B-21` `CLOSED`; `O-10` live Firebase/production TTL policy remains downstream).
+9. **Pending decisions:** `P06.1`–`P06.6` (`NOT_RUN`/`PENDING`), `O-10` live Firebase/SSE policy.
+10. **Exact next action:** Execute `agy --model gemini-4-hydrogen-medium` on `feat/s00-13-notifications-recovery` in `D:\azync` using [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), then inspect `poc-results/S00-13/agy-review.md` and diff in Phase 6.
+
+---
+
 ## S00-12 Phase 9 acceptance recorded (DONE) + S00-13 Phase 1–2 intake prepared — 2026-12-09T04:36+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:**
