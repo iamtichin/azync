@@ -23,6 +23,6 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "Host lifecycle simulation passed (28/28); physical/emulator Android device lifecycle check remains BLOCKED (adb devices returned 0 devices)."
+    "Host lifecycle simulation passed (28/28) and BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28) debug APK launch, am force-stop, and relaunch passed with 0 crashes; live background polling endpoints arrive in S00-13/S00-16."
   ]
 }

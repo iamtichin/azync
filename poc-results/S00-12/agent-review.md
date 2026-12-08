@@ -175,3 +175,19 @@ Commit local Phase 8 checkpoint on `feat/s00-12-mobile-arch` (`D:\azync-s00-12`,
   - Generated & verified Linux baselines (`today_shell_light_linux.png`, `today_shell_dark_linux.png`) inside Debian Bookworm AMD64 Docker container (`Flutter 3.47.7`): `flutter analyze --no-fatal-infos` (`0` issues in `54.0s`), `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (`2/2`), `flutter test` (`28/28` PASS).
   - Re-verified locally on Windows 11 x64 (`apps/mobile`): `flutter analyze` (`0` issues in `19.6s`), `flutter test` (`28/28` PASS).
 - **Verdict:** **`APPROVED FOR PR #41 PUSH`** (`node tools/validate_evidence.mjs`, `python tools/validate_handoff.py`, `git diff --check` re-run after doc updates).
+
+---
+
+## Round 7 — BlueStacks 5 Device Verification (`2026-12-09T03:25+07:00`, `INDEPENDENT_REVIEW`)
+- **Trigger:** Owner selected **Option B** (`"bật bluestack để test nhé cũng là phương án B"`) to verify `S00-12` mobile harness and debug APK runtime on BlueStacks 5 Pie64 (`127.0.0.1:5555`, Android 9 / API 28, `x86_64`) on isolated branch `chore/s00-12-bluestacks-evidence` atop `origin/main` (`964f0dc`), without touching PR `#43` (`chore/s00-15-acceptance`).
+- **Observed BlueStacks Execution (`task-4960`, `EXIT 0`, see [bluestacks-device-test-redacted.txt](logs/bluestacks-device-test-redacted.txt)):**
+  - `Get-NetTCPConnection`: `127.0.0.1:5555` loopback-only (`OwningProcess: 5292`), `PING=ping`, `BOOT=1`, `ANDROID=9 SDK=28 ABI=x86_64`.
+  - `flutter devices`: `SM G998B (mobile) • 127.0.0.1:5555 • android-x64 • Android 9 (API 28)`.
+  - `flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded`: `assembleDebug` `1006.2s`, APK install `69.0s`, **`00:48 +1: All tests passed!`**
+  - `flutter build apk --debug --no-pub` (`213.3s`), `adb install -r` (`Success`), cold `am start -W` (`WaitTime: 20991`), `am force-stop com.azync.mobile`, relaunch `am start -W` (`WaitTime: 10627`), `mFocusedApp` & `mResumedActivity` `com.azync.mobile/.MainActivity`, `adb logcat -b crash -d` empty (`0` crashes).
+  - Clean teardown: `HD-Player.exe` stopped in `finally`.
+- **Gate Reconciliation (`decision` kept `"PENDING"` for owner acceptance):**
+  - `P10.3` (`results-P10.3.json`) -> `"execution": "COMPLETE"` (`P10.3.s00_12_android_device_integration_harness`: `"PASS"`).
+  - `P10.13` (`results-P10.13.json`, `gate-register.json`) -> `"execution": "COMPLETE"` for Android 9 / API 28 runtime (`P10.13.native_android_device_runtime`: `"PASS"`), noting API 33+ runtime `POST_NOTIFICATIONS` dialog belongs to `S00-13`.
+  - `F05` (`results-F05.json`, `gate-register.json`) -> stays `"execution": "PARTIAL"` (honest): BlueStacks `am force-stop` + relaunch passed with `0` crashes, while cross-process task-draft persistence stays `"BLOCKED"` in `S00-12` (`InMemoryTaskStateStore` RAM-only `shortcut:` deferred to `S00-13`).
+- **Verdict:** **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`** (re-verified `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`, and `0` running `HD-Player` processes).

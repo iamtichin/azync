@@ -56,20 +56,38 @@
       "output": "Running Gradle task 'assembleDebug'... 502.3s -> Built build\\app\\outputs\\flutter-apk\\app-debug.apk"
     },
     "adbDeviceIntegrationTest": {
-      "status": "BLOCKED",
-      "command": "adb devices",
+      "status": "PASS",
+      "command": "flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded",
       "exitCode": 0,
-      "attachedDevices": 0,
-      "reason": "List of devices attached empty (0 devices/emulators attached); native Android device runtime stays BLOCKED"
+      "attachedDevices": 1,
+      "deviceId": "127.0.0.1:5555",
+      "emulator": "BlueStacks 5 Pie64 (SM G998B, android-x64, Android 9 / API 28)",
+      "assembleDebugSeconds": 1006.2,
+      "installSeconds": 69.0,
+      "durationSeconds": 48,
+      "passed": 1,
+      "failed": 0,
+      "output": "00:48 +1: All tests passed! (5-tab shell branches + RootTaskOverlay tap verified on live BlueStacks Android 9 API 28)"
+    },
+    "androidApkLifecycleCheck": {
+      "status": "PASS",
+      "command": "flutter build apk --debug --no-pub && adb -s 127.0.0.1:5555 install -r && am start -W && am force-stop && am start -W && logcat -b crash -d",
+      "exitCode": 0,
+      "buildSeconds": 213.3,
+      "coldLaunchWaitTimeMs": 20991,
+      "relaunchWaitTimeMs": 10627,
+      "crashCount": 0,
+      "output": "adb install -r Success; mFocusedApp & mResumedActivity com.azync.mobile/.MainActivity after force-stop relaunch; CRASH_LOG empty (0 crashes)"
     },
     "validateEvidenceAndHandoff": {
       "status": "PASS",
       "command": "node tools/validate_evidence.mjs && python tools/validate_handoff.py && git diff --check",
       "exitCode": 0,
-      "output": "PASS: validated 13 PoC bundles (68 results files), 22 task cards, 92 gate records, clean diff"
+      "output": "PASS: validated PoC evidence, task cards, gate records, clean diff"
     }
   },
   "unknowns": [
-    "Physical/emulator Android device runtime (adb devices returned 0 attached devices) remains BLOCKED."
+    "F05 cross-process task-draft persistence on Android OS force-stop/resume stays PARTIAL/BLOCKED in S00-12 (InMemoryTaskStateStore RAM-only shortcut deferred to S00-13 encrypted local storage; clean force-stop + relaunch 0-crash passed on BlueStacks).",
+    "Android 13+ (API 33+) runtime POST_NOTIFICATIONS OS permission prompt dialog was not triggered on Android 9 (API 28) and remains for an API 33+ target in S00-13."
   ]
 }

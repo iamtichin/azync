@@ -1,6 +1,6 @@
 {
   "gateId": "P10.3",
-  "execution": "PARTIAL",
+  "execution": "COMPLETE",
   "decision": "PENDING",
   "baseCommitSha": "9c3c1a1",
   "environment": { "file": "environment.json" },
@@ -23,16 +23,17 @@
     {
       "id": "P10.3.s00_12_android_device_integration_harness",
       "expected": "apps/mobile/integration_test/app_test.dart runs on an attached Android device or emulator via adb devices.",
-      "actual": "BLOCKED: adb devices returned 0 attached physical/emulator Android devices.",
-      "result": "BLOCKED",
+      "actual": "PASS: Verified on BlueStacks 5 Pie64 (127.0.0.1:5555, SM G998B, android-x64, Android 9 / API 28): flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded exited 0 (assembleDebug 1006.2s, install 69.0s, 00:48 +1: All tests passed!).",
+      "result": "PASS",
       "evidence": [
-        "report.md#headless-execution-limitations",
-        "logs/verification-summary.txt"
+        "report.md#bluestacks-5-device-verification",
+        "logs/verification-summary.txt",
+        "logs/bluestacks-device-test-redacted.txt"
       ]
     }
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "S00-01 bootstrap P10.3 remains ACCEPTED; S00-12 host unit/widget/golden suite passed (28/28), while Android device integration_test remains BLOCKED (adb devices returned 0 devices)."
+    "S00-01 bootstrap P10.3 remains ACCEPTED; S00-12 host unit/widget/golden suite (28/28) and BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28) integration_test/app_test.dart (1/1) both passed with synthetic overrides (InMemorySecureTokenStore)."
   ]
 }

@@ -31,8 +31,18 @@
   - `flutter test` (Windows 11 x64 in `apps/mobile`): `EXIT 0` (`28/28` tests passed across all 7 suites matching `today_shell_{light,dark}_windows.png`)
   - Linux AMD64 Debian Bookworm container (`node:24.18.0-bookworm-slim` + Flutter `3.47.7`): `flutter analyze` (`0` issues in `54.0s`), `flutter test --update-goldens test/goldens/p10_7_golden_test.dart` (`2/2` generated `today_shell_{light,dark}_linux.png`), and `flutter test` (`28/28` PASS) all exited `0` (owner-approved dual-OS golden baseline update `2026-12-07T08:34+07:00` after PR `#41` Linux CI `0.93%` pixel diff)
   - `flutter build apk --debug` (in `apps/mobile` on `51f1def` code): `EXIT 0` (`Running Gradle task 'assembleDebug'... 502.3s` -> `Built build\app\outputs\flutter-apk\app-debug.apk`)
-  - `adb devices`: `EXIT 0` (`List of devices attached` empty -> `0` devices/emulators attached)
+  - `adb devices` (2026-12-07 PR `#41` baseline): `EXIT 0` (`List of devices attached` empty -> `0` devices/emulators attached)
+
+## BlueStacks 5 Device Verification
+- **Run Timestamp:** `2026-12-09T03:15+07:00` (Asia/Saigon, owner Option B verification atop `origin/main` `964f0dc` on `chore/s00-12-bluestacks-evidence`)
+- **Device Target:** BlueStacks 5 Pie64 (`5.22.296.1002`, `SM G998B`, loopback-only `127.0.0.1:5555` verified via `Get-NetTCPConnection`, `BOOT=1`, `ANDROID=9 SDK=28 ABI=x86_64`)
+- **Executed Device Checks (`EXIT 0`, see [bluestacks-device-test-redacted.txt](logs/bluestacks-device-test-redacted.txt)):**
+  - `flutter devices`: detected `SM G998B (mobile) • 127.0.0.1:5555 • android-x64 • Android 9 (API 28)`
+  - `flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded`: `assembleDebug` `1006.2s`, APK install `69.0s`, **`00:48 +1: All tests passed!`** (`P10.3.s00_12_android_device_integration_harness` **`PASS`**)
+  - `flutter build apk --debug --no-pub`: `213.3s` -> `adb -s 127.0.0.1:5555 install -r build\app\outputs\flutter-apk\app-debug.apk` (`Success`)
+  - Cold launch (`am start -W -n com.azync.mobile/.MainActivity`: `WaitTime: 20991`, `Complete`), OS kill (`adb -s 127.0.0.1:5555 shell am force-stop com.azync.mobile`), relaunch (`am start -W`: `WaitTime: 10627`, `Complete`), `dumpsys window windows` (`mFocusedApp` & `mResumedActivity: ActivityRecord{... com.azync.mobile/.MainActivity}`), and `adb -s 127.0.0.1:5555 logcat -b crash -d` empty (`0` crashes) (`P10.13.native_android_device_runtime` **`PASS`** for Android 9 / API 28 scope)
 
 ## Headless Execution Limitations
-- Physical/emulator Android device runtime (`F05.native_android_os_kill_resume`, `P10.3.s00_12_android_device_integration_harness`, `P10.13.native_android_device_runtime`) remains **`BLOCKED`** because `adb devices` returned `0` attached devices.
+- **`F05.native_android_os_kill_resume` (stays `PARTIAL` / criterion `BLOCKED` by `S00-12` scope):** BlueStacks `am force-stop com.azync.mobile` + `am start -W` verified clean process termination and 0-crash relaunch, while cross-process task-draft persistence remains deferred to `S00-13` because `InMemoryTaskStateStore` is intentionally RAM-only in `S00-12` (`shortcut:` in `apps/mobile/lib/core/lifecycle/task_state_store.dart`).
+- **`P10.13` API level note:** Verified on BlueStacks 5 Pie64 (`Android 9 / API 28`); `POST_NOTIFICATIONS` runtime OS permission prompt dialog applies only on Android 13+ (`API 33+`) and remains to be exercised on an `API 33+` target in `S00-13`.
 - Golden PNG baselines use OS-keyed pairs (`today_shell_{light,dark}_windows.png` on Windows 11 x64 and `today_shell_{light,dark}_linux.png` on Linux AMD64, Flutter `3.47.7`, `390x844 @ 1.0x`) under strict `0%`-tolerance `matchesGoldenFile`.
