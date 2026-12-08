@@ -1,0 +1,28 @@
+{
+  "gateId": "F10",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Flutter 3.47.7 pubspec pin, build_runner codegen, flutter analyze, and debug APK build"
+  },
+  "criteria": [
+    {
+      "id": "F10.android_resolver_build_codegen",
+      "expected": "pubspec.yaml pins Flutter 3.47.7 and Candidate A packages, flutter pub get + build_runner codegen + flutter analyze + flutter build apk --debug exit 0.",
+      "actual": "PASS: node tools/check-flutter-version.mjs (3.47.7), flutter pub get (freezed 4.0.3, freezed_annotation 3.1.0, json_serializable 6.15.2, json_annotation 4.12.0, build_runner 2.17.1), dart run build_runner build (3 outputs), flutter analyze (0 issues in 13.2s), and flutter build apk --debug (502.3s -> build\\app\\outputs\\flutter-apk\\app-debug.apk) all exited 0.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Android debug APK built on Windows 11 x64 host; physical/emulator device install/launch remains BLOCKED (adb devices returned 0 devices)."
+  ]
+}

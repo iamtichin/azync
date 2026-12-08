@@ -1,0 +1,28 @@
+{
+  "gateId": "F02",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic GoRouter 5-branch shell & overlay widget tests"
+  },
+  "criteria": [
+    {
+      "id": "F02.nested_stacks_back_deeplinks_overlay",
+      "expected": "GoRouter StatefulShellRoute.indexedStack preserves 5 independent branch stacks, handles Android back, resolves deep links, and renders RootTaskOverlay without mutating branch stacks.",
+      "actual": "PASS: flutter test (28/28 across 7 suites) verified 5-branch StatefulShellRoute.indexedStack, Android back, deep-link resolution, and RootTaskOverlay in apps/mobile/test/f02_navigation_shell_test.dart.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Host widget verification complete; physical/emulator Android device deep-link/back verification remains BLOCKED (adb devices returned 0 devices)."
+  ]
+}

@@ -1,0 +1,16 @@
+S00-12 Verification Summary (Round 6 Dual-OS Golden Verification)
+Date: 2026-12-07T10:41+07:00
+Worktree: D:\azync-s00-12 (feat/s00-12-mobile-arch)
+
+Executed Checks:
+1. node tools/check-flutter-version.mjs -> EXIT 0 (Flutter SDK check PASS: 3.47.7 (matches apps/mobile/pubspec.yaml))
+2. (in apps/mobile) flutter pub get -> EXIT 0 (Resolved freezed 4.0.3, freezed_annotation 3.1.0, json_serializable 6.15.2, json_annotation 4.12.0, build_runner 2.17.1, analyzer 14.7.0)
+3. (in apps/mobile) dart run build_runner build -> EXIT 0 (3 outputs generated cleanly: mobile_contracts.freezed.dart, mobile_contracts.g.dart)
+4. (Linux AMD64 Debian Bookworm container, Flutter 3.47.7) flutter analyze --no-fatal-infos -> EXIT 0 (No issues found! ran in 54.0s)
+5. (Linux AMD64 Debian Bookworm container, Flutter 3.47.7) flutter test --update-goldens test/goldens/p10_7_golden_test.dart -> EXIT 0 (2/2 passed; generated today_shell_light_linux.png 14406B, today_shell_dark_linux.png 14241B)
+6. (Linux AMD64 Debian Bookworm container, Flutter 3.47.7) flutter test -> EXIT 0 (28/28 tests passed)
+7. (Windows 11 x64 in apps/mobile) flutter analyze -> EXIT 0 (No issues found! ran in 19.6s)
+8. (Windows 11 x64 in apps/mobile) flutter test -> EXIT 0 (28/28 tests passed across all 7 suites matching today_shell_{light,dark}_windows.png)
+9. (Windows 11 x64 in apps/mobile, commit 51f1def) flutter build apk --debug -> EXIT 0 (Running Gradle task 'assembleDebug'... 502.3s -> Built build\app\outputs\flutter-apk\app-debug.apk)
+10. adb devices -> EXIT 0 (List of devices attached empty -> 0 devices/emulators attached; native Android device runtime remains BLOCKED)
+11. Post-edit validators: node tools/validate_evidence.mjs, python tools/validate_handoff.py, git diff --check -> re-verified EXIT 0 before PR #41 push.

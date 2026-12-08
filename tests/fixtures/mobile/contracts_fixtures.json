@@ -1,0 +1,73 @@
+{
+  "seed": 20261207,
+  "paidProviderCalls": 0,
+  "description": "Synthetic mobile contract fixtures for S00-12 (F04, P10.4).",
+  "validFormSchema": {
+    "schemaVersion": "1.0",
+    "formId": "form_mobile_s00_12",
+    "revision": 2,
+    "title": "Xác nhận thông tin ứng tuyển",
+    "fields": [
+      {
+        "fieldId": "target_role",
+        "type": "question",
+        "label": "Vị trí mong muốn",
+        "required": true,
+        "factKey": "profile.targetRole"
+      },
+      {
+        "fieldId": "work_mode",
+        "type": "single_choice",
+        "label": "Hình thức làm việc",
+        "required": false,
+        "options": ["Từ xa", "Kết hợp", "Tại văn phòng"],
+        "skippable": true
+      },
+      {
+        "fieldId": "skills",
+        "type": "multi_choice",
+        "label": "Kỹ năng chính",
+        "required": false,
+        "options": ["Flutter", "Dart", "Riverpod"]
+      },
+      {
+        "fieldId": "ready_to_interview",
+        "type": "confirm",
+        "label": "Sẵn sàng phỏng vấn tuần này",
+        "required": false
+      }
+    ]
+  },
+  "unknownFieldFormSchema": {
+    "schemaVersion": "1.0",
+    "formId": "form_unknown_field_s00_12",
+    "revision": 1,
+    "title": "Biểu mẫu có trường mới",
+    "fields": [
+      {
+        "fieldId": "future_widget",
+        "type": "hologram_picker_v9",
+        "label": "Trường tương lai",
+        "required": true
+      },
+      {
+        "fieldId": "notes",
+        "type": "text",
+        "label": "Ghi chú thêm",
+        "required": false
+      }
+    ]
+  },
+  "boundaryErrorSample": {
+    "errorCode": "VERSION_CONFLICT",
+    "message": "Biểu mẫu đã thay đổi phiên bản.",
+    "statusCode": 409,
+    "retryable": false,
+    "requestId": "req_syn_001",
+    "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+  },
+  "malformedTaskSnapshotMissingRequired": {
+    "taskId": "task_syn_bad",
+    "state": "running"
+  }
+}

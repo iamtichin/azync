@@ -1,0 +1,28 @@
+{
+  "gateId": "F09",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Vietnamese localization, light/dark themes, 1.0x/1.3x/2.0x text scaling, and native control checks"
+  },
+  "criteria": [
+    {
+      "id": "F09.vi_theme_text_scale_native_controls",
+      "expected": "AzyncApp renders Vietnamese copy in light and dark ThemeMode across 1.0x, 1.3x, and 2.0x text scales without overflow or uncaught exceptions.",
+      "actual": "PASS: flutter test (28/28 across 7 suites) verified Vietnamese localization, light/dark ThemeMode, and 1.0x/1.3x/2.0x text scaling without overflow or uncaught exceptions in apps/mobile/test/f09_f10_p08_7_p10_13_platform_test.dart.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Host widget verification complete; physical/emulator Android device rendering check remains BLOCKED (adb devices returned 0 devices)."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "gateId": "F07",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Foreground-only REST polling lifecycle coordinator tests"
+  },
+  "criteria": [
+    {
+      "id": "F07.foreground_only_polling_lifecycle",
+      "expected": "ForegroundPollingCoordinator cancels all timers when AppLifecycleState leaves resumed (paused/inactive/hidden/detached) and resumes only on resumed.",
+      "actual": "PASS: flutter test (28/28 across 7 suites) verified ForegroundPollingCoordinator cancels timers on paused/inactive/hidden/detached and resumes only on resumed in apps/mobile/test/f05_f06_f07_lifecycle_test.dart.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Host lifecycle simulation passed (28/28); physical/emulator Android device lifecycle check remains BLOCKED (adb devices returned 0 devices)."
+  ]
+}

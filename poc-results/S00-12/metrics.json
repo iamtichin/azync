@@ -1,0 +1,75 @@
+{
+  "baseCommit": "9c3c1a1",
+  "branch": "feat/s00-12-mobile-arch",
+  "paidProviderCalls": 0,
+  "addedPackages": [
+    "flutter_riverpod@2.6.1",
+    "go_router@14.8.1",
+    "dio@5.8.0+1",
+    "freezed_annotation@3.1.0",
+    "json_annotation@4.12.0",
+    "flutter_secure_storage@9.2.4",
+    "build_runner@2.17.1",
+    "freezed@4.0.3",
+    "json_serializable@6.15.2"
+  ],
+  "executedChecks": {
+    "checkFlutterVersion": {
+      "status": "PASS",
+      "command": "node tools/check-flutter-version.mjs",
+      "exitCode": 0,
+      "output": "Flutter SDK check PASS: 3.47.7 (matches apps/mobile/pubspec.yaml)"
+    },
+    "flutterPubGet": {
+      "status": "PASS",
+      "command": "flutter pub get",
+      "exitCode": 0,
+      "output": "Resolved freezed 4.0.3, freezed_annotation 3.1.0, json_serializable 6.15.2, json_annotation 4.12.0, build_runner 2.17.1, analyzer 14.7.0 (Changed 19 dependencies)"
+    },
+    "buildRunnerCodegen": {
+      "status": "PASS",
+      "command": "dart run build_runner build",
+      "exitCode": 0,
+      "output": "Generated 3 outputs cleanly (mobile_contracts.freezed.dart, mobile_contracts.g.dart)"
+    },
+    "flutterAnalyze": {
+      "status": "PASS",
+      "command": "flutter analyze",
+      "exitCode": 0,
+      "durationSeconds": 19.6,
+      "output": "No issues found! (ran in 19.6s on Windows 11 x64; also No issues found! ran in 54.0s inside Linux AMD64 Debian Bookworm Flutter 3.47.7 container)"
+    },
+    "flutterTest": {
+      "status": "PASS",
+      "command": "flutter test",
+      "exitCode": 0,
+      "passed": 28,
+      "failed": 0,
+      "suites": 7,
+      "output": "Windows 11 x64: 28/28 tests passed across all 7 suites (f01_f03_f08, f02, f04_p10_4, f05_f06_f07, f09_f10_p08_7_p10_13, main_test, goldens/p10_7); Linux AMD64 Docker container (Flutter 3.47.7): 28/28 tests passed + today_shell_{light,dark}_linux.png generated & verified"
+    },
+    "flutterBuildApkDebug": {
+      "status": "PASS",
+      "command": "flutter build apk --debug",
+      "exitCode": 0,
+      "durationSeconds": 502.3,
+      "output": "Running Gradle task 'assembleDebug'... 502.3s -> Built build\\app\\outputs\\flutter-apk\\app-debug.apk"
+    },
+    "adbDeviceIntegrationTest": {
+      "status": "BLOCKED",
+      "command": "adb devices",
+      "exitCode": 0,
+      "attachedDevices": 0,
+      "reason": "List of devices attached empty (0 devices/emulators attached); native Android device runtime stays BLOCKED"
+    },
+    "validateEvidenceAndHandoff": {
+      "status": "PASS",
+      "command": "node tools/validate_evidence.mjs && python tools/validate_handoff.py && git diff --check",
+      "exitCode": 0,
+      "output": "PASS: validated 13 PoC bundles (68 results files), 22 task cards, 92 gate records, clean diff"
+    }
+  },
+  "unknowns": [
+    "Physical/emulator Android device runtime (adb devices returned 0 attached devices) remains BLOCKED."
+  ]
+}

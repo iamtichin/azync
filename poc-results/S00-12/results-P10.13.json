@@ -1,0 +1,38 @@
+{
+  "gateId": "P10.13",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "baseCommitSha": "9c3c1a1",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Native Android permission/notification/lifecycle manifest checks and device runtime"
+  },
+  "criteria": [
+    {
+      "id": "P10.13.android_manifest_permissions_lifecycle",
+      "expected": "AndroidManifest.xml declares POST_NOTIFICATIONS, INTERNET, and singleTop launchMode; static test verifies manifest attributes.",
+      "actual": "PASS: flutter test (28/28 across 7 suites) verified AndroidManifest.xml POST_NOTIFICATIONS, INTERNET, and singleTop attributes, and flutter build apk --debug exited 0 (502.3s).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#local-verification-results",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P10.13.native_android_device_runtime",
+      "expected": "Physical or emulator Android device executes integration_test/app_test.dart and lifecycle/permission checks.",
+      "actual": "BLOCKED: adb devices returned 0 attached physical/emulator Android devices.",
+      "result": "BLOCKED",
+      "evidence": [
+        "report.md#headless-execution-limitations",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Host manifest and debug APK build checks passed; native Android device runtime remains BLOCKED because adb devices returned 0 attached devices."
+  ]
+}
