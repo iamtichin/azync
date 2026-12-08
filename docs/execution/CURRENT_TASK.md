@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-15 Data security and deletion integration — 2026-12-09T02:18+07:00
+## S00-15 Data security and deletion integration — 2026-12-09T02:35+07:00
 
-- **Task card:** [S00-15](../sprints/sprint-00/tasks/S00-15.md) (`Priority: P0 capability by dependency`, `Status: REVIEW` — **Round 8 Post-CI Fix Ready (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`)** on `feat/s00-15-security-deletion` (PR `#42`): `IR-S15-01`..`IR-S15-10` all `RESOLVED`; wired `withAccountRls` into `tools/verify-compose-isolation.mjs` (`IR-S15-10`) after Linux CI passed `43/43` security + `10/10` (`45/45`) integration suites; verified `pnpm check`, `pnpm build:ts`, `node tools/verify-compose-isolation.mjs` `PASS`, `pnpm poc:validate` (`14` bundles / `72` files), `validate_handoff.py` (`22` cards / `92` gates), `git diff --check` `EXIT 0`, `docker ps -a` clean, `0` new npm deps).
+- **Task card:** [S00-15](../sprints/sprint-00/tasks/S00-15.md) (`Priority: P0 capability by dependency`, `Status: DONE` — **Phase 9 owner acceptance recorded `2026-12-09T02:35+07:00` in [owner-acceptance.md](../../poc-results/S00-15/owner-acceptance.md)** after PR [`#42`](https://github.com/iamtichin/azync/pull/42) passed 10/10 GitHub Actions checks on `f965496` and merged into `main` at `964f0dc`).
 - **Prerequisites verified:** `S00-05` (`PR #28`/`PR #29` `7e7b84a`), `S00-10` (`PR #37`/`PR #38` `082e6a3`), and `S00-11` (`PR #32`/`PR #33` `e690045`) — plus `S00-07` (`PR #39`/`#40` `9c3c1a1`) and `S00-12` (`PR #41` `ca212f1`, gates `PENDING` owner acceptance) — integrated on `main`.
-- **Branch/base & working tree:** `feat/s00-15-security-deletion` atop `origin/main` (`ca212f1`) / baseline `cf808a8`; local Phase 8 checkpoint commit created (no push, no merge). Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
-- **Target gates:** `P08.4` (`COMPLETE`/`PENDING`), `P08.5` (`COMPLETE`/`PENDING`), `P08.12` (`COMPLETE`/`PENDING`), and `P08.10` (`COMPLETE` — `S00-05` slice `ACCEPTED`, `S00-15` slice `PENDING` owner acceptance). Downstream `O-09` (legal retention, encrypted field list, KMS/key lifecycle) and `S00-19` (`pgBackRest`/PITR) remain separate.
+- **Branch/base & working tree:** `feat/s00-15-security-deletion` (`f965496`) merged into `main` (`964f0dc`, PR `#42`); Phase 9 owner-acceptance record committed on `chore/s00-15-acceptance`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched.
+- **Target gates:** `P08.4` (`COMPLETE`/`ACCEPTED`), `P08.5` (`COMPLETE`/`ACCEPTED`), `P08.12` (`COMPLETE`/`ACCEPTED`), and `P08.10` (`COMPLETE`/`ACCEPTED` across both `S00-05` and `S00-15` slices) ([owner-acceptance.md](../../poc-results/S00-15/owner-acceptance.md)). Downstream `O-09` (legal retention, encrypted field list, live KMS/key lifecycle) and `S00-19` (`pgBackRest`/PITR) remain separate.
 
 ### S00-15 Phase Checklist
 - [x] **1. Context recovery:** task card (`S00-15.md`), prerequisites (`S00-05`, `S00-10`, `S00-11` `DONE`/`ACCEPTED`, plus `S00-07` `9c3c1a1` & `S00-12` `ca212f1`), `GATES.md`, `SECURITY.md`, `BASELINE.md`, `OPEN_DECISIONS.md` (`O-09`), `roles.ts` (`NOBYPASSRLS` roles), and `feat/s00-15-security-deletion` merged atop `ca212f1` verified.
@@ -15,10 +15,10 @@
 - [x] **5. Self-review:** `agy` updated [agy-review.md](../../poc-results/S00-15/agy-review.md) (`SELF_REVIEW`, `18` tables, Rounds 1–5 / Section-1 hardening, post-edit verification counts).
 - [x] **6. Independent review/remediation:** Round 1 (`IR-S15-01`..`IR-S15-04`), Round 2 (`IR-S15-05`, `IR-S15-06`), Section-1 hardening Rounds 4–5 (`IR-S15-07`..`IR-S15-09`), and post-CI Round 7 (`IR-S15-10` `tools/verify-compose-isolation.mjs`) remediated and **CLOSED** in Round 8 (`APPROVED FOR PHASE 8 LOCAL CHECKPOINT` in [agent-review.md](../../poc-results/S00-15/agent-review.md)).
 - [x] **7. Evidence validation:** Final post-edit `pnpm poc:validate` (`14` bundles / `72` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), and `git diff --check` exited `0`.
-- [x] **8. Git checkpoint:** Clean local scoped commits (`cf808a8` baseline + Section-1 hardening checkpoint) on `feat/s00-15-security-deletion` atop merged `origin/main` (`ca212f1`); no unauthorized push or merge.
-- [ ] **9. Owner acceptance:** owner reviews diff + PoC evidence, authorizes PR push when ready, and records task/gate decisions (`P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice); dependent tasks (`S00-17`, `S00-19`, etc.) start only after prerequisite acceptance.
+- [x] **8. Git checkpoint:** Pushed `feat/s00-15-security-deletion` (`f965496`), passed 10/10 GitHub Actions checks on PR `#42`, and merged into `main` (`964f0dc`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-09T02:35+07:00`: `S00-15` -> `DONE`, `P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice + `O-02` `S00-15` addendum -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-15/owner-acceptance.md); `O-09` & `S00-19` remain separate downstream).
 
-**Exact next action:** Owner reviews Phase 8 local commit on `feat/s00-15-security-deletion`, authorizes push + PR when ready, and records Phase 9 acceptance (`S00-15` -> `DONE`).
+**Exact next action:** Begin Wave `00.4` task **`S00-17`** (`Staging proxy and immutable build proof`, unblocked by `S00-03`, `S00-09`, `S00-15`), or record explicit Phase 9 acceptance for `S00-12` (`REVIEW`) to unlock `S00-13`.
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "gateId": "P08.5",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ca212f1",
   "environment": {
     "file": "environment.json"
@@ -53,5 +53,11 @@
   },
   "limitations": [
     "Synthetic local keys only (zero live KMS calls); O-09 production KMS/key lifecycle and S00-19 pgBackRest PITR remain downstream."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-09T02:35+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted synthetic P08.5 scope after PR #42 passed 10/10 checks (f965496) and merged into main (964f0dc); O-09 and S00-19 remain PENDING downstream."
+  }
 }
