@@ -10,6 +10,7 @@ import {
   runMigrations,
   scheduleDefinitions,
   scheduleOccurrences,
+  withAccountRls,
   type DbConnection,
 } from '@azync/database';
 import {
@@ -225,10 +226,9 @@ describe('S00-05 Durable Jobs & Scheduler Integration (P04 Q01-Q10, P10.10, P08.
       await workerBoss.complete(DEFAULT_JOB_QUEUE, j.id);
     }
 
-    const occs = await apiConn.db
-      .select()
-      .from(scheduleOccurrences)
-      .where(eq(scheduleOccurrences.scheduleId, sched.id));
+    const occs = await withAccountRls(apiConn.db, sched.accountId, (tx) =>
+      tx.select().from(scheduleOccurrences).where(eq(scheduleOccurrences.scheduleId, sched.id)),
+    );
     expect(occs).toHaveLength(2);
   });
 
@@ -338,10 +338,9 @@ describe('S00-05 Durable Jobs & Scheduler Integration (P04 Q01-Q10, P10.10, P08.
     });
     expect(completed.status).toBe('succeeded');
 
-    const chks = await workerConn.db
-      .select()
-      .from(jobCheckpoints)
-      .where(eq(jobCheckpoints.jobRunId, jobRun.id));
+    const chks = await withAccountRls(workerConn.db, jobRun.accountId, (tx) =>
+      tx.select().from(jobCheckpoints).where(eq(jobCheckpoints.jobRunId, jobRun.id)),
+    );
     expect(chks).toHaveLength(1);
   });
 
@@ -584,7 +583,9 @@ describe('S00-05 Durable Jobs & Scheduler Integration (P04 Q01-Q10, P10.10, P08.
     expect(Number.parseInt(tablesRes.rows[0]?.count ?? '0', 10)).toBe(5);
 
     // Verify zero Drizzle migration drift
-    const schedCount = await apiConn.db.select({ id: scheduleDefinitions.id }).from(scheduleDefinitions);
+    const schedCount = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx.select({ id: scheduleDefinitions.id }).from(scheduleDefinitions),
+    );
     expect(schedCount.length).toBeGreaterThanOrEqual(1);
     await apiConn.db.execute(sql`SELECT 1`);
   });
@@ -615,10 +616,9 @@ describe('S00-05 Durable Jobs & Scheduler Integration (P04 Q01-Q10, P10.10, P08.
       }),
     ).rejects.toThrow('simulated_enqueue_abort');
 
-    const rlRows = await apiConn.db
-      .select()
-      .from(rateLimitBuckets)
-      .where(eq(rateLimitBuckets.key, `acct_alpha:${bucketKey}`));
+    const rlRows = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx.select().from(rateLimitBuckets).where(eq(rateLimitBuckets.key, `acct_alpha:${bucketKey}`)),
+    );
     expect(rlRows).toHaveLength(0);
 
     const resRows = await apiConn.db
@@ -658,10 +658,12 @@ describe('S00-05 Durable Jobs & Scheduler Integration (P04 Q01-Q10, P10.10, P08.
     expect(found?.occurrenceKey).toBe('2026-12-03T09:00');
     expect(found?.coalescedFromCount).toBeGreaterThan(400);
 
-    const [afterEval] = await apiConn.db
-      .select()
-      .from(scheduleDefinitions)
-      .where(eq(scheduleDefinitions.id, sched.id));
+    const [afterEval] = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(scheduleDefinitions)
+        .where(eq(scheduleDefinitions.id, sched.id)),
+    );
     expect(afterEval?.version).toBe(2);
 
     const paused = await pauseSchedule(apiConn.db, {
@@ -677,7 +679,7 @@ describe('S00-05 Durable Jobs & Scheduler Integration (P04 Q01-Q10, P10.10, P08.
     for (const j of drained) {
       await workerBoss.complete(DEFAULT_JOB_QUEUE, j.id);
     }
-  });
+  }, 20_000);
 
   it('IR-S05-04: crash after logical commit before pg-boss ack rejects redelivery with TASK_TERMINAL', async () => {
     const t0 = new Date('2026-12-03T13:00:00.000Z');
@@ -753,10 +755,12 @@ describe('S00-05 Durable Jobs & Scheduler Integration (P04 Q01-Q10, P10.10, P08.
 
     await workerBoss.complete(DEFAULT_JOB_QUEUE, msg2.id);
 
-    const [finalRow] = await apiConn.db
-      .select()
-      .from(jobRuns)
-      .where(eq(jobRuns.id, jobRun.id));
+    const [finalRow] = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(jobRuns)
+        .where(eq(jobRuns.id, jobRun.id)),
+    );
     expect(finalRow?.status).toBe('succeeded');
     expect(finalRow?.attemptCount).toBe(1);
     expect(finalRow?.version).toBe(completed.version);

@@ -1,0 +1,57 @@
+{
+  "gateId": "P08.5",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ca212f1",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261207
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Node 24.18.0 node:crypto aes-256-gcm AEAD keyring, rotation, and synthetic backup recovery (0 new npm deps)"
+  },
+  "criteria": [
+    {
+      "id": "P08.5.standard_aead_and_aad_binding",
+      "expected": "Standard AES-256-GCM with 96-bit random IV, 128-bit auth tag, explicit AAD (accountId|fieldName|keyVersion), and versioned envelope.",
+      "actual": "Verified in packages/security/src/aead.ts, tests/unit/s00-15-security-deletion.spec.ts, and tests/integration/s00-15-security-deletion.spec.ts.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p085-aead-encryption-rotation-and-recovery",
+        "metrics.json",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P08.5.fail_closed_negative_tests",
+      "expected": "Unknown keyVersion, wrong key, tampered IV/tag/ciphertext, mismatched AAD, and placeholder/short keys fail closed without leaking secrets.",
+      "actual": "Verified all negative cases throw SafeAppError and pass assertNoSecretCanaries.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p085-aead-encryption-rotation-and-recovery",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P08.5.key_rotation_and_synthetic_recovery",
+      "expected": "Zero-downtime multi-key decryption, re-encryption to active keyVersion, KMS envelope DEK wrapping port, and synthetic backup recovery verification.",
+      "actual": "Verified LocalSyntheticKmsAdapter + AeadKeyring.fromWrappedKeys (paidProviderCalls: 0, fail-closed on tampering/keyVersion swap/revoked KEK), v1 -> v2 rotation, and verifySyntheticBackupRecovery (2/2 verified, 1 rotated, 0 failed) with account_encrypted_payloads PG persistence.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p085-aead-encryption-rotation-and-recovery",
+        "metrics.json",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Synthetic local keys only (zero live KMS calls); O-09 production KMS/key lifecycle and S00-19 pgBackRest PITR remain downstream."
+  ]
+}

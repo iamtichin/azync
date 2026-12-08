@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { AzyncDatabase } from '@azync/database';
+import { accounts, deletionLedger, type AzyncDatabase } from '@azync/database';
 import { createSafeLogger } from '@azync/observability';
 import { assertNoSecretCanaries } from '@azync/security';
 import { startAzyncApiServer, type AzyncAuthInstance } from '../../apps/api/src/auth/index.js';
@@ -53,10 +53,25 @@ function extractStrings(node: unknown, seen = new WeakSet<object>(), out: string
 
 function createBolaMockDb(getCurrentAccountId: () => string): AzyncDatabase {
   let lastQueryId: string | undefined;
-  return {
+  const mockDb = {
+    execute: async () => undefined,
     select: () => ({
-      from: () => ({
+      from: (table: unknown) => ({
         where: (condition: unknown) => {
+          if (table === deletionLedger) {
+            return {
+              orderBy: async () => [],
+              limit: async () => [],
+            };
+          }
+          if (table === accounts) {
+            const acct = getCurrentAccountId();
+            const row = { id: acct, status: 'active', accountEpoch: 1 };
+            return {
+              orderBy: async () => [row],
+              limit: async () => [row],
+            };
+          }
           const strings = extractStrings(condition);
           lastQueryId = strings.includes('item_beta_1')
             ? 'item_beta_1'
@@ -72,7 +87,10 @@ function createBolaMockDb(getCurrentAccountId: () => string): AzyncDatabase {
         },
       }),
     }),
-  } as unknown as AzyncDatabase;
+    transaction: async <T>(fn: (tx: AzyncDatabase) => Promise<T>): Promise<T> =>
+      fn(mockDb as unknown as AzyncDatabase),
+  };
+  return mockDb as unknown as AzyncDatabase;
 }
 
 describe('P08.1 Auth, BOLA, property filtering, and mass-assignment boundaries', () => {

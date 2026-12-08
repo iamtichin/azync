@@ -3,6 +3,7 @@ import { and, eq } from 'drizzle-orm';
 import type { AdaptiveFormFieldContract, AdaptiveFormSubmission } from '@azync/contracts';
 import {
   agentFormCheckpoints,
+  withAccountRls,
   type AgentFormCheckpointRow,
   type AzyncDatabase,
 } from '@azync/database';
@@ -75,34 +76,36 @@ export async function presentAdaptiveFormCheckpoint(
           ? rawObj.formId.trim()
           : `fallback_${randomUUID().slice(0, 8)}`;
 
-      const [checkpoint] = await input.db
-        .insert(agentFormCheckpoints)
-        .values({
-          id: `fchk_${randomUUID()}`,
-          jobRunId: input.jobRunId,
-          accountId: input.accountId,
-          formId,
-          schemaVersion: '1.0',
-          revision: 1,
-          profileVersion: input.profileVersion,
-          status: 'unsupported_fallback',
-          formSchema: { fallbackReason: err.message },
-          knownFacts: input.knownFacts,
-          answers: err.preservedPriorAnswers,
-          skippedFieldIds: [],
-          staleReason: null,
-          createdAt: now,
-          updatedAt: now,
-        })
-        .onConflictDoUpdate({
-          target: [agentFormCheckpoints.jobRunId, agentFormCheckpoints.formId],
-          set: {
+      const [checkpoint] = await withAccountRls(input.db, input.accountId, (tx) =>
+        tx
+          .insert(agentFormCheckpoints)
+          .values({
+            id: `fchk_${randomUUID()}`,
+            jobRunId: input.jobRunId,
+            accountId: input.accountId,
+            formId,
+            schemaVersion: '1.0',
+            revision: 1,
+            profileVersion: input.profileVersion,
             status: 'unsupported_fallback',
+            formSchema: { fallbackReason: err.message },
+            knownFacts: input.knownFacts,
             answers: err.preservedPriorAnswers,
+            skippedFieldIds: [],
+            staleReason: null,
+            createdAt: now,
             updatedAt: now,
-          },
-        })
-        .returning();
+          })
+          .onConflictDoUpdate({
+            target: [agentFormCheckpoints.jobRunId, agentFormCheckpoints.formId],
+            set: {
+              status: 'unsupported_fallback',
+              answers: err.preservedPriorAnswers,
+              updatedAt: now,
+            },
+          })
+          .returning(),
+      );
 
       if (!checkpoint) {
         throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Failed to persist fallback form checkpoint');
@@ -145,38 +148,40 @@ export async function presentAdaptiveFormCheckpoint(
     now,
   });
 
-  const [checkpoint] = await input.db
-    .insert(agentFormCheckpoints)
-    .values({
-      id: `fchk_${randomUUID()}`,
-      jobRunId: input.jobRunId,
-      accountId: input.accountId,
-      formId: validatedSchema.formId,
-      schemaVersion: validatedSchema.schemaVersion,
-      revision: validatedSchema.revision,
-      profileVersion: input.profileVersion,
-      status: 'waiting_input',
-      formSchema: validatedSchema as unknown as Record<string, unknown>,
-      knownFacts: input.knownFacts,
-      answers: priorAnswers,
-      skippedFieldIds: [],
-      staleReason: null,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoUpdate({
-      target: [agentFormCheckpoints.jobRunId, agentFormCheckpoints.formId],
-      set: {
+  const [checkpoint] = await withAccountRls(input.db, input.accountId, (tx) =>
+    tx
+      .insert(agentFormCheckpoints)
+      .values({
+        id: `fchk_${randomUUID()}`,
+        jobRunId: input.jobRunId,
+        accountId: input.accountId,
+        formId: validatedSchema.formId,
+        schemaVersion: validatedSchema.schemaVersion,
         revision: validatedSchema.revision,
         profileVersion: input.profileVersion,
         status: 'waiting_input',
         formSchema: validatedSchema as unknown as Record<string, unknown>,
         knownFacts: input.knownFacts,
         answers: priorAnswers,
+        skippedFieldIds: [],
+        staleReason: null,
+        createdAt: now,
         updatedAt: now,
-      },
-    })
-    .returning();
+      })
+      .onConflictDoUpdate({
+        target: [agentFormCheckpoints.jobRunId, agentFormCheckpoints.formId],
+        set: {
+          revision: validatedSchema.revision,
+          profileVersion: input.profileVersion,
+          status: 'waiting_input',
+          formSchema: validatedSchema as unknown as Record<string, unknown>,
+          knownFacts: input.knownFacts,
+          answers: priorAnswers,
+          updatedAt: now,
+        },
+      })
+      .returning(),
+  );
 
   if (!checkpoint) {
     throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Failed to persist adaptive form checkpoint');
@@ -217,28 +222,32 @@ export async function submitAdaptiveFormAction(
     expectedConsentVersion: submission.expectedConsentVersion,
   });
 
-  const [checkpoint] = await input.db
-    .select()
-    .from(agentFormCheckpoints)
-    .where(
-      and(
-        eq(agentFormCheckpoints.jobRunId, input.jobRunId),
-        eq(agentFormCheckpoints.accountId, input.accountId),
-        eq(agentFormCheckpoints.formId, submission.formId),
+  const [checkpoint] = await withAccountRls(input.db, input.accountId, (tx) =>
+    tx
+      .select()
+      .from(agentFormCheckpoints)
+      .where(
+        and(
+          eq(agentFormCheckpoints.jobRunId, input.jobRunId),
+          eq(agentFormCheckpoints.accountId, input.accountId),
+          eq(agentFormCheckpoints.formId, submission.formId),
+        ),
       ),
-    );
+  );
 
   assertCheckpointOwnership(checkpoint, input.accountId);
   const ownedCheckpoint = checkpoint!;
   if (ownedCheckpoint.profileVersion !== submission.expectedProfileVersion) {
-    await input.db
-      .update(agentFormCheckpoints)
-      .set({
-        status: 'stale',
-        staleReason: 'profile_version_advanced',
-        updatedAt: now,
-      })
-      .where(eq(agentFormCheckpoints.id, ownedCheckpoint.id));
+    await withAccountRls(input.db, input.accountId, (tx) =>
+      tx
+        .update(agentFormCheckpoints)
+        .set({
+          status: 'stale',
+          staleReason: 'profile_version_advanced',
+          updatedAt: now,
+        })
+        .where(eq(agentFormCheckpoints.id, ownedCheckpoint.id)),
+    );
   }
   assertCheckpointFreshness(ownedCheckpoint, submission);
 
@@ -252,22 +261,24 @@ export async function submitAdaptiveFormAction(
     skippedFieldIds: submission.skippedFieldIds,
   });
 
-  const [updated] = await input.db
-    .update(agentFormCheckpoints)
-    .set({
-      status: 'answered',
-      revision: ownedCheckpoint.revision + 1,
-      answers: validatedAnswers,
-      skippedFieldIds: submission.skippedFieldIds,
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(agentFormCheckpoints.id, ownedCheckpoint.id),
-        eq(agentFormCheckpoints.revision, ownedCheckpoint.revision),
-      ),
-    )
-    .returning();
+  const [updated] = await withAccountRls(input.db, input.accountId, (tx) =>
+    tx
+      .update(agentFormCheckpoints)
+      .set({
+        status: 'answered',
+        revision: ownedCheckpoint.revision + 1,
+        answers: validatedAnswers,
+        skippedFieldIds: submission.skippedFieldIds,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(agentFormCheckpoints.id, ownedCheckpoint.id),
+          eq(agentFormCheckpoints.revision, ownedCheckpoint.revision),
+        ),
+      )
+      .returning(),
+  );
 
   if (!updated) {
     throw new SafeAppError('VERSION_CONFLICT', 'Concurrent adaptive form submission conflict');
@@ -292,19 +303,21 @@ export async function invalidateStaleFormCheckpoints(
   input: { accountId: string; jobRunId: string; newProfileVersion: number; now?: Date },
 ): Promise<AgentFormCheckpointRow[]> {
   const now = input.now ?? new Date();
-  return db
-    .update(agentFormCheckpoints)
-    .set({
-      status: 'stale',
-      staleReason: `profile_version_advanced_to_${input.newProfileVersion}`,
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(agentFormCheckpoints.accountId, input.accountId),
-        eq(agentFormCheckpoints.jobRunId, input.jobRunId),
-        eq(agentFormCheckpoints.status, 'waiting_input'),
-      ),
-    )
-    .returning();
+  return withAccountRls(db, input.accountId, (tx) =>
+    tx
+      .update(agentFormCheckpoints)
+      .set({
+        status: 'stale',
+        staleReason: `profile_version_advanced_to_${input.newProfileVersion}`,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(agentFormCheckpoints.accountId, input.accountId),
+          eq(agentFormCheckpoints.jobRunId, input.jobRunId),
+          eq(agentFormCheckpoints.status, 'waiting_input'),
+        ),
+      )
+      .returning(),
+  );
 }

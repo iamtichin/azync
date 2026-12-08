@@ -1,0 +1,26 @@
+{
+  "baseCommit": "ca212f1",
+  "branch": "feat/s00-15-security-deletion",
+  "dateLocal": "2026-12-08",
+  "os": "Windows 11 x64 + Docker Desktop 29.9.3 (linux/x86_64)",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "python": "3.10.6",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "flutter": "3.47.7",
+  "database": {
+    "engine": "postgres:18.7",
+    "driver": "pg@8.23.1",
+    "orm": "drizzle-orm@0.45.4",
+    "migrations": "drizzle-kit@0.31.11",
+    "migrationFile": "0007_gorgeous_sumo.sql"
+  },
+  "securityIntegration": {
+    "aeadCipher": "aes-256-gcm (node:crypto, 96-bit IV, 128-bit auth tag, AAD accountId|fieldName|keyVersion)",
+    "rlsTablesCount": 18,
+    "runtimeRoles": ["api_runtime (NOBYPASSRLS)", "worker_runtime (NOBYPASSRLS)"],
+    "newExternalNpmDeps": 0
+  },
+  "paidProviderCalls": 0
+}

@@ -1,5 +1,43 @@
 # Active Agent Handoff
 
+## S00-15 PR #42 post-CI fix (`IR-S15-10`) verified locally — 2026-12-09T02:18+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-15` (`Data security and deletion integration`) — **Phases 1–8 complete (`Status: REVIEW`, Round 8 `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`)** on `feat/s00-15-security-deletion` (PR `#42`).
+2. **Branch and commit SHA:** `feat/s00-15-security-deletion` atop `origin/main` (`ca212f1`); PR `#42` opened at `2346979`, plus local post-CI commit fixing `IR-S15-10` (`tools/verify-compose-isolation.mjs` `withAccountRls`).
+3. **Working tree and clean scope:** Clean scoped fix in `tools/verify-compose-isolation.mjs`, `poc-results/S00-15/*`, and `docs/execution/*` (`poc-results/S00-02/compose-isolation-summary.json`, `apps/mobile/`, `package.json`, `pnpm-lock.yaml`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/` all untouched).
+4. **Completed work:** On PR `#42` (`2346979`), 9/10 GitHub Actions checks passed and Linux CI passed `43/43` security + `10/10` (`45/45`) integration suites (`242.00s`); diagnosed `IR-S15-10` (`tools/verify-compose-isolation.mjs` querying RLS-protected `synthetic_items` without `withAccountRls`), delegated fix to `agy --model gemini-4-hydrogen-medium`, and independently verified `node tools/verify-compose-isolation.mjs` `PASS` locally (`task-4762`).
+5. **Remaining work:** Push local `IR-S15-10` commit to PR `#42` upon owner authorization, verify 10/10 GitHub Actions checks green, and record Phase 9 owner acceptance (`P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice).
+6. **Actual test results (Round 8 Independent Verification `task-4762` + PR `#42` Linux CI):** `pnpm check` (`flutter analyze` `0` issues `106.5s`), `pnpm build:ts`, `node tools/verify-compose-isolation.mjs` (`PASS`), `pnpm poc:validate` (`14` bundles / `72` files), `python tools/validate_handoff.py` (`22` cards / `92` gates), `git diff --check`, and `docker ps -a` (`0` test containers) all `EXIT 0`.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-15/agent-review.md), [agy-review.md](../../poc-results/S00-15/agy-review.md), [report.md](../../poc-results/S00-15/report.md), [verification-summary.txt](../../poc-results/S00-15/logs/verification-summary.txt), [pr-summary.md](../../poc-results/S00-15/pr-summary.md), [metrics.json](../../poc-results/S00-15/metrics.json).
+8. **Known blockers:** None (`B-19` & `B-20` `CLOSED`; `O-09` live legal/encryption/KMS lifecycle & `S00-19` PITR remain downstream).
+9. **Pending decisions:** `P08.4`, `P08.5`, `P08.12`, `P08.10` (`S00-15` slice `COMPLETE`/`PENDING`), plus merged `S00-12` gates (`PENDING` owner acceptance).
+10. **Exact next action:** Owner authorizes pushing local `IR-S15-10` commit to PR `#42`, then merges PR `#42` once 10/10 checks pass and records Phase 9 acceptance.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (`1.5.25`) — baseline + Section-1 hardening + `IR-S15-01`..`IR-S15-10` complete.
+  - `Checklist state:` Phases 1–8 `[x]`, Phase 9 `[ ]`.
+  - `SELF_REVIEW:` `COMPLETE` ([agy-review.md](../../poc-results/S00-15/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT (Round 8)`** ([agent-review.md](../../poc-results/S00-15/agent-review.md)).
+
+  - `OWNER_ACCEPTANCE:` `PENDING` (`P08.4`, `P08.5`, `P08.12`, `P08.10` `S00-15` slice).
+
+---
+
+## S00-15 Resumed atop merged main (`ca212f1`, PR #41) for IR-S15-06 verification — 2026-12-08T13:32+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-15` (`Data security and deletion integration`) — **Phase 6 Round 2 remediation (`IR-S15-06` verification & Round 3 re-review)** on `feat/s00-15-security-deletion` after merging `origin/main` (`ca212f1`, PR `#41` `S00-12`).
+2. **Branch and commit SHA:** `feat/s00-15-security-deletion` merged cleanly with `origin/main` (`ca212f1`); uncommitted `S00-15` + `IR-S15-01`..`IR-S15-05` changes preserved cleanly.
+3. **Working tree and uncommitted changes:** `packages/security/`, `packages/database/` (`0007_gorgeous_sumo.sql`, `18`-table RLS), `packages/jobs/`, `packages/ai-runtime/`, `packages/job-discovery/`, `apps/api/`, `apps/worker/`, `tests/`, `poc-results/S00-15/`, and merged `docs/` metadata (`S00-12` + `S00-15`); untouched: `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, `Azync_Final_Handoff/`.
+4. **Completed work:** Merged `origin/main` (`ca212f1` `PR #41`), reconciled `gate-register.json`/`backlog.*`/`BLOCKERS.md` preserving both `S00-12` and `S00-15`, verified `IR-S15-05` code/test fixes (`discovery_runs` RLS, scheduler/enqueue/approve/resume tombstone checks).
+5. **Remaining work:** Finalize `IR-S15-06` (`agy-review.md`, `ca212f1` metadata sync, full sequential test suite & `10/10` integration run), execute Round 3 independent review (`agent-review.md`), and create Phase 8 local commit.
+6. **Actual test results:** Pending full post-merge / post-`IR-S15-05` verification run.
+7. **Evidence file paths:** [agent-review.md](../../poc-results/S00-15/agent-review.md), [agy-remediation-r2.md](../../poc-results/S00-15/agy-remediation-r2.md), [agy-review.md](../../poc-results/S00-15/agy-review.md), [report.md](../../poc-results/S00-15/report.md).
+8. **Known blockers:** None (`B-19` & `B-20` `CLOSED`; `O-09` & `S00-12` Android device runtime remain downstream).
+9. **Pending decisions:** `S00-15` (`P08.4`, `P08.5`, `P08.12`, `P08.10`) and merged `S00-12` gates (`PENDING` owner acceptance).
+10. **Exact next action:** Finish `IR-S15-06` (`agy` or full verification + Round 3 independent review) and commit locally on `feat/s00-15-security-deletion`.
+
+---
+
 ## S00-12 Round 6 dual-OS golden fix ready to push to PR #41 — 2026-12-07T10:42+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-12` (`Mobile architecture and native lifecycle`) — **PR `#41` Dual-OS Golden Update (`Status: REVIEW`, Round 6 verified)** inside isolated worktree `D:\azync-s00-12` on `feat/s00-12-mobile-arch`.

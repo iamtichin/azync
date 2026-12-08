@@ -10,6 +10,7 @@ import {
   authSessions,
   authUsers,
   authVerifications,
+  deletionLedger,
   type AzyncDatabase,
 } from '@azync/database';
 import { createSafeLogger, type SafeLogger } from '@azync/observability';
@@ -202,6 +203,41 @@ export function createAzyncAuth(options: AzyncAuthOptions) {
       },
     },
     databaseHooks: {
+      session: {
+        create: {
+          before: async (session) => {
+            const [authUser] = await options.db
+              .select({ accountId: authUsers.accountId })
+              .from(authUsers)
+              .where(eq(authUsers.id, session.userId))
+              .limit(1);
+
+            if (authUser?.accountId) {
+              const [ledger] = await options.db
+                .select({ accountId: deletionLedger.accountId })
+                .from(deletionLedger)
+                .where(eq(deletionLedger.accountId, authUser.accountId))
+                .limit(1);
+              if (ledger) {
+                throw new APIError('FORBIDDEN', {
+                  message: 'Account is deleted or pending deletion',
+                });
+              }
+
+              const [account] = await options.db
+                .select({ status: accounts.status })
+                .from(accounts)
+                .where(eq(accounts.id, authUser.accountId))
+                .limit(1);
+              if (!account || account.status !== 'active') {
+                throw new APIError('FORBIDDEN', {
+                  message: 'Account is not active',
+                });
+              }
+            }
+          },
+        },
+      },
       user: {
         create: {
           before: async (user) => {

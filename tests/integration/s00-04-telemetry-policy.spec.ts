@@ -9,6 +9,7 @@ import {
   createRuntimeDbConnection,
   syntheticItems,
   usageEvents,
+  withAccountRls,
   type DbConnection,
 } from '@azync/database';
 import { createSafeLogger, createTelemetryRuntime } from '@azync/observability';
@@ -165,10 +166,12 @@ describe('S00-04 Telemetry & Policy Harness Integration (P07.1-P07.5, P07.8, P08
       expect(() => assertNoSecretCanaries(apiLogs.join('\n'), 'apiLogs')).not.toThrow();
       expect(() => assertNoSecretCanaries(workerLogs.join('\n'), 'workerLogs')).not.toThrow();
 
-      const [storedUsage] = await workerConn.db
-        .select()
-        .from(usageEvents)
-        .where(eq(usageEvents.idempotencyKey, 'idem-usage-trace-1'));
+      const [storedUsage] = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+        tx
+          .select()
+          .from(usageEvents)
+          .where(eq(usageEvents.idempotencyKey, 'idem-usage-trace-1')),
+      );
       expect(storedUsage?.totalUnits).toBe(125);
       expect(storedUsage?.measurementState).toBe('reported');
     } finally {
@@ -453,10 +456,12 @@ describe('S00-04 Telemetry & Policy Harness Integration (P07.1-P07.5, P07.8, P08
       ),
     ).rejects.toBeInstanceOf(SafeAppError);
 
-    const rolledBack = await apiConn.db
-      .select()
-      .from(syntheticItems)
-      .where(eq(syntheticItems.id, 'item_rollback_audit_1'));
+    const rolledBack = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(syntheticItems)
+        .where(eq(syntheticItems.id, 'item_rollback_audit_1')),
+    );
     expect(rolledBack).toHaveLength(0);
 
     // Operator masked views never return raw accountId
@@ -471,7 +476,9 @@ describe('S00-04 Telemetry & Policy Harness Integration (P07.1-P07.5, P07.8, P08
     expect(maskedUsage[0]?.accountIdMasked).toBe('acct_***ha');
     expect(JSON.stringify(maskedUsage)).not.toContain('acct_alpha');
 
-    const rawAuditCount = await apiConn.db.select().from(auditEvents);
+    const rawAuditCount = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx.select().from(auditEvents),
+    );
     expect(rawAuditCount.length).toBeGreaterThanOrEqual(1);
   });
 

@@ -6,6 +6,7 @@ export const accounts = pgTable('accounts', {
   displayName: text('display_name').notNull(),
   email: text('email').notNull().unique(),
   status: text('status').notNull().default('active'),
+  accountEpoch: integer('account_epoch').notNull().default(1),
   fixtureVersion: text('fixture_version').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -563,3 +564,49 @@ export type JobPostingRow = typeof jobPostings.$inferSelect;
 export type NewJobPostingRow = typeof jobPostings.$inferInsert;
 export type JobObservationRow = typeof jobObservations.$inferSelect;
 export type NewJobObservationRow = typeof jobObservations.$inferInsert;
+
+export type DeletionLedgerStatus = 'in_progress' | 'reconcile_required' | 'completed';
+
+export const accountEncryptedPayloads = pgTable(
+  'account_encrypted_payloads',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    fieldName: text('field_name').notNull(),
+    keyVersion: text('key_version').notNull(),
+    envelope: jsonb('envelope').$type<Record<string, unknown>>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('account_encrypted_payloads_account_field_idx').on(
+      table.accountId,
+      table.fieldName,
+    ),
+  ],
+);
+
+/**
+ * Immutable deletion tombstone ledger. Deliberately has NO foreign-key cascade to `accounts`
+ * so tombstones survive synthetic snapshot/backup restore and block resurrected accounts.
+ */
+export const deletionLedger = pgTable('deletion_ledger', {
+  accountId: text('account_id').primaryKey(),
+  accountEpoch: integer('account_epoch').notNull(),
+  status: text('status').$type<DeletionLedgerStatus>().notNull(),
+  reason: text('reason').notNull(),
+  dbPurgedAt: timestamp('db_purged_at', { withTimezone: true }),
+  storagePurgedAt: timestamp('storage_purged_at', { withTimezone: true }),
+  processorPurgedAt: timestamp('processor_purged_at', { withTimezone: true }),
+  reconcileErrorCode: text('reconcile_error_code'),
+  requestedAt: timestamp('requested_at', { withTimezone: true }).notNull(),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+});
+
+export type AccountEncryptedPayloadRow = typeof accountEncryptedPayloads.$inferSelect;
+export type NewAccountEncryptedPayloadRow = typeof accountEncryptedPayloads.$inferInsert;
+export type DeletionLedgerRow = typeof deletionLedger.$inferSelect;
+export type NewDeletionLedgerRow = typeof deletionLedger.$inferInsert;

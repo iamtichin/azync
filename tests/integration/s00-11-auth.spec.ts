@@ -6,6 +6,7 @@ import {
   authSessions,
   authUsers,
   createRuntimeDbConnection,
+  withAccountRls,
   type DbConnection,
 } from '@azync/database';
 import { createSafeLogger } from '@azync/observability';
@@ -480,7 +481,13 @@ describe('S00-11 Better Auth + Drizzle + NestJS integration (AUTH, P08.1)', () =
     expect(hit429).toBe(true);
 
     // Verify audit events recorded with zero secret canaries
-    const audits = await conn.db.select().from(auditEvents);
+    const [alphaUser] = await conn.db
+      .select({ accountId: authUsers.accountId })
+      .from(authUsers)
+      .where(eq(authUsers.email, alphaEmail));
+    const audits = await withAccountRls(conn.db, alphaUser!.accountId!, (tx) =>
+      tx.select().from(auditEvents),
+    );
     expect(audits.some((a) => a.action === 'auth.profile_updated')).toBe(true);
     expect(audits.some((a) => a.action === 'auth.synthetic_item_access_denied')).toBe(true);
     assertNoSecretCanaries(audits, 'audit_events');

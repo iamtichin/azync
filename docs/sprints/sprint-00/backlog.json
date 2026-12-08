@@ -301,7 +301,7 @@
     ],
     "priority": "P0 capability by dependency",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "REVIEW",
     "path": "docs/sprints/sprint-00/tasks/S00-15.md"
   },
   {

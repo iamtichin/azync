@@ -12,6 +12,7 @@ import {
   jobObservations,
   jobPostings,
   jobSources,
+  withAccountRls,
 } from '@azync/database';
 import { GuardedDiscoveryFetcher } from '@azync/browser-sandbox';
 import {
@@ -239,15 +240,19 @@ describe('S00-07 Job Discovery Integration (Local 127.0.0.1 + Docker Chromium + 
       });
 
       const savedSources = await workerConn.db.select().from(jobSources);
-      const savedRuns = await workerConn.db
-        .select()
-        .from(discoveryRuns)
-        .where(eq(discoveryRuns.id, run.runId));
+      const savedRuns = await withAccountRls(workerConn.db, accountId, (tx) =>
+        tx
+          .select()
+          .from(discoveryRuns)
+          .where(eq(discoveryRuns.id, run.runId)),
+      );
       const savedPostings = await workerConn.db.select().from(jobPostings);
-      const savedObs = await workerConn.db
-        .select()
-        .from(jobObservations)
-        .where(eq(jobObservations.discoveryRunId, run.runId));
+      const savedObs = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+        tx
+          .select()
+          .from(jobObservations)
+          .where(eq(jobObservations.discoveryRunId, run.runId)),
+      );
 
       expect(savedSources.length).toBe(4);
       expect(savedRuns[0]?.uniqueActiveCount).toBe(65);

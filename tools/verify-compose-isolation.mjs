@@ -11,6 +11,7 @@ import {
   provisionDatabaseRoles,
   runMigrations,
   syntheticItems,
+  withAccountRls,
 } from '../packages/database/dist/index.js';
 import { runCompose } from '../infra/scripts/compose-ctl.mjs';
 import { deriveWorktreeEnv, redactDerivedEnv } from '../infra/scripts/worktree-env.mjs';
@@ -174,14 +175,16 @@ async function verifyP095ConcurrentWorktrees() {
             createdAt: new Date('2026-12-02T00:00:00.000Z'),
             updatedAt: new Date('2026-12-02T00:00:00.000Z'),
           });
-          await connA.db.insert(syntheticItems).values({
-            id: 'item_wt_alpha_only',
-            accountId: 'acct_alpha',
-            sequence: 1,
-            label: 'Worktree A isolated item',
-            fixtureVersion: '1.0.0',
-            createdAt: new Date('2026-12-02T00:00:00.000Z'),
-          });
+          await withAccountRls(connA.db, 'acct_alpha', (tx) =>
+            tx.insert(syntheticItems).values({
+              id: 'item_wt_alpha_only',
+              accountId: 'acct_alpha',
+              sequence: 1,
+              label: 'Worktree A isolated item',
+              fixtureVersion: '1.0.0',
+              createdAt: new Date('2026-12-02T00:00:00.000Z'),
+            }),
+          );
         })(),
         (async () => {
           await connB.db.insert(accounts).values({
@@ -194,21 +197,31 @@ async function verifyP095ConcurrentWorktrees() {
             createdAt: new Date('2026-12-02T00:00:00.000Z'),
             updatedAt: new Date('2026-12-02T00:00:00.000Z'),
           });
-          await connB.db.insert(syntheticItems).values({
-            id: 'item_wt_beta_only',
-            accountId: 'acct_beta',
-            sequence: 1,
-            label: 'Worktree B isolated item',
-            fixtureVersion: '1.0.0',
-            createdAt: new Date('2026-12-02T00:00:00.000Z'),
-          });
+          await withAccountRls(connB.db, 'acct_beta', (tx) =>
+            tx.insert(syntheticItems).values({
+              id: 'item_wt_beta_only',
+              accountId: 'acct_beta',
+              sequence: 1,
+              label: 'Worktree B isolated item',
+              fixtureVersion: '1.0.0',
+              createdAt: new Date('2026-12-02T00:00:00.000Z'),
+            }),
+          );
         })(),
       ]);
 
-      const itemsA = await connA.db.select().from(syntheticItems);
-      const itemsB = await connB.db.select().from(syntheticItems);
+      const itemsA = await withAccountRls(connA.db, 'acct_alpha', (tx) =>
+        tx.select().from(syntheticItems),
+      );
+      const itemsB = await withAccountRls(connB.db, 'acct_beta', (tx) =>
+        tx.select().from(syntheticItems),
+      );
       assert.deepEqual(itemsA.map((r) => r.id), ['item_wt_alpha_only']);
       assert.deepEqual(itemsB.map((r) => r.id), ['item_wt_beta_only']);
+      const crossA = await withAccountRls(connA.db, 'acct_beta', (tx) =>
+        tx.select().from(syntheticItems),
+      );
+      assert.deepEqual(crossA, []);
       summary.steps.zeroCrossStateLeakage = 'PASS';
     } finally {
       await connA.close();
@@ -224,7 +237,9 @@ async function verifyP095ConcurrentWorktrees() {
       'api_runtime',
     );
     try {
-      const itemsBStillPresent = await connBCheck.db.select().from(syntheticItems);
+      const itemsBStillPresent = await withAccountRls(connBCheck.db, 'acct_beta', (tx) =>
+        tx.select().from(syntheticItems),
+      );
       assert.deepEqual(itemsBStillPresent.map((r) => r.id), ['item_wt_beta_only']);
       summary.steps.isolatedTeardownPreservedPeer = 'PASS';
     } finally {

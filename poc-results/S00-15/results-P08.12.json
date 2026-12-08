@@ -1,0 +1,56 @@
+{
+  "gateId": "P08.12",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ca212f1",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261207
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Guarded POST /me/delete, session/job/schedule/artifact/processor purge, partial failure reconciliation, and deletion_ledger restore check"
+  },
+  "criteria": [
+    {
+      "id": "P08.12.immediate_fence_and_purge",
+      "expected": "Account deletion blocks private access immediately, revokes Better Auth sessions/accounts/users/verifications, fences and scrubs job_runs/schedules, hard-deletes CV rows and local artifacts, scrubs accounts PII, sanitizes reason, and calls synthetic processor sink.",
+      "actual": "Verified in tests/integration/s00-15-security-deletion.spec.ts with POST /me/delete, sanitizeDeletionReason, hard purge of auth_session/auth_account/auth_user/auth_verification/cv_* tables, scrubbed accounts/job_runs/schedule_definitions, FakeProcessorDeletionSink (paidProviderCalls: 0), LocalPrivateArtifactStorage, and redacted audit_events.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p0812-and-p0810-account-deletion-reconciliation-and-restore-fencing",
+        "metrics.json",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P08.12.partial_failure_reconciliation",
+      "expected": "Simulated storage, journal, or processor deletion failure never reports completed deletion; records reconcile_required and supports bounded reconciliation sweep.",
+      "actual": "Simulated processor failure returned HTTP 503, persisted deletion_ledger.status='reconcile_required', and AccountDeletionService.reconcilePendingDeletions({ limit: 10 }) failed closed while failure persisted and completed cleanly once cleared.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p0812-and-p0810-account-deletion-reconciliation-and-restore-fencing",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P08.12.restore_time_deletion_ledger_survival",
+      "expected": "Immutable deletion_ledger and off-DB FileDeletionTombstoneJournal survive synthetic DB snapshot restore (both post-deletion and pre-deletion missing-ledger snapshots) so resurrected deleted accounts remain blocked and re-purged.",
+      "actual": "Verified Scenario A (deletion_ledger present) keeps assertAccountActiveAndNotDeleted, Better Auth session creation, @azync/jobs worker fences, and GET /me blocked; and Scenario B (deletion_ledger deleted to simulate pre-deletion snapshot) rehydrates deletion_ledger and re-purges resurrected auth/CV/job/artifact/account PII via AccountDeletionService.reconcileFromTombstoneJournal().",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p0812-and-p0810-account-deletion-reconciliation-and-restore-fencing",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Uses FakeProcessorDeletionSink (paidProviderCalls: 0) and synthetic snapshot simulation; production VPS pgBackRest/PITR restore drill belongs to S00-19 and legal retention policy to O-09."
+  ]
+}

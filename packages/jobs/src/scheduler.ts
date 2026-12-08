@@ -1,10 +1,14 @@
 import { randomUUID } from 'node:crypto';
-import { and, eq, inArray, lte, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNull, lte, sql } from 'drizzle-orm';
 import type { PgBoss } from 'pg-boss';
 import {
+  accounts,
+  deletionLedger,
   jobRuns,
   scheduleDefinitions,
   scheduleOccurrences,
+  setAccountRlsInTx,
+  withAccountRls,
   type AzyncDatabase,
   type JobRunRow,
   type ScheduleDefinitionRow,
@@ -12,7 +16,7 @@ import {
 } from '@azync/database';
 import { SafeAppError } from '@azync/security';
 import { DEFAULT_JOB_QUEUE } from './pgboss.js';
-import { sendJobRunInTransaction } from './runs.js';
+import { assertAccountActiveAndNotDeletedInTx, sendJobRunInTransaction } from './runs.js';
 
 interface ZonedParts {
   year: number;
@@ -197,22 +201,24 @@ export async function createScheduleDefinition(
     afterUtc: now,
   });
 
-  const [created] = await db
-    .insert(scheduleDefinitions)
-    .values({
-      id: input.id ?? `sched_${randomUUID()}`,
-      accountId: input.accountId,
-      name: input.name,
-      timezoneIana: input.timezoneIana,
-      localHour: input.localHour,
-      localMinute: input.localMinute,
-      status: 'active',
-      version: 1,
-      nextRunAt,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .returning();
+  const [created] = await withAccountRls(db, input.accountId, (tx) =>
+    tx
+      .insert(scheduleDefinitions)
+      .values({
+        id: input.id ?? `sched_${randomUUID()}`,
+        accountId: input.accountId,
+        name: input.name,
+        timezoneIana: input.timezoneIana,
+        localHour: input.localHour,
+        localMinute: input.localMinute,
+        status: 'active',
+        version: 1,
+        nextRunAt,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .returning(),
+  );
 
   if (!created) {
     throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Failed to create schedule definition');
@@ -228,21 +234,23 @@ export async function pauseSchedule(
   input: { scheduleId: string; accountId: string; now?: Date },
 ): Promise<ScheduleDefinitionRow> {
   const now = input.now ?? new Date();
-  const [updated] = await db
-    .update(scheduleDefinitions)
-    .set({
-      status: 'paused',
-      version: sql`${scheduleDefinitions.version} + 1`,
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(scheduleDefinitions.id, input.scheduleId),
-        eq(scheduleDefinitions.accountId, input.accountId),
-        eq(scheduleDefinitions.status, 'active'),
-      ),
-    )
-    .returning();
+  const [updated] = await withAccountRls(db, input.accountId, (tx) =>
+    tx
+      .update(scheduleDefinitions)
+      .set({
+        status: 'paused',
+        version: sql`${scheduleDefinitions.version} + 1`,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(scheduleDefinitions.id, input.scheduleId),
+          eq(scheduleDefinitions.accountId, input.accountId),
+          eq(scheduleDefinitions.status, 'active'),
+        ),
+      )
+      .returning(),
+  );
 
   if (!updated) {
     throw new SafeAppError('NOT_FOUND', 'Active schedule not found');
@@ -269,19 +277,32 @@ export async function evaluateDueSchedules(
   boss: PgBoss,
   input: { now: Date; accountId?: string; queueName?: string },
 ): Promise<EvaluatedScheduleResult[]> {
+  if (!input.accountId) {
+    const activeAccounts = await db
+      .select({ id: accounts.id })
+      .from(accounts)
+      .leftJoin(deletionLedger, eq(accounts.id, deletionLedger.accountId))
+      .where(and(eq(accounts.status, 'active'), isNull(deletionLedger.accountId)));
+    const allResults: EvaluatedScheduleResult[] = [];
+    for (const acct of activeAccounts) {
+      const perAccount = await evaluateDueSchedules(db, boss, {
+        ...input,
+        accountId: acct.id,
+      });
+      allResults.push(...perAccount);
+    }
+    return allResults;
+  }
+
+  const targetAccountId = input.accountId;
   const queueName = input.queueName ?? DEFAULT_JOB_QUEUE;
 
-  return db.transaction(async (tx) => {
-    const whereClause = input.accountId
-      ? and(
-          eq(scheduleDefinitions.status, 'active'),
-          lte(scheduleDefinitions.nextRunAt, input.now),
-          eq(scheduleDefinitions.accountId, input.accountId),
-        )
-      : and(
-          eq(scheduleDefinitions.status, 'active'),
-          lte(scheduleDefinitions.nextRunAt, input.now),
-        );
+  return withAccountRls(db, targetAccountId, async (tx) => {
+    const whereClause = and(
+      eq(scheduleDefinitions.status, 'active'),
+      lte(scheduleDefinitions.nextRunAt, input.now),
+      eq(scheduleDefinitions.accountId, targetAccountId),
+    );
 
     const dueSchedules = await tx
       .select()
@@ -466,6 +487,8 @@ export async function triggerManualScheduleRun(
   const queueName = input.queueName ?? DEFAULT_JOB_QUEUE;
 
   return db.transaction(async (tx) => {
+    await setAccountRlsInTx(tx, input.accountId);
+    await assertAccountActiveAndNotDeletedInTx(tx, input.accountId);
     const [sched] = await tx
       .select()
       .from(scheduleDefinitions)

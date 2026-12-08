@@ -1,0 +1,15 @@
+S00-15 Verification Summary (feat/s00-15-security-deletion atop main ca212f1)
+Date: 2026-12-08 (Asia/Saigon)
+Scope: Synthetic-only (paidProviderCalls: 0, 0 new external npm dependencies, 0 DB migrations vs cf808a8)
+
+Commands & Results (sequential Round 6 post-Section-1-hardening & IR-S15-07..09 run):
+- pnpm check (eslint ., pnpm check:ts, mobile:check-version 3.47.7, flutter analyze 0 issues in 9.9s) -> EXIT 0
+- pnpm test:unit -> EXIT 0 (all workspace packages + tests/unit 10/10 files, 35/35 tests in 10.34s)
+- pnpm test:smoke -> EXIT 0 (4/4 in 29104.9411ms)
+- pnpm test:security -> EXIT 0 (10/10 files, 43/43 tests in 15.46s)
+- pnpm exec vitest run tests/integration --fileParallelism=false -> EXIT 0 (10/10 files, 45/45 tests in 468.91s; s00-15-security-deletion.spec.ts 3/3 in 19814ms; also 10/10 files, 45/45 tests in 242.00s on Linux CI PR #42)
+- node tools/verify-compose-isolation.mjs -> EXIT 0 (PASS: infra:up -> db:migrate -> infra:down, P09.3 Compose lifecycle/persistence/shutdown, and P09.5 concurrent worktree isolation under FORCE ROW LEVEL SECURITY)
+- pnpm poc:validate -> EXIT 0 (14 PoC bundles / 72 results files, 0 schema/link/secret errors)
+- python tools/validate_handoff.py -> EXIT 0 (22 task cards, acyclic graph, 92 gate records, 22 LV mappings, 4 SHA-pinned workflows)
+- git diff --check -> EXIT 0
+- docker ps -a -> 0 leftover test containers (only buildx_buildkit_default)

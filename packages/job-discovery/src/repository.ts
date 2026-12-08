@@ -4,6 +4,7 @@ import {
   jobObservations,
   jobPostings,
   jobSources,
+  setAccountRlsInTx,
   type DbConnection,
 } from '@azync/database';
 import type { SourceRightsRegistry } from './registry.js';
@@ -58,6 +59,7 @@ export class PgJobDiscoveryRepository {
     const { accountId, jobRunId = null, queryMatrixVersion, run } = params;
 
     await this.db.transaction(async (tx) => {
+      await setAccountRlsInTx(tx, accountId);
       await tx.insert(discoveryRuns).values({
         id: run.runId,
         accountId,

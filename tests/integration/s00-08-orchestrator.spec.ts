@@ -16,6 +16,7 @@ import {
   createRuntimeDbConnection,
   jobRuns,
   usageEvents,
+  withAccountRls,
   type DbConnection,
 } from '@azync/database';
 import {
@@ -110,10 +111,12 @@ describe('S00-08 Agent & Adaptive Form Orchestration Integration (P03, P10.5, P0
     expect(res.jobRun.status).toBe('succeeded');
     expect(res.streamChunks?.some((c) => c.type === 'text_delta')).toBe(true);
 
-    const [usageRow] = await apiConn.db
-      .select()
-      .from(usageEvents)
-      .where(eq(usageEvents.accountId, 'acct_alpha'));
+    const [usageRow] = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(usageEvents)
+        .where(eq(usageEvents.accountId, 'acct_alpha')),
+    );
     expect(usageRow).toBeDefined();
     expect(['reported', 'unknown']).toContain(usageRow!.measurementState);
   });
@@ -216,21 +219,25 @@ describe('S00-08 Agent & Adaptive Form Orchestration Integration (P03, P10.5, P0
       }),
     ).rejects.toMatchObject({ code: 'APPROVAL_REQUIRED' });
 
-    const [deniedRow] = await apiConn.db
-      .select()
-      .from(agentToolExecutions)
-      .where(
-        and(
-          eq(agentToolExecutions.accountId, 'acct_alpha'),
-          eq(agentToolExecutions.idempotencyKey, 'tool-exec-forbidden-1'),
+    const [deniedRow] = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(agentToolExecutions)
+        .where(
+          and(
+            eq(agentToolExecutions.accountId, 'acct_alpha'),
+            eq(agentToolExecutions.idempotencyKey, 'tool-exec-forbidden-1'),
+          ),
         ),
-      );
+    );
     expect(deniedRow?.outcome).toBe('denied');
 
-    const audits = await apiConn.db
-      .select()
-      .from(auditEvents)
-      .where(eq(auditEvents.targetId, leased.id));
+    const audits = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(auditEvents)
+        .where(eq(auditEvents.targetId, leased.id)),
+    );
     expect(audits.length).toBeGreaterThanOrEqual(2);
 
     await completeJobRun(workerConn.db, {
@@ -281,10 +288,12 @@ describe('S00-08 Agent & Adaptive Form Orchestration Integration (P03, P10.5, P0
     expect(fallback.status).toBe('unsupported_fallback');
     expect(fallback.preservedAnswers.kept_fact).toBe('PostgreSQL 18');
 
-    const [partialRun] = await apiConn.db
-      .select()
-      .from(jobRuns)
-      .where(eq(jobRuns.id, leased.id));
+    const [partialRun] = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(jobRuns)
+        .where(eq(jobRuns.id, leased.id)),
+    );
     expect(partialRun?.status).toBe('partial');
     expect(partialRun?.errorCode).toBe('UNSUPPORTED_FORM');
     expect(partialRun?.leaseToken).toBeNull();
@@ -326,10 +335,12 @@ describe('S00-08 Agent & Adaptive Form Orchestration Integration (P03, P10.5, P0
       }),
     ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
 
-    const [stillRunning] = await apiConn.db
-      .select()
-      .from(jobRuns)
-      .where(eq(jobRuns.id, leased2.id));
+    const [stillRunning] = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(jobRuns)
+        .where(eq(jobRuns.id, leased2.id)),
+    );
     expect(stillRunning?.status).toBe('running');
 
     // Valid adaptive form checkpoint transitions run to waiting_input
@@ -500,20 +511,21 @@ describe('S00-08 Agent & Adaptive Form Orchestration Integration (P03, P10.5, P0
       }),
     ).rejects.toSatisfy((err: unknown) => err instanceof SafeAppError && err.code === 'FORBIDDEN');
 
-    const [finalRun] = await apiConn.db
-      .select()
-      .from(jobRuns)
-      .where(eq(jobRuns.id, reLeased.id));
+    const [finalRun] = await withAccountRls(apiConn.db, reLeased.accountId, (tx) =>
+      tx.select().from(jobRuns).where(eq(jobRuns.id, reLeased.id)),
+    );
     expect(finalRun?.consentRevokedAt).not.toBeNull();
-    const [chkRow] = await apiConn.db
-      .select()
-      .from(agentFormCheckpoints)
-      .where(
-        and(
-          eq(agentFormCheckpoints.jobRunId, reLeased.id),
-          eq(agentFormCheckpoints.formId, 'form_stale_test'),
+    const [chkRow] = await withAccountRls(apiConn.db, reLeased.accountId, (tx) =>
+      tx
+        .select()
+        .from(agentFormCheckpoints)
+        .where(
+          and(
+            eq(agentFormCheckpoints.jobRunId, reLeased.id),
+            eq(agentFormCheckpoints.formId, 'form_stale_test'),
+          ),
         ),
-      );
+    );
     expect(chkRow?.status).toBe('stale');
   });
 

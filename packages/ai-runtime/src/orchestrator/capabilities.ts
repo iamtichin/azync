@@ -8,6 +8,7 @@ import {
 } from '@azync/contracts';
 import {
   agentToolExecutions,
+  withAccountRls,
   type AgentToolExecutionRow,
   type AzyncDatabase,
 } from '@azync/database';
@@ -136,15 +137,17 @@ export async function executeWorkflowTool(
   }
 
   // 1. Check idempotency early
-  const [existing] = await input.db
-    .select()
-    .from(agentToolExecutions)
-    .where(
-      and(
-        eq(agentToolExecutions.accountId, input.accountId),
-        eq(agentToolExecutions.idempotencyKey, input.idempotencyKey),
+  const [existing] = await withAccountRls(input.db, input.accountId, (tx) =>
+    tx
+      .select()
+      .from(agentToolExecutions)
+      .where(
+        and(
+          eq(agentToolExecutions.accountId, input.accountId),
+          eq(agentToolExecutions.idempotencyKey, input.idempotencyKey),
+        ),
       ),
-    );
+  );
   if (existing) {
     if (existing.payloadHash !== payloadHash) {
       throw new SafeAppError(

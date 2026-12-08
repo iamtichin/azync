@@ -1,0 +1,57 @@
+{
+  "gateId": "P08.4",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ca212f1",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261207
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic Testcontainers postgres:18.7 selective RLS under non-owner api_runtime and worker_runtime (NOBYPASSRLS)"
+  },
+  "criteria": [
+    {
+      "id": "P08.4.selective_force_rls_enabled",
+      "expected": "All 18 account-scoped private tables enforce ENABLE ROW LEVEL SECURITY + FORCE ROW LEVEL SECURITY with fail-closed current_setting('app.account_id', true).",
+      "actual": "Verified in pg_class (relrowsecurity=true, relforcerowsecurity=true) for all 18 RLS_ENABLED_TABLES in migration 0007_gorgeous_sumo.sql; audit_events WITH CHECK permits system account_id IS NULL inserts while tenant SELECT remains strictly isolated.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p084-selective-postgresql-rls",
+        "logs/verification-summary.txt",
+        "agy-review.md"
+      ]
+    },
+    {
+      "id": "P08.4.pool_reuse_and_rollback_isolation",
+      "expected": "Pooled connection reuse (max: 1) and transaction ROLLBACK never leak app.account_id; missing context returns 0 rows and blocks writes.",
+      "actual": "Verified under api_runtime and worker_runtime (NOBYPASSRLS) in tests/integration/s00-15-security-deletion.spec.ts and across all 10 integration test files.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p084-selective-postgresql-rls",
+        "metrics.json",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P08.4.cross_tenant_isolation",
+      "expected": "Cross-tenant SELECT returns 0 rows and cross-tenant INSERT fails WITH CHECK under non-owner runtime roles.",
+      "actual": "Verified cross-tenant read=0 rows and cross-tenant write rejected by PostgreSQL 42501 RLS policy.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p084-selective-postgresql-rls",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against synthetic Testcontainers postgres:18.7 only; O-09 production retention/field policy remains PENDING downstream."
+  ]
+}

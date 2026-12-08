@@ -1,10 +1,13 @@
 import { CanActivate, ExecutionContext, Inject, Injectable, Optional } from '@nestjs/common';
+import type { AzyncDatabase } from '@azync/database';
 import { SafeAppError } from '@azync/security';
 import { fromNodeHeaders } from 'better-auth/node';
 import type { IncomingMessage } from 'node:http';
+import { assertAccountActiveAndNotDeleted } from '../security/deletion-coordinator.js';
 import type { AzyncAuthInstance } from './better-auth.js';
 
 export const AUTH_INSTANCE = Symbol('AZYNC_AUTH_INSTANCE');
+export const DB_CLIENT = Symbol('AZYNC_DB_CLIENT');
 
 export interface AuthPrincipal {
   userId: string;
@@ -24,6 +27,7 @@ export interface AuthenticatedRequest extends IncomingMessage {
 export class AuthSessionGuard implements CanActivate {
   constructor(
     @Optional() @Inject(AUTH_INSTANCE) private readonly auth?: AzyncAuthInstance,
+    @Optional() @Inject(DB_CLIENT) private readonly db?: AzyncDatabase,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -56,6 +60,14 @@ export class AuthSessionGuard implements CanActivate {
 
     if (!userRecord.emailVerified) {
       throw new SafeAppError('UNAUTHENTICATED', 'Authentication required');
+    }
+
+    if (this.db && typeof (this.db as { select?: unknown }).select === 'function') {
+      try {
+        await assertAccountActiveAndNotDeleted(this.db, userRecord.accountId);
+      } catch {
+        throw new SafeAppError('UNAUTHENTICATED', 'Authentication required');
+      }
     }
 
     req.authPrincipal = {
