@@ -1,0 +1,68 @@
+# `agy` Self-Review — `S00-15` (`Data security and deletion integration`)
+
+- **Classification:** `SELF_REVIEW`
+- **Task ID:** `S00-15`
+- **Branch / Base:** `feat/s00-15-security-deletion` atop `main` (`ca212f1`, PR `#41` merged), uncommitted working tree
+- **Timestamp:** `2026-12-08T13:52+07:00` (Asia/Saigon)
+- **Model:** `Gemini 4 Hydrogen (Medium)`
+- **Phase Checklist:** Phases 1–5 `[x]`, Phases 6–9 `[ ]`
+
+## Changed Paths
+- `packages/security/src/{aead.ts,index.ts,ports.ts}`
+- `packages/database/src/{schema.ts,rls.ts,index.ts}` and `packages/database/drizzle/0007_gorgeous_sumo.sql` (+ `drizzle/meta/*`)
+- `packages/jobs/src/{runs.ts,scheduler.ts}`
+- `packages/ai-runtime/src/orchestrator/{capabilities.ts,forms.ts}`
+- `packages/job-discovery/src/repository.ts`
+- `apps/api/src/{security/deletion-coordinator.ts,security/index.ts,auth/better-auth.ts,auth/guard.ts,auth/controller.ts,auth/index.ts,auth/mount.ts,app.module.ts}`
+- `apps/worker/src/documents/cv-render-worker.ts`
+- `tests/unit/s00-15-security-deletion.spec.ts`
+- `tests/security/{rls-aead-deletion-boundary.spec.ts,auth-bola-session-boundary.spec.ts}`
+- `tests/support/seed.ts`
+- `tests/integration/{s00-15-security-deletion.spec.ts,pg-testcontainers.spec.ts,s00-04-telemetry-policy.spec.ts,s00-05-durable-jobs.spec.ts,s00-07-job-discovery.spec.ts,s00-08-orchestrator.spec.ts,s00-10-pdf-artifact.spec.ts,s00-11-auth.spec.ts}`
+- `poc-results/S00-15/*`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{backlog.json,backlog.csv,tasks/S00-15.md}`, `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md,BLOCKERS.md}`
+
+## `ponytail-review` Self-Audit (correctness → safety → scale → risky-code tests → speed → lean)
+1. **Correctness:**
+   - Selective PostgreSQL RLS (`ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL SECURITY`) is enforced on all 18 account-scoped private tables (`RLS_ENABLED_TABLES`), with `NULLIF(current_setting('app.account_id', true), '')` failing closed when `app.account_id` is absent or empty; `audit_events` `WITH CHECK` allows `account_id IS NULL` system writes while `USING` keeps tenant `SELECT` isolated.
+   - `withAccountRls` / `setAccountRlsInTx` use transaction-scoped `set_config('app.account_id', accountId, true)` so pooled connections (`max: 1`) and `ROLLBACK` transactions never leak tenant context.
+   - `AccountDeletionService` transitions `accounts.status = 'deleted'`, increments `accountEpoch`, revokes `auth_session`, fences pending `job_runs` (`consentRevokedAt`) and `schedule_definitions` (`revoked`), purges private DB rows and local CV artifacts, invokes `FakeProcessorDeletionSink`, and records `reconcile_required` on partial failure without false success.
+   - `deletion_ledger` has no FK cascade to `accounts`, surviving synthetic snapshot restores so `assertAccountActiveAndNotDeleted`, `AuthSessionGuard`, `better-auth.ts` (`databaseHooks.session.create.before`), and `@azync/jobs` (`runs.ts`, `scheduler.ts`) keep resurrected deleted accounts blocked.
+2. **Safety:**
+   - `AeadKeyring` (`aes-256-gcm`, 96-bit random IV, 128-bit auth tag, explicit AAD `accountId|fieldName|keyVersion`) rejects placeholder/short keys, AAD delimiter injection, unknown `keyVersion`, wrong keys, tampered IV/tag/ciphertext, and mismatched AAD without leaking keys/plaintexts (`assertNoSecretCanaries` verified).
+   - `paidProviderCalls: 0`, zero live KMS/SMTP/processor calls, zero real PII.
+3. **Scale & Concurrency:**
+   - `AccountDeletionService` locks `accounts` and `deletion_ledger` rows `FOR UPDATE` inside `withAccountRls`, making repeated or concurrent deletion/reconciliation requests idempotent (`alreadyCompleted` only when both `existingLedger.status === 'completed'` and `account.status === 'deleted'`).
+   - `evaluateDueSchedules` and `reclaimExpiredLeases` iterate active non-deleted `accounts` per-tenant with `withAccountRls` when no `accountId` filter is passed (`shortcut: sequential per-account loop in worker sweep, upgrade to batched/cursor sweep if active account count grows large`).
+4. **Risky-Code Tests:**
+   - Unit (`tests/unit/s00-15-security-deletion.spec.ts`), security (`tests/security/rls-aead-deletion-boundary.spec.ts`), and Testcontainers `postgres:18.7` integration (`tests/integration/s00-15-security-deletion.spec.ts`) cover all positive and negative paths for `P08.4`, `P08.5`, `P08.12`, and `P08.10`, plus full regression across all 10 integration suites under `api_runtime` / `worker_runtime` (`NOBYPASSRLS`).
+5. **Speed & Lean:**
+   - `0` new external npm dependencies; reused `node:crypto`, `zod@4.6.7`, `drizzle-orm@0.45.4`, `better-auth@1.7.29`, and `AccountArtifactPurgePort` structural interface (avoiding a new package dependency in `apps/api/package.json`).
+
+## Round 1 & Round 2 Remediation Summary
+- **Round 1 (`IR-S15-01`..`IR-S15-04`):**
+  - `IR-S15-01`: Updated `audit_events` `WITH CHECK` in `0007_gorgeous_sumo.sql` to permit `account_id IS NULL` system inserts while keeping `USING` strictly tenant-isolated; removed `.returning()` from `PgAuditTrailRepository` insert and added integration coverage under `api_runtime`.
+  - `IR-S15-02`: Added `assertAccountActiveAndNotDeletedInTx` across `acquireLease`, `checkpointStep`, `completeJobRun`, `assertExecutionAuthorized`, and `deletion_ledger` exclusion in `reclaimExpiredLeases` (`packages/jobs/src/runs.ts`), plus `account.status === 'deleted'` guard on `alreadyCompleted` in `deletion-coordinator.ts`.
+  - `IR-S15-03`: Expanded `RLS_ENABLED_TABLES` and `0007_gorgeous_sumo.sql` + `AccountDeletionService` purge to cover `agent_form_checkpoints`, `agent_tool_executions`, `job_checkpoints`, `schedule_occurrences`, and `rate_limit_buckets` (`12` -> `17` tables), and wired `withAccountRls` in `packages/ai-runtime` and `s00-08`.
+  - `IR-S15-04`: Added `deletion_ledger` and `accounts.status !== 'active'` check in `apps/api/src/auth/better-auth.ts` (`databaseHooks.session.create.before`) and asserted sign-in rejection in `s00-15-security-deletion.spec.ts`.
+- **Round 2 (`IR-S15-05`, `IR-S15-06`):**
+  - `IR-S15-05`: Added `discovery_runs` to `RLS_ENABLED_TABLES` (`17` -> `18` tables) and `0007_gorgeous_sumo.sql`, wrapped `discovery_runs` read in `tests/integration/s00-07-job-discovery.spec.ts` with `withAccountRls`, added `isNull(deletionLedger.accountId)` filter to `evaluateDueSchedules` (`packages/jobs/src/scheduler.ts`), and enforced `assertAccountActiveAndNotDeletedInTx` on `enqueueJobRun`, `approveJobRun`, `resumeJobRun` (`runs.ts`) and `triggerManualScheduleRun` (`scheduler.ts`) with negative tests in `rls-aead-deletion-boundary.spec.ts` and `s00-15-security-deletion.spec.ts`.
+  - `IR-S15-06`: Synced `18`-table counts and `ca212f1` base commit metadata across `poc-results/S00-15/{environment.json,report.md,pr-summary.md,results-P08.4.json,results-P08.5.json,results-P08.12.json,results-P08.10.json,agy-review.md,logs/verification-summary.txt}` and executed full clean sequential post-edit verification without reverting `S00-12` metadata.
+
+## Skipped / Unchecked & Risks
+- `O-09` (production legal retention, encrypted field list, KMS/key lifecycle) and `S00-19` (production `pgBackRest`/PITR restore drill) remain downstream and untested against live infrastructure.
+- `apps/mobile/`, `poc-results/S00-01/bluestacks-check.png`, and `Azync_Final_Handoff/` were not touched.
+- Round 3 independent review (`agent-review.md`) and Phase 9 owner acceptance are pending.
+
+## Final Verification Results (Sequential Post-Edit Run)
+- `pnpm check` -> `EXIT 0` (`4m22s`: `eslint .`, `pnpm check:ts`, `mobile:check-version` `3.47.7`, `flutter analyze` `0` issues in `98.1s`)
+- `pnpm test:unit` -> `EXIT 0` (workspace packages + `tests/unit` `10/10` files, `35/35` tests in `11.80s`)
+- `pnpm test:smoke` -> `EXIT 0` (`4/4` in `28734.89ms`)
+- `pnpm test:security` -> `EXIT 0` (`10/10` files, `41/41` tests in `12.36s`)
+- `pnpm exec vitest run tests/integration --fileParallelism=false` -> `EXIT 0` (`10/10` files, `45/45` tests in `382.38s`; `s00-15-security-deletion.spec.ts` `3/3` in `11488ms`)
+- `pnpm poc:validate` -> `EXIT 0` (`14` PoC bundles / `72` results files, `0` schema/link/secret errors)
+- `python tools/validate_handoff.py` -> `EXIT 0` (`22` task cards, acyclic graph, `92` gate records, `22` LV mappings, `4` SHA-pinned workflows)
+- `git diff --check` -> `EXIT 0`
+- `docker ps -a` -> `0` leftover test containers (only `buildx_buildkit_default`)
+
+## Exact Next Action
+- Receiving agent performs Round 3 independent `ponytail-review` of `feat/s00-15-security-deletion` (`poc-results/S00-15/agent-review.md`) before Phase 8 local checkpoint commit.

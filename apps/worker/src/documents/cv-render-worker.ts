@@ -8,6 +8,7 @@ import {
   cvRevisions,
   documentKits,
   jobRuns,
+  withAccountRls,
   type AzyncDatabase,
   type CvArtifactRow,
   type CvRevisionRow,
@@ -159,7 +160,7 @@ export class CvRenderWorker {
     let wroteNewFile = false;
     let txResult: ProcessCvRenderResult;
     try {
-      txResult = await this.db.transaction(async (tx) => {
+      txResult = await withAccountRls(this.db, input.accountId, async (tx) => {
         // Lock revision and job_run FOR UPDATE before writing storage or inserting artifact
         const [revRow] = await tx
           .select()
@@ -320,12 +321,14 @@ export class CvRenderWorker {
     revisionId: string,
     idempotencyKey: string,
   ): Promise<CvArtifactRow | null> {
-    const [existingByKey] = await this.db
-      .select()
-      .from(cvArtifacts)
-      .where(
-        and(eq(cvArtifacts.accountId, accountId), eq(cvArtifacts.idempotencyKey, idempotencyKey)),
-      );
+    const [existingByKey] = await withAccountRls(this.db, accountId, (tx) =>
+      tx
+        .select()
+        .from(cvArtifacts)
+        .where(
+          and(eq(cvArtifacts.accountId, accountId), eq(cvArtifacts.idempotencyKey, idempotencyKey)),
+        ),
+    );
     if (existingByKey) {
       if (existingByKey.deletedAt !== null || existingByKey.status === 'purged') {
         throw new SafeAppError('NOT_FOUND', 'CV artifact has been deleted');
@@ -333,10 +336,12 @@ export class CvRenderWorker {
       return existingByKey;
     }
 
-    const [existingByRevision] = await this.db
-      .select()
-      .from(cvArtifacts)
-      .where(eq(cvArtifacts.revisionId, revisionId));
+    const [existingByRevision] = await withAccountRls(this.db, accountId, (tx) =>
+      tx
+        .select()
+        .from(cvArtifacts)
+        .where(eq(cvArtifacts.revisionId, revisionId)),
+    );
     if (existingByRevision) {
       if (existingByRevision.accountId !== accountId) {
         throw new SafeAppError('NOT_FOUND', 'CV revision not found');
@@ -370,35 +375,38 @@ export class CvRenderWorker {
       throw new SafeAppError('NOT_FOUND', 'Artifact not found');
     }
 
-    const [artifact] = await this.db
-      .select()
-      .from(cvArtifacts)
-      .where(
-        and(
-          eq(cvArtifacts.revisionId, req.revisionId),
-          eq(cvArtifacts.accountId, req.accountId),
-          isNull(cvArtifacts.deletedAt),
-        ),
-      );
+    const { artifact } = await withAccountRls(this.db, req.accountId, async (tx) => {
+      const [foundArtifact] = await tx
+        .select()
+        .from(cvArtifacts)
+        .where(
+          and(
+            eq(cvArtifacts.revisionId, req.revisionId),
+            eq(cvArtifacts.accountId, req.accountId),
+            isNull(cvArtifacts.deletedAt),
+          ),
+        );
 
-    if (!artifact || artifact.status !== 'ready') {
-      throw new SafeAppError('NOT_FOUND', 'Artifact not found');
-    }
+      if (!foundArtifact || foundArtifact.status !== 'ready') {
+        throw new SafeAppError('NOT_FOUND', 'Artifact not found');
+      }
 
-    const [revision] = await this.db
-      .select()
-      .from(cvRevisions)
-      .where(
-        and(
-          eq(cvRevisions.id, req.revisionId),
-          eq(cvRevisions.accountId, req.accountId),
-          isNull(cvRevisions.deletedAt),
-        ),
-      );
+      const [foundRevision] = await tx
+        .select()
+        .from(cvRevisions)
+        .where(
+          and(
+            eq(cvRevisions.id, req.revisionId),
+            eq(cvRevisions.accountId, req.accountId),
+            isNull(cvRevisions.deletedAt),
+          ),
+        );
 
-    if (!revision || !revision.isApproved) {
-      throw new SafeAppError('NOT_FOUND', 'Approved CV revision not found');
-    }
+      if (!foundRevision || !foundRevision.isApproved) {
+        throw new SafeAppError('NOT_FOUND', 'Approved CV revision not found');
+      }
+      return { artifact: foundArtifact, revision: foundRevision };
+    });
 
     assertRevisionArtifactBinding(
       {
@@ -425,30 +433,32 @@ export class CvRenderWorker {
       artifact.pdfChecksum,
     );
 
-    await this.db.insert(auditEvents).values({
-      id: `aud_${randomUUID()}`,
-      accountId: req.accountId,
-      actorRole: 'worker_runtime',
-      action: auditAction,
-      targetType: 'cv_artifact',
-      targetId: artifact.id,
-      outcome: 'succeeded',
-      reasonCode: null,
-      requestId: null,
-      traceId: null,
-      maskedPayload: {
-        revisionId: req.revisionId,
-        templateId: artifact.templateId,
-        revisionNumber: artifact.revisionNumber,
-      },
-      createdAt: new Date(),
-    });
+    await withAccountRls(this.db, req.accountId, (tx) =>
+      tx.insert(auditEvents).values({
+        id: `aud_${randomUUID()}`,
+        accountId: req.accountId,
+        actorRole: 'worker_runtime',
+        action: auditAction,
+        targetType: 'cv_artifact',
+        targetId: artifact.id,
+        outcome: 'succeeded',
+        reasonCode: null,
+        requestId: null,
+        traceId: null,
+        maskedPayload: {
+          revisionId: req.revisionId,
+          templateId: artifact.templateId,
+          revisionNumber: artifact.revisionNumber,
+        },
+        createdAt: new Date(),
+      }),
+    );
 
     return { artifact, pdfBytes };
   }
 
   async purgeAccountCvData(accountId: string, now: Date = new Date()): Promise<{ purgedFiles: number }> {
-    await this.db.transaction(async (tx) => {
+    await withAccountRls(this.db, accountId, async (tx) => {
       await tx
         .update(cvArtifacts)
         .set({ status: 'purged', deletedAt: now, updatedAt: now })
@@ -495,45 +505,47 @@ export class CvRenderWorker {
     expectedApprovalVersion: number,
     expectedConsentVersion: number,
   ): Promise<CvRevisionRow> {
-    const [revision] = await this.db
-      .select()
-      .from(cvRevisions)
-      .where(
-        and(
-          eq(cvRevisions.id, revisionId),
-          eq(cvRevisions.accountId, accountId),
-          isNull(cvRevisions.deletedAt),
-        ),
-      );
+    return withAccountRls(this.db, accountId, async (tx) => {
+      const [revision] = await tx
+        .select()
+        .from(cvRevisions)
+        .where(
+          and(
+            eq(cvRevisions.id, revisionId),
+            eq(cvRevisions.accountId, accountId),
+            isNull(cvRevisions.deletedAt),
+          ),
+        );
 
-    if (!revision) {
-      throw new SafeAppError('NOT_FOUND', 'CV revision not found');
-    }
-    if (!revision.isApproved) {
-      throw new SafeAppError('APPROVAL_REQUIRED', 'CV revision is not approved for PDF export');
-    }
-    if (revision.approvalVersion !== expectedApprovalVersion) {
-      throw new SafeAppError('VERSION_CONFLICT', 'Stale CV revision approvalVersion');
-    }
-    if (revision.consentVersion !== expectedConsentVersion) {
-      throw new SafeAppError('VERSION_CONFLICT', 'Stale CV revision consentVersion');
-    }
+      if (!revision) {
+        throw new SafeAppError('NOT_FOUND', 'CV revision not found');
+      }
+      if (!revision.isApproved) {
+        throw new SafeAppError('APPROVAL_REQUIRED', 'CV revision is not approved for PDF export');
+      }
+      if (revision.approvalVersion !== expectedApprovalVersion) {
+        throw new SafeAppError('VERSION_CONFLICT', 'Stale CV revision approvalVersion');
+      }
+      if (revision.consentVersion !== expectedConsentVersion) {
+        throw new SafeAppError('VERSION_CONFLICT', 'Stale CV revision consentVersion');
+      }
 
-    const [draft] = await this.db
-      .select({ id: cvDrafts.id })
-      .from(cvDrafts)
-      .where(
-        and(
-          eq(cvDrafts.id, revision.draftId),
-          eq(cvDrafts.accountId, accountId),
-          isNull(cvDrafts.deletedAt),
-        ),
-      );
+      const [draft] = await tx
+        .select({ id: cvDrafts.id })
+        .from(cvDrafts)
+        .where(
+          and(
+            eq(cvDrafts.id, revision.draftId),
+            eq(cvDrafts.accountId, accountId),
+            isNull(cvDrafts.deletedAt),
+          ),
+        );
 
-    if (!draft) {
-      throw new SafeAppError('NOT_FOUND', 'CV draft deleted');
-    }
+      if (!draft) {
+        throw new SafeAppError('NOT_FOUND', 'CV draft deleted');
+      }
 
-    return revision;
+      return revision;
+    });
   }
 }

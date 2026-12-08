@@ -1,0 +1,56 @@
+{
+  "gateId": "P08.12",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ca212f1",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261207
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Guarded POST /me/delete, session/job/schedule/artifact/processor purge, partial failure reconciliation, and deletion_ledger restore check"
+  },
+  "criteria": [
+    {
+      "id": "P08.12.immediate_fence_and_purge",
+      "expected": "Account deletion blocks private access immediately, revokes Better Auth sessions, fences queued jobs/schedules, purges DB rows and local CV artifacts, and calls synthetic processor sink.",
+      "actual": "Verified in tests/integration/s00-15-security-deletion.spec.ts with POST /me/delete, FakeProcessorDeletionSink (paidProviderCalls: 0), LocalPrivateArtifactStorage, and redacted audit_events.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p0812-and-p0810-account-deletion-reconciliation-and-restore-fencing",
+        "metrics.json",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P08.12.partial_failure_reconciliation",
+      "expected": "Simulated storage or processor deletion failure never reports completed deletion; records reconcile_required and supports idempotent retry.",
+      "actual": "Simulated processor failure returned HTTP 503, persisted deletion_ledger.status='reconcile_required', and subsequent retry completed cleanly.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p0812-and-p0810-account-deletion-reconciliation-and-restore-fencing",
+        "logs/verification-summary.txt"
+      ]
+    },
+    {
+      "id": "P08.12.restore_time_deletion_ledger_survival",
+      "expected": "Immutable deletion_ledger survives synthetic DB snapshot restore so resurrected deleted accounts remain blocked.",
+      "actual": "Restoring accounts.status='active' while deletion_ledger tombstone persisted kept assertAccountActiveAndNotDeleted, Better Auth session creation, @azync/jobs worker fences (acquireLease/assertExecutionAuthorized/reclaimExpiredLeases), and GET /me blocked, and re-running deletion re-purged cleanly.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p0812-and-p0810-account-deletion-reconciliation-and-restore-fencing",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Uses FakeProcessorDeletionSink (paidProviderCalls: 0) and synthetic snapshot simulation; production VPS pgBackRest/PITR restore drill belongs to S00-19 and legal retention policy to O-09."
+  ]
+}

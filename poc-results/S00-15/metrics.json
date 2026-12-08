@@ -1,0 +1,32 @@
+{
+  "taskId": "S00-15",
+  "seed": 20261207,
+  "paidProviderCalls": 0,
+  "costUsd": 0,
+  "newExternalNpmDeps": 0,
+  "rls": {
+    "tablesEnforced": 18,
+    "forceRowLevelSecurity": true,
+    "missingContextRowsReturned": 0,
+    "crossTenantRowsReturned": 0,
+    "poolReuseRollbackLeakCount": 0
+  },
+  "aead": {
+    "algorithm": "aes-256-gcm",
+    "ivBytes": 12,
+    "tagBytes": 16,
+    "keyBytes": 32,
+    "backupRecordsVerified": 2,
+    "backupRecordsRotated": 1,
+    "backupRecoveryFailures": 0,
+    "secretCanaryLeaks": 0
+  },
+  "deletion": {
+    "partialFailureReconcileRequiredVerified": true,
+    "falseSuccessOnFailureCount": 0,
+    "sessionsRevokedCount": 1,
+    "jobRunsFencedCount": 1,
+    "schedulesRevokedCount": 1,
+    "restoredDeletedAccountBlocked": true
+  }
+}

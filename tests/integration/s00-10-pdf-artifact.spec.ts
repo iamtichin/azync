@@ -14,6 +14,7 @@ import {
   cvRevisions,
   documentKits,
   jobRuns,
+  withAccountRls,
   type DbConnection,
 } from '@azync/database';
 import {
@@ -436,19 +437,21 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
       ],
     });
 
-    await apiConn.db.insert(documentKits).values({
-      id: kit.kitId,
-      accountId: 'acct_alpha',
-      jobRunId: null,
-      targetRole: kit.targetRole,
-      targetCompany: kit.targetCompany,
-      verifiedEvidence: kit.verifiedEvidence,
-      claims: kit.claims,
-      kitChecksum: kit.kitChecksum,
-      deletedAt: null,
-      createdAt: now,
-      updatedAt: now,
-    });
+    await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx.insert(documentKits).values({
+        id: kit.kitId,
+        accountId: 'acct_alpha',
+        jobRunId: null,
+        targetRole: kit.targetRole,
+        targetCompany: kit.targetCompany,
+        verifiedEvidence: kit.verifiedEvidence,
+        claims: kit.claims,
+        kitChecksum: kit.kitChecksum,
+        deletedAt: null,
+        createdAt: now,
+        updatedAt: now,
+      }),
+    );
 
     const snapshotAlpha: CvRenderSnapshotInput = {
       templateId: 'classic_placeholder_v1',
@@ -465,35 +468,37 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
     };
     const alphaChecksum = computeSnapshotChecksum(snapshotAlpha);
 
-    await apiConn.db.insert(cvDrafts).values({
-      id: 'draft_alpha_1',
-      accountId: 'acct_alpha',
-      templateId: 'classic_placeholder_v1',
-      templateVersion: '1.0.0',
-      title: 'Alpha CV',
-      profileData: fixtures.normalVietnameseProfile,
-      revisionCounter: 1,
-      deletedAt: null,
-      createdAt: now,
-      updatedAt: now,
-    });
+    await withAccountRls(apiConn.db, 'acct_alpha', async (tx) => {
+      await tx.insert(cvDrafts).values({
+        id: 'draft_alpha_1',
+        accountId: 'acct_alpha',
+        templateId: 'classic_placeholder_v1',
+        templateVersion: '1.0.0',
+        title: 'Alpha CV',
+        profileData: fixtures.normalVietnameseProfile,
+        revisionCounter: 1,
+        deletedAt: null,
+        createdAt: now,
+        updatedAt: now,
+      });
 
-    await apiConn.db.insert(cvRevisions).values({
-      id: 'rev_alpha_1',
-      draftId: 'draft_alpha_1',
-      accountId: 'acct_alpha',
-      kitId: kit.kitId,
-      jobRunId: null,
-      revisionNumber: 1,
-      templateId: 'classic_placeholder_v1',
-      templateVersion: '1.0.0',
-      snapshotData: snapshotAlpha,
-      snapshotChecksum: alphaChecksum,
-      approvalVersion: 1,
-      consentVersion: 1,
-      isApproved: true,
-      deletedAt: null,
-      createdAt: now,
+      await tx.insert(cvRevisions).values({
+        id: 'rev_alpha_1',
+        draftId: 'draft_alpha_1',
+        accountId: 'acct_alpha',
+        kitId: kit.kitId,
+        jobRunId: null,
+        revisionNumber: 1,
+        templateId: 'classic_placeholder_v1',
+        templateVersion: '1.0.0',
+        snapshotData: snapshotAlpha,
+        snapshotChecksum: alphaChecksum,
+        approvalVersion: 1,
+        consentVersion: 1,
+        isApproved: true,
+        deletedAt: null,
+        createdAt: now,
+      });
     });
 
     // Real sandbox renderer adapter
@@ -542,10 +547,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
       }),
     ).rejects.toThrow(/Simulated storage write failure/);
     expect(storage.listTempFiles('acct_alpha')).toEqual([]);
-    const rowsAfterStoreFail = await workerConn.db
-      .select()
-      .from(cvArtifacts)
-      .where(eq(cvArtifacts.revisionId, 'rev_alpha_1'));
+    const rowsAfterStoreFail = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(cvArtifacts)
+        .where(eq(cvArtifacts.revisionId, 'rev_alpha_1')),
+    );
     expect(rowsAfterStoreFail).toHaveLength(0);
 
     // 1b. Simulated DB failure after storage write rolls back artifact blob cleanly
@@ -573,10 +580,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
       }),
     ).rejects.toThrow(/Simulated DB failure after storage write/);
     expect(storage.listTempFiles('acct_alpha')).toEqual([]);
-    const rowsAfterDbFail = await workerConn.db
-      .select()
-      .from(cvArtifacts)
-      .where(eq(cvArtifacts.revisionId, 'rev_alpha_1'));
+    const rowsAfterDbFail = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(cvArtifacts)
+        .where(eq(cvArtifacts.revisionId, 'rev_alpha_1')),
+    );
     expect(rowsAfterDbFail).toHaveLength(0);
 
     // 1c. Stale approvalVersion rejected before render/commit
@@ -639,10 +648,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
     const revokingWorker = new CvRenderWorker(workerConn.db, storage, {
       async renderPdf(snapshot) {
         const res = await dockerRenderer.renderPdf(snapshot);
-        await apiConn.db
-          .update(jobRuns)
-          .set({ consentRevokedAt: now, updatedAt: now })
-          .where(eq(jobRuns.id, midRevokeEnqueue.jobRun.id));
+        await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+          tx
+            .update(jobRuns)
+            .set({ consentRevokedAt: now, updatedAt: now })
+            .where(eq(jobRuns.id, midRevokeEnqueue.jobRun.id)),
+        );
         return res;
       },
     });
@@ -664,10 +675,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
     expect(() => storage.readArtifactVerified('acct_alpha', 'rev_alpha_1', '0'.repeat(64))).toThrow(
       /not found/i,
     );
-    const rowsAfterMidRevoke = await workerConn.db
-      .select()
-      .from(cvArtifacts)
-      .where(eq(cvArtifacts.revisionId, 'rev_alpha_1'));
+    const rowsAfterMidRevoke = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(cvArtifacts)
+        .where(eq(cvArtifacts.revisionId, 'rev_alpha_1')),
+    );
     expect(rowsAfterMidRevoke).toHaveLength(0);
 
     // 2. Successful enqueue + render commit
@@ -717,10 +730,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
     });
     expect(secondCommit.deduplicated).toBe(true);
     expect(secondCommit.artifact.id).toBe(firstCommit.artifact.id);
-    const [dupRunRow] = await workerConn.db
-      .select()
-      .from(jobRuns)
-      .where(eq(jobRuns.id, dupEnqueue.jobRun.id));
+    const [dupRunRow] = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(jobRuns)
+        .where(eq(jobRuns.id, dupEnqueue.jobRun.id)),
+    );
     expect(dupRunRow?.status).toBe('succeeded');
 
     // 4. Preview and Export serve identical bytes from same approved revision
@@ -777,34 +792,36 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
       revisionNumber: 1,
       profile: fixtures.minimalMissingSectionsProfile,
     };
-    await apiConn.db.insert(cvDrafts).values({
-      id: 'draft_beta_1',
-      accountId: 'acct_beta',
-      templateId: 'modern_placeholder_v1',
-      templateVersion: '1.0.0',
-      title: 'Beta CV',
-      profileData: fixtures.minimalMissingSectionsProfile,
-      revisionCounter: 1,
-      deletedAt: null,
-      createdAt: now,
-      updatedAt: now,
-    });
-    await apiConn.db.insert(cvRevisions).values({
-      id: 'rev_beta_1',
-      draftId: 'draft_beta_1',
-      accountId: 'acct_beta',
-      kitId: null,
-      jobRunId: null,
-      revisionNumber: 1,
-      templateId: 'modern_placeholder_v1',
-      templateVersion: '1.0.0',
-      snapshotData: snapshotBeta,
-      snapshotChecksum: computeSnapshotChecksum(snapshotBeta),
-      approvalVersion: 1,
-      consentVersion: 1,
-      isApproved: true,
-      deletedAt: null,
-      createdAt: now,
+    await withAccountRls(apiConn.db, 'acct_beta', async (tx) => {
+      await tx.insert(cvDrafts).values({
+        id: 'draft_beta_1',
+        accountId: 'acct_beta',
+        templateId: 'modern_placeholder_v1',
+        templateVersion: '1.0.0',
+        title: 'Beta CV',
+        profileData: fixtures.minimalMissingSectionsProfile,
+        revisionCounter: 1,
+        deletedAt: null,
+        createdAt: now,
+        updatedAt: now,
+      });
+      await tx.insert(cvRevisions).values({
+        id: 'rev_beta_1',
+        draftId: 'draft_beta_1',
+        accountId: 'acct_beta',
+        kitId: null,
+        jobRunId: null,
+        revisionNumber: 1,
+        templateId: 'modern_placeholder_v1',
+        templateVersion: '1.0.0',
+        snapshotData: snapshotBeta,
+        snapshotChecksum: computeSnapshotChecksum(snapshotBeta),
+        approvalVersion: 1,
+        consentVersion: 1,
+        isApproved: true,
+        deletedAt: null,
+        createdAt: now,
+      });
     });
     const [alpha2Enqueue, beta1Enqueue] = await Promise.all([
       enqueueCvRenderJob(apiConn.db, apiBoss, {
@@ -862,23 +879,25 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
       profile: fixtures.normalVietnameseProfile,
     };
     const alpha2Checksum = computeSnapshotChecksum(snapshotAlpha2);
-    await apiConn.db.insert(cvRevisions).values({
-      id: 'rev_alpha_2',
-      draftId: 'draft_alpha_1',
-      accountId: 'acct_alpha',
-      kitId: null,
-      jobRunId: null,
-      revisionNumber: 2,
-      templateId: 'modern_placeholder_v1',
-      templateVersion: '1.0.0',
-      snapshotData: snapshotAlpha2,
-      snapshotChecksum: alpha2Checksum,
-      approvalVersion: 1,
-      consentVersion: 1,
-      isApproved: true,
-      deletedAt: null,
-      createdAt: now,
-    });
+    await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx.insert(cvRevisions).values({
+        id: 'rev_alpha_2',
+        draftId: 'draft_alpha_1',
+        accountId: 'acct_alpha',
+        kitId: null,
+        jobRunId: null,
+        revisionNumber: 2,
+        templateId: 'modern_placeholder_v1',
+        templateVersion: '1.0.0',
+        snapshotData: snapshotAlpha2,
+        snapshotChecksum: alpha2Checksum,
+        approvalVersion: 1,
+        consentVersion: 1,
+        isApproved: true,
+        deletedAt: null,
+        createdAt: now,
+      }),
+    );
     const postCommitFailEnqueue = await enqueueCvRenderJob(apiConn.db, apiBoss, {
       accountId: 'acct_alpha',
       revisionId: 'rev_alpha_2',
@@ -902,10 +921,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
         now,
       }),
     ).rejects.toThrow(/Simulated completeJobRun failure after commit/);
-    const [alpha2Artifact] = await workerConn.db
-      .select()
-      .from(cvArtifacts)
-      .where(eq(cvArtifacts.revisionId, 'rev_alpha_2'));
+    const [alpha2Artifact] = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(cvArtifacts)
+        .where(eq(cvArtifacts.revisionId, 'rev_alpha_2')),
+    );
     expect(alpha2Artifact?.status).toBe('ready');
     const alpha2Preview = await worker.getArtifactForPreview({
       accountId: 'acct_alpha',
@@ -926,23 +947,25 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
       profile: fixtures.normalVietnameseProfile,
     };
     const alpha3Checksum = computeSnapshotChecksum(snapshotAlpha3);
-    await apiConn.db.insert(cvRevisions).values({
-      id: 'rev_alpha_3',
-      draftId: 'draft_alpha_1',
-      accountId: 'acct_alpha',
-      kitId: null,
-      jobRunId: null,
-      revisionNumber: 3,
-      templateId: 'classic_placeholder_v1',
-      templateVersion: '1.0.0',
-      snapshotData: snapshotAlpha3,
-      snapshotChecksum: alpha3Checksum,
-      approvalVersion: 1,
-      consentVersion: 1,
-      isApproved: true,
-      deletedAt: null,
-      createdAt: now,
-    });
+    await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx.insert(cvRevisions).values({
+        id: 'rev_alpha_3',
+        draftId: 'draft_alpha_1',
+        accountId: 'acct_alpha',
+        kitId: null,
+        jobRunId: null,
+        revisionNumber: 3,
+        templateId: 'classic_placeholder_v1',
+        templateVersion: '1.0.0',
+        snapshotData: snapshotAlpha3,
+        snapshotChecksum: alpha3Checksum,
+        approvalVersion: 1,
+        consentVersion: 1,
+        isApproved: true,
+        deletedAt: null,
+        createdAt: now,
+      }),
+    );
     const zombieEnqueue = await enqueueCvRenderJob(apiConn.db, apiBoss, {
       accountId: 'acct_alpha',
       revisionId: 'rev_alpha_3',
@@ -954,10 +977,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
     const zombieWorker = new CvRenderWorker(workerConn.db, storage, {
       async renderPdf(snapshot) {
         const res = await dockerRenderer.renderPdf(snapshot);
-        await apiConn.db
-          .update(jobRuns)
-          .set({ leaseToken: 'lease_stolen_by_other_worker', version: 99, updatedAt: now })
-          .where(eq(jobRuns.id, zombieEnqueue.jobRun.id));
+        await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+          tx
+            .update(jobRuns)
+            .set({ leaseToken: 'lease_stolen_by_other_worker', version: 99, updatedAt: now })
+            .where(eq(jobRuns.id, zombieEnqueue.jobRun.id)),
+        );
         return res;
       },
     });
@@ -975,10 +1000,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
         now,
       }),
     ).rejects.toThrow(/Zombie render rejected/);
-    const rowsAfterZombie = await workerConn.db
-      .select()
-      .from(cvArtifacts)
-      .where(eq(cvArtifacts.revisionId, 'rev_alpha_3'));
+    const rowsAfterZombie = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(cvArtifacts)
+        .where(eq(cvArtifacts.revisionId, 'rev_alpha_3')),
+    );
     expect(rowsAfterZombie).toHaveLength(0);
 
     // 6e. Same-revision concurrent worker race yields one deduplicated:false and one deduplicated:true, both job_runs succeeded
@@ -1038,14 +1065,11 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
       expectedPdfChecksum: raceRes1.artifact.pdfChecksum,
     });
     expect(racePreview.pdfBytes.subarray(0, 4).toString('ascii')).toBe('%PDF');
-    const [raceRun1] = await workerConn.db
-      .select()
-      .from(jobRuns)
-      .where(eq(jobRuns.id, raceEnqueue1.jobRun.id));
-    const [raceRun2] = await workerConn.db
-      .select()
-      .from(jobRuns)
-      .where(eq(jobRuns.id, raceEnqueue2.jobRun.id));
+    const [raceRun1, raceRun2] = await withAccountRls(workerConn.db, 'acct_alpha', async (tx) => {
+      const [r1] = await tx.select().from(jobRuns).where(eq(jobRuns.id, raceEnqueue1.jobRun.id));
+      const [r2] = await tx.select().from(jobRuns).where(eq(jobRuns.id, raceEnqueue2.jobRun.id));
+      return [r1, r2];
+    });
     expect(raceRun1?.status).toBe('succeeded');
     expect(raceRun2?.status).toBe('succeeded');
 
@@ -1064,10 +1088,12 @@ describe('S00-10 Real Docker Chromium + Poppler & PostgreSQL Worker Integration 
       }),
     ).rejects.toThrow(/not found/i);
 
-    const audits = await workerConn.db
-      .select()
-      .from(auditEvents)
-      .where(and(eq(auditEvents.accountId, 'acct_alpha')));
+    const audits = await withAccountRls(workerConn.db, 'acct_alpha', (tx) =>
+      tx
+        .select()
+        .from(auditEvents)
+        .where(and(eq(auditEvents.accountId, 'acct_alpha'))),
+    );
     expect(audits.some((a) => a.action === 'cv.artifact.committed')).toBe(true);
     expect(audits.some((a) => a.action === 'cv.artifact.previewed')).toBe(true);
     expect(audits.some((a) => a.action === 'cv.artifact.exported')).toBe(true);

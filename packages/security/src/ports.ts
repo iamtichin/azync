@@ -3,8 +3,10 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 import {
   accounts,
   auditEvents,
+  setAccountRlsInTx,
   usageEvents,
   usageReservations,
+  withAccountRls,
   type AuditEventRow,
   type AzyncDatabase,
   type UsageEventRow,
@@ -119,6 +121,7 @@ export class PgUsageLedgerRepository {
       throw new SafeAppError('VALIDATION_FAILED', 'idempotencyKey and payloadHash are required');
     }
 
+    await setAccountRlsInTx(tx, input.accountId);
     await this.lockAccount(tx, input.accountId);
 
     const existing = await tx
@@ -191,6 +194,7 @@ export class PgUsageLedgerRepository {
     }
 
     return this.db.transaction(async (tx) => {
+      await setAccountRlsInTx(tx, input.accountId);
       await this.lockAccount(tx, input.accountId);
 
       const [reservation] = await tx
@@ -240,6 +244,7 @@ export class PgUsageLedgerRepository {
     const normalized = normalizeUsageMeasurement(input);
 
     return this.db.transaction(async (tx) => {
+      await setAccountRlsInTx(tx, input.accountId);
       await this.lockAccount(tx, input.accountId);
 
       const existing = await tx
@@ -321,7 +326,20 @@ export class PgAuditTrailRepository {
     fn: (tx: AzyncTransaction) => Promise<T>,
   ): Promise<{ result: T; auditEvent: AuditEventRow }> {
     return this.db.transaction(async (tx) => {
-      const result = await fn(tx);
+      if (auditInput.accountId && auditInput.accountId.trim().length > 0) {
+        await setAccountRlsInTx(tx, auditInput.accountId);
+      }
+      let result: T;
+      try {
+        result = await fn(tx);
+      } catch (err) {
+        if (err instanceof SafeAppError) {
+          throw err;
+        }
+        throw new SafeAppError('AUDIT_FAILED', 'Audited mutation failed; transaction rolled back', {
+          cause: err,
+        });
+      }
 
       const sanitizedPayload = redactSensitiveValue(auditInput.maskedPayload) as Record<
         string,
@@ -346,27 +364,23 @@ export class PgAuditTrailRepository {
       }
 
       try {
-        const [auditEvent] = await tx
-          .insert(auditEvents)
-          .values({
-            id: `aud_${randomUUID()}`,
-            accountId: auditInput.accountId ?? null,
-            actorRole: auditInput.actorRole,
-            action: auditInput.action,
-            targetType: auditInput.targetType,
-            targetId: auditInput.targetId,
-            outcome: auditInput.outcome,
-            reasonCode: auditInput.reasonCode ?? null,
-            requestId: auditInput.requestId ?? null,
-            traceId: auditInput.traceId ?? null,
-            maskedPayload: sanitizedPayload,
-            createdAt: auditInput.now ?? new Date(),
-          })
-          .returning();
+        const auditEvent: AuditEventRow = {
+          id: `aud_${randomUUID()}`,
+          accountId: auditInput.accountId ?? null,
+          actorRole: auditInput.actorRole,
+          action: auditInput.action,
+          targetType: auditInput.targetType,
+          targetId: auditInput.targetId,
+          outcome: auditInput.outcome,
+          reasonCode: auditInput.reasonCode ?? null,
+          requestId: auditInput.requestId ?? null,
+          traceId: auditInput.traceId ?? null,
+          maskedPayload: sanitizedPayload,
+          createdAt: auditInput.now ?? new Date(),
+        };
+        // Omit RETURNING so system/unauthenticated inserts (accountId: null) do not require SELECT visibility
+        await tx.insert(auditEvents).values(auditEvent);
 
-        if (!auditEvent) {
-          throw new SafeAppError('AUDIT_FAILED', 'Mandatory audit write returned no row');
-        }
         return { result, auditEvent };
       } catch (err) {
         if (err instanceof SafeAppError) {
@@ -388,12 +402,14 @@ export class PgOperatorMaskedQueryRepository {
   ): Promise<MaskedAuditEventView[]> {
     const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
     const rows = options.accountId
-      ? await this.db
-          .select()
-          .from(auditEvents)
-          .where(eq(auditEvents.accountId, options.accountId))
-          .orderBy(desc(auditEvents.createdAt))
-          .limit(limit)
+      ? await withAccountRls(this.db, options.accountId, (tx) =>
+          tx
+            .select()
+            .from(auditEvents)
+            .where(eq(auditEvents.accountId, options.accountId!))
+            .orderBy(desc(auditEvents.createdAt))
+            .limit(limit),
+        )
       : await this.db
           .select()
           .from(auditEvents)
@@ -421,12 +437,14 @@ export class PgOperatorMaskedQueryRepository {
   ): Promise<MaskedUsageEventView[]> {
     const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
     const rows = options.accountId
-      ? await this.db
-          .select()
-          .from(usageEvents)
-          .where(eq(usageEvents.accountId, options.accountId))
-          .orderBy(desc(usageEvents.createdAt))
-          .limit(limit)
+      ? await withAccountRls(this.db, options.accountId, (tx) =>
+          tx
+            .select()
+            .from(usageEvents)
+            .where(eq(usageEvents.accountId, options.accountId!))
+            .orderBy(desc(usageEvents.createdAt))
+            .limit(limit),
+        )
       : await this.db
           .select()
           .from(usageEvents)

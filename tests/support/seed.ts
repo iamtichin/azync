@@ -1,4 +1,4 @@
-import { accounts, syntheticItems, type AzyncDatabase } from '@azync/database';
+import { accounts, setAccountRlsInTx, syntheticItems, type AzyncDatabase } from '@azync/database';
 import { loadSyntheticAccountsFixture } from '../fixtures/index.js';
 import { ControlledClock } from './clock.js';
 
@@ -50,6 +50,7 @@ export async function seedSyntheticAccounts(
         });
 
       for (const item of acct.items) {
+        await setAccountRlsInTx(tx, acct.id);
         const itemTime = new Date(acctTime.getTime() + item.sequence * 100);
         await tx
           .insert(syntheticItems)

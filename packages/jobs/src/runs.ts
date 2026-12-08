@@ -2,9 +2,13 @@ import { randomUUID } from 'node:crypto';
 import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm';
 import { fromDrizzle, type PgBoss } from 'pg-boss';
 import {
+  accounts,
+  deletionLedger,
   jobCheckpoints,
   jobRuns,
   scheduleDefinitions,
+  setAccountRlsInTx,
+  withAccountRls,
   type AzyncDatabase,
   type JobCheckpointRow,
   type JobRunRow,
@@ -15,6 +19,31 @@ import { validateJobPayloadAllowlist } from './payload.js';
 import { enforceRateLimit } from './rate-limit.js';
 
 export type AzyncTx = Parameters<Parameters<AzyncDatabase['transaction']>[0]>[0];
+
+export async function assertAccountActiveAndNotDeletedInTx(
+  tx: AzyncTx,
+  accountId: string,
+): Promise<void> {
+  const [ledger] = await tx
+    .select({ accountId: deletionLedger.accountId })
+    .from(deletionLedger)
+    .where(eq(deletionLedger.accountId, accountId))
+    .limit(1);
+
+  if (ledger) {
+    throw new SafeAppError('FORBIDDEN', 'Account is deleted or pending deletion');
+  }
+
+  const [account] = await tx
+    .select({ status: accounts.status })
+    .from(accounts)
+    .where(eq(accounts.id, accountId))
+    .limit(1);
+
+  if (!account || account.status !== 'active') {
+    throw new SafeAppError('FORBIDDEN', 'Account is not active');
+  }
+}
 
 export interface EnqueueJobRunInput {
   id?: string;
@@ -95,6 +124,8 @@ export async function enqueueJobRun(
   }
 
   return db.transaction(async (tx) => {
+    await setAccountRlsInTx(tx, input.accountId);
+    await assertAccountActiveAndNotDeletedInTx(tx, input.accountId);
     const [existing] = await tx
       .select()
       .from(jobRuns)
@@ -195,6 +226,8 @@ export async function acquireLease(db: AzyncDatabase, input: AcquireLeaseInput):
   const leaseToken = `lease_${randomUUID()}`;
 
   return db.transaction(async (tx) => {
+    await setAccountRlsInTx(tx, input.accountId);
+    await assertAccountActiveAndNotDeletedInTx(tx, input.accountId);
     const [current] = await tx
       .select()
       .from(jobRuns)
@@ -267,26 +300,28 @@ export async function renewLease(db: AzyncDatabase, input: RenewLeaseInput): Pro
   const now = input.now ?? new Date();
   const leaseExpiresAt = new Date(now.getTime() + input.leaseDurationMs);
 
-  const [updated] = await db
-    .update(jobRuns)
-    .set({
-      leaseExpiresAt,
-      heartbeatAt: now,
-      version: input.expectedVersion + 1,
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(jobRuns.id, input.jobRunId),
-        eq(jobRuns.accountId, input.accountId),
-        eq(jobRuns.status, 'running'),
-        eq(jobRuns.leaseToken, input.leaseToken),
-        eq(jobRuns.version, input.expectedVersion),
-        gt(jobRuns.leaseExpiresAt, now),
-        isNull(jobRuns.consentRevokedAt),
-      ),
-    )
-    .returning();
+  const [updated] = await withAccountRls(db, input.accountId, (tx) =>
+    tx
+      .update(jobRuns)
+      .set({
+        leaseExpiresAt,
+        heartbeatAt: now,
+        version: input.expectedVersion + 1,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(jobRuns.id, input.jobRunId),
+          eq(jobRuns.accountId, input.accountId),
+          eq(jobRuns.status, 'running'),
+          eq(jobRuns.leaseToken, input.leaseToken),
+          eq(jobRuns.version, input.expectedVersion),
+          gt(jobRuns.leaseExpiresAt, now),
+          isNull(jobRuns.consentRevokedAt),
+        ),
+      )
+      .returning(),
+  );
 
   if (!updated) {
     throw new SafeAppError('VERSION_CONFLICT', 'Stale or expired lease cannot be renewed');
@@ -316,6 +351,8 @@ export async function checkpointStep(
   const now = input.now ?? new Date();
 
   return db.transaction(async (tx) => {
+    await setAccountRlsInTx(tx, input.accountId);
+    await assertAccountActiveAndNotDeletedInTx(tx, input.accountId);
     const [run] = await tx
       .select()
       .from(jobRuns)
@@ -399,6 +436,8 @@ export async function completeJobRun(
   const now = input.now ?? new Date();
 
   return db.transaction(async (tx) => {
+    await setAccountRlsInTx(tx, input.accountId);
+    await assertAccountActiveAndNotDeletedInTx(tx, input.accountId);
     const [run] = await tx
       .select()
       .from(jobRuns)
@@ -468,30 +507,32 @@ export async function transitionToWaiting(
 ): Promise<JobRunRow> {
   const now = input.now ?? new Date();
 
-  const [updated] = await db
-    .update(jobRuns)
-    .set({
-      status: input.waitType,
-      approvalState: input.waitType === 'waiting_approval' ? 'pending' : 'none',
-      approvalVersion:
-        input.waitType === 'waiting_approval' ? sql`${jobRuns.approvalVersion} + 1` : jobRuns.approvalVersion,
-      leaseOwner: null,
-      leaseToken: null,
-      leaseExpiresAt: null,
-      version: input.expectedVersion + 1,
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(jobRuns.id, input.jobRunId),
-        eq(jobRuns.accountId, input.accountId),
-        eq(jobRuns.status, 'running'),
-        eq(jobRuns.leaseToken, input.leaseToken),
-        eq(jobRuns.version, input.expectedVersion),
-        gt(jobRuns.leaseExpiresAt, now),
-      ),
-    )
-    .returning();
+  const [updated] = await withAccountRls(db, input.accountId, (tx) =>
+    tx
+      .update(jobRuns)
+      .set({
+        status: input.waitType,
+        approvalState: input.waitType === 'waiting_approval' ? 'pending' : 'none',
+        approvalVersion:
+          input.waitType === 'waiting_approval' ? sql`${jobRuns.approvalVersion} + 1` : jobRuns.approvalVersion,
+        leaseOwner: null,
+        leaseToken: null,
+        leaseExpiresAt: null,
+        version: input.expectedVersion + 1,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(jobRuns.id, input.jobRunId),
+          eq(jobRuns.accountId, input.accountId),
+          eq(jobRuns.status, 'running'),
+          eq(jobRuns.leaseToken, input.leaseToken),
+          eq(jobRuns.version, input.expectedVersion),
+          gt(jobRuns.leaseExpiresAt, now),
+        ),
+      )
+      .returning(),
+  );
 
   if (!updated) {
     throw new SafeAppError('VERSION_CONFLICT', 'Cannot transition to waiting: stale lease or version');
@@ -517,6 +558,8 @@ export async function approveJobRun(
   const now = input.now ?? new Date();
 
   return db.transaction(async (tx) => {
+    await setAccountRlsInTx(tx, input.accountId);
+    await assertAccountActiveAndNotDeletedInTx(tx, input.accountId);
     const [run] = await tx
       .select()
       .from(jobRuns)
@@ -567,6 +610,7 @@ export async function revokeAccountConsent(
   const now = input.now ?? new Date();
 
   return db.transaction(async (tx) => {
+    await setAccountRlsInTx(tx, input.accountId);
     const updatedRuns = await tx
       .update(jobRuns)
       .set({
@@ -631,6 +675,8 @@ export async function resumeJobRun(
   const queueName = input.queueName ?? DEFAULT_JOB_QUEUE;
 
   return db.transaction(async (tx) => {
+    await setAccountRlsInTx(tx, input.accountId);
+    await assertAccountActiveAndNotDeletedInTx(tx, input.accountId);
     const [run] = await tx
       .select()
       .from(jobRuns)
@@ -702,10 +748,13 @@ export async function assertExecutionAuthorized(
     expectedConsentVersion?: number;
   },
 ): Promise<JobRunRow> {
-  const [run] = await db
-    .select()
-    .from(jobRuns)
-    .where(and(eq(jobRuns.id, input.jobRunId), eq(jobRuns.accountId, input.accountId)));
+  const [run] = await withAccountRls(db, input.accountId, async (tx) => {
+    await assertAccountActiveAndNotDeletedInTx(tx, input.accountId);
+    return tx
+      .select()
+      .from(jobRuns)
+      .where(and(eq(jobRuns.id, input.jobRunId), eq(jobRuns.accountId, input.accountId)));
+  });
 
   if (!run) {
     throw new SafeAppError('NOT_FOUND', 'Job run not found');
@@ -734,17 +783,61 @@ export async function assertExecutionAuthorized(
 export async function reclaimExpiredLeases(
   db: AzyncDatabase,
   now: Date = new Date(),
+  accountId?: string,
 ): Promise<JobRunRow[]> {
-  return db
-    .update(jobRuns)
-    .set({
-      status: 'queued',
-      leaseOwner: null,
-      leaseToken: null,
-      leaseExpiresAt: null,
-      version: sql`${jobRuns.version} + 1`,
-      updatedAt: now,
-    })
-    .where(and(eq(jobRuns.status, 'running'), lte(jobRuns.leaseExpiresAt, now)))
-    .returning();
+  if (accountId) {
+    return withAccountRls(db, accountId, async (tx) => {
+      await assertAccountActiveAndNotDeletedInTx(tx, accountId);
+      return tx
+        .update(jobRuns)
+        .set({
+          status: 'queued',
+          leaseOwner: null,
+          leaseToken: null,
+          leaseExpiresAt: null,
+          version: sql`${jobRuns.version} + 1`,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(jobRuns.accountId, accountId),
+            eq(jobRuns.status, 'running'),
+            lte(jobRuns.leaseExpiresAt, now),
+          ),
+        )
+        .returning();
+    });
+  }
+
+  const activeAccounts = await db
+    .select({ id: accounts.id })
+    .from(accounts)
+    .leftJoin(deletionLedger, eq(accounts.id, deletionLedger.accountId))
+    .where(and(eq(accounts.status, 'active'), isNull(deletionLedger.accountId)));
+
+  const reclaimed: JobRunRow[] = [];
+  for (const acct of activeAccounts) {
+    const rows = await withAccountRls(db, acct.id, (tx) =>
+      tx
+        .update(jobRuns)
+        .set({
+          status: 'queued',
+          leaseOwner: null,
+          leaseToken: null,
+          leaseExpiresAt: null,
+          version: sql`${jobRuns.version} + 1`,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(jobRuns.accountId, acct.id),
+            eq(jobRuns.status, 'running'),
+            lte(jobRuns.leaseExpiresAt, now),
+          ),
+        )
+        .returning(),
+    );
+    reclaimed.push(...rows);
+  }
+  return reclaimed;
 }

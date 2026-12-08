@@ -6,6 +6,7 @@ import type { SafeLogger } from '@azync/observability';
 import { PgAuditTrailRepository } from '@azync/security';
 import { toNodeHandler } from 'better-auth/node';
 import { AppModule } from '../app.module.js';
+import type { AccountDeletionService } from '../security/deletion-coordinator.js';
 import type { AzyncAuthInstance } from './better-auth.js';
 import { SafeErrorExceptionFilter } from './safe-error.filter.js';
 
@@ -57,6 +58,7 @@ export interface StartAzyncApiServerOptions {
   auth?: AzyncAuthInstance;
   db?: AzyncDatabase;
   auditRepo?: PgAuditTrailRepository;
+  deletionService?: AccountDeletionService;
   logger?: SafeLogger;
   port?: number;
 }
@@ -70,6 +72,7 @@ export async function startAzyncApiServer(options: StartAzyncApiServerOptions = 
     ...(options.auth ? { auth: options.auth } : {}),
     ...(options.db ? { db: options.db } : {}),
     ...(options.auditRepo ? { auditRepo: options.auditRepo } : {}),
+    ...(options.deletionService ? { deletionService: options.deletionService } : {}),
     ...(options.logger ? { logger: options.logger } : {}),
   });
 

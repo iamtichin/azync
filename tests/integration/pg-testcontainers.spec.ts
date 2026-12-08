@@ -6,6 +6,7 @@ import {
   createRuntimeDbConnection,
   runMigrations,
   syntheticItems,
+  withAccountRls,
   type DbConnection,
 } from '@azync/database';
 import { loadSyntheticAccountsFixture } from '../fixtures/index.js';
@@ -87,9 +88,14 @@ describe('PostgreSQL 18.7 Testcontainers harness (P10.2, P10.6, P08.3)', () => {
     expect(second.itemCount).toBe(4);
 
     const allAccounts = await apiConn.db.select().from(accounts);
-    const allItems = await apiConn.db.select().from(syntheticItems);
+    const alphaItems = await withAccountRls(apiConn.db, 'acct_alpha', (tx) =>
+      tx.select().from(syntheticItems),
+    );
+    const betaItems = await withAccountRls(apiConn.db, 'acct_beta', (tx) =>
+      tx.select().from(syntheticItems),
+    );
     expect(allAccounts.map((a) => a.id).sort()).toEqual(['acct_alpha', 'acct_beta']);
-    expect(allItems).toHaveLength(4);
+    expect([...alphaItems, ...betaItems]).toHaveLength(4);
 
     const alphaBefore = allAccounts.find((a) => a.id === 'acct_alpha');
     const betaBefore = allAccounts.find((a) => a.id === 'acct_beta');
@@ -182,23 +188,25 @@ describe('PostgreSQL 18.7 Testcontainers harness (P10.2, P10.6, P08.3)', () => {
       { tablename: 'synthetic_items', tableowner: 'migrator' },
     ]);
 
-    // Worker runtime can perform DML on app tables
-    await workerConn.db.insert(syntheticItems).values({
-      id: 'item_worker_dml_test',
-      accountId: 'acct_beta',
-      sequence: 99,
-      label: 'Worker DML test',
-      fixtureVersion: '1.0.0',
-      createdAt: new Date('2026-12-02T00:00:00.000Z'),
+    // Worker runtime can perform DML on app tables under transaction-scoped RLS
+    await withAccountRls(workerConn.db, 'acct_beta', async (tx) => {
+      await tx.insert(syntheticItems).values({
+        id: 'item_worker_dml_test',
+        accountId: 'acct_beta',
+        sequence: 99,
+        label: 'Worker DML test',
+        fixtureVersion: '1.0.0',
+        createdAt: new Date('2026-12-02T00:00:00.000Z'),
+      });
+      const inserted = await tx
+        .select()
+        .from(syntheticItems)
+        .where(eq(syntheticItems.id, 'item_worker_dml_test'));
+      expect(inserted).toHaveLength(1);
+      await tx
+        .delete(syntheticItems)
+        .where(eq(syntheticItems.id, 'item_worker_dml_test'));
     });
-    const inserted = await workerConn.db
-      .select()
-      .from(syntheticItems)
-      .where(eq(syntheticItems.id, 'item_worker_dml_test'));
-    expect(inserted).toHaveLength(1);
-    await workerConn.db
-      .delete(syntheticItems)
-      .where(eq(syntheticItems.id, 'item_worker_dml_test'));
 
     // Runtime roles MUST NOT execute DDL, privilege escalation, or access drizzle schema/table
     for (const pool of [apiConn.pool, workerConn.pool]) {

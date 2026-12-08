@@ -5,7 +5,11 @@ export {
   type AzyncAuthOptions,
   type AzyncAuthRateLimitConfig,
 } from './better-auth.js';
-export { AUDIT_REPO, AuthProtectedController, DB_CLIENT } from './controller.js';
+export {
+  AUDIT_REPO,
+  AuthProtectedController,
+  DELETION_SERVICE,
+} from './controller.js';
 export {
   FakeAuthMailer,
   maskEmailAddress,
@@ -15,6 +19,7 @@ export {
 export {
   AUTH_INSTANCE,
   AuthSessionGuard,
+  DB_CLIENT,
   type AuthenticatedRequest,
   type AuthPrincipal,
 } from './guard.js';

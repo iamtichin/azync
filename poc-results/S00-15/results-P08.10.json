@@ -1,0 +1,36 @@
+{
+  "gateId": "P08.10",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ca212f1",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261207
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "S00-15 integration re-verification of consent/approval/epoch fencing during account deletion and RLS enforcement (reconciled alongside accepted S00-05 slice)"
+  },
+  "criteria": [
+    {
+      "id": "P08.10.deletion_consent_and_schedule_fencing",
+      "expected": "Account deletion immediately sets consentRevokedAt on pending job_runs, cancels queued/running runs, and revokes schedule_definitions.",
+      "actual": "Verified in tests/integration/s00-15-security-deletion.spec.ts: job_runs.status='cancelled' with consentRevokedAt set and schedule_definitions.status='revoked'.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#p0812-and-p0810-account-deletion-reconciliation-and-restore-fencing",
+        "logs/verification-summary.txt",
+        "agy-review.md"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "S00-05 P08.10 slice is already ACCEPTED; this S00-15 integration slice remains PENDING owner acceptance."
+  ]
+}

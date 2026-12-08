@@ -50,6 +50,13 @@
       "when": 1796455236850,
       "tag": "0006_perpetual_princess_powerful",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796603911280,
+      "tag": "0007_gorgeous_sumo",
+      "breakpoints": true
     }
   ]
 }
