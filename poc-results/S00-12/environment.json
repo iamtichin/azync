@@ -19,5 +19,6 @@
     "flutter_lints": "6.0.0"
   },
   "goldenReferenceEnvironment": "Dual OS reference baselines (owner-approved 2026-12-07T08:34+07:00): Windows 11 x64 (today_shell_{light,dark}_windows.png) and Linux AMD64 ubuntu-latest / Debian Bookworm Docker (today_shell_{light,dark}_linux.png), Flutter 3.47.7, surface 390x844 @ 1.0x",
+  "androidDeviceTarget": "BlueStacks 5 Pie64 (5.22.296.1002, SM G998B, 127.0.0.1:5555 loopback-only ADB, android-x64, Android 9 / API 28)",
   "paidProviderCalls": 0
 }

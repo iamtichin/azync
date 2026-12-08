@@ -23,6 +23,6 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "Host widget verification complete; physical/emulator Android device deep-link/back verification remains BLOCKED (adb devices returned 0 devices)."
+    "Host widget verification (28/28) and BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28) 5-tab shell + RootTaskOverlay integration_test/app_test.dart (1/1) passed; physical device deep-link intent round-trip extends into S00-13 feature screens."
   ]
 }

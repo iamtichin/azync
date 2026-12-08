@@ -23,6 +23,6 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "Host widget verification complete; physical/emulator Android device rendering check remains BLOCKED (adb devices returned 0 devices)."
+    "Host widget verification (28/28, light/dark, 1.0x/1.3x/2.0x text scale) and BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28) shell integration_test/app_test.dart (1/1) and APK cold-launch/relaunch passed with synthetic data."
   ]
 }

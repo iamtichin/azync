@@ -1,0 +1,79 @@
+S00-12 BlueStacks 5 Android Device Verification Log (Redacted / Synthetic)
+Date: 2026-12-09T03:15+07:00 (Asia/Saigon)
+Host OS: Windows 11 x64
+Emulator: BlueStacks 5 Pie64 (5.22.296.1002, Android 9 / API 28, x86_64)
+ADB Target: 127.0.0.1:5555 (loopback-only TCP listener)
+Lifecycle Cleanup: HD-Player.exe stopped cleanly in finally block after test run.
+
+=== 1. ADB & Loopback Listener Preflight ===
+Command: adb devices
+List of devices attached
+127.0.0.1:5555	device
+emulator-5554	device
+
+Command: Get-NetTCPConnection -LocalPort 5555 -State Listen
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         5555          5292
+
+Command: adb -s 127.0.0.1:5555 shell echo ping / getprop sys.boot_completed / android version / abi
+PING=ping
+BOOT=1
+ANDROID=9 SDK=28 ABI=x86_64
+
+=== 2. Flutter Device Discovery ===
+Command: flutter devices (in D:\azync\apps\mobile)
+Found 5 connected devices:
+Error 1 retrieving device properties for SM G998B:
+error: closed
+
+  SM G998B (mobile) • 127.0.0.1:5555 • android-x64    • Android 9 (API 28)
+  SM G998B (mobile) • emulator-5554  • unsupported    • Android null (API null) (unsupported)
+  Windows (desktop) • windows        • windows-x64    • Microsoft Windows [Version 10.0.26300.9974]
+  Chrome (web)      • chrome         • web-javascript • Google Chrome 158.0.8127.108
+  Edge (web)        • edge           • web-javascript • Microsoft Edge 158.0.4370.61
+
+=== 3. Flutter Integration Test Harness on BlueStacks ===
+Command: flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded (in D:\azync\apps\mobile)
+00:00 +0: loading D:/azync/apps/mobile/integration_test/app_test.dart
+Running Gradle task 'assembleDebug'...                          
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Running Gradle task 'assembleDebug'...                           1006.2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...          69.0s
+00:00 +0: starts the Android harness and switches 5-tab shell branches
+00:44 +1: (tearDownAll)
+00:48 +1: All tests passed!
+
+=== 4. Debug APK Install, Cold Launch, Force-Stop, Relaunch & Crash Check ===
+Command: flutter build apk --debug --no-pub
+Running Gradle task 'assembleDebug'...                            213.3s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+
+Command: adb -s 127.0.0.1:5555 install -r build\app\outputs\flutter-apk\app-debug.apk
+Performing Streamed Install
+Success
+
+Command: adb -s 127.0.0.1:5555 shell am start -W -n com.azync.mobile/.MainActivity
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.azync.mobile/.MainActivity }
+Status: timeout
+Activity: com.azync.mobile/.MainActivity
+WaitTime: 20991
+Complete
+
+Command: adb -s 127.0.0.1:5555 shell am force-stop com.azync.mobile
+Command: adb -s 127.0.0.1:5555 shell am start -W -n com.azync.mobile/.MainActivity
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.azync.mobile/.MainActivity }
+Status: timeout
+Activity: com.azync.mobile/.MainActivity
+WaitTime: 10627
+Complete
+
+Command: adb -s 127.0.0.1:5555 shell dumpsys window windows | findstr "mCurrentFocus mFocusedApp mResumedActivity"
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{6ed7c92 token=Token{b05d21d ActivityRecord{7a794c7 u0 com.azync.mobile/.MainActivity t22}}}
+    mResumedActivity: ActivityRecord{7a794c7 u0 com.azync.mobile/.MainActivity t22}
+
+Command: adb -s 127.0.0.1:5555 logcat -b crash -d
+CRASH_LOG_BEGIN
+CRASH_LOG_END

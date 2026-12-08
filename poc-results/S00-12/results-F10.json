@@ -23,6 +23,6 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "Android debug APK built on Windows 11 x64 host; physical/emulator device install/launch remains BLOCKED (adb devices returned 0 devices)."
+    "Debug APK built, installed (adb install -r Success), launched, am force-stop tested, and relaunched with 0 crashes on BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28); integration_test/app_test.dart passed 1/1."
   ]
 }

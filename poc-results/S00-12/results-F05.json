@@ -23,16 +23,17 @@
     {
       "id": "F05.native_android_os_kill_resume",
       "expected": "Android device/emulator verifies OS process kill/resume state restoration.",
-      "actual": "BLOCKED: adb devices returned 0 attached physical/emulator Android devices.",
+      "actual": "PARTIAL_BLOCKED (S00-12 shortcut): BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28) verified clean process kill via am force-stop com.azync.mobile and cold relaunch via am start -W (WaitTime: 10627 Complete, mResumedActivity com.azync.mobile/.MainActivity, 0 crashes in logcat -b crash). Persistent task draft state restoration across OS process kill remains BLOCKED in S00-12 because InMemoryTaskStateStore is intentionally RAM-only (shortcut: upgrade to encrypted local storage in S00-13).",
       "result": "BLOCKED",
       "evidence": [
-        "report.md#local-verification-results",
-        "logs/verification-summary.txt"
+        "report.md#bluestacks-5-device-verification",
+        "logs/verification-summary.txt",
+        "logs/bluestacks-device-test-redacted.txt"
       ]
     }
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "Host simulation test passed (28/28); native Android OS process kill/resume runtime criterion is BLOCKED because adb devices returned 0 attached devices."
+    "Host simulation test passed (28/28) and BlueStacks am force-stop + relaunch succeeded with 0 crashes; cross-process task-draft persistence on Android OS kill/resume remains BLOCKED until InMemoryTaskStateStore is upgraded to encrypted local persistence in S00-13."
   ]
 }

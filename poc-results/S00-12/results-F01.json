@@ -23,6 +23,6 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "Host unit/widget verification complete; physical/emulator Android device runtime remains BLOCKED (adb devices returned 0 devices)."
+    "Host unit/widget verification (28/28) and BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28) integration_test/app_test.dart (1/1) passed with synthetic ProviderScope overrides (InMemorySecureTokenStore)."
   ]
 }

@@ -12,5 +12,7 @@ Executed Checks:
 7. (Windows 11 x64 in apps/mobile) flutter analyze -> EXIT 0 (No issues found! ran in 19.6s)
 8. (Windows 11 x64 in apps/mobile) flutter test -> EXIT 0 (28/28 tests passed across all 7 suites matching today_shell_{light,dark}_windows.png)
 9. (Windows 11 x64 in apps/mobile, commit 51f1def) flutter build apk --debug -> EXIT 0 (Running Gradle task 'assembleDebug'... 502.3s -> Built build\app\outputs\flutter-apk\app-debug.apk)
-10. adb devices -> EXIT 0 (List of devices attached empty -> 0 devices/emulators attached; native Android device runtime remains BLOCKED)
-11. Post-edit validators: node tools/validate_evidence.mjs, python tools/validate_handoff.py, git diff --check -> re-verified EXIT 0 before PR #41 push.
+10. (2026-12-07 historical) adb devices -> EXIT 0 (0 devices attached at PR #41 time)
+11. Post-edit validators (PR #41): node tools/validate_evidence.mjs, python tools/validate_handoff.py, git diff --check -> EXIT 0
+12. (2026-12-09T03:15+07:00, BlueStacks 5 Pie64 Option B) Get-NetTCPConnection 127.0.0.1:5555 loopback listen, BOOT=1, ANDROID=9 SDK=28 ABI=x86_64, flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded -> EXIT 0 (assembleDebug 1006.2s, install 69.0s, 00:48 +1: All tests passed!)
+13. (2026-12-09T03:15+07:00, BlueStacks 5 Pie64 Option B) flutter build apk --debug --no-pub (213.3s), adb install -r Success, am start -W (20991ms), am force-stop, relaunch am start -W (10627ms), mFocusedApp & mResumedActivity com.azync.mobile/.MainActivity, adb logcat -b crash -d (0 crashes) -> EXIT 0 (see logs/bluestacks-device-test-redacted.txt)

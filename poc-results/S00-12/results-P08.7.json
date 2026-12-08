@@ -23,6 +23,6 @@
   ],
   "metrics": { "file": "metrics.json" },
   "limitations": [
-    "Host unit/manifest verification complete; on-device Android Keystore/EncryptedSharedPreferences verification remains BLOCKED (adb devices returned 0 devices)."
+    "Host unit/manifest verification (28/28) and BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28) integration_test/app_test.dart + APK runtime smoke passed using synthetic InMemorySecureTokenStore; Android Keystore/EncryptedSharedPreferences runtime wiring continues in S00-13."
   ]
 }
