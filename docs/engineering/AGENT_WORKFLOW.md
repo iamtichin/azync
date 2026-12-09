@@ -1,8 +1,10 @@
 # Platform-Independent Task Intake and Review Workflow
 
 ## 1. Operating Model
-- **One active implementer:** Any coding-agent platform can receive and review a task. Implementation and remediation go to Antigravity CLI (`agy`) with `gemini-4-hydrogen-medium`; do not run competing implementers in the same task/worktree. This assigns work to a CLI, not a permanent review role to a platform.
-- **Asynchronous handoff:** The receiving agent records task scope and the exact next action, launches or hands off to `agy`, and may stop its own process. It need not watch `agy`. A later receiving agent reconstructs progress from Git and repository files, not from a live session or transcript.
+- **Two authorized execution modes (separated implementer vs. independent reviewer):**
+  - **CLI mode (`agy`):** Any coding-agent platform can receive and review a task. Implementation and remediation go to Antigravity CLI (`agy`) with `gemini-4-hydrogen-medium`; do not run competing implementers in the same task/worktree.
+  - **Parallel `/swarm` mode:** When the owner explicitly starts a message with `/swarm`, the active session becomes **Swarm Coordinator** and executes [SWARM_PLAYBOOK.md](SWARM_PLAYBOOK.md) (delegating edits/builds/tests to workers, using cold-context `Gemini 4 Carbon (High)` `verifier` for `INDEPENDENT_REVIEW`, strictly avoiding Claude models, and merging `share`/`branch` workspaces before `kill`).
+- **Asynchronous handoff:** The receiving agent records task scope and the exact next action, launches or hands off to `agy` (or orchestrates workers in `/swarm`), and may stop its own process. A later receiving agent reconstructs progress from Git and repository files, not from a live session or transcript.
 - **Repository as single source of truth:** All durable task state, decisions, evidence, blockers, and handoffs live in Git-tracked files (`docs/execution/`, `docs/poc/`, `poc-results/`, `docs/sprints/`). An incoming agent must recover state solely from the repository and never assume access to any prior agent's conversation history.
 - **Preservation of prior work:** When resuming an interrupted task or remediation, verify and build upon existing commits and uncommitted evidence; never discard, reset, or clean prior evidence without explicit owner approval.
 - **Human authority:** Only the human owner approves `OPEN_DECISIONS.md` gates, accepts PoC gates in `docs/poc/gate-register.json`, authorizes pushes/deployments, and merges to `main`.
