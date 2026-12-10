@@ -82,6 +82,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@azync/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@azync/database':
         specifier: workspace:*
         version: link:../../packages/database
@@ -128,6 +131,9 @@ importers:
 
   apps/worker:
     dependencies:
+      '@azync/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@azync/cv-renderer':
         specifier: workspace:*
         version: link:../../packages/cv-renderer

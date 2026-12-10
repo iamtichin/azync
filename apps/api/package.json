@@ -8,6 +8,7 @@
     "build": "node ../../tools/clean-dist.mjs && tsc -p tsconfig.build.json"
   },
   "dependencies": {
+    "@azync/contracts": "workspace:*",
     "@azync/database": "workspace:*",
     "@azync/observability": "workspace:*",
     "@azync/security": "workspace:*",

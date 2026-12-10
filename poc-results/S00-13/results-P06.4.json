@@ -1,0 +1,36 @@
+{
+  "gateId": "P06.4",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ee0570c",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261210
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic worker outbox dispatch + Testcontainers postgres:18.7"
+  },
+  "criteria": [
+    {
+      "id": "P06.4.outbox_dispatch_lease_and_backoff",
+      "expected": "Provider acceptance is not delivery; bounded retries with nextRetryAt backoff, 30s in-flight dispatch lease, crash reclaim sweep, and dead_letter exhaustion.",
+      "actual": "Verified in tests/integration/s00-13-notifications.spec.ts (7/7): nextRetryAt backoff, 5-attempt dead_letter, 30s dispatchLeaseMs, and sweepAccountOutbox crash reclaim all pass.",
+      "result": "PASS",
+      "evidence": [
+        "report.md",
+        "logs/verification-summary.txt",
+        "agent-review.md"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Uses FakeCapturingPushSink (paidProviderCalls: 0); live Firebase downstream (O-10) remains PENDING."
+  ]
+}

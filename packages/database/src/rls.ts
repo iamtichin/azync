@@ -1,5 +1,10 @@
+import { createHash } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import type { AzyncDatabase } from './client.js';
+
+export function computePushClaimHash(kind: 'token' | 'fid', value: string): string {
+  return createHash('sha256').update(`${kind}:${value}`, 'utf8').digest('hex');
+}
 
 export type AzyncDbTransaction = Parameters<Parameters<AzyncDatabase['transaction']>[0]>[0];
 
@@ -22,6 +27,9 @@ export const RLS_ENABLED_TABLES = [
   'schedule_occurrences',
   'rate_limit_buckets',
   'discovery_runs',
+  'device_bindings',
+  'notifications',
+  'notification_deliveries',
 ] as const;
 
 export async function setAccountRlsInTx(

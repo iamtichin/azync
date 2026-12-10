@@ -16,11 +16,15 @@ import {
   cvDrafts,
   cvRevisions,
   deletionLedger,
+  deviceBindings,
+  devicePushClaims,
   discoveryRuns,
   documentKits,
   jobCheckpoints,
   jobObservations,
   jobRuns,
+  notificationDeliveries,
+  notifications,
   rateLimitBuckets,
   scheduleDefinitions,
   scheduleOccurrences,
@@ -549,6 +553,25 @@ export class AccountDeletionService {
       await tx.delete(documentKits).where(eq(documentKits.accountId, input.accountId));
       await tx.delete(jobObservations).where(eq(jobObservations.accountId, input.accountId));
       await tx.delete(discoveryRuns).where(eq(discoveryRuns.accountId, input.accountId));
+      await tx
+        .update(deviceBindings)
+        .set({
+          status: 'revoked',
+          revokedReason: 'account_deleted',
+          revokedAt: now,
+          deletedAt: now,
+          pushToken: '[DELETED]',
+          updatedAt: now,
+        })
+        .where(eq(deviceBindings.accountId, input.accountId));
+      await tx
+        .delete(devicePushClaims)
+        .where(eq(devicePushClaims.ownerAccountId, input.accountId));
+      await tx
+        .delete(notificationDeliveries)
+        .where(eq(notificationDeliveries.accountId, input.accountId));
+      await tx.delete(notifications).where(eq(notifications.accountId, input.accountId));
+      await tx.delete(deviceBindings).where(eq(deviceBindings.accountId, input.accountId));
 
       await tx.insert(auditEvents).values({
         id: `aud_${randomUUID()}`,

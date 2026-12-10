@@ -1,0 +1,36 @@
+{
+  "gateId": "P06.3",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ee0570c",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261210
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic Testcontainers postgres:18.7 + 21-table FORCE ROW LEVEL SECURITY"
+  },
+  "criteria": [
+    {
+      "id": "P06.3.canonical_enqueue_and_fencing",
+      "expected": "Canonical notification/transactional enqueue, multi-device fan-out, delivery dedup/binding fence, and zero cross-account reads or revoked binding sends.",
+      "actual": "Verified in tests/integration/s00-13-notifications.spec.ts (7/7) and tests/security/rls-aead-deletion-boundary.spec.ts (21-table RLS) with 0 cross-tenant rows and deletion_ledger fencing.",
+      "result": "PASS",
+      "evidence": [
+        "report.md",
+        "metrics.json",
+        "logs/verification-summary.txt"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed against synthetic Testcontainers postgres:18.7 and FakeCapturingPushSink (paidProviderCalls: 0)."
+  ]
+}

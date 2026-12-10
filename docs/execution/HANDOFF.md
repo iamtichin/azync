@@ -1,5 +1,55 @@
 # Active Agent Handoff
 
+## S00-13 Phases 1–7 complete — ready for Phase 8 local checkpoint & owner review — 2026-12-10T15:06+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-13` (`Notification and REST recovery`) — **Phases 1–7 complete (`Status: REVIEW`; `P06.1`–`P06.6` `COMPLETE` / `PENDING` owner acceptance)**.
+2. **Branch and commit SHA:** `feat/s00-13-notifications-recovery` (`ee0570c` merging `origin/main` `846426c` PR `#47`), uncommitted scoped working tree ready for Phase 8 local commit.
+3. **Working tree and clean scope:** Modified/created scoped `S00-13` files across `packages/{contracts,database}`, `apps/{api,worker,mobile}`, `tests/{unit,security,integration}`, `pnpm-lock.yaml`, `poc-results/S00-13/`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/`, and `docs/execution/`. Pre-existing `poc-results/S00-01/bluestacks-check.png`, `apps/mobile/build/`, and `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:**
+   - `backend-worker` (`#34`, `#60`) & `mobile-worker` (`#45`, `#63`): implemented and remediated `IR-S13-01`..`IR-S13-04` (`0` new external npm/pubspec deps, `paidProviderCalls: 0`, `21`-table RLS + `device_push_claims`, `F05` `FlutterSecureTaskStateStore`).
+   - `verifier` (`#52`, `#68`): Round 2 `INDEPENDENT_REVIEW` approved in `poc-results/S00-13/agent-review.md` (`pnpm check`, `flutter test` `37/37`, `tools/smoke-built.mjs` `4/4`, `test:unit` `45/45` + `45/45`, `tests/security` `46/46`, `tests/integration` `52/52` across 11 files, `docker ps -a` clean, BlueStacks `mobile:bs:test` `1/1` & `mobile:bs:smoke` `0` crashes).
+   - `docs-sync`: packaged `poc-results/S00-13/*` and reconciled `gate-register.json`, `docs/sprints/sprint-00/*`, and `docs/execution/*`.
+5. **Remaining work:** Phase 8 local git checkpoint (and push/PR if authorized) + Phase 9 owner acceptance.
+6. **Evidence file paths:** [report.md](../../poc-results/S00-13/report.md), [agent-review.md](../../poc-results/S00-13/agent-review.md), [agy-review.md](../../poc-results/S00-13/agy-review.md), [pr-summary.md](../../poc-results/S00-13/pr-summary.md), [verification-summary.txt](../../poc-results/S00-13/logs/verification-summary.txt).
+7. **Known blockers:** None (`B-21` `CLOSED`).
+8. **Pending decisions:** `P06.1`–`P06.6` (`COMPLETE`/`PENDING`), `O-10` live Firebase/SSE policy; BlueStacks 5 Pie64 runs Android 9 / API 28 (Android 13+ `API 33+` runtime `POST_NOTIFICATIONS` dialog unit-tested via `_FakePermissionBridge`).
+9. **Exact next action:** Owner reviews diff + `poc-results/S00-13/*` and authorizes Phase 8 local commit / PR.
+
+---
+
+## S00-13 Swarm Round 1 backend/mobile checks PASS; Phase 6 review paused (team kept) — 2026-12-10T05:03+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-13` (`Notification and REST recovery`) — **Phase 4 complete (`backend-worker` `#34` + `mobile-worker` `#45` BlueStacks PASS); Phase 6 `INDEPENDENT_REVIEW` cleanly paused at owner request (`"giữ nguyên đội swarm này nhưng tạm ngưng task nhé"`, all 5 Swarm members preserved `waiting` at `#49`)**.
+2. **Branch and commit SHA:** `feat/s00-13-notifications-recovery` (`ee0570c` merging `origin/main` `846426c` PR `#47`), uncommitted Phase 3 + Round 1 fix working tree preserved cleanly.
+3. **Working tree and clean scope:** Modified/created scoped `S00-13` files across `packages/{contracts,database}`, `apps/{api,worker,mobile}`, `tests/{unit,security,integration}`, `pnpm-lock.yaml`, and `docs/execution/`. Pre-existing `poc-results/S00-01/bluestacks-check.png`, `apps/mobile/build/`, and `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:**
+   - `backend-worker` (`#34`, `Gemini 4 Hydrogen Medium`): fixed `StartAzyncApiServerOptions` (`apps/api/src/auth/mount.ts`), 21-table RLS expectation (`rls-aead-deletion-boundary.spec.ts`), and `acct_alpha`/`acct_beta` (`s00-13-notifications.spec.ts`); passed `pnpm check:ts`, `pnpm lint`, `apps/api` (`10/10`), `@azync/worker` (`2/2`), `tests/unit` (`12/12` / `45/45`), `tests/security` (`11/11` / `46/46`), `s00-13-notifications.spec.ts` (`5/5`), `docker ps -a` `0` containers.
+   - `mobile-worker` (`#45`, `Gemini 4 Hydrogen Medium`): fixed `_parseTaskState` (`notification_recovery_service.dart`) and provider overrides (`f01_f03_f08_providers_epoch_test.dart`, `f09_f10_p08_7_p10_13_platform_test.dart`); passed `check-flutter-version` (`3.47.7`), `flutter analyze` (`0` issues), `flutter test` (`33/33`), `pnpm mobile:bs:test -- --timeout-ms 300000` (`1/1` in `46s`), `pnpm mobile:bs:smoke -- --stop --timeout-ms 300000` (`0` crashes, `HD-Player` stopped cleanly).
+   - `verifier` (`#42`, `Gemini 4 Carbon High`): completed read-only backend audit (`IR-S13-01` HIGH multi-device `.limit(1)` & recovery watermark, `IR-S13-02` HIGH reinstall/cross-account binding hijack & `deletion_ledger` check, `IR-S13-03` MEDIUM `'dispatched'` lease guard & `nextRetryAt`), and root-caused `tools/smoke-built.mjs` 15s cold ESM load warning (`34.69s` cold on Windows).
+5. **Remaining work:** Finish `verifier` mobile audit + `poc-results/S00-13/agent-review.md`, remediate `IR-S13-01`..`IR-S13-03` (plus any mobile findings), re-run full verification (`pnpm check`, `test:unit`, `test:smoke`, `test:security`, `tests/integration`, `mobile:test`, `mobile:bs:test`), and run `docs-sync` (`poc-results/S00-13/*`, validators, Phases 7–9).
+6. **Actual check results:** `backend-worker` (`#34`) & `mobile-worker` (`#45`) exact post-edit results recorded above; `HD-Player`/`adb` stopped and `docker ps` verified clean.
+7. **Evidence file paths:** [CURRENT_TASK.md](CURRENT_TASK.md), [SWARM_PLAYBOOK.md](../engineering/SWARM_PLAYBOOK.md), [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), [S00-13.md](../sprints/sprint-00/tasks/S00-13.md).
+8. **Known blockers:** None (`B-21` `CLOSED`).
+9. **Pending decisions:** `P06.1`–`P06.6` (`NOT_RUN`/`PENDING`), `O-10` live Firebase/SSE policy.
+10. **Exact next action:** When user resumes Swarm (`S00-13 Notification & REST Recovery`), wake `@verifier` (`#49`) to complete mobile diff audit & write `poc-results/S00-13/agent-review.md`, then dispatch fixes to `@backend-worker` / `@mobile-worker`.
+
+---
+
+## S00-13 Phase 3 complete, Phase 4 safely paused — 2026-12-09T05:21+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:** `S00-13` (`Notification and REST recovery`) — **Phase 3 implementation complete; Phase 4 testing safely paused at owner request (`2026-12-09T05:21+07:00`)**.
+2. **Branch and commit SHA:** `feat/s00-13-notifications-recovery` in `D:\azync` atop `chore/s00-12-acceptance` (`5dbff13`), uncommitted working tree preserved cleanly.
+3. **Working tree and clean scope:** Modified/created scoped `S00-13` files: `packages/contracts/src/{index.ts,notifications.ts}`, `packages/database/{src/schema.ts,src/rls.ts,drizzle/0008_dark_toad_men.sql,drizzle/meta/*}`, `apps/api/{package.json,src/app.module.ts,src/security/deletion-coordinator.ts,src/notifications/*}`, `apps/worker/{package.json,src/notification/*}`, `apps/mobile/{lib/core/auth/account_epoch.dart,lib/core/lifecycle/task_state_store.dart,lib/core/notifications/notification_recovery_service.dart,test/p06_notifications_recovery_test.dart}`, `pnpm-lock.yaml` (workspace-only `@azync/contracts` link, `0` new external deps), and `tests/{unit,security,integration}/s00-13-notifications*.spec.ts`. Pre-existing `poc-results/S00-01/bluestacks-check.png` & `Azync_Final_Handoff/` untouched.
+4. **Completed work:** Implemented `0008_dark_toad_men.sql` (`FORCE ROW LEVEL SECURITY` on `device_bindings`, `notifications`, `notification_deliveries`), `@azync/contracts` notification/recovery schemas, `FakeCapturingPushSink` (`paidProviderCalls: 0`), `NotificationService` & `NotificationController`, `AccountDeletionService` revocation/purge, `NotificationDispatchWorker`, `FlutterSecureTaskStateStore` (`F05` upgrade), `NotificationRecoveryCoordinator` + `PendingDeepLinkNotifier`, and unit/security/integration/mobile test suites.
+5. **Remaining work:** Run Phase 4 verification (`pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `vitest run tests/integration --fileParallelism=false`, `pnpm mobile:test`, `pnpm mobile:bs:test`, `pnpm mobile:bs:smoke -- --stop`) and Phase 5 PoC evidence/self-review (`poc-results/S00-13/*`, `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`), followed by Phases 6–9.
+6. **Actual check results:** `pnpm --filter @azync/database db:generate` (`EXIT 0`), `pnpm --filter @azync/contracts build && pnpm --filter @azync/database build` (`EXIT 0`), `pnpm install --offline` (`EXIT 0`, `0` external deps); `flutter test` (`task-110`) stalled with empty log and was cancelled; `pnpm check` (`task-130`) caught 1 unused import (`accounts` in `tests/integration/s00-13-notifications.spec.ts`, fixed), and its re-run (`task-136`) was cancelled cleanly on pause.
+7. **Evidence file paths:** [CURRENT_TASK.md](CURRENT_TASK.md), [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), [S00-13.md](../sprints/sprint-00/tasks/S00-13.md).
+8. **Known blockers:** None (`B-21` `CLOSED`).
+9. **Pending decisions:** `P06.1`–`P06.6` (`NOT_RUN`/`PENDING`), `O-10` live Firebase/SSE policy.
+10. **Exact next action:** Resume Phases 4–5 on `feat/s00-13-notifications-recovery` in `D:\azync` by running the verification suite and generating `poc-results/S00-13/*`.
+
+---
+
 ## S00-13 Phase 2 approved (`B-21` CLOSED) — delegating to `agy` (`gemini-4-hydrogen-medium`) — 2026-12-09T04:41+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-13` (`Notification and REST recovery`) — **Phase 2 complete (`B-21` CLOSED `2026-12-09T04:39+07:00`); starting Phase 3 implementation via `agy --model gemini-4-hydrogen-medium`** (`PR #46` `chore/s00-12-acceptance` pushed at `https://github.com/iamtichin/azync/pull/46`).

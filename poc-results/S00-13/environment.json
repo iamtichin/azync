@@ -1,0 +1,31 @@
+{
+  "baseCommit": "ee0570c",
+  "branch": "feat/s00-13-notifications-recovery",
+  "dateLocal": "2026-12-10",
+  "os": "Windows 11 x64 + Docker Desktop 29.9.3 (linux/x86_64)",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "python": "3.10.6",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "flutter": "3.47.7",
+  "database": {
+    "engine": "postgres:18.7",
+    "driver": "pg@8.23.1",
+    "orm": "drizzle-orm@0.45.4",
+    "migrations": "drizzle-kit@0.31.11",
+    "migrationFile": "0008_dark_toad_men.sql"
+  },
+  "mobileDevice": {
+    "emulator": "BlueStacks 5 Pie64 (127.0.0.1:5555)",
+    "android": "9 (API 28, ABI x86_64)",
+    "secureStorage": "flutter_secure_storage@9.2.4 (encryptedSharedPreferences: true)"
+  },
+  "pushTransport": {
+    "mode": "synthetic (FakeCapturingPushSink)",
+    "rlsTablesCount": 21,
+    "newExternalNpmDeps": 0,
+    "newPubspecDeps": 0
+  },
+  "paidProviderCalls": 0
+}
