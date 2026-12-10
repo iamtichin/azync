@@ -1,0 +1,36 @@
+{
+  "gateId": "P06.2",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ee0570c",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261210
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic Testcontainers postgres:18.7 + Flutter unit/widget tests"
+  },
+  "criteria": [
+    {
+      "id": "P06.2.os_permission_vs_consent_separation",
+      "expected": "Separate OS notification permission from user consent; generic payload without PII; authorized deep links only.",
+      "actual": "Verified in tests/unit/s00-13-notifications.spec.ts (5/5), tests/security/s00-13-notifications-security.spec.ts (3/3), and apps/mobile/test/p06_notifications_recovery_test.dart (9/9).",
+      "result": "PASS",
+      "evidence": [
+        "report.md",
+        "logs/verification-summary.txt",
+        "agent-review.md"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "BlueStacks 5 Pie64 runs Android 9 / API 28; Android 13+ (API 33+) runtime POST_NOTIFICATIONS dialog is not exercised on device."
+  ]
+}

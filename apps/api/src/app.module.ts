@@ -6,6 +6,11 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import type { AccountDeletionService } from './security/deletion-coordinator.js';
 import {
+  NOTIFICATION_SERVICE,
+  NotificationController,
+  type NotificationService,
+} from './notifications/index.js';
+import {
   AUDIT_REPO,
   AUTH_INSTANCE,
   AuthProtectedController,
@@ -21,11 +26,12 @@ export interface AppModuleOptions {
   db?: AzyncDatabase;
   auditRepo?: PgAuditTrailRepository;
   deletionService?: AccountDeletionService;
+  notificationService?: NotificationService;
   logger?: SafeLogger;
 }
 
 @Module({
-  controllers: [AppController, AuthProtectedController],
+  controllers: [AppController, AuthProtectedController, NotificationController],
   providers: [AppService, AuthSessionGuard],
 })
 export class AppModule {
@@ -39,12 +45,15 @@ export class AppModule {
       ...(options.deletionService
         ? [{ provide: DELETION_SERVICE, useValue: options.deletionService }]
         : []),
+      ...(options.notificationService
+        ? [{ provide: NOTIFICATION_SERVICE, useValue: options.notificationService }]
+        : []),
       ...(options.logger ? [{ provide: SAFE_LOGGER, useValue: options.logger }] : []),
     ];
 
     return {
       module: AppModule,
-      controllers: [AppController, AuthProtectedController],
+      controllers: [AppController, AuthProtectedController, NotificationController],
       providers,
     };
   }

@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mobile/core/lifecycle/task_state_store.dart';
+import 'package:mobile/core/notifications/notification_recovery_service.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
 
 class AccountEpochState {
@@ -54,6 +56,8 @@ class AccountEpochNotifier extends Notifier<AccountEpochState> {
     required String bearerToken,
   }) async {
     final store = ref.read(secureTokenStoreProvider);
+    final taskStore = ref.read(taskStateStoreProvider);
+    final previousAccountId = state.accountId;
     final nextEpoch = state.epoch + 1;
     // Advance epoch and clear prior credentials synchronously before awaiting
     // storage so in-flight requests from the previous epoch are fenced at once.
@@ -63,6 +67,12 @@ class AccountEpochNotifier extends Notifier<AccountEpochState> {
       bearerToken: null,
     );
     await store.clearAll();
+    if (previousAccountId != null && previousAccountId != accountId) {
+      await taskStore.clear();
+      ref.read(pendingDeepLinkProvider.notifier).clear();
+    } else {
+      await taskStore.clearIfNotAccount(accountId);
+    }
     if (state.epoch != nextEpoch) return;
 
     await store.writeSession(
@@ -90,6 +100,7 @@ class AccountEpochNotifier extends Notifier<AccountEpochState> {
 
   Future<void> signOut() async {
     final store = ref.read(secureTokenStoreProvider);
+    final taskStore = ref.read(taskStateStoreProvider);
     final nextEpoch = state.epoch + 1;
     state = AccountEpochState(
       epoch: nextEpoch,
@@ -97,6 +108,8 @@ class AccountEpochNotifier extends Notifier<AccountEpochState> {
       bearerToken: null,
     );
     await store.clearAll();
+    await taskStore.clear();
+    ref.read(pendingDeepLinkProvider.notifier).clear();
   }
 }
 

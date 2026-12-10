@@ -1,0 +1,36 @@
+{
+  "gateId": "P06.5",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ee0570c",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261210
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Flutter host tests (37/37) + BlueStacks 5 Pie64 (API 28) integration & smoke"
+  },
+  "criteria": [
+    {
+      "id": "P06.5.mobile_lifecycle_and_f05_persistence",
+      "expected": "Android foreground/background/terminated/force-stop recovery, account switch/reinstall/stale fencing, F05 encrypted persistence, and cross-account deep-link blocking.",
+      "actual": "Verified in apps/mobile/test/p06_notifications_recovery_test.dart (9/9) and BlueStacks 5 Pie64 (mobile:bs:test 1/1, mobile:bs:smoke cold start 11663ms & force-stop relaunch 11477ms, 0 crashes).",
+      "result": "PASS",
+      "evidence": [
+        "report.md",
+        "logs/verification-summary.txt",
+        "agent-review.md"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "BlueStacks 5 Pie64 runs Android 9 / API 28; Android 13+ (API 33+) runtime POST_NOTIFICATIONS dialog is not exercised on device."
+  ]
+}

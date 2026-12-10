@@ -12,7 +12,7 @@
   },
   {
     "id": "P02",
-    "scope": "Approved 100 eligible URL sample candidate, reference labels, permitted ATS/JSON-LD/HTTP/browser; ≥80% read, ≥90% annotated fields, 100% provenance, zero fabricated JD proposed; blocked/missing separate.",
+    "scope": "Approved 100 eligible URL sample candidate, reference labels, permitted ATS/JSON-LD/HTTP/browser; \u226580% read, \u226590% annotated fields, 100% provenance, zero fabricated JD proposed; blocked/missing separate.",
     "tasks": [
       "S00-07"
     ],
@@ -34,7 +34,7 @@
   },
   {
     "id": "P04",
-    "scope": "Real PG/pg-boss/Drizzle; Q01–10: rollback enqueue, duplicate occurrence/manual overlap, restart/timezone/missed, crash before/after commit/lease, wait/resume/stale approval, pause/revoke, timeout/quota/retry, bounded concurrency, file recovery/cross-account, backup/migration. No duplicate logical commit or revoked call/commit; metrics and actual outcomes.",
+    "scope": "Real PG/pg-boss/Drizzle; Q01\u201310: rollback enqueue, duplicate occurrence/manual overlap, restart/timezone/missed, crash before/after commit/lease, wait/resume/stale approval, pause/revoke, timeout/quota/retry, bounded concurrency, file recovery/cross-account, backup/migration. No duplicate logical commit or revoked call/commit; metrics and actual outcomes.",
     "tasks": [
       "S00-05"
     ],
@@ -336,8 +336,9 @@
     "tasks": [
       "S00-13"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-13/results-P06.1.json"
   },
   {
     "id": "P06.2",
@@ -345,8 +346,9 @@
     "tasks": [
       "S00-13"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-13/results-P06.2.json"
   },
   {
     "id": "P06.3",
@@ -354,8 +356,9 @@
     "tasks": [
       "S00-13"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-13/results-P06.3.json"
   },
   {
     "id": "P06.4",
@@ -363,8 +366,9 @@
     "tasks": [
       "S00-13"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-13/results-P06.4.json"
   },
   {
     "id": "P06.5",
@@ -372,8 +376,9 @@
     "tasks": [
       "S00-13"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-13/results-P06.5.json"
   },
   {
     "id": "P06.6",
@@ -381,8 +386,9 @@
     "tasks": [
       "S00-13"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "PENDING",
+    "evidence": "poc-results/S00-13/results-P06.6.json"
   },
   {
     "id": "P06.7",
@@ -424,7 +430,7 @@
   },
   {
     "id": "P07.3",
-    "scope": "API→worker→provider cross-process trace",
+    "scope": "API\u2192worker\u2192provider cross-process trace",
     "tasks": [
       "S00-04"
     ],

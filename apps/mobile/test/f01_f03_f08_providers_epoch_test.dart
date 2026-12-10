@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
+import 'package:mobile/core/lifecycle/task_state_store.dart';
 import 'package:mobile/core/network/epoch_http_client.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
 
@@ -15,6 +16,7 @@ void main() {
       final container = ProviderContainer(
         overrides: <Override>[
           secureTokenStoreProvider.overrideWithValue(memoryStore),
+          taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
         ],
       );
       addTearDown(container.dispose);
@@ -48,6 +50,7 @@ void main() {
       final container = ProviderContainer(
         overrides: <Override>[
           secureTokenStoreProvider.overrideWithValue(memoryStore),
+          taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
           dioProvider.overrideWithValue(dio),
         ],
       );
@@ -93,6 +96,7 @@ void main() {
       final container = ProviderContainer(
         overrides: <Override>[
           secureTokenStoreProvider.overrideWithValue(memoryStore),
+          taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
           dioProvider.overrideWithValue(dio),
         ],
       );
@@ -139,6 +143,7 @@ void main() {
       final container = ProviderContainer(
         overrides: <Override>[
           secureTokenStoreProvider.overrideWithValue(delayedStore),
+          taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
           dioProvider.overrideWithValue(dio),
         ],
       );
@@ -184,6 +189,7 @@ void main() {
       final container = ProviderContainer(
         overrides: <Override>[
           secureTokenStoreProvider.overrideWithValue(delayedStore),
+          taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
         ],
       );
       addTearDown(container.dispose);
@@ -228,6 +234,7 @@ void main() {
       final container = ProviderContainer(
         overrides: <Override>[
           secureTokenStoreProvider.overrideWithValue(memoryStore),
+          taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
           dioProvider.overrideWithValue(dio),
         ],
       );

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
+import 'package:mobile/core/lifecycle/task_state_store.dart';
 import 'package:mobile/core/router/app_router.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
 import 'package:mobile/core/theme/app_theme.dart';
@@ -75,6 +76,7 @@ void main() {
       final container = ProviderContainer(
         overrides: <Override>[
           secureTokenStoreProvider.overrideWithValue(store),
+          taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
         ],
       );
       addTearDown(container.dispose);

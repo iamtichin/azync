@@ -1,0 +1,36 @@
+{
+  "gateId": "P06.6",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "ee0570c",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261210
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic Testcontainers postgres:18.7 + Flutter recovery coordinator tests"
+  },
+  "criteria": [
+    {
+      "id": "P06.6.rest_durable_recovery_pagination",
+      "expected": "REST durable recovery delta with bounded pagination (hasMore, page watermark latestRevision), zero duplicate task reconnect, and draftAnswers preservation.",
+      "actual": "Verified >50 paginated delta recovery in tests/integration/s00-13-notifications.spec.ts (7/7) and apps/mobile/test/p06_notifications_recovery_test.dart (9/9).",
+      "result": "PASS",
+      "evidence": [
+        "report.md",
+        "logs/verification-summary.txt",
+        "agent-review.md"
+      ]
+    }
+  ],
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Synthetic restRecoveryPollIntervalSec=15 pending O-10."
+  ]
+}

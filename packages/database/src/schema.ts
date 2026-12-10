@@ -1,4 +1,13 @@
-import { boolean, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from 'drizzle-orm/pg-core';
 
 export const accounts = pgTable('accounts', {
   id: text('id').primaryKey(),
@@ -610,3 +619,123 @@ export type AccountEncryptedPayloadRow = typeof accountEncryptedPayloads.$inferS
 export type NewAccountEncryptedPayloadRow = typeof accountEncryptedPayloads.$inferInsert;
 export type DeletionLedgerRow = typeof deletionLedger.$inferSelect;
 export type NewDeletionLedgerRow = typeof deletionLedger.$inferInsert;
+
+export type DeviceBindingStatus = 'active' | 'revoked' | 'stale';
+export type DevicePlatform = 'android_fcm' | 'android_synthetic';
+export type NotificationOutboxStatus =
+  | 'pending'
+  | 'dispatched'
+  | 'delivered_to_provider'
+  | 'failed'
+  | 'dead_letter'
+  | 'skipped_revoked';
+
+export const deviceBindings = pgTable(
+  'device_bindings',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    deviceId: text('device_id').notNull(),
+    installationId: text('installation_id').notNull(),
+    pushToken: text('push_token').notNull(),
+    platform: text('platform').$type<DevicePlatform>().notNull().default('android_synthetic'),
+    status: text('status').$type<DeviceBindingStatus>().notNull().default('active'),
+    accountEpoch: integer('account_epoch').notNull().default(1),
+    osPermissionGranted: boolean('os_permission_granted').notNull().default(false),
+    pushConsentEnabled: boolean('push_consent_enabled').notNull().default(true),
+    revokedReason: text('revoked_reason'),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+    lastSeenAt: timestamp('last_seen_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('device_bindings_account_device_idx').on(table.accountId, table.deviceId),
+    index('device_bindings_push_token_idx').on(table.pushToken),
+  ],
+);
+
+export const notifications = pgTable(
+  'notifications',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    jobRunId: text('job_run_id').references(() => jobRuns.id, { onDelete: 'set null' }),
+    dedupKey: text('dedup_key').notNull(),
+    eventType: text('event_type').notNull(),
+    targetRoute: text('target_route').notNull(),
+    revision: integer('revision').notNull(),
+    accountEpoch: integer('account_epoch').notNull().default(1),
+    readAt: timestamp('read_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('notifications_account_dedup_idx').on(table.accountId, table.dedupKey),
+    index('notifications_account_revision_idx').on(table.accountId, table.revision),
+  ],
+);
+
+export const notificationDeliveries = pgTable(
+  'notification_deliveries',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    notificationId: text('notification_id')
+      .notNull()
+      .references(() => notifications.id, { onDelete: 'cascade' }),
+    bindingId: text('binding_id').references(() => deviceBindings.id, { onDelete: 'set null' }),
+    dedupKey: text('dedup_key').notNull(),
+    status: text('status').$type<NotificationOutboxStatus>().notNull().default('pending'),
+    attemptCount: integer('attempt_count').notNull().default(0),
+    maxAttempts: integer('max_attempts').notNull().default(5),
+    providerMessageId: text('provider_message_id'),
+    lastErrorCode: text('last_error_code'),
+    nextRetryAt: timestamp('next_retry_at', { withTimezone: true }),
+    dispatchedAt: timestamp('dispatched_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('notification_deliveries_account_dedup_idx').on(table.accountId, table.dedupKey),
+    index('notification_deliveries_status_idx').on(table.status),
+  ],
+);
+
+/**
+ * Non-PII SHA-256 push token / installationId ownership claims (`P06.3`).
+ * Prevents cross-account push leakage on shared devices under RLS when a prior
+ * session expired or force-stopped before calling `/revoke`.
+ */
+export const devicePushClaims = pgTable(
+  'device_push_claims',
+  {
+    claimHash: text('claim_hash').primaryKey(),
+    ownerAccountId: text('owner_account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    ownerBindingId: text('owner_binding_id')
+      .notNull()
+      .references(() => deviceBindings.id, { onDelete: 'cascade' }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    index('device_push_claims_account_idx').on(table.ownerAccountId),
+    index('device_push_claims_binding_idx').on(table.ownerBindingId),
+  ],
+);
+
+export type DeviceBindingRow = typeof deviceBindings.$inferSelect;
+export type NewDeviceBindingRow = typeof deviceBindings.$inferInsert;
+export type DevicePushClaimRow = typeof devicePushClaims.$inferSelect;
+export type NewDevicePushClaimRow = typeof devicePushClaims.$inferInsert;
+export type NotificationRow = typeof notifications.$inferSelect;
+export type NewNotificationRow = typeof notifications.$inferInsert;
+export type NotificationDeliveryRow = typeof notificationDeliveries.$inferSelect;
+export type NewNotificationDeliveryRow = typeof notificationDeliveries.$inferInsert;

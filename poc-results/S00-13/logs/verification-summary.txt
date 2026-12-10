@@ -1,0 +1,18 @@
+S00-13 Notification and REST recovery — Verification Summary (2026-12-10, UTC+7)
+Branch: feat/s00-13-notifications-recovery (base ee0570c)
+Paid provider calls: 0 | New external npm/pubspec deps: 0
+
+Post-final-edit Independent Verification (#68, @verifier):
+- git diff --check -> exit 0
+- pnpm check -> exit 0 (eslint ., 11/11 workspace tsc, tests/tsconfig.json, check-flutter-version 3.47.7, flutter analyze 0 issues in 68.8s)
+- cd apps/mobile; flutter test --no-pub -> exit 0 (37/37 passed in 9s: 28 S00-12 + 9 S00-13 p06_notifications_recovery_test.dart)
+- pnpm build:ts + node --test --test-concurrency=1 tools/smoke-built.mjs -> exit 0 (4/4 passed in 39.55s)
+- pnpm -r --workspace-concurrency=1 test:unit -> exit 0 (11/11 workspace projects, 45/45 tests)
+- pnpm exec vitest run tests/unit --fileParallelism=false -> exit 0 (12/12 files, 45/45 tests in 36.84s, incl. s00-13-notifications.spec.ts 5/5)
+- pnpm exec vitest run tests/security -> exit 0 (11/11 files, 46/46 tests in 13.12s, incl. 21-table RLS & s00-13-notifications-security 3/3)
+- pnpm exec vitest run tests/integration --fileParallelism=false -> exit 0 (11/11 files, 52/52 tests in 394.20s, incl. s00-13-notifications.spec.ts 7/7 in 14.82s & s00-15-security-deletion.spec.ts 3/3 in 12.34s)
+- docker ps -a -> exit 0 (0 leftover test containers)
+
+BlueStacks 5 Pie64 (127.0.0.1:5555, Android 9 / API 28, ABI x86_64) (#63, @mobile-worker):
+- pnpm mobile:bs:test -- --timeout-ms 300000 -> exit 0 (1/1 integration_test/app_test.dart in 6s)
+- pnpm mobile:bs:smoke -- --stop --timeout-ms 300000 -> exit 0 (adb install -r Success, cold start WaitTime 11663ms, am force-stop + relaunch WaitTime 11477ms, 0 crashes, HD-Player stopped)

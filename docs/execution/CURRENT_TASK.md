@@ -1,11 +1,11 @@
 # Current Task
 
-## S00-13 Notification and REST recovery — 2026-12-09T04:36+07:00
+## S00-13 Notification and REST recovery — 2026-12-10T15:06+07:00
 
-- **Task card:** [S00-13](../sprints/sprint-00/tasks/S00-13.md) (`Priority: P0 dependent`, `Status: NOT_STARTED` — **Phase 1 Context Recovery Complete & Phase 2 Intake Prepared; waiting on owner `B-21` confirmation before Phase 3 implementation**).
+- **Task card:** [S00-13](../sprints/sprint-00/tasks/S00-13.md) (`Priority: P0 dependent`, `Status: REVIEW` — **Phases 1–7 complete; `P06.1`–`P06.6` `COMPLETE` / `PENDING` owner acceptance on `feat/s00-13-notifications-recovery`**).
 - **Prerequisites verified:** `S00-05` (`PR #28`/`#29` `7e7b84a`), `S00-11` (`PR #32`/`#33` `e690045`), and `S00-12` (`PR #41` `ca212f1` + BlueStacks `PR #45` `87453ea` + [owner-acceptance.md](../../poc-results/S00-12/owner-acceptance.md)) — plus `S00-15` (`PR #42`/`#43` `10e4cf6`) and BlueStacks workflow standardization (`PR #44` `af89e27`) — all `DONE` / `ACCEPTED` on `origin/main` (`87453ea`).
 - **Tooling & model readiness verified:** `agy --version` (`1.5.26`), `agy models` confirms `gemini-4-hydrogen-medium` (`Gemini 4 Hydrogen (Medium)`), and standardized BlueStacks 5 Pie64 runner `tools/bluestacks-dev.mjs` (`pnpm mobile:bs:{ensure,test,smoke,run,stop}`) + `org.gradle.caching=true` are active on `main`.
-- **Proposed branch/worktree:** `feat/s00-13-notifications-recovery` atop merged `main` (recommended isolated worktree `D:\azync-s00-13` or sequential branch off `main` after PR `#46` merges).
+- **Active branch/workspace:** `feat/s00-13-notifications-recovery` in `D:\azync` atop `chore/s00-12-acceptance` (`5dbff13`, PR `#46` preserving warm `apps/mobile/build/` cache for BlueStacks `pnpm mobile:bs:*`).
 - **Target gates:** `P06.1` (FCM/FID compatibility & register/unregister/reinstall), `P06.2` (Android foreground/background/terminated/permission denied/force-stop), `P06.3` (ownership/logout/switch/multi-device/stale invalid deletion), `P06.4` (transactional dispatch / single outbox / retry / crash / dedup), `P06.5` (generic payload, authorized deep link, expired session), `P06.6` (REST durable recovery / polling / zero duplicate task), plus carried-forward `S00-12` upgrade of `F05` (`TaskStateStore` encrypted local storage via pinned `flutter_secure_storage@9.2.4`).
 - **Proposed narrow scope & negative cases (gated by `B-21` in [BLOCKERS.md](BLOCKERS.md)):**
   - `packages/database/` (`0008_*.sql` additive Drizzle migration under `migrator` + `FORCE ROW LEVEL SECURITY` in `RLS_ENABLED_TABLES` with `api_runtime`/`worker_runtime` `NOBYPASSRLS` parity) + `@azync/contracts`: `device_bindings` (`active|revoked|stale`, `accountEpoch`, `lastSeenAt`, TTL fence), `notifications`, and `notification_deliveries` / outbox (`dedupKey`, generic allowlisted event type + route target, zero private PII).
@@ -14,17 +14,17 @@
   - Ready delegation prompt staged at [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md).
 
 ### S00-13 Phase Checklist
-- [x] **1. Context recovery:** task card (`S00-13.md`), prerequisites (`S00-05`, `S00-11`, `S00-12` `DONE`/`ACCEPTED`, plus `S00-15` `10e4cf6` & `PR #44` `af89e27`), `GATES.md` (`P06.1`–`P06.6`), `OPEN_DECISIONS.md` (`O-01`, `O-02`, `O-07`, `O-10`), existing `packages/database/src/schema.ts` / `packages/contracts/src/index.ts` (0 notification tables yet), `apps/mobile/pubspec.yaml`, and `agy 1.5.26` (`gemini-4-hydrogen-medium`) verified.
-- [~] **2. Planning and delegation:** narrow scope, negative cases, gates (`P06.1`–`P06.6` + `F05` encrypted store), synthetic defaults, [agy-prompt.md](../../poc-results/S00-13/agy-prompt.md), and blocker `B-21` recorded in [BLOCKERS.md](BLOCKERS.md); awaiting owner confirmation of `B-21` before delegating to `agy --model gemini-4-hydrogen-medium`.
-- [ ] **3. Implementation:** `agy` completes scoped changes on the assigned branch/worktree.
-- [ ] **4. Testing:** `agy` records exact commands, exit codes, first failures and blocked checks.
-- [ ] **5. Self-review:** `agy` writes `poc-results/S00-13/agy-review.md` (`SELF_REVIEW`) covering diff, tests, lean/skipped notes and risks.
-- [ ] **6. Independent review/remediation:** receiving agent reviews `agy-review.md`, diff and fresh checks, writes `poc-results/S00-13/agent-review.md`, and loops fixes back to `agy` until closed.
-- [ ] **7. Evidence validation:** evidence files, `gate-register.json`, `docs/sprints/sprint-00/`, `docs/execution/` and `python tools/validate_handoff.py` pass cleanly.
+- [x] **1. Context recovery:** task card (`S00-13.md`), prerequisites (`S00-05`, `S00-11`, `S00-12` `DONE`/`ACCEPTED`, plus `S00-15` `10e4cf6` & `PR #44` `af89e27`), `GATES.md` (`P06.1`–`P06.6`), `OPEN_DECISIONS.md` (`O-01`, `O-02`, `O-07`, `O-10`), existing `packages/database/src/schema.ts` / `packages/contracts/src/index.ts` (0 notification tables yet), `apps/mobile/pubspec.yaml`, and `SWARM_PLAYBOOK.md` (`PR #47` `846426c` merged into branch at `ee0570c`) verified.
+- [x] **2. Planning and delegation:** `B-21` closed (`2026-12-09T04:39+07:00`); Swarm `S00-13 Notification & REST Recovery` active (team preserved intact, `paused` at `2026-12-10T05:03+07:00`: `backend-worker` `Hydrogen Medium`, `mobile-worker` `Hydrogen Medium`, `verifier` `Carbon High`, `docs-sync` `Hydrogen Low`, `monitor` `Hydrogen High`).
+- [x] **3. Implementation:** Scoped Phase 3 + Round 1 fixes written on `feat/s00-13-notifications-recovery` (uncommitted working tree): `@azync/contracts` (`notifications.ts`), `@azync/database` (`0008_dark_toad_men.sql` + `RLS_ENABLED_TABLES` `21` tables), `apps/api/src/notifications/` + `auth/mount.ts` + `AccountDeletionService`, `apps/worker/src/notification/` (`NotificationDispatchWorker`), `apps/mobile/` (`FlutterSecureTaskStateStore`, `AccountEpochNotifier`, `notification_recovery_service.dart` `_parseTaskState` + provider overrides), and `tests/{unit,security,integration}/s00-13-notifications*.spec.ts` (`acct_alpha`/`acct_beta` + 21-table RLS check).
+- [x] **4. Testing:** Swarm workers verified Round 1 post-edit checks (`#34` `backend-worker`: `pnpm check:ts`, `pnpm lint`, `apps/api` `10/10`, `@azync/worker` `2/2`, `tests/unit` `12/12` / `45/45`, `tests/security` `11/11` / `46/46`, `tests/integration/s00-13-notifications.spec.ts` `5/5`, `node apps/api/smoke-built.mjs` `0`, `docker ps -a` clean — noting `tools/smoke-built.mjs` hit `15000ms` cold-load timeout on 3/4 spawns; `#45` `mobile-worker`: `check-flutter-version` `3.47.7`, `flutter analyze` `0` issues `37.3s`, `flutter test` `33/33` `~44s`, BlueStacks `pnpm mobile:bs:test -- --timeout-ms 300000` `1/1` in `46s` & `pnpm mobile:bs:smoke -- --stop --timeout-ms 300000` `0` crashes, `HD-Player` stopped, `apps/mobile/build/` preserved).
+- [x] **5. Self-review:** Worker `SELF_REVIEW` and remediation summaries recorded in [agy-review.md](../../poc-results/S00-13/agy-review.md) (`#34`, `#45`, `#60`, `#63`).
+- [x] **6. Independent review/remediation:** `verifier` (`Gemini 4 Carbon (High)`) completed Round 1 (`#52`: `IR-S13-01`..`IR-S13-04`) and Round 2 (`#68`: `APPROVED FOR EVIDENCE PACKAGING & PHASE 8 LOCAL CHECKPOINT`) in [agent-review.md](../../poc-results/S00-13/agent-review.md) with 0 unresolved blocking issues.
+- [x] **7. Evidence validation:** `poc-results/S00-13/*`, `gate-register.json`, `docs/sprints/sprint-00/`, `docs/execution/`, `pnpm poc:validate`, `python tools/validate_handoff.py`, and `git diff --check` pass cleanly.
 - [ ] **8. Git checkpoint:** clean scoped local commit created (push/PR only if authorized).
 - [ ] **9. Owner acceptance:** owner records task/gate decision (`ACCEPTED`, etc.); dependent tasks wait until acceptance.
 
-**Exact next action:** Owner merges `chore/s00-12-acceptance` PR and confirms **`B-21`** in [BLOCKERS.md](BLOCKERS.md) (Option A synthetic `FakeCapturingPushSink` first + `0008_*.sql` + `0`-new-deps scope + synthetic TTL/poll defaults) so `agy --model gemini-4-hydrogen-medium` starts Phase 3 on `feat/s00-13-notifications-recovery`.
+**Exact next action:** Owner reviews diff + `poc-results/S00-13/*` and authorizes Phase 8 local commit / PR or requests changes.
 
 ---
 
