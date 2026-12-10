@@ -1,7 +1,7 @@
 {
   "gateId": "P06.6",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ee0570c",
   "environment": {
     "file": "environment.json"
@@ -32,5 +32,11 @@
   },
   "limitations": [
     "Synthetic restRecoveryPollIntervalSec=15 pending O-10."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-10T19:58+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-13 paginated REST recovery (hasMore, watermark latestRevision, draftAnswers preservation) on synthetic defaults pending O-10 (PR #48 merged dc42c06)."
+  }
 }

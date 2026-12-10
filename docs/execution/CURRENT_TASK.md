@@ -1,8 +1,8 @@
 # Current Task
 
-## S00-13 Notification and REST recovery — 2026-12-10T15:06+07:00
+## S00-13 Notification and REST recovery — 2026-12-10T19:58+07:00
 
-- **Task card:** [S00-13](../sprints/sprint-00/tasks/S00-13.md) (`Priority: P0 dependent`, `Status: REVIEW` — **Phases 1–7 complete; `P06.1`–`P06.6` `COMPLETE` / `PENDING` owner acceptance on `feat/s00-13-notifications-recovery`**).
+- **Task card:** [S00-13](../sprints/sprint-00/tasks/S00-13.md) (`Priority: P0 dependent`, `Status: DONE` — **Phase 9 owner acceptance recorded `2026-12-10T19:58+07:00` in [owner-acceptance.md](../../poc-results/S00-13/owner-acceptance.md)** after PR [`#48`](https://github.com/iamtichin/azync/pull/48) passed 10/10 GitHub Actions checks on `5d3cd14` and merged into `main` at `dc42c06`).
 - **Prerequisites verified:** `S00-05` (`PR #28`/`#29` `7e7b84a`), `S00-11` (`PR #32`/`#33` `e690045`), and `S00-12` (`PR #41` `ca212f1` + BlueStacks `PR #45` `87453ea` + [owner-acceptance.md](../../poc-results/S00-12/owner-acceptance.md)) — plus `S00-15` (`PR #42`/`#43` `10e4cf6`) and BlueStacks workflow standardization (`PR #44` `af89e27`) — all `DONE` / `ACCEPTED` on `origin/main` (`87453ea`).
 - **Tooling & model readiness verified:** `agy --version` (`1.5.26`), `agy models` confirms `gemini-4-hydrogen-medium` (`Gemini 4 Hydrogen (Medium)`), and standardized BlueStacks 5 Pie64 runner `tools/bluestacks-dev.mjs` (`pnpm mobile:bs:{ensure,test,smoke,run,stop}`) + `org.gradle.caching=true` are active on `main`.
 - **Active branch/workspace:** `feat/s00-13-notifications-recovery` in `D:\azync` atop `chore/s00-12-acceptance` (`5dbff13`, PR `#46` preserving warm `apps/mobile/build/` cache for BlueStacks `pnpm mobile:bs:*`).
@@ -21,10 +21,10 @@
 - [x] **5. Self-review:** Worker `SELF_REVIEW` and remediation summaries recorded in [agy-review.md](../../poc-results/S00-13/agy-review.md) (`#34`, `#45`, `#60`, `#63`).
 - [x] **6. Independent review/remediation:** `verifier` (`Gemini 4 Carbon (High)`) completed Round 1 (`#52`: `IR-S13-01`..`IR-S13-04`) and Round 2 (`#68`: `APPROVED FOR EVIDENCE PACKAGING & PHASE 8 LOCAL CHECKPOINT`) in [agent-review.md](../../poc-results/S00-13/agent-review.md) with 0 unresolved blocking issues.
 - [x] **7. Evidence validation:** `poc-results/S00-13/*`, `gate-register.json`, `docs/sprints/sprint-00/`, `docs/execution/`, `pnpm poc:validate`, `python tools/validate_handoff.py`, and `git diff --check` pass cleanly.
-- [ ] **8. Git checkpoint:** clean scoped local commit created (push/PR only if authorized).
-- [ ] **9. Owner acceptance:** owner records task/gate decision (`ACCEPTED`, etc.); dependent tasks wait until acceptance.
+- [x] **8. Git checkpoint:** Phase 8 checkpoint committed (`741b83b`) + `.gitleaks.toml` synthetic token allowlist (`5d3cd14`), pushed `feat/s00-13-notifications-recovery` (`PR #48`), passed 10/10 GitHub Actions checks, and merged into `main` (`dc42c06`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-10T19:58+07:00`: `S00-13` -> `DONE`; `P06.1`–`P06.6` -> `COMPLETE` / `ACCEPTED` in synthetic/API 28 scope + `O-02` `S00-13` zero-new-external-deps addendum -> `ACCEPTED` in [owner-acceptance.md](../../poc-results/S00-13/owner-acceptance.md); carried-forward `F05` encrypted `FlutterSecureTaskStateStore` upgrade complete; `O-10` live Firebase/production TTL tuning and Android 13+ `API 33+` runtime `POST_NOTIFICATIONS` permission dialog testing remain downstream before `REL-01`).
 
-**Exact next action:** Owner reviews diff + `poc-results/S00-13/*` and authorizes Phase 8 local commit / PR or requests changes.
+**Exact next action:** Begin Wave `00.4` task **`S00-16`** (`Observability, integrated acceptance and quality`, now unblocked by `S00-04`, `S00-05`, `S00-08`, `S00-10`, `S00-13`, `S00-15`) or **`S00-17`** (`Staging proxy and immutable build proof`, unblocked by `S00-03`, `S00-09`, `S00-15`), or optional **`S00-14`**.
 
 ---
 

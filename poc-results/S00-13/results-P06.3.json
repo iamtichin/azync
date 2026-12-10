@@ -1,7 +1,7 @@
 {
   "gateId": "P06.3",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ee0570c",
   "environment": {
     "file": "environment.json"
@@ -32,5 +32,11 @@
   },
   "limitations": [
     "Executed against synthetic Testcontainers postgres:18.7 and FakeCapturingPushSink (paidProviderCalls: 0)."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-10T19:58+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-13 multi-device fan-out, 21-table RLS, device_push_claims, and deletion_ledger fencing (PR #48 merged dc42c06)."
+  }
 }

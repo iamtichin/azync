@@ -1,7 +1,7 @@
 {
   "gateId": "P06.4",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ee0570c",
   "environment": {
     "file": "environment.json"
@@ -32,5 +32,11 @@
   },
   "limitations": [
     "Uses FakeCapturingPushSink (paidProviderCalls: 0); live Firebase downstream (O-10) remains PENDING."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-10T19:58+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-13 transactional outbox, 30s lease, backoff, crash sweep, and dead_letter exhaustion on synthetic transport (PR #48 merged dc42c06)."
+  }
 }
