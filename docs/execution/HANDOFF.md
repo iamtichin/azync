@@ -1,5 +1,21 @@
 # Active Agent Handoff
 
+## S00-13 Phase 9 acceptance recorded (DONE) — 2026-12-10T19:58+07:00 (Asia/Saigon)
+
+1. **Current task ID and lifecycle phase:**
+   - `S00-13` (`Notification and REST recovery`) — **Phases 1–9 complete (`Status: DONE`, `Acceptance: ACCEPTED`)** ([owner-acceptance.md](../../poc-results/S00-13/owner-acceptance.md)).
+   - Unblocked Wave `00.4` tasks: **`S00-16`** (`Observability, integrated acceptance and quality`, P0), **`S00-17`** (`Staging proxy and immutable build proof`, P0), and optional **`S00-14`** (`Optional SSE enhancement`, P1 optional) — all `NOT_STARTED`.
+2. **Branch and commit SHA:** `chore/s00-13-acceptance` atop `origin/main` (`dc42c06`, PR `#48` merged `2026-12-10T12:57:32Z` after `10/10` GitHub Actions checks passed on `5d3cd14`).
+3. **Working tree and clean scope:** Phase 9 owner-acceptance updates across `poc-results/S00-13/{owner-acceptance.md,results-P06.*.json}`, `docs/poc/gate-register.json`, `docs/decisions/OPEN_DECISIONS.md` (`O-02` `S00-13` addendum), `docs/sprints/sprint-00/`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png`, warm `apps/mobile/build/`, and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Recorded `S00-13` `DONE` / `ACCEPTED` (`P06.1`–`P06.6` `COMPLETE` / `ACCEPTED` for synthetic `FakeCapturingPushSink`, `Testcontainers postgres:18.7`, `21`-table `FORCE ROW LEVEL SECURITY` + SHA-256 `device_push_claims`, `F05` encrypted `FlutterSecureTaskStateStore` upgrade, and BlueStacks 5 Pie64 Android 9 / API 28 scope).
+5. **Remaining work:** Owner merges `chore/s00-13-acceptance` PR (or confirms next task intake: `S00-16`, `S00-17`, or optional `S00-14`).
+6. **Evidence file paths:** [owner-acceptance.md](../../poc-results/S00-13/owner-acceptance.md), [report.md](../../poc-results/S00-13/report.md), [agent-review.md](../../poc-results/S00-13/agent-review.md), [verification-summary.txt](../../poc-results/S00-13/logs/verification-summary.txt).
+7. **Known blockers:** None (`B-21` `CLOSED`).
+8. **Pending decisions:** `O-10` (live Firebase / `google-services.json` / production TTL & poll tuning / optional SSE), `API 33+` runtime `POST_NOTIFICATIONS` permission dialog testing prior to `REL-01`, `O-03`–`O-09`, `O-11`, `O-12` VPS/RPO/RTO, `O-13`, `O-14`.
+9. **Exact next action:** Commit & push `chore/s00-13-acceptance` (`PR`), merge cleanly into `main`, then begin Phase 1–2 intake for **`S00-16`** or **`S00-17`**.
+
+---
+
 ## S00-13 Phases 1–7 complete — ready for Phase 8 local checkpoint & owner review — 2026-12-10T15:06+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:** `S00-13` (`Notification and REST recovery`) — **Phases 1–7 complete (`Status: REVIEW`; `P06.1`–`P06.6` `COMPLETE` / `PENDING` owner acceptance)**.

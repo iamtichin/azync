@@ -1,7 +1,7 @@
 {
   "gateId": "P06.5",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ee0570c",
   "environment": {
     "file": "environment.json"
@@ -32,5 +32,11 @@
   },
   "limitations": [
     "BlueStacks 5 Pie64 runs Android 9 / API 28; Android 13+ (API 33+) runtime POST_NOTIFICATIONS dialog is not exercised on device."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-10T19:58+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-13 F05 FlutterSecureTaskStateStore upgrade, deep-link epoch/account fencing, and BlueStacks API 28 lifecycle verification (PR #48 merged dc42c06)."
+  }
 }

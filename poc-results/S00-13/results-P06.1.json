@@ -1,7 +1,7 @@
 {
   "gateId": "P06.1",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "ee0570c",
   "environment": {
     "file": "environment.json"
@@ -33,5 +33,11 @@
   "limitations": [
     "Push transport is synthetic (FakeCapturingPushSink, paidProviderCalls: 0); live Firebase / O-10 remains PENDING.",
     "BlueStacks 5 Pie64 runs Android 9 / API 28; Android 13+ (API 33+) runtime POST_NOTIFICATIONS dialog is unit-tested via _FakePermissionBridge."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-10T19:58+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-13 synthetic push scope (PR #48 merged dc42c06); live Firebase/FCM (O-10) and API 33+ runtime prompt remain downstream."
+  }
 }
