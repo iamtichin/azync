@@ -1,6 +1,6 @@
 # Delegation Brief — `S00-17` (`Staging proxy and immutable build proof`)
 
-> **STATUS: PENDING (`B-23` OPEN)** — Prepared for parallel execution in isolated worktree `D:\azync-s00-17` (`feat/s00-17-staging-proxy-immutable`) after `PR #49` (`chore/s00-13-acceptance`) merges and owner closes `B-23`.
+> **STATUS: ACTIVE (`B-23` CLOSED `2026-12-10T20:41+07:00`, Option A)** — Execute `S00-17` on branch `feat/s00-17-staging-proxy-immutable` in `s00-17-worker`'s isolated `share` workspace (Caddy v2 + local immutable digest & CI scan, `0` live GHCR/VPS push).
 
 ## Parallel Boundary (STRICT — Zero Overlap with `S00-16`)
 - **Owned paths:** `infra/docker/` (staging `api`/`worker`/`migrator` Dockerfiles + `compose.staging.yml`), `infra/proxy/` (Caddy v2 TLS/edge limits/route filter or Nginx fallback), `infra/scripts/` (controlled migration, digest pinning, Trivy/provenance, rollback script), `.github/workflows/` (only SHA-pinned build/scan proof inside allowed workflows, no `deploy-*`/`release.*`), `tests/integration/s00-17-*.spec.ts`, `poc-results/S00-17/`.

@@ -1,6 +1,6 @@
 # Delegation Brief — `S00-16` (`Observability, integrated acceptance and quality`)
 
-> **STATUS: PENDING (`B-22` OPEN)** — Prepared for parallel execution in isolated worktree `D:\azync-s00-16` (`feat/s00-16-observability-acceptance`) after `PR #49` (`chore/s00-13-acceptance`) merges and owner closes `B-22`.
+> **STATUS: ACTIVE (`B-22` CLOSED `2026-12-10T20:41+07:00`, Option A)** — Execute `S00-16` on branch `feat/s00-16-observability-acceptance` in `s00-16-worker`'s isolated `share` workspace (`0` new external npm deps).
 
 ## Parallel Boundary (STRICT — Zero Overlap with `S00-17`)
 - **Owned paths:** `packages/observability/`, `apps/api/src/` (health/readiness/metrics/ops routes), `apps/worker/src/` (heartbeat/queue lag probes), `tests/{unit,security,integration}/s00-16-*.spec.ts`, `poc-results/S00-16/`.
