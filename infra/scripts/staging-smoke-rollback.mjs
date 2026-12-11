@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import https from 'node:https';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -92,11 +93,16 @@ export function buildStagingEnv(base = deriveWorktreeEnv({ mode: 'test' })) {
     API_RUNTIME_PASSWORD: apiPass,
     WORKER_RUNTIME_PASSWORD: workerPass,
     AUTH_SECRET: `stg_auth_secret_material_${hash}_32chars`,
-    AUTH_BASE_URL: `https://localhost:${httpsPort}`,
+    AUTH_BASE_URL: `https://127.0.0.1:${httpsPort}`,
   };
 }
 
 async function main() {
+  const args = process.argv.slice(2);
+  const outIdx = args.indexOf('--out');
+  const outPath =
+    outIdx >= 0 && args[outIdx + 1] ? path.resolve(repoRoot, args[outIdx + 1]) : null;
+
   const gitSha = getGitSha();
   const v1Migrator = buildStagingImage({ role: 'migrator', dockerfile: 'infra/docker/backend.Dockerfile', target: 'migrator', tag: 'azync-staging-migrator:v1', version: 'v1', gitSha });
   const v1Api = buildStagingImage({ role: 'api', dockerfile: 'infra/docker/backend.Dockerfile', target: 'api', tag: 'azync-staging-api:v1', version: 'v1', gitSha });
@@ -147,24 +153,45 @@ async function main() {
         { cause: err },
       );
     }
+
     const authOkRes = await httpsRequest(`${baseUrl}/api/auth/ok`);
     const meRes = await httpsRequest(`${baseUrl}/me`);
+    const signUpPayload = JSON.stringify({
+      email: 'staging-smoke@synthetic.local',
+      password: 'StgSmokePassword123!',
+      name: 'Staging Smoke',
+    });
+    const signUpV2Res = await httpsRequest(`${baseUrl}/api/auth/sign-up/email`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: baseUrl,
+      },
+      body: signUpPayload,
+    });
     const opsRes = await httpsRequest(`${baseUrl}/ops/health`);
+    const opsUpperRes = await httpsRequest(`${baseUrl}/OPS/health`);
+    const opsEncodedRes = await httpsRequest(`${baseUrl}/%6fps/health`);
     const internalRes = await httpsRequest(`${baseUrl}/internal/debug`);
     const metricsRes = await httpsRequest(`${baseUrl}/metrics`);
     const sseRes = await httpsRequest(`${baseUrl}/api/events`);
     const oversizedBody = 'x'.repeat(1024 * 1024 + 64);
     const bodyCapRes = await httpsRequest(`${baseUrl}/api/auth/sign-in/email`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Origin: baseUrl },
       body: oversizedBody,
     });
 
     summary.checks.edgeTls = {
       rootStatus: rootRes.status,
+      nosniffHeader: rootRes.headers['x-content-type-options'] ?? null,
+      frameHeader: rootRes.headers['x-frame-options'] ?? null,
       authOkStatus: authOkRes.status,
       meUnauthStatus: meRes.status,
+      signUpV2Status: signUpV2Res.status,
       opsBlockedStatus: opsRes.status,
+      opsUpperBlockedStatus: opsUpperRes.status,
+      opsEncodedBlockedStatus: opsEncodedRes.status,
       internalBlockedStatus: internalRes.status,
       metricsBlockedStatus: metricsRes.status,
       sseExcludedStatus: sseRes.status,
@@ -173,9 +200,14 @@ async function main() {
 
     if (
       rootRes.status !== 200 ||
+      rootRes.headers['x-content-type-options'] !== 'nosniff' ||
+      rootRes.headers['x-frame-options'] !== 'DENY' ||
       authOkRes.status !== 200 ||
       meRes.status !== 401 ||
+      signUpV2Res.status !== 200 ||
       opsRes.status !== 403 ||
+      opsUpperRes.status !== 403 ||
+      opsEncodedRes.status !== 403 ||
       internalRes.status !== 403 ||
       metricsRes.status !== 403 ||
       sseRes.status !== 404 ||
@@ -212,6 +244,26 @@ async function main() {
     }
 
     const v1RootRes = await waitForHttps(`${baseUrl}/`);
+    const v1ProbeBearerRes = await httpsRequest(`${baseUrl}/me`, {
+      headers: { Authorization: 'Bearer syn_invalid_probe_token' },
+    });
+    const v1SignInExistingRes = await httpsRequest(`${baseUrl}/api/auth/sign-in/email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: baseUrl },
+      body: JSON.stringify({
+        email: 'staging-smoke@synthetic.local',
+        password: 'StgSmokePassword123!',
+      }),
+    });
+    const v1SignInMissingRes = await httpsRequest(`${baseUrl}/api/auth/sign-in/email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: baseUrl },
+      body: JSON.stringify({
+        email: 'nonexistent-probe@synthetic.local',
+        password: 'StgSmokePassword123!',
+      }),
+    });
+
     let jobState = 'created';
     const deadline = Date.now() + 20000;
     while (Date.now() < deadline) {
@@ -255,15 +307,30 @@ async function main() {
 
     summary.checks.rollback = {
       v1RootStatus: v1RootRes.status,
+      v1ProbeBearerStatus: v1ProbeBearerRes.status,
+      v1SignInExistingUnverifiedStatus: v1SignInExistingRes.status,
+      v1SignInMissingStatus: v1SignInMissingRes.status,
       recoveredJobState: jobState,
       expandColumnPreserved: colCheck.stdout.trim() === 'staging_v2_note',
     };
 
-    if (v1RootRes.status !== 200 || jobState !== 'completed' || !summary.checks.rollback.expandColumnPreserved) {
+    if (
+      v1RootRes.status !== 200 ||
+      v1ProbeBearerRes.status !== 401 ||
+      v1SignInExistingRes.status !== 403 ||
+      v1SignInMissingRes.status !== 401 ||
+      jobState !== 'completed' ||
+      !summary.checks.rollback.expandColumnPreserved
+    ) {
       throw new Error(`Rollback/recovery check failed: ${JSON.stringify(summary.checks.rollback)}`);
     }
 
-    console.log(JSON.stringify(summary, null, 2));
+    const formatted = `${JSON.stringify(summary, null, 2)}\n`;
+    if (outPath) {
+      mkdirSync(path.dirname(outPath), { recursive: true });
+      writeFileSync(outPath, formatted, 'utf8');
+    }
+    console.log(formatted.trimEnd());
   } finally {
     runDocker([...baseCompose, 'down', '-v', '--remove-orphans'], envV2);
   }

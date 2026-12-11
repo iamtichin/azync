@@ -58,27 +58,49 @@ export function buildStagingImage({ role, dockerfile, target, tag, version = 'v1
   }
   const [imageId, rawConfig, rawRepoDigests] = inspectRes.stdout.trim().split('|');
   const config = JSON.parse(rawConfig || '{}');
+  const user = config.User ?? '';
+  if (user !== '10001:10001') {
+    throw new Error(`Expected non-root user 10001:10001 on ${tag}, got "${user}"`);
+  }
   return {
     role,
     tag,
     imageId,
     immutableRef: `${tag}@${imageId}`,
-    user: config.User ?? '',
+    user,
     env: config.Env ?? [],
     repoDigests: JSON.parse(rawRepoDigests || '[]'),
     pushExecuted: false,
   };
 }
 
-export function runTrivyScan(tag, severity = 'CRITICAL,HIGH') {
+export function runTrivyScan(tag, { ignoreFile } = {}) {
   const localTrivy = run('trivy', ['--version']);
+  const ignoreArgs = ignoreFile ? ['--ignorefile', ignoreFile] : [];
   if (localTrivy.status === 0) {
     return run(
       'trivy',
-      ['image', '--timeout', '15m', '--severity', severity, '--ignore-unfixed', '--exit-code', '1', tag],
+      [
+        'image',
+        '--timeout',
+        '15m',
+        '--scanners',
+        'vuln,secret',
+        '--severity',
+        'CRITICAL,HIGH',
+        '--ignore-unfixed',
+        ...ignoreArgs,
+        '--exit-code',
+        '1',
+        tag,
+      ],
       { stdio: 'inherit' },
     );
   }
+  const containerIgnoreArgs = ignoreFile
+    ? ['-v', `${path.resolve(repoRoot, ignoreFile)}:/ignore/.trivyignore:ro`]
+    : [];
+  const trivyIgnoreFlag = ignoreFile ? ['--ignorefile', '/ignore/.trivyignore'] : [];
   return run(
     'docker',
     [
@@ -88,13 +110,17 @@ export function runTrivyScan(tag, severity = 'CRITICAL,HIGH') {
       '/var/run/docker.sock:/var/run/docker.sock',
       '-v',
       'azync_trivy_cache:/root/.cache/trivy',
+      ...containerIgnoreArgs,
       'aquasec/trivy:0.58.1',
       'image',
       '--timeout',
       '15m',
+      '--scanners',
+      'vuln,secret',
       '--severity',
-      severity,
+      'CRITICAL,HIGH',
       '--ignore-unfixed',
+      ...trivyIgnoreFlag,
       '--exit-code',
       '1',
       tag,
@@ -119,7 +145,7 @@ async function main() {
     { role: 'migrator', dockerfile: 'infra/docker/backend.Dockerfile', target: 'migrator', tag: `azync-staging-migrator:${version}` },
     { role: 'api', dockerfile: 'infra/docker/backend.Dockerfile', target: 'api', tag: `azync-staging-api:${version}` },
     { role: 'worker', dockerfile: 'infra/docker/backend.Dockerfile', target: 'worker', tag: `azync-staging-worker:${version}` },
-    { role: 'proxy', dockerfile: 'infra/docker/proxy.Dockerfile', target: null, tag: `azync-staging-proxy:${version}` },
+    { role: 'proxy', dockerfile: 'infra/docker/proxy.Dockerfile', target: null, tag: `azync-staging-proxy:${version}`, ignoreFile: 'infra/docker/.trivyignore' },
   ];
 
   const images = [];
@@ -129,10 +155,11 @@ async function main() {
     console.error(`[staging-build-scan] Built ${t.tag} -> ${built.imageId}`);
     let scanStatus = 'SKIPPED';
     if (!skipScan) {
-      const scanSeverity = t.role === 'proxy' ? 'CRITICAL' : 'CRITICAL,HIGH';
-      console.error(`[staging-build-scan] Running Trivy scan (${scanSeverity}) on ${t.tag}...`);
-      const scanRes = runTrivyScan(t.tag, scanSeverity);
-      scanStatus = scanRes.status === 0 ? `PASS (${scanSeverity})` : 'FAIL';
+      console.error(`[staging-build-scan] Running Trivy scan (vuln,secret / CRITICAL,HIGH) on ${t.tag}...`);
+      const scanRes = runTrivyScan(t.tag, { ignoreFile: t.ignoreFile });
+      scanStatus = scanRes.status === 0
+        ? (t.ignoreFile ? 'PASS (CRITICAL,HIGH; scoped .trivyignore: CVE-2026-78661)' : 'PASS (CRITICAL,HIGH)')
+        : 'FAIL';
       if (scanRes.status !== 0) {
         const scanOutput = `${scanRes.stdout}\n${scanRes.stderr}`.trim().slice(0, 2000);
         throw new Error(`Trivy scan failed for ${t.tag}: ${scanOutput}`);

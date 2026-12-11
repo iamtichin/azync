@@ -1,18 +1,18 @@
 {
-  "baseCommit": "bee1c026feafe10c6bc7e772379d691d83d8f3a0",
+  "baseCommit": "56099f4f1810f7c297ac75fc6112bcafa9bda08e",
   "branch": "feat/s00-17-staging-proxy-immutable",
   "paidProviderCalls": 0,
   "executedChecks": {
     "stagingBuildAndTrivy": {
       "passed": 4,
       "failed": 0,
-      "unit": "images built locally (migrator, api, worker, proxy) with sha256 digests and Trivy scan (0 CRITICAL/HIGH on backend; 0 CRITICAL on caddy:2-alpine)",
+      "unit": "images built locally (migrator, api, worker, proxy) all USER 10001:10001 with Trivy vuln,secret CRITICAL,HIGH pass (scoped .trivyignore CVE-2026-78661 on proxy)",
       "evidence": "provenance.json"
     },
     "stagingSmokeAndRollback": {
-      "passed": 11,
+      "passed": 17,
       "failed": 0,
-      "unit": "checks (8 edge TLS/route/body checks + 3 v2->v1 compatible rollback & queue recovery checks)",
+      "unit": "checks (13 edge TLS/header/auth-signup/route/body checks + 4 v2->v1 compatible rollback, DB-backed auth_users/auth_sessions, and queue recovery checks)",
       "evidence": "logs/staging-smoke-rollback-redacted.txt"
     },
     "unitTests": {
@@ -22,20 +22,20 @@
       "evidence": "report.md#local-verification-results"
     },
     "securityTests": {
-      "passed": 3,
+      "passed": 49,
       "failed": 0,
-      "unit": "tests/security/s00-17-proxy-hardening.spec.ts",
+      "unit": "tests/security (including 3 S00-17 proxy/container/bootstrap-env tests)",
       "evidence": "report.md#local-verification-results"
     },
     "integrationTests": {
       "passed": 2,
       "failed": 0,
-      "unit": "tests/integration/s00-17-staging-proxy.spec.ts",
+      "unit": "tests/integration/s00-17-staging-proxy.spec.ts (<200ms keep-alive bridge close + 127.0.0.1 staging env)",
       "evidence": "report.md#local-verification-results"
     }
   },
   "unknowns": [
     "O-12 live GHCR publish and remote VPS deployment remain PENDING owner authorization.",
-    "Upstream caddy:2-alpine (v2.11.9) carries 1 unpatched HIGH CVE (golang.org/x/net CVE-2026-78661 in usr/bin/caddy); CRITICAL=0, secrets=0."
+    "Upstream caddy:2-alpine (v2.11.9) carries 1 unpatched HIGH CVE (golang.org/x/net CVE-2026-78661 in usr/bin/caddy), scoped in infra/docker/.trivyignore for proxy only."
   ]
 }

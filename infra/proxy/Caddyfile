@@ -1,5 +1,7 @@
 {
 	admin off
+	auto_https disable_redirects
+	skip_install_trust
 	servers {
 		timeouts {
 			read_body 10s
@@ -26,16 +28,22 @@
 		max_size 1MB
 	}
 
-	# Deny private/operator/metrics routes at the edge
-	@private_routes path /ops /ops/* /internal /internal/* /metrics /metrics/*
+	# Deny private/operator/metrics routes at the edge (case-insensitive)
+	@private_routes path_regexp private (?i)^/(ops|internal|metrics)(/|$)
 	respond @private_routes 403
 
 	# SSE is excluded while S00-14 is deferred
-	@sse_excluded path /events /events/* /api/events /api/events/* /sse /sse/*
+	@sse_excluded path_regexp sse (?i)^/(events|api/events|sse)(/|$)
 	respond @sse_excluded 404
 
 	reverse_proxy {$AZYNC_API_UPSTREAM:api:3000} {
-		header_up X-Forwarded-Proto {scheme}
+		header_up -X-Client-IP
+		header_up -CF-Connecting-IP
+		header_up -True-Client-IP
+		header_up -Fastly-Client-Ip
+		header_up -Forwarded
 		header_up X-Forwarded-For {remote_host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-Proto {scheme}
 	}
 }

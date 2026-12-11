@@ -1,92 +1,57 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import pg from 'pg';
-import { parseMigratorDbEnv, runMigrations, sanitizeErrorMessage } from '@azync/database';
+import {
+  createPoolFromUrl,
+  parseMigratorDbEnv,
+  provisionDatabaseRoles,
+  runMigrations,
+  sanitizeErrorMessage,
+} from '@azync/database';
 import { initializePgbossAsMigrator } from '@azync/jobs';
 
-const { Pool } = pg;
+const PLACEHOLDER_PATTERNS = [/change_me/i, /placeholder/i, /\btodo\b/i, /<password>/i, /your_password/i];
 
-function escapeSqlLiteral(value) {
-  return `'${String(value).replace(/'/g, "''")}'`;
-}
-
-export function assertStagingRolePassword(name, value) {
+export function assertStagingRolePassword(name, value, nodeEnv = process.env.NODE_ENV) {
   if (!value || !value.trim()) {
     throw new Error(`${name} is required and cannot be empty`);
   }
-  if (/change_me|placeholder|<password>|your_password/i.test(value)) {
+  if (PLACEHOLDER_PATTERNS.some((p) => p.test(value))) {
     throw new Error(`${name} contains a placeholder credential and was rejected`);
   }
-  if (process.env.NODE_ENV === 'production' && value.startsWith('syn_')) {
+  if (nodeEnv === 'production' && value.startsWith('syn_')) {
     throw new Error(`${name} cannot use a synthetic syn_ password in production mode`);
   }
   return value;
 }
 
-export async function provisionStagingRoles({
-  bootstrapUrl,
-  migratorPassword,
-  apiPassword,
-  workerPassword,
-}) {
-  const pool = new Pool({ connectionString: bootstrapUrl, max: 2 });
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    const roles = [
-      { name: 'migrator', password: migratorPassword },
-      { name: 'api_runtime', password: apiPassword },
-      { name: 'worker_runtime', password: workerPassword },
-    ];
-    for (const role of roles) {
-      const pw = escapeSqlLiteral(role.password);
-      await client.query(`
-        DO $$
-        BEGIN
-          IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role.name}') THEN
-            CREATE ROLE ${role.name} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${pw};
-          ELSE
-            ALTER ROLE ${role.name} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD ${pw};
-          END IF;
-        END
-        $$;
-      `);
-    }
-
-    await client.query('REVOKE ALL ON SCHEMA public FROM PUBLIC;');
-    await client.query('ALTER SCHEMA public OWNER TO migrator;');
-    await client.query('GRANT ALL ON SCHEMA public TO migrator;');
-    await client.query(`
-      DO $$
-      BEGIN
-        EXECUTE format('GRANT CREATE ON DATABASE %I TO migrator', current_database());
-      END
-      $$;
-    `);
-    await client.query('CREATE SCHEMA IF NOT EXISTS drizzle AUTHORIZATION migrator;');
-    await client.query('GRANT USAGE ON SCHEMA public TO api_runtime, worker_runtime;');
-    await client.query(
-      'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO api_runtime, worker_runtime;',
-    );
-    await client.query(
-      'GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO api_runtime, worker_runtime;',
-    );
-    await client.query(`
-      ALTER DEFAULT PRIVILEGES FOR ROLE migrator IN SCHEMA public
-      GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO api_runtime, worker_runtime;
-    `);
-    await client.query(`
-      ALTER DEFAULT PRIVILEGES FOR ROLE migrator IN SCHEMA public
-      GRANT USAGE, SELECT ON SEQUENCES TO api_runtime, worker_runtime;
-    `);
-    await client.query('COMMIT');
-  } catch (err) {
-    await client.query('ROLLBACK');
-    throw err;
-  } finally {
-    client.release();
-    await pool.end();
+export function assertBootstrapDbUrl(rawUrl, nodeEnv = process.env.NODE_ENV) {
+  if (!rawUrl || !rawUrl.trim()) {
+    throw new Error('BOOTSTRAP_DATABASE_URL is required and cannot be empty');
   }
+  if (PLACEHOLDER_PATTERNS.some((p) => p.test(rawUrl))) {
+    throw new Error('BOOTSTRAP_DATABASE_URL contains a placeholder credential and was rejected');
+  }
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    throw new Error('BOOTSTRAP_DATABASE_URL is not a valid PostgreSQL URL');
+  }
+  if (parsed.protocol !== 'postgres:' && parsed.protocol !== 'postgresql:') {
+    throw new Error('BOOTSTRAP_DATABASE_URL must use postgres:// or postgresql:// scheme');
+  }
+  if (!parsed.username || !parsed.password || !parsed.pathname || parsed.pathname === '/') {
+    throw new Error('BOOTSTRAP_DATABASE_URL must include username, password, and database');
+  }
+  if (nodeEnv === 'production') {
+    if (parsed.searchParams.get('sslmode') === 'disable') {
+      throw new Error('BOOTSTRAP_DATABASE_URL cannot disable SSL in production mode');
+    }
+    if (decodeURIComponent(parsed.password).startsWith('syn_')) {
+      throw new Error('BOOTSTRAP_DATABASE_URL cannot use a synthetic password in production mode');
+    }
+  }
+  return rawUrl;
 }
 
 export async function runStagingMigration(env = process.env) {
@@ -94,26 +59,36 @@ export async function runStagingMigration(env = process.env) {
   const bootstrapUrl = env.BOOTSTRAP_DATABASE_URL?.trim();
 
   if (bootstrapUrl) {
+    assertBootstrapDbUrl(bootstrapUrl, env.NODE_ENV);
     const parsedMigrator = new URL(migratorConfig.databaseUrl);
     const migratorPassword = decodeURIComponent(parsedMigrator.password);
-    const apiPassword = assertStagingRolePassword('API_RUNTIME_PASSWORD', env.API_RUNTIME_PASSWORD);
-    const workerPassword = assertStagingRolePassword(
+    const apiRuntimePassword = assertStagingRolePassword(
+      'API_RUNTIME_PASSWORD',
+      env.API_RUNTIME_PASSWORD,
+      env.NODE_ENV,
+    );
+    const workerRuntimePassword = assertStagingRolePassword(
       'WORKER_RUNTIME_PASSWORD',
       env.WORKER_RUNTIME_PASSWORD,
+      env.NODE_ENV,
     );
-    await provisionStagingRoles({
-      bootstrapUrl,
-      migratorPassword,
-      apiPassword,
-      workerPassword,
-    });
+    const bootstrapPool = createPoolFromUrl(bootstrapUrl, 2);
+    try {
+      await provisionDatabaseRoles(bootstrapPool, {
+        migratorPassword,
+        apiRuntimePassword,
+        workerRuntimePassword,
+      });
+    } finally {
+      await bootstrapPool.end();
+    }
   }
 
   await runMigrations(migratorConfig.databaseUrl);
   await initializePgbossAsMigrator(migratorConfig.databaseUrl);
 
   if (env.AZYNC_SIMULATE_EXPAND_V2 === '1') {
-    const pool = new Pool({ connectionString: migratorConfig.databaseUrl, max: 1 });
+    const pool = createPoolFromUrl(migratorConfig.databaseUrl, 1);
     try {
       await pool.query('ALTER TABLE job_runs ADD COLUMN IF NOT EXISTS staging_v2_note text;');
     } finally {
@@ -143,7 +118,12 @@ if (isEntrypoint) {
       );
     })
     .catch((err) => {
-      console.error(`Staging migration failed: ${sanitizeErrorMessage(err)}`);
+      const extraSecrets = [
+        process.env.BOOTSTRAP_DATABASE_URL,
+        process.env.API_RUNTIME_PASSWORD,
+        process.env.WORKER_RUNTIME_PASSWORD,
+      ].filter(Boolean);
+      console.error(`Staging migration failed: ${sanitizeErrorMessage(err, extraSecrets)}`);
       process.exitCode = 1;
     });
 }

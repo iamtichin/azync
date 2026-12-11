@@ -9,18 +9,32 @@ export function createTcpBridge({
   listenPort,
   targetHost = '127.0.0.1',
   targetPort,
+  idleTimeoutMs = 30000,
 }) {
+  const sockets = new Set();
   const server = net.createServer((clientSocket) => {
     const upstream = net.connect({ host: targetHost, port: targetPort });
+    sockets.add(clientSocket);
+    sockets.add(upstream);
+
+    clientSocket.setTimeout(idleTimeoutMs);
+    upstream.setTimeout(idleTimeoutMs);
+
     clientSocket.pipe(upstream);
     upstream.pipe(clientSocket);
 
     const cleanup = () => {
+      sockets.delete(clientSocket);
+      sockets.delete(upstream);
       if (!clientSocket.destroyed) clientSocket.destroy();
       if (!upstream.destroyed) upstream.destroy();
     };
-    clientSocket.on('error', cleanup);
-    upstream.on('error', cleanup);
+    clientSocket.once('error', cleanup);
+    clientSocket.once('close', cleanup);
+    clientSocket.once('timeout', cleanup);
+    upstream.once('error', cleanup);
+    upstream.once('close', cleanup);
+    upstream.once('timeout', cleanup);
   });
 
   return new Promise((resolve, reject) => {
@@ -32,6 +46,10 @@ export function createTcpBridge({
         port: typeof addr === 'object' && addr ? addr.port : listenPort,
         close: () =>
           new Promise((res) => {
+            for (const sock of sockets) {
+              if (!sock.destroyed) sock.destroy();
+            }
+            sockets.clear();
             server.close(() => res());
           }),
       });
@@ -96,8 +114,8 @@ async function main() {
   });
 
   const shutdown = async () => {
-    await bridge.close();
     child.kill('SIGTERM');
+    await bridge.close();
   };
   process.once('SIGTERM', () => void shutdown());
   process.once('SIGINT', () => void shutdown());
