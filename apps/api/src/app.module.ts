@@ -1,9 +1,10 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import type { AzyncDatabase } from '@azync/database';
-import type {
-  LowCardinalityMetricsRegistry,
-  SafeLogger,
-  TelemetryRuntime,
+import {
+  createDefaultMetricsRegistry,
+  type LowCardinalityMetricsRegistry,
+  type SafeLogger,
+  type TelemetryRuntime,
 } from '@azync/observability';
 import type { PgAuditTrailRepository } from '@azync/security';
 import { AppController } from './app.controller.js';
@@ -51,14 +52,21 @@ export interface AppModuleOptions {
     AuthProtectedController,
     NotificationController,
   ],
-  providers: [AppService, AuthSessionGuard, OperatorRoleGuard],
+  providers: [
+    AppService,
+    AuthSessionGuard,
+    OperatorRoleGuard,
+    { provide: METRICS_REGISTRY, useFactory: () => createDefaultMetricsRegistry() },
+  ],
 })
 export class AppModule {
   static forRoot(options: AppModuleOptions = {}): DynamicModule {
+    const metricsRegistry = options.metricsRegistry ?? createDefaultMetricsRegistry();
     const providers = [
       AppService,
       AuthSessionGuard,
       OperatorRoleGuard,
+      { provide: METRICS_REGISTRY, useValue: metricsRegistry },
       ...(options.auth ? [{ provide: AUTH_INSTANCE, useValue: options.auth }] : []),
       ...(options.db ? [{ provide: DB_CLIENT, useValue: options.db }] : []),
       ...(options.auditRepo ? [{ provide: AUDIT_REPO, useValue: options.auditRepo }] : []),
@@ -70,9 +78,6 @@ export class AppModule {
         : []),
       ...(options.logger ? [{ provide: SAFE_LOGGER, useValue: options.logger }] : []),
       ...(options.telemetry ? [{ provide: TELEMETRY_RUNTIME, useValue: options.telemetry }] : []),
-      ...(options.metricsRegistry
-        ? [{ provide: METRICS_REGISTRY, useValue: options.metricsRegistry }]
-        : []),
     ];
 
     return {

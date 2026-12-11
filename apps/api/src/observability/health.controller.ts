@@ -16,6 +16,25 @@ import { SAFE_LOGGER } from '../auth/safe-error.filter.js';
 export const METRICS_REGISTRY = Symbol('AZYNC_METRICS_REGISTRY');
 export const TELEMETRY_RUNTIME = Symbol('AZYNC_TELEMETRY_RUNTIME');
 
+const DB_READINESS_TIMEOUT_MS = 3000;
+
+async function pingDatabaseWithTimeout(db: AzyncDatabase): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      db.execute(sql`SELECT 1`),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Database readiness timeout')), DB_READINESS_TIMEOUT_MS);
+      }),
+    ]);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 @Controller('health')
 export class HealthController {
   constructor(
@@ -40,12 +59,8 @@ export class HealthController {
   async ready() {
     let database: DatabaseReadinessStatus = 'not_configured';
     if (this.db) {
-      try {
-        await this.db.execute(sql`SELECT 1`);
-        database = 'up';
-      } catch {
-        database = 'down';
-      }
+      const ok = await pingDatabaseWithTimeout(this.db);
+      database = ok ? 'up' : 'down';
     }
 
     const report = buildReadinessReport({
@@ -55,16 +70,22 @@ export class HealthController {
       telemetryStats: this.telemetry?.getStats(),
     });
 
-    if (report.status === 'not_ready') {
+    const missingProdDb = process.env.NODE_ENV === 'production' && database === 'not_configured';
+
+    if (report.status === 'not_ready' || missingProdDb) {
       this.metrics?.incCounter('azync_http_requests_total', 'Total HTTP requests', {
         service: 'api',
         route_group: 'health_ready',
         method: 'GET',
         status_class: '5xx',
       });
-      throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Database readiness check failed', {
-        statusCode: 503,
-      });
+      throw new SafeAppError(
+        'PROVIDER_UNAVAILABLE',
+        missingProdDb
+          ? 'Database is not configured in production'
+          : 'Database readiness check failed',
+        { statusCode: 503 },
+      );
     }
 
     this.metrics?.incCounter('azync_http_requests_total', 'Total HTTP requests', {

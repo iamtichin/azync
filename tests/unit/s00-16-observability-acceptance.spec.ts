@@ -2,11 +2,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ADAPTIVE_FORM_ACTIONS,
   AdaptiveFormSchemaContract,
   CANONICAL_ERROR_CODES,
   FORM_FIELD_TYPES,
   NOTIFICATION_EVENT_TYPES,
   ORCHESTRATION_TASK_STATES,
+  RestRecoveryDeltaResponseSchema,
   SafeBoundaryErrorResponseSchema,
 } from '@azync/contracts';
 import {
@@ -184,15 +186,54 @@ describe('S00-16 Observability, Contract Drift & Golden Integrity (P07.6, P07.8,
     );
     expect(parsedBoundaryError.success).toBe(true);
 
-    // 5. Unknown field type in unknownFieldFormSchema is rejected by strict server schema
-    //    (proving server enforces allowlist while Dart decodes unknown types safely)
+    // 5. Strict AdaptiveFormSchemaContract detects mobile-only alias drift in raw validFormSchema,
+    //    while mapped canonical FORM_FIELD_TYPES passes AdaptiveFormSchemaContract.
+    expect(AdaptiveFormSchemaContract.safeParse(fixtures.validFormSchema).success).toBe(false);
+    const aliasToCanonical: Record<string, string> = {
+      question: 'text',
+      single_choice: 'select',
+      multi_choice: 'multiselect',
+      confirm: 'boolean',
+    };
+    const rawValid = fixtures.validFormSchema as {
+      fields: Array<Record<string, unknown>>;
+    };
+    const canonicalValid = {
+      ...fixtures.validFormSchema,
+      fields: rawValid.fields.map((f) => ({
+        ...f,
+        type: aliasToCanonical[String(f.type)] ?? f.type,
+      })),
+    };
+    expect(AdaptiveFormSchemaContract.safeParse(canonicalValid).success).toBe(true);
+
+    // 6. Unknown field type in unknownFieldFormSchema is rejected by strict server schema
     const unknownParsed = AdaptiveFormSchemaContract.safeParse(fixtures.unknownFieldFormSchema);
     expect(unknownParsed.success).toBe(false);
 
-    // 6. Notification event types contract is non-empty and referenced in Dart
+    // 7. AdaptiveFormAction TS <-> Dart parity
+    const dartActions = extractDartJsonValues(dartSource, 'AdaptiveFormAction');
+    expect(dartActions).toEqual([...ADAPTIVE_FORM_ACTIONS]);
+
+    // 8. Notification event types + notification_recovery_service.dart route allowlist & delta keys parity
     expect(NOTIFICATION_EVENT_TYPES.length).toBeGreaterThanOrEqual(6);
     expect(dartSource).toContain('unknownEnumValue: CanonicalErrorCode.unknown');
     expect(dartSource).toContain('unknownEnumValue: AdaptiveFormFieldType.unknown');
+
+    const recoveryDartPath = path.join(
+      repoRoot,
+      'apps/mobile/lib/core/notifications/notification_recovery_service.dart',
+    );
+    const recoveryDartSource = readFileSync(recoveryDartPath, 'utf8');
+    for (const exactRoute of ['/today', '/jobs', '/documents', '/activity', '/profile', '/profile/settings']) {
+      expect(recoveryDartSource).toContain(`'${exactRoute}'`);
+    }
+    expect(recoveryDartSource).toContain(
+      'today/task|jobs/detail|documents/preview|activity/run',
+    );
+    for (const key of Object.keys(RestRecoveryDeltaResponseSchema.shape)) {
+      expect(recoveryDartSource).toContain(`'${key}'`);
+    }
   });
 
   it('P10.7: verifies OS-keyed golden PNG baselines and test harness integrity', () => {

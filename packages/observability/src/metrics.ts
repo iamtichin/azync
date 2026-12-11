@@ -77,6 +77,9 @@ export class LowCardinalityMetricsRegistry {
     if (!METRIC_NAME_RE.test(name)) {
       throw new Error(`Invalid metric name: ${name}`);
     }
+    if (this.histograms.has(name)) {
+      throw new Error(`Metric ${name} already registered as histogram`);
+    }
     const existing = this.metrics.get(name);
     if (existing) {
       if (existing.type !== type) {
@@ -142,6 +145,10 @@ export class LowCardinalityMetricsRegistry {
   ): void {
     if (!METRIC_NAME_RE.test(name)) {
       throw new Error(`Invalid metric name: ${name}`);
+    }
+    const existingScalar = this.metrics.get(name);
+    if (existingScalar) {
+      throw new Error(`Metric ${name} already registered as ${existingScalar.type}`);
     }
     if (!Number.isFinite(value) || value < 0) return;
     this.droppedHighCardinalityLabels += this.countDisallowedLabels(labels);

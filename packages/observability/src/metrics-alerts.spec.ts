@@ -37,6 +37,13 @@ describe('@azync/observability metrics, alerts, and health unit tests', () => {
     expect(text).not.toContain(canary);
     expect(text).not.toContain('job_12345');
     expect(text).toContain('azync_http_request_duration_ms_bucket{');
+
+    expect(() =>
+      registry.observeHistogram('azync_http_requests_total', 'Collision test', 10),
+    ).toThrow(/already registered as counter/);
+    expect(() =>
+      registry.incCounter('azync_http_request_duration_ms', 'Collision test'),
+    ).toThrow(/already registered as histogram/);
   });
 
   it('evaluates worker heartbeat, queue lag, stale leases, and outbox dead letters', () => {
@@ -55,6 +62,21 @@ describe('@azync/observability metrics, alerts, and health unit tests', () => {
       telemetrySinkFailures: 0,
     });
     expect(okAlerts.every((a) => !a.triggered)).toBe(true);
+    expect(okAlerts.find((a) => a.name === 'worker_heartbeat_stale')?.ruleSeverity).toBe('critical');
+
+    const deadWorkerAlerts = evaluateWorkerHealthAlerts({
+      heartbeatAgeSec: null,
+      queuedJobs: 1,
+      runningJobs: 0,
+      failedJobs: 0,
+      staleLeases: 0,
+      oldestQueueLagSec: 0,
+      outboxPending: 0,
+      outboxFailed: 0,
+      outboxDeadLetters: 0,
+      oldestOutboxLagSec: 0,
+    });
+    expect(deadWorkerAlerts.find((a) => a.name === 'worker_heartbeat_stale')?.triggered).toBe(true);
 
     const triggeredAlerts = evaluateWorkerHealthAlerts({
       heartbeatAgeSec: 180,

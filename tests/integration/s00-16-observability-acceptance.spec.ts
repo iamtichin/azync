@@ -234,25 +234,30 @@ describe('S00-16 Integrated Observability & Ops Acceptance (P07.6, P07.8)', () =
     expect(snapshot.alerts.some((a) => a.name === 'job_stale_leases' && a.triggered)).toBe(true);
     expect(snapshot.alerts.some((a) => a.name === 'outbox_dead_letters' && a.triggered)).toBe(true);
 
-    // Regular user must be rejected with 403
+    // Regular user must be rejected with 403 and persist mandatory ops.access_denied audit event
     const userMetricsRes = await fetch(`${baseUrl}/metrics`, {
       headers: { authorization: `Bearer ${userBearer}` },
     });
     expect(userMetricsRes.status).toBe(403);
 
     const userOpsRes = await fetch(`${baseUrl}/ops/diagnostics`, {
-      headers: { authorization: `Bearer ${userBearer}` },
+      headers: {
+        authorization: `Bearer ${userBearer}`,
+        'x-request-id': 'req_denied_s16_1',
+      },
     });
     expect(userOpsRes.status).toBe(403);
 
-    // Operator gets /metrics and masked /ops/diagnostics + mandatory audit event
+    // Operator gets /metrics (including /health/* counters from shared registry) and masked /ops/diagnostics
     const opMetricsRes = await fetch(`${baseUrl}/metrics`, {
       headers: { authorization: `Bearer ${operatorBearer}` },
     });
     expect(opMetricsRes.status).toBe(200);
     const metricsText = await opMetricsRes.text();
     expect(metricsText).toContain('azync_alerts_active');
-    expect(metricsText).toContain('azync_outbox_dead_letters_total');
+    expect(metricsText).toContain('alert_name="job_stale_leases",service="worker",severity="critical"} 1');
+    expect(metricsText).toContain('azync_outbox_dead_letters{');
+    expect(metricsText).toContain('route_group="health_live"');
     expect(metricsText).not.toContain('acct_alpha');
 
     const opOpsRes = await fetch(`${baseUrl}/ops/diagnostics?accountId=acct_alpha&limit=10`, {
@@ -270,8 +275,66 @@ describe('S00-16 Integrated Observability & Ops Acceptance (P07.6, P07.8)', () =
     expect(opOpsJson.targetAccountIdMasked).toContain('***');
     expect(opOpsJson.jobRuns.some((r) => r.id === jobRunId)).toBe(true);
     expect(opOpsJson.notificationDeliveries.some((d) => d.id === delivId)).toBe(true);
+    expect(opOpsJson.auditEvents.some((e) => e.action === 'ops.diagnostics_queried')).toBe(true);
     expect(JSON.stringify(opOpsJson)).not.toContain('should_not_appear_in_ops');
     expect(JSON.stringify(opOpsJson)).not.toContain('acct_alpha');
     assertNoSecretCanaries(opOpsJson, 'ops.diagnostics.integration');
+
+    // Verify alert recovery overwrites the exact same {alert_name, service, severity} series from 1 -> 0
+    await withAccountRls(workerConn.db, 'acct_alpha', async (tx) => {
+      await tx.delete(notificationDeliveries);
+      await tx.delete(notifications);
+      await tx.delete(jobRuns);
+    });
+    probe.recordHeartbeat();
+    const recoveredSnapshot = await probe.collectSnapshot({ accountId: 'acct_alpha' });
+    expect(recoveredSnapshot.alerts.every((a) => !a.triggered)).toBe(true);
+
+    const recoveredMetricsRes = await fetch(`${baseUrl}/metrics`, {
+      headers: { authorization: `Bearer ${operatorBearer}` },
+    });
+    expect(recoveredMetricsRes.status).toBe(200);
+    const recoveredMetricsText = await recoveredMetricsRes.text();
+    expect(recoveredMetricsText).toContain(
+      'alert_name="job_stale_leases",service="worker",severity="critical"} 0',
+    );
+    expect(recoveredMetricsText).not.toContain(
+      'alert_name="job_stale_leases",service="worker",severity="critical"} 1',
+    );
+
+    // Operator query for deleted/unknown accountId succeeds (200) without FK crash and writes audit event
+    const missingAcctOpsRes = await fetch(
+      `${baseUrl}/ops/diagnostics?accountId=acct_deleted_or_unknown&limit=5`,
+      {
+        headers: {
+          authorization: `Bearer ${operatorBearer}`,
+          'x-request-id': 'req_ops_missing_acct',
+        },
+      },
+    );
+    expect(missingAcctOpsRes.status).toBe(200);
+    const missingAcctJson = (await missingAcctOpsRes.json()) as {
+      status: string;
+      targetAccountIdMasked: string;
+    };
+    expect(missingAcctJson.status).toBe('ok');
+    expect(missingAcctJson.targetAccountIdMasked).toContain('***');
+
+    // Verify ops.access_denied audit event was recorded for acct_beta (userBearer)
+    const betaOpsRes = await fetch(`${baseUrl}/ops/diagnostics?accountId=acct_beta&limit=10`, {
+      headers: {
+        authorization: `Bearer ${operatorBearer}`,
+        'x-request-id': 'req_ops_beta_audit',
+      },
+    });
+    expect(betaOpsRes.status).toBe(200);
+    const betaOpsJson = (await betaOpsRes.json()) as {
+      auditEvents: Array<{ action: string; outcome: string }>;
+    };
+    expect(
+      betaOpsJson.auditEvents.some(
+        (e) => e.action === 'ops.access_denied' && e.outcome === 'denied',
+      ),
+    ).toBe(true);
   });
 });

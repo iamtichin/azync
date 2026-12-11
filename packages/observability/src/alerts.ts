@@ -41,6 +41,7 @@ export interface AlertEvaluation {
     | 'outbox_lag'
     | 'outbox_dead_letters'
     | 'telemetry_sink_degraded';
+  ruleSeverity: 'warning' | 'critical';
   severity: AlertSeverity;
   triggered: boolean;
   observed: number | null;
@@ -54,22 +55,29 @@ export function evaluateWorkerHealthAlerts(
 ): AlertEvaluation[] {
   const alerts: AlertEvaluation[] = [];
 
+  const hasPendingWork =
+    input.queuedJobs > 0 || input.runningJobs > 0 || input.outboxPending > 0;
   const heartbeatTriggered =
-    input.heartbeatAgeSec !== null && input.heartbeatAgeSec > thresholds.maxHeartbeatAgeSec;
+    (input.heartbeatAgeSec === null && hasPendingWork) ||
+    (input.heartbeatAgeSec !== null && input.heartbeatAgeSec > thresholds.maxHeartbeatAgeSec);
   alerts.push({
     name: 'worker_heartbeat_stale',
+    ruleSeverity: 'critical',
     severity: heartbeatTriggered ? 'critical' : 'ok',
     triggered: heartbeatTriggered,
     observed: input.heartbeatAgeSec,
     threshold: thresholds.maxHeartbeatAgeSec,
     summary: heartbeatTriggered
-      ? `Worker heartbeat age ${input.heartbeatAgeSec}s exceeds ${thresholds.maxHeartbeatAgeSec}s`
+      ? input.heartbeatAgeSec === null
+        ? 'Worker heartbeat missing while queued/running work or pending outbox items exist'
+        : `Worker heartbeat age ${input.heartbeatAgeSec}s exceeds ${thresholds.maxHeartbeatAgeSec}s`
       : 'Worker heartbeat within threshold',
   });
 
   const queueLagTriggered = input.oldestQueueLagSec > thresholds.maxQueueLagSec;
   alerts.push({
     name: 'job_queue_lag',
+    ruleSeverity: 'warning',
     severity: queueLagTriggered ? 'warning' : 'ok',
     triggered: queueLagTriggered,
     observed: input.oldestQueueLagSec,
@@ -82,6 +90,7 @@ export function evaluateWorkerHealthAlerts(
   const staleLeasesTriggered = input.staleLeases > thresholds.maxStaleLeases;
   alerts.push({
     name: 'job_stale_leases',
+    ruleSeverity: 'critical',
     severity: staleLeasesTriggered ? 'critical' : 'ok',
     triggered: staleLeasesTriggered,
     observed: input.staleLeases,
@@ -94,6 +103,7 @@ export function evaluateWorkerHealthAlerts(
   const outboxLagTriggered = input.oldestOutboxLagSec > thresholds.maxOutboxLagSec;
   alerts.push({
     name: 'outbox_lag',
+    ruleSeverity: 'warning',
     severity: outboxLagTriggered ? 'warning' : 'ok',
     triggered: outboxLagTriggered,
     observed: input.oldestOutboxLagSec,
@@ -106,6 +116,7 @@ export function evaluateWorkerHealthAlerts(
   const deadLettersTriggered = input.outboxDeadLetters > thresholds.maxOutboxDeadLetters;
   alerts.push({
     name: 'outbox_dead_letters',
+    ruleSeverity: 'critical',
     severity: deadLettersTriggered ? 'critical' : 'ok',
     triggered: deadLettersTriggered,
     observed: input.outboxDeadLetters,
@@ -119,6 +130,7 @@ export function evaluateWorkerHealthAlerts(
   const telemetryDegraded = telemetryDrops > thresholds.maxTelemetryDrops;
   alerts.push({
     name: 'telemetry_sink_degraded',
+    ruleSeverity: 'warning',
     severity: telemetryDegraded ? 'warning' : 'ok',
     triggered: telemetryDegraded,
     observed: telemetryDrops,

@@ -12,7 +12,7 @@ Implements `S00-16` ("Observability, integrated acceptance and quality") under `
 - `pnpm lint` -> exit 0
 - `pnpm test:unit` -> 14/14 workspace files (54 tests) + 13/13 root files (51 tests) passed
 - `pnpm test:smoke` -> 4/4 passed
-- `pnpm test:security` -> 12/12 files (49/49 tests) passed
+- `pnpm test:security` -> 12/12 files (50/50 tests) passed
 - `vitest run tests/integration --fileParallelism=false` -> 12/12 files (54/54 tests) passed (`s00-10` 2/2 passed solo after transient concurrent-load timeout)
 - `pnpm eval:agent` -> 18/18 passed (`paidProviderCalls: 0`)
 - `pnpm poc:validate` & `git diff --check` -> verified prior to commit

@@ -180,12 +180,12 @@ export class WorkerObservabilityProbe {
       );
       this.registry.setGauge(
         'azync_worker_heartbeat_age_seconds',
-        'Age of latest worker heartbeat in seconds',
-        heartbeatAgeSec ?? 0,
+        'Age of latest worker heartbeat in seconds (-1 if no heartbeat recorded)',
+        heartbeatAgeSec ?? -1,
         { service: 'worker' },
       );
       this.registry.setGauge(
-        'azync_outbox_dead_letters_total',
+        'azync_outbox_dead_letters',
         'Current dead-letter count in notification outbox',
         outboxDeadLetters,
         { service: 'worker', queue: 'notification_deliveries' },
@@ -195,7 +195,7 @@ export class WorkerObservabilityProbe {
           'azync_alerts_active',
           'Active alert status (1=triggered, 0=ok)',
           alert.triggered ? 1 : 0,
-          { service: 'worker', alert_name: alert.name, severity: alert.severity },
+          { service: 'worker', alert_name: alert.name, severity: alert.ruleSeverity },
         );
       }
     }

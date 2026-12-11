@@ -25,7 +25,7 @@
   - Workspace packages (`pnpm -r test:unit`): `14` files, `54` tests passed (including `packages/observability` `2` files, `5` tests)
   - Root `tests/unit`: `13` files, `51` tests passed (including `tests/unit/s00-16-observability-acceptance.spec.ts` `6/6`)
 - `pnpm test:smoke` -> exit `0` (`4/4` passed)
-- `pnpm test:security` -> exit `0` (`12` files, `49/49` tests passed, including `tests/security/s00-16-ops-boundary.spec.ts` `3/3`)
+- `pnpm test:security` -> exit `0` (`12` files, `50/50` tests passed, including `tests/security/s00-16-ops-boundary.spec.ts` `4/4`)
 - `vitest run tests/integration --fileParallelism=false` -> `11/12` files (`53/54` tests) passed on combined run + `tests/integration/s00-10-pdf-artifact.spec.ts` (`2/2` passed on solo re-run; earlier `13595ms` vs `10000ms` cold-launch Chromium latency was caused by concurrent host load from `S00-17` checks); `tests/integration/s00-16-observability-acceptance.spec.ts` passed `2/2`
 - `pnpm eval:agent` -> exit `0` (`18/18` passed, `deterministicGatePassed: true`, `paidProviderCalls: 0`, `seed: 20261204`)
 - `docker ps -a --format "{{.Names}}"` -> `0` leftover test containers

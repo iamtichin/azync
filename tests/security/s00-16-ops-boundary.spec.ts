@@ -109,4 +109,25 @@ describe('S00-16 Ops & Metrics Security Boundary (P07.6, P08.13, LV-22)', () => 
       await server.close();
     }
   });
+
+  it('returns 503 PROVIDER_UNAVAILABLE on /health/ready when database check fails', async () => {
+    const failingDb = {
+      execute: async () => {
+        throw new Error('simulated pg connection error');
+      },
+    } as unknown as NonNullable<Parameters<typeof startAzyncApiServer>[0]>['db'];
+
+    const server = await startAzyncApiServer({ db: failingDb });
+    try {
+      const liveRes = await fetch(`${server.baseUrl}/health/live`);
+      expect(liveRes.status).toBe(200);
+
+      const readyRes = await fetch(`${server.baseUrl}/health/ready`);
+      expect(readyRes.status).toBe(503);
+      const readyBody = (await readyRes.json()) as { errorCode: string };
+      expect(readyBody.errorCode).toBe('PROVIDER_UNAVAILABLE');
+    } finally {
+      await server.close();
+    }
+  });
 });

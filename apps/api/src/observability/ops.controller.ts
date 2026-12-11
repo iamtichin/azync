@@ -2,8 +2,11 @@ import { Controller, Get, Header, Inject, Optional, Query, Req, UseGuards } from
 import { and, count, desc, eq, inArray, lt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import {
+  accounts,
+  auditEvents,
   jobRuns,
   notificationDeliveries,
+  usageEvents,
   withAccountRls,
   type AzyncDatabase,
   type AzyncDbTransaction,
@@ -21,12 +24,13 @@ import {
   PgOperatorMaskedQueryRepository,
   redactSensitiveValue,
   SafeAppError,
+  type MeasurementState,
 } from '@azync/security';
 import { AUDIT_REPO } from '../auth/controller.js';
 import { AuthSessionGuard, DB_CLIENT, type AuthenticatedRequest } from '../auth/guard.js';
 import { SAFE_LOGGER } from '../auth/safe-error.filter.js';
 import { METRICS_REGISTRY, TELEMETRY_RUNTIME } from './health.controller.js';
-import { OperatorRoleGuard } from './operator.guard.js';
+import { OperatorRoleGuard, sanitizeRequestId } from './operator.guard.js';
 
 const OpsDiagnosticsQuerySchema = z
   .object({
@@ -61,13 +65,13 @@ export class OpsController {
     const logStats = this.logger?.getStats();
     const telStats = this.telemetry?.getStats();
     this.registry.setGauge(
-      'azync_telemetry_dropped_total',
+      'azync_telemetry_dropped_entries',
       'Dropped log and span telemetry entries due to bounded buffer limits',
       (logStats?.dropped ?? 0) + (telStats?.dropped ?? 0),
       { service: 'api' },
     );
     this.registry.setGauge(
-      'azync_telemetry_sink_failures_total',
+      'azync_telemetry_sink_failures',
       'Telemetry sink write/export failures',
       (logStats?.sinkFailures ?? 0) + (telStats?.exportFailures ?? 0),
       { service: 'api' },
@@ -89,11 +93,7 @@ export class OpsController {
     }
 
     const principal = req.authPrincipal!;
-    const requestIdHeader = req.headers['x-request-id'];
-    const requestId =
-      typeof requestIdHeader === 'string' && requestIdHeader.trim().length > 0
-        ? requestIdHeader.trim()
-        : null;
+    const requestId = sanitizeRequestId(req.headers['x-request-id']);
 
     if (this.db && !this.auditRepo) {
       throw new SafeAppError('AUDIT_FAILED', 'Mandatory audit repository is not configured');
@@ -103,10 +103,22 @@ export class OpsController {
     const limit = parsed.data.limit;
     const now = new Date();
 
+    let auditAccountId: string | null = null;
+    if (targetAccountId && this.db) {
+      const [acctRow] = await this.db
+        .select({ id: accounts.id })
+        .from(accounts)
+        .where(eq(accounts.id, targetAccountId))
+        .limit(1);
+      if (acctRow) {
+        auditAccountId = targetAccountId;
+      }
+    }
+
     if (this.auditRepo) {
       await this.auditRepo.executeWithMandatoryAudit(
         {
-          accountId: targetAccountId ?? null,
+          accountId: auditAccountId,
           actorRole: principal.role,
           action: 'ops.diagnostics_queried',
           targetType: 'ops_diagnostics',
@@ -116,6 +128,7 @@ export class OpsController {
           maskedPayload: {
             operatorAccountIdMasked: maskAccountId(principal.accountId),
             targetAccountIdMasked: targetAccountId ? maskAccountId(targetAccountId) : null,
+            targetAccountExists: targetAccountId ? auditAccountId !== null : null,
             limit,
           },
           now,
@@ -124,8 +137,8 @@ export class OpsController {
       );
     }
 
-    let auditEvents: unknown[] = [];
-    let usageEvents: unknown[] = [];
+    let maskedAuditEvents: unknown[] = [];
+    let maskedUsageEvents: unknown[] = [];
     let maskedJobRuns: unknown[] = [];
     let maskedOutbox: unknown[] = [];
 
@@ -141,109 +154,65 @@ export class OpsController {
     let oldestOutboxLagSec = 0;
 
     if (this.db) {
-      const maskedRepo = new PgOperatorMaskedQueryRepository(this.db);
-      auditEvents = await maskedRepo.queryMaskedAuditEvents({
-        ...(targetAccountId ? { accountId: targetAccountId } : {}),
-        limit,
-      });
-      usageEvents = await maskedRepo.queryMaskedUsageEvents({
-        ...(targetAccountId ? { accountId: targetAccountId } : {}),
-        limit,
-      });
-
-      const jobRows = targetAccountId
-        ? await withAccountRls(this.db, targetAccountId, (tx) =>
-            tx
-              .select({
-                id: jobRuns.id,
-                accountId: jobRuns.accountId,
-                runType: jobRuns.runType,
-                status: jobRuns.status,
-                attemptCount: jobRuns.attemptCount,
-                maxAttempts: jobRuns.maxAttempts,
-                errorCode: jobRuns.errorCode,
-                heartbeatAt: jobRuns.heartbeatAt,
-                createdAt: jobRuns.createdAt,
-              })
-              .from(jobRuns)
-              .where(eq(jobRuns.accountId, targetAccountId))
-              .orderBy(desc(jobRuns.createdAt))
-              .limit(limit),
-          )
-        : await this.db
-            .select({
-              id: jobRuns.id,
-              accountId: jobRuns.accountId,
-              runType: jobRuns.runType,
-              status: jobRuns.status,
-              attemptCount: jobRuns.attemptCount,
-              maxAttempts: jobRuns.maxAttempts,
-              errorCode: jobRuns.errorCode,
-              heartbeatAt: jobRuns.heartbeatAt,
-              createdAt: jobRuns.createdAt,
-            })
-            .from(jobRuns)
-            .orderBy(desc(jobRuns.createdAt))
-            .limit(limit);
-
-      maskedJobRuns = jobRows.map((row) =>
-        redactSensitiveValue({
-          id: row.id,
-          accountIdMasked: maskAccountId(row.accountId),
-          runType: row.runType,
-          status: row.status,
-          attemptCount: row.attemptCount,
-          maxAttempts: row.maxAttempts,
-          errorCode: row.errorCode,
-          heartbeatAt: row.heartbeatAt,
-          createdAt: row.createdAt,
-        }),
-      );
-
-      const outboxRows = targetAccountId
-        ? await withAccountRls(this.db, targetAccountId, (tx) =>
-            tx
-              .select({
-                id: notificationDeliveries.id,
-                accountId: notificationDeliveries.accountId,
-                status: notificationDeliveries.status,
-                attemptCount: notificationDeliveries.attemptCount,
-                maxAttempts: notificationDeliveries.maxAttempts,
-                lastErrorCode: notificationDeliveries.lastErrorCode,
-                createdAt: notificationDeliveries.createdAt,
-              })
-              .from(notificationDeliveries)
-              .where(eq(notificationDeliveries.accountId, targetAccountId))
-              .orderBy(desc(notificationDeliveries.createdAt))
-              .limit(limit),
-          )
-        : await this.db
-            .select({
-              id: notificationDeliveries.id,
-              accountId: notificationDeliveries.accountId,
-              status: notificationDeliveries.status,
-              attemptCount: notificationDeliveries.attemptCount,
-              maxAttempts: notificationDeliveries.maxAttempts,
-              lastErrorCode: notificationDeliveries.lastErrorCode,
-              createdAt: notificationDeliveries.createdAt,
-            })
-            .from(notificationDeliveries)
-            .orderBy(desc(notificationDeliveries.createdAt))
-            .limit(limit);
-
-      maskedOutbox = outboxRows.map((row) =>
-        redactSensitiveValue({
-          id: row.id,
-          accountIdMasked: maskAccountId(row.accountId),
-          status: row.status,
-          attemptCount: row.attemptCount,
-          maxAttempts: row.maxAttempts,
-          lastErrorCode: row.lastErrorCode,
-          createdAt: row.createdAt,
-        }),
-      );
-
       const readAggregates = async (reader: AzyncDatabase | AzyncDbTransaction) => {
+        const jobRows = await reader
+          .select({
+            id: jobRuns.id,
+            accountId: jobRuns.accountId,
+            runType: jobRuns.runType,
+            status: jobRuns.status,
+            attemptCount: jobRuns.attemptCount,
+            maxAttempts: jobRuns.maxAttempts,
+            errorCode: jobRuns.errorCode,
+            heartbeatAt: jobRuns.heartbeatAt,
+            createdAt: jobRuns.createdAt,
+          })
+          .from(jobRuns)
+          .where(targetAccountId ? eq(jobRuns.accountId, targetAccountId) : undefined)
+          .orderBy(desc(jobRuns.createdAt))
+          .limit(limit);
+
+        maskedJobRuns = jobRows.map((row) =>
+          redactSensitiveValue({
+            id: row.id,
+            accountIdMasked: maskAccountId(row.accountId),
+            runType: row.runType,
+            status: row.status,
+            attemptCount: row.attemptCount,
+            maxAttempts: row.maxAttempts,
+            errorCode: row.errorCode,
+            heartbeatAt: row.heartbeatAt,
+            createdAt: row.createdAt,
+          }),
+        );
+
+        const outboxRows = await reader
+          .select({
+            id: notificationDeliveries.id,
+            accountId: notificationDeliveries.accountId,
+            status: notificationDeliveries.status,
+            attemptCount: notificationDeliveries.attemptCount,
+            maxAttempts: notificationDeliveries.maxAttempts,
+            lastErrorCode: notificationDeliveries.lastErrorCode,
+            createdAt: notificationDeliveries.createdAt,
+          })
+          .from(notificationDeliveries)
+          .where(targetAccountId ? eq(notificationDeliveries.accountId, targetAccountId) : undefined)
+          .orderBy(desc(notificationDeliveries.createdAt))
+          .limit(limit);
+
+        maskedOutbox = outboxRows.map((row) =>
+          redactSensitiveValue({
+            id: row.id,
+            accountIdMasked: maskAccountId(row.accountId),
+            status: row.status,
+            attemptCount: row.attemptCount,
+            maxAttempts: row.maxAttempts,
+            lastErrorCode: row.lastErrorCode,
+            createdAt: row.createdAt,
+          }),
+        );
+
         const jobCounts = await reader
           .select({ status: jobRuns.status, total: count() })
           .from(jobRuns)
@@ -309,8 +278,56 @@ export class OpsController {
       };
 
       if (targetAccountId) {
-        await withAccountRls(this.db, targetAccountId, readAggregates);
+        // Single consolidated withAccountRls transaction for all tenant-scoped tables.
+        await withAccountRls(this.db, targetAccountId, async (tx) => {
+          const auditRows = await tx
+            .select()
+            .from(auditEvents)
+            .where(eq(auditEvents.accountId, targetAccountId))
+            .orderBy(desc(auditEvents.createdAt))
+            .limit(limit);
+          maskedAuditEvents = auditRows.map((row) => ({
+            id: row.id,
+            accountIdMasked: maskAccountId(row.accountId),
+            actorRole: row.actorRole,
+            action: row.action,
+            targetType: row.targetType,
+            targetId: row.targetId,
+            outcome: row.outcome,
+            reasonCode: row.reasonCode,
+            requestId: row.requestId,
+            traceId: row.traceId,
+            maskedPayload: redactSensitiveValue(row.maskedPayload) as Record<string, unknown>,
+            createdAt: row.createdAt,
+          }));
+
+          const usageRows = await tx
+            .select()
+            .from(usageEvents)
+            .where(eq(usageEvents.accountId, targetAccountId))
+            .orderBy(desc(usageEvents.createdAt))
+            .limit(limit);
+          maskedUsageEvents = usageRows.map((row) => ({
+            id: row.id,
+            accountIdMasked: maskAccountId(row.accountId),
+            reservationId: row.reservationId,
+            provider: row.provider,
+            model: row.model,
+            measurementState: row.measurementState as MeasurementState,
+            inputTokens: row.inputTokens,
+            outputTokens: row.outputTokens,
+            totalUnits: row.totalUnits,
+            pricingVersion: row.pricingVersion,
+            traceId: row.traceId,
+            createdAt: row.createdAt,
+          }));
+
+          await readAggregates(tx);
+        });
       } else {
+        const maskedRepo = new PgOperatorMaskedQueryRepository(this.db);
+        maskedAuditEvents = await maskedRepo.queryMaskedAuditEvents({ limit });
+        maskedUsageEvents = await maskedRepo.queryMaskedUsageEvents({ limit });
         await readAggregates(this.db);
       }
     }
@@ -337,8 +354,8 @@ export class OpsController {
       queriedAt: now.toISOString(),
       targetAccountIdMasked: targetAccountId ? maskAccountId(targetAccountId) : null,
       alerts,
-      auditEvents,
-      usageEvents,
+      auditEvents: maskedAuditEvents,
+      usageEvents: maskedUsageEvents,
       jobRuns: maskedJobRuns,
       notificationDeliveries: maskedOutbox,
     };
