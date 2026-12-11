@@ -1,0 +1,23 @@
+{
+  "gateId": "P09.7",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "bee1c026feafe10c6bc7e772379d691d83d8f3a0",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "local Docker immutable builds, Trivy scans, and SHA-pinned CI workflow proof (0 GHCR/VPS push)" },
+  "criteria": [
+    {
+      "id": "P09.7.immutable_nonroot_build_provenance_and_trivy_scan",
+      "expected": "Multi-stage non-root production images (migrator, api, worker, proxy) built locally with @sha256 digests, provenance metadata, 0 dev secrets, and Trivy scan; SHA-pinned CI proof in security.yml without deploy/release workflows.",
+      "actual": "staging-build-scan.mjs built all 4 images locally (USER 10001:10001, NODE_ENV=production on backend targets, pushExecuted=false), wrote provenance.json with sha256 digests, and passed Trivy (0 CRITICAL/HIGH on migrator/api/worker; 0 CRITICAL and 0 secrets on proxy). security.yml updated with SHA-pinned staging-image-proof job.",
+      "result": "PASS",
+      "evidence": ["provenance.json", "report.md#local-verification-results"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "O-12 live GHCR publish and remote VPS deployment remain PENDING owner authorization (pushExecuted=false).",
+    "Upstream caddy:2-alpine (Caddy v2.11.9) reports 1 unpatched upstream HIGH CVE in usr/bin/caddy (golang.org/x/net CVE-2026-78661, HTML parser); CRITICAL=0, secrets=0, Alpine OS packages upgraded via apk upgrade --no-cache."
+  ]
+}

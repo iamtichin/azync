@@ -1,0 +1,14 @@
+.git
+node_modules
+**/node_modules
+apps/mobile
+poc-results
+docs
+evals
+tests
+**/dist
+Azync_Final_Handoff
+ci-artifacts
+.github
+packages
+apps

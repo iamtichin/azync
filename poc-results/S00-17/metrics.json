@@ -1,0 +1,41 @@
+{
+  "baseCommit": "bee1c026feafe10c6bc7e772379d691d83d8f3a0",
+  "branch": "feat/s00-17-staging-proxy-immutable",
+  "paidProviderCalls": 0,
+  "executedChecks": {
+    "stagingBuildAndTrivy": {
+      "passed": 4,
+      "failed": 0,
+      "unit": "images built locally (migrator, api, worker, proxy) with sha256 digests and Trivy scan (0 CRITICAL/HIGH on backend; 0 CRITICAL on caddy:2-alpine)",
+      "evidence": "provenance.json"
+    },
+    "stagingSmokeAndRollback": {
+      "passed": 11,
+      "failed": 0,
+      "unit": "checks (8 edge TLS/route/body checks + 3 v2->v1 compatible rollback & queue recovery checks)",
+      "evidence": "logs/staging-smoke-rollback-redacted.txt"
+    },
+    "unitTests": {
+      "passed": 49,
+      "failed": 0,
+      "unit": "tests/unit (including 4 S00-17 config tests)",
+      "evidence": "report.md#local-verification-results"
+    },
+    "securityTests": {
+      "passed": 3,
+      "failed": 0,
+      "unit": "tests/security/s00-17-proxy-hardening.spec.ts",
+      "evidence": "report.md#local-verification-results"
+    },
+    "integrationTests": {
+      "passed": 2,
+      "failed": 0,
+      "unit": "tests/integration/s00-17-staging-proxy.spec.ts",
+      "evidence": "report.md#local-verification-results"
+    }
+  },
+  "unknowns": [
+    "O-12 live GHCR publish and remote VPS deployment remain PENDING owner authorization.",
+    "Upstream caddy:2-alpine (v2.11.9) carries 1 unpatched HIGH CVE (golang.org/x/net CVE-2026-78661 in usr/bin/caddy); CRITICAL=0, secrets=0."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "gateId": "P09.11",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "bee1c026feafe10c6bc7e772379d691d83d8f3a0",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "isolated local Docker Compose v2->v1 compatible rollback drill without stale DB auto-restore" },
+  "criteria": [
+    {
+      "id": "P09.11.compatible_v2_to_v1_rollback_and_queue_recovery",
+      "expected": "After expand-compatible v2 schema migration, pause/drain worker, enqueue pending job, and roll back api+worker to previous immutable v1 digest without stale DB auto-restore; v1 serves traffic, recovers pending queue job, and preserves v2 schema.",
+      "actual": "Simulated expand-compatible v2 column (job_runs.staging_v2_note), paused worker, enqueued pgboss job 11111111-1111-4111-8111-111111111111, rolled back api+worker to v1 @sha256 digests without DB restore, and verified v1 / -> 200, recoveredJobState='completed', and expandColumnPreserved=true.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/staging-smoke-rollback-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Expand-only compatible rollback rehearsed in local synthetic Compose; production pgBackRest/PITR restore drill belongs to S00-19."
+  ]
+}
