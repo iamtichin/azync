@@ -1,0 +1,25 @@
+{
+  "gateId": "P10.7",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "bee1c02",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261207 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Golden baseline integrity verification (apps/mobile/test/goldens/) + executed-PoC LV-01..LV-22 traceability reconciliation"
+  },
+  "criteria": [
+    {
+      "id": "P10.7.golden_baseline_and_lv_traceability",
+      "expected": "All 4 OS-keyed golden PNG baselines (Windows & Linux, light & dark) exist with valid PNG headers and match p10_7_golden_test.dart; LV-01..LV-22 mapped to executed PoCs only.",
+      "actual": "PASS: Verified in tests/unit/s00-16-observability-acceptance.spec.ts (6/6) and LV-01..LV-22 traceability table in report.md.",
+      "result": "PASS",
+      "evidence": ["report.md#lv-01-through-lv-22-traceability", "agy-review.md"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Full product E2E flows (E2E-01..E2E-10) remain NOT_RUN until Sprint 01+ product features are implemented."
+  ]
+}

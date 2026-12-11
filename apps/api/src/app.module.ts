@@ -1,6 +1,10 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import type { AzyncDatabase } from '@azync/database';
-import type { SafeLogger } from '@azync/observability';
+import type {
+  LowCardinalityMetricsRegistry,
+  SafeLogger,
+  TelemetryRuntime,
+} from '@azync/observability';
 import type { PgAuditTrailRepository } from '@azync/security';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -10,6 +14,13 @@ import {
   NotificationController,
   type NotificationService,
 } from './notifications/index.js';
+import {
+  HealthController,
+  METRICS_REGISTRY,
+  OperatorRoleGuard,
+  OpsController,
+  TELEMETRY_RUNTIME,
+} from './observability/index.js';
 import {
   AUDIT_REPO,
   AUTH_INSTANCE,
@@ -28,17 +39,26 @@ export interface AppModuleOptions {
   deletionService?: AccountDeletionService;
   notificationService?: NotificationService;
   logger?: SafeLogger;
+  telemetry?: TelemetryRuntime;
+  metricsRegistry?: LowCardinalityMetricsRegistry;
 }
 
 @Module({
-  controllers: [AppController, AuthProtectedController, NotificationController],
-  providers: [AppService, AuthSessionGuard],
+  controllers: [
+    AppController,
+    HealthController,
+    OpsController,
+    AuthProtectedController,
+    NotificationController,
+  ],
+  providers: [AppService, AuthSessionGuard, OperatorRoleGuard],
 })
 export class AppModule {
   static forRoot(options: AppModuleOptions = {}): DynamicModule {
     const providers = [
       AppService,
       AuthSessionGuard,
+      OperatorRoleGuard,
       ...(options.auth ? [{ provide: AUTH_INSTANCE, useValue: options.auth }] : []),
       ...(options.db ? [{ provide: DB_CLIENT, useValue: options.db }] : []),
       ...(options.auditRepo ? [{ provide: AUDIT_REPO, useValue: options.auditRepo }] : []),
@@ -49,11 +69,21 @@ export class AppModule {
         ? [{ provide: NOTIFICATION_SERVICE, useValue: options.notificationService }]
         : []),
       ...(options.logger ? [{ provide: SAFE_LOGGER, useValue: options.logger }] : []),
+      ...(options.telemetry ? [{ provide: TELEMETRY_RUNTIME, useValue: options.telemetry }] : []),
+      ...(options.metricsRegistry
+        ? [{ provide: METRICS_REGISTRY, useValue: options.metricsRegistry }]
+        : []),
     ];
 
     return {
       module: AppModule,
-      controllers: [AppController, AuthProtectedController, NotificationController],
+      controllers: [
+        AppController,
+        HealthController,
+        OpsController,
+        AuthProtectedController,
+        NotificationController,
+      ],
       providers,
     };
   }

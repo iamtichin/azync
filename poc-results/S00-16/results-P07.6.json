@@ -1,0 +1,33 @@
+{
+  "gateId": "P07.6",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "bee1c02",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261211 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Synthetic Testcontainers postgres:18.7 + in-repo low-cardinality Prometheus metrics & masked ops diagnostics (B-22 Option A, 0 new npm deps)"
+  },
+  "criteria": [
+    {
+      "id": "P07.6.liveness_readiness_separation",
+      "expected": "/health/live returns 200 process liveness; /health/ready checks database connectivity and remains 200 ready when optional telemetry sink is degraded.",
+      "actual": "PASS: Verified in tests/unit/s00-16-observability-acceptance.spec.ts (6/6) and tests/integration/s00-16-observability-acceptance.spec.ts (2/2): /health/live returned 200 and /health/ready returned 200 with checks.database='up' and checks.telemetrySink='degraded' during simulated sink outage.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "agy-review.md"]
+    },
+    {
+      "id": "P07.6.worker_heartbeat_queue_lag_and_masked_ops",
+      "expected": "Worker heartbeat/queue lag/outbox dead-letter probes trigger alerts; /metrics and /ops/diagnostics enforce operator role, strip high-cardinality labels, mask PII, and write mandatory audit events.",
+      "actual": "PASS: Verified in tests/security/s00-16-ops-boundary.spec.ts (3/3) and tests/integration/s00-16-observability-acceptance.spec.ts (2/2): unauthenticated -> 401, regular user -> 403, operator -> 200 with masked accountIdMasked, zero payloadAllowlist/secret leaks, and mandatory audit_events write.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "agy-review.md"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "O-11 external Prometheus/Grafana SaaS scraping and production alert routing remain PENDING.",
+    "In-repo LowCardinalityMetricsRegistry replaces prom-client per B-22 Option A (0 new external npm deps)."
+  ]
+}

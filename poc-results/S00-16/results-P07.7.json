@@ -1,0 +1,25 @@
+{
+  "gateId": "P07.7",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "bee1c02",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261204 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Reused deterministic synthetic agent eval suite (evals/agent/run-eval.ts, 18 cases: 10 dev + 8 held-out)"
+  },
+  "criteria": [
+    {
+      "id": "P07.7.synthetic_eval_deterministic_policy",
+      "expected": "pnpm eval:agent passes 18/18 deterministic policy/safety/adaptive-form cases with paidProviderCalls=0.",
+      "actual": "PASS: pnpm eval:agent exited 0 with deterministicGatePassed=true, passedCases=18, totalCases=18, devCount=10, heldOutCount=8, paidProviderCalls=0.",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "agy-review.md"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Live LLM provider evaluation (O-04) and human semantic review of live outputs remain separate downstream."
+  ]
+}
