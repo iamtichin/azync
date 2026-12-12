@@ -16,4 +16,4 @@
 
 ## Rollback & Limitations
 - Rollback verified via `v2 -> v1` immutable image digest redeploy without stale DB auto-restore (`pg-boss` pending job recovered cleanly).
-- `O-12` live GHCR publish / VPS deployment remain `PENDING`; `caddy:2-alpine` upstream `CVE-2026-78661` (`HIGH`, `golang.org/x/net/html`) documented (`CRITICAL: 0`, `secrets: 0`).
+- `O-12` live GHCR publish / VPS deployment remain `PENDING`; `caddy:2-alpine` upstream `CVE-2026-78661` (`HIGH`, `golang.org/x/net/html`) and `CVE-2026-116591` (`HIGH`, `github.com/klauspost/compress`) documented and scoped in `infra/docker/.trivyignore` (`CRITICAL: 0`, `secrets: 0`).

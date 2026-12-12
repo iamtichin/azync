@@ -18,6 +18,6 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "O-12 live GHCR publish and remote VPS deployment remain PENDING owner authorization (pushExecuted=false).",
-    "Upstream caddy:2-alpine (Caddy v2.11.9) reports 1 unpatched upstream HIGH CVE in usr/bin/caddy (golang.org/x/net CVE-2026-78661, HTML parser); CRITICAL=0, secrets=0, Alpine OS packages upgraded via apk upgrade --no-cache."
+    "Upstream caddy:2-alpine (Caddy v2.11.9) reports 2 unpatched upstream HIGH CVEs in usr/bin/caddy (golang.org/x/net CVE-2026-78661 HTML parser, github.com/klauspost/compress CVE-2026-116591 zstd), scoped in infra/docker/.trivyignore for proxy only; CRITICAL=0, secrets=0, Alpine OS packages upgraded via apk upgrade --no-cache."
   ]
 }

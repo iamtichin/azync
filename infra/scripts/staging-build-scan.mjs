@@ -158,7 +158,7 @@ async function main() {
       console.error(`[staging-build-scan] Running Trivy scan (vuln,secret / CRITICAL,HIGH) on ${t.tag}...`);
       const scanRes = runTrivyScan(t.tag, { ignoreFile: t.ignoreFile });
       scanStatus = scanRes.status === 0
-        ? (t.ignoreFile ? 'PASS (CRITICAL,HIGH; scoped .trivyignore: CVE-2026-78661)' : 'PASS (CRITICAL,HIGH)')
+        ? (t.ignoreFile ? 'PASS (CRITICAL,HIGH; scoped .trivyignore: CVE-2026-78661, CVE-2026-116591)' : 'PASS (CRITICAL,HIGH)')
         : 'FAIL';
       if (scanRes.status !== 0) {
         const scanOutput = `${scanRes.stdout}\n${scanRes.stderr}`.trim().slice(0, 2000);

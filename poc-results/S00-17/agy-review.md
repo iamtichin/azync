@@ -12,6 +12,8 @@
 - **`IR-S17-04` (Resolved):** Added active socket tracking + `'close'`/`'timeout'` cleanup to `createTcpBridge` in `staging-api-entrypoint.mjs` (`<200ms` keep-alive close verified in `s00-17-staging-proxy.spec.ts`), immediate `child.kill('SIGTERM')` on shutdown, and `mem_limit`/`pids_limit` caps in `compose.staging.yml`.
 - **`IR-S17-05` (Resolved):** Wrote UTF-8 (no BOM) `staging-smoke-rollback-redacted.txt` directly via `--out`, re-ran both `staging-build-scan.mjs` and `staging-smoke-rollback.mjs` after final edits, and expanded unit/security/integration tests.
 
+- **`IR-S17-06` (Resolved):** Added `CVE-2026-116591` (`github.com/klauspost/compress` zstd DoS in upstream `caddy:2-alpine` `usr/bin/caddy`) alongside `CVE-2026-78661` in `infra/docker/.trivyignore` (scoped to `proxy`), updated `staging-build-scan.mjs` + `S00-17` limitation notes, and removed unused `ARG AZYNC_IMAGE_VERSION` / `ARG GIT_SHA` from `backend.Dockerfile` `builder` stage so `:v2` builds reuse cached `builder`.
+
 ## Remaining Risks / Unchecked
 - `O-12` live GHCR publish and remote VPS deployment remain `PENDING` (`pushExecuted: false`).
 - `shortcut: TCP bridge in staging-api-entrypoint.mjs; remove once apps/api/src/main.ts supports HOST env var.`

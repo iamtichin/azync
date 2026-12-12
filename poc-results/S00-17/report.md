@@ -14,7 +14,7 @@
      - `azync-staging-migrator:v1` (`sha256:f44c3a623b4e64b03fe523a0cff778930c94e68b42e53fb759cda430c8358b66`, `NODE_ENV=production`) — Trivy `vuln,secret` `CRITICAL,HIGH`: `PASS`.
      - `azync-staging-api:v1` (`sha256:f8e09ab13cc4df490022aa3f0da763289d50ac1eeebbc4bc8a70794a17bce0f8`, `NODE_ENV=production`) — Trivy `vuln,secret` `CRITICAL,HIGH`: `PASS`.
      - `azync-staging-worker:v1` (`sha256:42023677bec33b6b38bdc880a5376c86ef84f5a2c346dd82d0210affddbdffaf`, `NODE_ENV=production`) — Trivy `vuln,secret` `CRITICAL,HIGH`: `PASS`.
-     - `azync-staging-proxy:v1` (`sha256:2a0e4da976f02474abb5b886c2ff3d6e1423698799ede96e857777d50dcc29d9`, `caddy:2-alpine` v2.11.9) — Trivy `vuln,secret` `CRITICAL,HIGH` with scoped `infra/docker/.trivyignore` (`CVE-2026-78661` only): `PASS`.
+     - `azync-staging-proxy:v1` (`sha256:2a0e4da976f02474abb5b886c2ff3d6e1423698799ede96e857777d50dcc29d9`, `caddy:2-alpine` v2.11.9) — Trivy `vuln,secret` `CRITICAL,HIGH` with scoped `infra/docker/.trivyignore` (`CVE-2026-78661`, `CVE-2026-116591` only): `PASS`.
 2. **Staging Proxy TLS, Network Isolation, Controlled Migration & Compatible Rollback (`P09.8`, `P09.10`, `P09.11`):**
    - Command: `node infra/scripts/staging-smoke-rollback.mjs --out poc-results/S00-17/logs/staging-smoke-rollback-redacted.txt` (UTF-8, no BOM: [staging-smoke-rollback-redacted.txt](logs/staging-smoke-rollback-redacted.txt)) -> exit `0`
    - `migrator` provisioned roles via `@azync/database` `provisionDatabaseRoles` and completed Drizzle + `pg-boss` migrations (`EXITED 0`) before `api` and `worker` started.
@@ -26,5 +26,5 @@
 ## Limitations & Pending Decisions
 
 - `O-12` live GHCR publish and remote VPS deployment remain `PENDING` owner authorization (`pushExecuted: false`).
-- Upstream `caddy:2-alpine` (`v2.11.9`) reports 1 unpatched upstream `HIGH` CVE in `usr/bin/caddy` (`golang.org/x/net` `CVE-2026-78661`, HTML parser), scoped in `infra/docker/.trivyignore` for `proxy` only.
+- Upstream `caddy:2-alpine` (`v2.11.9`) reports 2 unpatched upstream `HIGH` CVEs in `usr/bin/caddy` (`golang.org/x/net` `CVE-2026-78661` HTML parser, `github.com/klauspost/compress` `CVE-2026-116591` zstd), scoped in `infra/docker/.trivyignore` for `proxy` only.
 - `S00-14` SSE routes (`/events*`, `/api/events*`, `/sse*`) are explicitly excluded (`404`) while deferred.

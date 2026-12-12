@@ -36,6 +36,6 @@
   },
   "unknowns": [
     "O-12 live GHCR publish and remote VPS deployment remain PENDING owner authorization.",
-    "Upstream caddy:2-alpine (v2.11.9) carries 1 unpatched HIGH CVE (golang.org/x/net CVE-2026-78661 in usr/bin/caddy), scoped in infra/docker/.trivyignore for proxy only."
+    "Upstream caddy:2-alpine (v2.11.9) carries 2 unpatched HIGH CVEs (golang.org/x/net CVE-2026-78661, github.com/klauspost/compress CVE-2026-116591 in usr/bin/caddy), scoped in infra/docker/.trivyignore for proxy only."
   ]
 }

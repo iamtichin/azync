@@ -1,8 +1,5 @@
 FROM node:24.18.0-bookworm-slim AS builder
 
-ARG AZYNC_IMAGE_VERSION=v1
-ARG GIT_SHA=local
-
 WORKDIR /build
 
 RUN npm install -g pnpm@11.7.0
