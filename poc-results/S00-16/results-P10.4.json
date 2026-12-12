@@ -1,7 +1,7 @@
 {
   "gateId": "P10.4",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "bee1c02",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261207 },
@@ -21,5 +21,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "Flutter test runner was not re-invoked in S00-16 because apps/mobile/ was unmodified (S00-12 P10.4 Dart decoding 28/28 reused)."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-13T04:16+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted automated S00-16 TS <-> Dart contract/route drift check complementing S00-12 Dart decoding evidence (PR #50 merged 18dd09a)."
+  }
 }

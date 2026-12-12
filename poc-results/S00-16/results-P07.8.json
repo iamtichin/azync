@@ -1,7 +1,7 @@
 {
   "gateId": "P07.8",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "bee1c02",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261211 },
@@ -21,5 +21,11 @@
   "metrics": { "file": "metrics.json" },
   "limitations": [
     "External OTLP collector endpoint deployment (O-11) remains PENDING."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-13T04:16+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-16 bounded sink/span resilience with /health/ready=200 degraded telemetrySink (PR #50 merged 18dd09a); O-11 collector deployment remains downstream."
+  }
 }

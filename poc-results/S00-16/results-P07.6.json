@@ -1,7 +1,7 @@
 {
   "gateId": "P07.6",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "bee1c02",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261211 },
@@ -29,5 +29,11 @@
   "limitations": [
     "O-11 external Prometheus/Grafana SaaS scraping and production alert routing remain PENDING.",
     "In-repo LowCardinalityMetricsRegistry replaces prom-client per B-22 Option A (0 new external npm deps)."
-  ]
+  ],
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-13T04:16+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-16 synthetic observability & ops boundary scope (PR #50 merged 18dd09a); O-11 external scraping and Step 3 SECURITY DEFINER global aggregate follow-up remain tracked."
+  }
 }

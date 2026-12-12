@@ -325,7 +325,7 @@
     ],
     "priority": "P0 applicable",
     "proposedOwner": "Active agent (independent review)",
-    "status": "NOT_STARTED",
+    "status": "DONE",
     "path": "docs/sprints/sprint-00/tasks/S00-16.md"
   },
   {
@@ -345,7 +345,7 @@
     ],
     "priority": "P0 before release / staging proof",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "DONE",
     "path": "docs/sprints/sprint-00/tasks/S00-17.md"
   },
   {
