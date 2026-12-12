@@ -1,0 +1,19 @@
+# S00-17 owner acceptance
+
+- **Owner decision:** `ACCEPTED` — `S00-17` is `DONE` (`Staging proxy and immutable build proof`, `B-23` Option A non-root `10001:10001` Caddy v2 `caddy:2-alpine` `tls internal` edge proxy, local immutable `@sha256` builds + Trivy `vuln,secret` `CRITICAL,HIGH` scan, SHA-pinned CI build/scan proof, single `migrator`, DB-backed `v2 -> v1` compatible rollback without stale DB restore, `0` live GHCR/VPS push, `paidProviderCalls: 0`, `0` new external npm dependencies).
+- **Recorded:** `2026-12-13T04:16+07:00` (Asia/Saigon).
+- **Owner statements in this session:**
+  - Confirmed `B-23` Option A scope and launched `/swarm` parallel execution of `S00-16` & `S00-17`.
+  - Merged PR [`iamtichin/azync#51`](https://github.com/iamtichin/azync/pull/51) into `main` at `9cd2ccc43a7e90871514cf30a06b75cacc8252d7` (`2026-12-12T17:11:55Z`) after `11/11` GitHub Actions checks passed on `e6cab16`, and requested Step 2 closure (`“da merge 2 nhanh 50 51, tiep den buoc 2"` / `"tiếp tục"`).
+- **Accepted gates:**
+  - `P09.7` -> `COMPLETE` / `ACCEPTED` (non-root `10001:10001` multi-stage `migrator`/`api`/`worker`/`proxy` images built locally with `@sha256` provenance + Trivy `vuln,secret` `CRITICAL,HIGH` + SHA-pinned `staging-image-proof` CI job in `.github/workflows/security.yml`, `pushExecuted: false`).
+  - `P09.8` -> `COMPLETE` / `ACCEPTED` (Caddy v2 sole public ingress with `tls internal { on_demand }`, `1MB` body cap, timeouts, spoofable client-IP header stripping, defensive headers, case/encoded private route denial `403`, deferred `S00-14` SSE `404`, and `azync_data` internal network).
+  - `P09.10` -> `COMPLETE` / `ACCEPTED` (single one-shot `migrator` provisioning scoped roles via `@azync/database` `provisionDatabaseRoles` + Drizzle/`pg-boss` migrations before `api`/`worker` boot, DB-backed `POST /api/auth/sign-up/email` TLS staging smoke).
+  - `P09.11` -> `PARTIAL` / `ACCEPTED` for `S00-17` compatible-rollback slice (`v2 -> v1` `@sha256` digest rollback without stale DB auto-restore, preserving `v2` expand column & recovering pending `pg-boss` job; backup & PITR restore drill belongs to `S00-19`).
+- **O-02 dependency & tooling alignment accepted (dev/CI/synthetic scope):** `0` new external npm dependencies (`package.json` and `pnpm-lock.yaml` untouched); pinned Caddy v2 (`caddy:2-alpine` v2.11.9) and Trivy (`aquasecurity/trivy:0.58.1` / `aquasecurity/trivy-action@ed142fd...`) accepted for local/CI staging proof scope.
+- **Explicit downstream boundaries & pre-`S00-18` Step 3 hardening (`PENDING`):**
+  - `O-12` live GHCR container publish, public ACME DNS/TLS, VPS firewalling, and production promotion remain `PENDING` (`pushExecuted: false`).
+  - `S00-19` encrypted off-host backup & PITR restore drill (`P09.9`, `P09.11` restore slice, `P08.16`) and `S00-14` SSE remain separate downstream tasks.
+  - Step 3 pre-`S00-18` hardening items accepted as tracked cleanup before benchmark execution: (1) add `HOST` env support in `apps/api/src/main.ts` and remove `staging-api-entrypoint.mjs` TCP bridge, (2) declare direct `drizzle-orm` dependency in `apps/api/package.json` and remove `backend.Dockerfile` symlink, (3) pin `caddy:2-alpine@sha256:...` and add `exp:` expiry dates to upstream Caddy advisories (`CVE-2026-78661`, `CVE-2026-116591`) in `infra/docker/.trivyignore`.
+- **Verification evidence:** [report.md](report.md), [provenance.json](provenance.json), [metrics.json](metrics.json), [environment.json](environment.json), [agy self-review](agy-review.md), [independent review](agent-review.md), [PR summary](pr-summary.md), and [smoke/rollback log](logs/staging-smoke-rollback-redacted.txt).
+- **Dependency effect:** `S00-17` is now **DONE / ACCEPTED** on `main` (`9cd2ccc`), unblocking **`S00-19`** and (together with `S00-16` acceptance) **`S00-18`**.

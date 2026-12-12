@@ -1,27 +1,29 @@
 # Current Task
 
-## Parallel `/swarm` Active: `S00-16` & `S00-17` — 2026-12-10T20:41+07:00
+## Parallel `/swarm` Completed: `S00-16` & `S00-17` — Phase 9 Owner Acceptance (`DONE`) — 2026-12-13T04:16+07:00
 
-- **Active readiness state:** `PR #49` (`chore/s00-13-acceptance`, merged into `main` at `279b066`). `/swarm` launched by owner (`2026-12-10T20:40+07:00`).
-- **Parallel Task A (`S00-16` — `Observability, integrated acceptance and quality`, P0):**
-  - **Task card:** [S00-16](../sprints/sprint-00/tasks/S00-16.md) | **Gates:** `P07.6`, `P07.7`, `P07.8`, `P10.4`, `P10.7` | **Blocker:** `B-22` (`CLOSED`, Option A)
-  - **Isolated branch/share:** `feat/s00-16-observability-acceptance` (owns `packages/observability/`, `apps/{api,worker}/src/` probes & ops endpoints, `tests/*s00-16*`, `poc-results/S00-16/`).
-  - **Delegation brief:** [S00-16/agy-prompt.md](../../poc-results/S00-16/agy-prompt.md)
-- **Parallel Task B (`S00-17` — `Staging proxy and immutable build proof`, P0):**
-  - **Task card:** [S00-17](../sprints/sprint-00/tasks/S00-17.md) | **Gates:** `P09.7`, `P09.8`, `P09.10`, `P09.11` | **Blocker:** `B-23` (`CLOSED`, Option A)
-  - **Isolated branch/share:** `feat/s00-17-staging-proxy-immutable` (owns `infra/{docker,proxy,scripts}/`, staging workflow/scan checks, `tests/*s00-17*`, `poc-results/S00-17/`).
-  - **Delegation brief:** [S00-17/agy-prompt.md](../../poc-results/S00-17/agy-prompt.md)
+- **Active readiness state:** PR [`#50`](https://github.com/iamtichin/azync/pull/50) (`S00-16`, `feat/s00-16-observability-acceptance` @ `98fa3da`, `10/10` CI checks) merged into `main` at `18dd09a7` (`2026-12-12T17:12:11Z`) and PR [`#51`](https://github.com/iamtichin/azync/pull/51) (`S00-17`, `feat/s00-17-staging-proxy-immutable` @ `e6cab16`, `11/11` CI checks) merged into `main` at `9cd2ccc4` (`2026-12-12T17:11:55Z`). Phase 9 owner acceptance recorded in [S00-16/owner-acceptance.md](../../poc-results/S00-16/owner-acceptance.md) and [S00-17/owner-acceptance.md](../../poc-results/S00-17/owner-acceptance.md) on `chore/s00-16-17-acceptance`.
+- **Parallel Task A (`S00-16` — `Observability, integrated acceptance and quality`, P0, `Status: DONE`):**
+  - **Task card:** [S00-16](../sprints/sprint-00/tasks/S00-16.md) | **Accepted gates:** `P07.6`, `P07.7`, `P07.8`, `P10.4`, `P10.7` (`COMPLETE` / `ACCEPTED` synthetic scope) | **Blocker:** `B-22` (`CLOSED`, Option A)
+  - **PR / Branch:** [`#50`](https://github.com/iamtichin/azync/pull/50) (`feat/s00-16-observability-acceptance` @ `98fa3da`, merged `18dd09a7`; `0` new external npm deps, `paidProviderCalls: 0`).
+  - **Evidence:** [S00-16/report.md](../../poc-results/S00-16/report.md), [S00-16/agent-review.md](../../poc-results/S00-16/agent-review.md), [S00-16/owner-acceptance.md](../../poc-results/S00-16/owner-acceptance.md).
+- **Parallel Task B (`S00-17` — `Staging proxy and immutable build proof`, P0, `Status: DONE`):**
+  - **Task card:** [S00-17](../sprints/sprint-00/tasks/S00-17.md) | **Accepted gates:** `P09.7`, `P09.8`, `P09.10` (`COMPLETE` / `ACCEPTED`) & `P09.11` (`PARTIAL` / `ACCEPTED` compatible-rollback slice; `S00-19` covers PITR restore) | **Blocker:** `B-23` (`CLOSED`, Option A)
+  - **PR / Branch:** [`#51`](https://github.com/iamtichin/azync/pull/51) (`feat/s00-17-staging-proxy-immutable` @ `e6cab16`, merged `9cd2ccc4`; `pushExecuted: false`, `paidProviderCalls: 0`).
+  - **Evidence:** [S00-17/report.md](../../poc-results/S00-17/report.md), [S00-17/agent-review.md](../../poc-results/S00-17/agent-review.md), [S00-17/owner-acceptance.md](../../poc-results/S00-17/owner-acceptance.md).
 
 ### Parallel Execution Phase Checklist (`S00-16` + `S00-17`)
 - [x] **1. Context recovery:** verified prerequisites (`S00-03`, `S00-04`, `S00-05`, `S00-08`, `S00-09`, `S00-10`, `S00-13`, `S00-15` `DONE`/`ACCEPTED`), `GATES.md` (`P07.6`–`P07.8`, `P09.7`–`P09.11`, `P10.4`, `P10.7`), `INFRA.md`, `QUALITY.md`, `ACCEPTANCE.md`, `packages/observability/`, `infra/`, `validate_handoff.py` workflow rules, and disjoint file ownership between `S00-16` and `S00-17`.
-- [x] **2. Planning & blocker resolution (`B-22`, `B-23`):** closed under Option A defaults (`2026-12-10T20:40+07:00`); launching `/swarm` parallel code workers (`s00-16-worker`, `s00-17-worker` on `Gemini 4 Hydrogen Medium` in isolated `share` workspaces) + cold-context `verifier-2` (`Gemini 4 Carbon High`) + `docs-sync-2` (`Gemini 4 Hydrogen Low`) + `monitor-2`.
-- [ ] **3. Implementation** (`feat/s00-16-observability-acceptance` & `feat/s00-17-staging-proxy-immutable` in isolated `share` workspaces)
-- [ ] **4. Testing** (serialized Docker Testcontainers / Compose on 15.4 GB host RAM)
-- [ ] **5. Self-review**
-- [ ] **6. Independent review / remediation loop** (`verifier-2`)
-- [ ] **7. Evidence validation** (`poc-results/S00-16/*`, `poc-results/S00-17/*`, `pnpm poc:validate`, `python tools/validate_handoff.py`)
-- [ ] **8. Git checkpoint** (two clean separate PR-ready feature branches)
-- [ ] **9. Owner acceptance** (`decision: "PENDING"` until owner accepts)
+- [x] **2. Planning & blocker resolution (`B-22`, `B-23`):** closed under Option A defaults (`2026-12-10T20:40+07:00`); ran `/swarm` parallel code workers (`s00-16-worker`, `s00-17-worker` on `Gemini 4 Hydrogen Medium` in isolated `share` workspaces) + cold-context `verifier-2` (`Gemini 4 Carbon High`) + `docs-sync-2` (`Gemini 4 Hydrogen Low`) + `monitor-2`.
+- [x] **3. Implementation:** `s00-16-worker` (`packages/observability/`, `apps/{api,worker}/src/`, `tests/*s00-16*`) & `s00-17-worker` (`infra/{docker,proxy,scripts}/`, `.github/workflows/security.yml`, `tests/*s00-17*`) built cleanly with `0` file overlap and `0` new external npm deps.
+- [x] **4. Testing:** full serialized verification passed on both branches (`S00-16` `54/54` workspace unit, `51/51` root unit, `4/4` smoke, `50/50` security, `54/54` sequential Docker integration, `18/18` `eval:agent`; `S00-17` `4/4` non-root `10001:10001` Trivy `vuln,secret` `CRITICAL,HIGH` + `19/19` live TLS/DB-backed `v2 -> v1` rollback, `49/49` unit, `49/49` security, `2/2` integration).
+- [x] **5. Self-review:** recorded in [S00-16/agy-review.md](../../poc-results/S00-16/agy-review.md) and [S00-17/agy-review.md](../../poc-results/S00-17/agy-review.md).
+- [x] **6. Independent review / remediation loop:** `verifier-2` resolved `IR-S16-01`..`IR-S16-04` (Round 2 `APPROVED`) and `IR-S17-01`..`IR-S17-06` (Round 3 `APPROVED`) in [S00-16/agent-review.md](../../poc-results/S00-16/agent-review.md) and [S00-17/agent-review.md](../../poc-results/S00-17/agent-review.md).
+- [x] **7. Evidence validation:** `poc-results/S00-16/*`, `poc-results/S00-17/*`, `pnpm poc:validate`, `python tools/validate_handoff.py`, and `git diff --check` exited `0` with `0` leftover Docker test containers.
+- [x] **8. Git checkpoint:** pushed both branches, passed `10/10` CI on PR [`#50`](https://github.com/iamtichin/azync/pull/50) & `11/11` CI on PR [`#51`](https://github.com/iamtichin/azync/pull/51), merged cleanly into `main` (`18dd09a7`, `9cd2ccc4`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-13T04:16+07:00`: `S00-16` & `S00-17` -> `DONE`; `P07.6`–`P07.8`, `P10.4`, `P10.7`, `P09.7`–`P09.8`, `P09.10` -> `COMPLETE` / `ACCEPTED`; `P09.11` -> `PARTIAL` / `ACCEPTED` for compatible `v2 -> v1` slice; `O-02` follow-up addenda recorded; `O-11`/`O-12` remain downstream; Step 3 pre-`S00-18` hardening PR queued before **`S00-18`** & **`S00-19`**).
+
+**Exact next action:** Execute Step 3 pre-`S00-18` hardening PR (`SECURITY DEFINER` aggregate-only DB function for unscoped `FORCE RLS` counts, `HOST` env in `apps/api/src/main.ts` removing TCP bridge, explicit `drizzle-orm` dep in `apps/api/package.json` removing symlink, pinned `caddy:2-alpine@sha256:...` + `.trivyignore` `exp:`), then launch parallel **`S00-18`** (`Mixed workload and budget benchmark`) & **`S00-19`** (`Backup restore and recovery drill`).
 
 ---
 

@@ -1,5 +1,22 @@
 # Active Agent Handoff
 
+## `S00-16` & `S00-17` Phase 9 Acceptance Recorded (`DONE`) — 2026-12-13T04:16+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - `S00-16` (`Observability, integrated acceptance and quality`, P0) — **Phases 1–9 complete (`Status: DONE`, `Acceptance: ACCEPTED`)** ([S00-16/owner-acceptance.md](../../poc-results/S00-16/owner-acceptance.md)).
+   - `S00-17` (`Staging proxy and immutable build proof`, P0) — **Phases 1–9 complete (`Status: DONE`, `Acceptance: ACCEPTED`)** ([S00-17/owner-acceptance.md](../../poc-results/S00-17/owner-acceptance.md)).
+   - Newly unblocked Wave `00.4`/`00.5` tasks: **`S00-18`** (`Mixed workload and budget benchmark`, P0), **`S00-19`** (`Backup restore and recovery drill`, P0), optional **`S00-20`**, and already-unblocked optional **`S00-14`** (`NOT_STARTED`).
+2. **Branch and commit SHA:** `chore/s00-16-17-acceptance` atop `origin/main` (`18dd09a`, after PR [`#50`](https://github.com/iamtichin/azync/pull/50) `10/10` checks & PR [`#51`](https://github.com/iamtichin/azync/pull/51) `11/11` checks merged `2026-12-12T17:11–17:12Z`).
+3. **Working tree and clean scope:** Phase 9 owner-acceptance updates across `poc-results/S00-16/{owner-acceptance.md,results-*.json}`, `poc-results/S00-17/{owner-acceptance.md,results-*.json}`, `docs/poc/gate-register.json`, `docs/decisions/OPEN_DECISIONS.md` (`O-02` addenda), `docs/sprints/sprint-00/{BACKLOG.md,backlog.csv,backlog.json,tasks/S00-16.md,tasks/S00-17.md}`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png`, warm `apps/mobile/build/`, and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Recorded `S00-16` & `S00-17` `DONE` / `ACCEPTED` (`P07.6`–`P07.8`, `P10.4`, `P10.7`, `P09.7`, `P09.8`, `P09.10` `COMPLETE`/`ACCEPTED`; `P09.11` `PARTIAL`/`ACCEPTED` compatible `v2 -> v1` rollback slice; `0` new external npm deps, `paidProviderCalls: 0`, `pushExecuted: false`).
+5. **Remaining work:** Push/merge `chore/s00-16-17-acceptance`, run Step 3 pre-`S00-18` hardening PR (`SECURITY DEFINER` unscoped aggregate function under `FORCE RLS`, `HOST` env removing TCP bridge, direct `drizzle-orm` in `apps/api/package.json` removing symlink, pinned `caddy:2-alpine@sha256:...` + `.trivyignore` `exp:`), then execute parallel **`S00-18`** & **`S00-19`**.
+6. **Evidence file paths:** [S00-16/owner-acceptance.md](../../poc-results/S00-16/owner-acceptance.md), [S00-16/agent-review.md](../../poc-results/S00-16/agent-review.md), [S00-17/owner-acceptance.md](../../poc-results/S00-17/owner-acceptance.md), [S00-17/agent-review.md](../../poc-results/S00-17/agent-review.md).
+7. **Known blockers:** None (`B-22` & `B-23` `CLOSED`).
+8. **Pending decisions:** `O-03`–`O-11`, `O-12` live GHCR/VPS/ACME/budget/RPO/RTO, `O-13`, `O-14`.
+9. **Exact next action:** Push & open PR for `chore/s00-16-17-acceptance`, merge into `main`, then execute Step 3 pre-`S00-18` hardening PR before starting `S00-18` & `S00-19`.
+
+---
+
 ## PR #49 opened (`S00-13` DONE) & Parallel Intake Prepared (`S00-16` + `S00-17`) — 2026-12-10T20:26+07:00 (Asia/Saigon)
 
 1. **Current state:** `PR #49` (`chore/s00-13-acceptance`, `56f11a0`) pushed and opened at `https://github.com/iamtichin/azync/pull/49` (CI running). Leftover `D:\azync-s00-12` worktree removed cleanly (`git worktree list` has `D:\azync` only).
