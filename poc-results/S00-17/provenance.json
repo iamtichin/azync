@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-12T07:38:18.846Z",
+  "gitSha": "e76af34",
+  "version": "v1",
+  "pushExecuted": false,
+  "registryTarget": "local-only (O-12 GHCR/VPS live publish gated)",
+  "images": [
+    {
+      "role": "migrator",
+      "tag": "azync-staging-migrator:v1",
+      "imageId": "sha256:e0f8b6e354f1d7620ca1c1efd7ddbabd3fedd5f52f9aa93e3bb0d42f74be3d3d",
+      "immutableRef": "azync-staging-migrator:v1@sha256:e0f8b6e354f1d7620ca1c1efd7ddbabd3fedd5f52f9aa93e3bb0d42f74be3d3d",
+      "user": "10001:10001",
+      "env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NODE_VERSION=24.18.0",
+        "YARN_VERSION=1.22.22",
+        "NODE_ENV=production",
+        "AZYNC_IMAGE_VERSION=v1",
+        "AZYNC_GIT_SHA=e76af34"
+      ],
+      "repoDigests": [
+        "azync-staging-migrator@sha256:e0f8b6e354f1d7620ca1c1efd7ddbabd3fedd5f52f9aa93e3bb0d42f74be3d3d"
+      ],
+      "pushExecuted": false,
+      "trivyScan": "PASS (CRITICAL,HIGH)"
+    },
+    {
+      "role": "api",
+      "tag": "azync-staging-api:v1",
+      "imageId": "sha256:31dedbc5aced55dae31199d7eb389cda0ed07320ccf03a9c486410aba3ad0d1e",
+      "immutableRef": "azync-staging-api:v1@sha256:31dedbc5aced55dae31199d7eb389cda0ed07320ccf03a9c486410aba3ad0d1e",
+      "user": "10001:10001",
+      "env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NODE_VERSION=24.18.0",
+        "YARN_VERSION=1.22.22",
+        "NODE_ENV=production",
+        "AZYNC_IMAGE_VERSION=v1",
+        "AZYNC_GIT_SHA=e76af34"
+      ],
+      "repoDigests": [
+        "azync-staging-api@sha256:31dedbc5aced55dae31199d7eb389cda0ed07320ccf03a9c486410aba3ad0d1e"
+      ],
+      "pushExecuted": false,
+      "trivyScan": "PASS (CRITICAL,HIGH)"
+    },
+    {
+      "role": "worker",
+      "tag": "azync-staging-worker:v1",
+      "imageId": "sha256:aa7286bda651514166b49f5bb378951078a594a801203c5906d4336ae1d45a60",
+      "immutableRef": "azync-staging-worker:v1@sha256:aa7286bda651514166b49f5bb378951078a594a801203c5906d4336ae1d45a60",
+      "user": "10001:10001",
+      "env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NODE_VERSION=24.18.0",
+        "YARN_VERSION=1.22.22",
+        "NODE_ENV=production",
+        "AZYNC_IMAGE_VERSION=v1",
+        "AZYNC_GIT_SHA=e76af34"
+      ],
+      "repoDigests": [
+        "azync-staging-worker@sha256:aa7286bda651514166b49f5bb378951078a594a801203c5906d4336ae1d45a60"
+      ],
+      "pushExecuted": false,
+      "trivyScan": "PASS (CRITICAL,HIGH)"
+    },
+    {
+      "role": "proxy",
+      "tag": "azync-staging-proxy:v1",
+      "imageId": "sha256:c68056f1fbba2cf87b224dd46e4a617b602f8cf90ec996fd4f58b592a833d777",
+      "immutableRef": "azync-staging-proxy:v1@sha256:c68056f1fbba2cf87b224dd46e4a617b602f8cf90ec996fd4f58b592a833d777",
+      "user": "10001:10001",
+      "env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "CADDY_VERSION=v2.11.9",
+        "XDG_CONFIG_HOME=/config",
+        "XDG_DATA_HOME=/data"
+      ],
+      "repoDigests": [
+        "azync-staging-proxy@sha256:c68056f1fbba2cf87b224dd46e4a617b602f8cf90ec996fd4f58b592a833d777"
+      ],
+      "pushExecuted": false,
+      "trivyScan": "PASS (CRITICAL,HIGH; scoped .trivyignore: CVE-2026-78661, CVE-2026-116591)"
+    }
+  ]
+}

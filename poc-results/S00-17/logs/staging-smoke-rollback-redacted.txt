@@ -1,0 +1,37 @@
+{
+  "project": "azync_stg_7ff665e0",
+  "httpsPort": 22811,
+  "digests": {
+    "migrator": "sha256:fa7cf4637a6d0f7dc574068e42851850356392e9deb11a4267559128e6491517",
+    "apiV1": "sha256:b8f1f30f3fce4335089990bbd4be5abf07c2ec45f1b04caa21dbeb7c6bdcf490",
+    "workerV1": "sha256:bbf66edb9fcffdaa6b45d3bc997274f4d405ad4c8de74cf4a7345de597446c93",
+    "apiV2": "sha256:3023eac8229113d36dcf336f3e184a13641b88845fab145557a07e5c0ebd75bd",
+    "workerV2": "sha256:e6b49581eebf5149ca1648caaabe3c32db7a33b27cc036d5a686458c0dd9a575",
+    "proxy": "sha256:fe617d42a0575a61b6c31909f7133e3bc9ec8485414d494b7baa9825d4c86b8b"
+  },
+  "checks": {
+    "edgeTls": {
+      "rootStatus": 200,
+      "nosniffHeader": "nosniff",
+      "frameHeader": "DENY",
+      "authOkStatus": 200,
+      "meUnauthStatus": 401,
+      "signUpV2Status": 200,
+      "opsBlockedStatus": 403,
+      "opsUpperBlockedStatus": 403,
+      "opsEncodedBlockedStatus": 403,
+      "internalBlockedStatus": 403,
+      "metricsBlockedStatus": 403,
+      "sseExcludedStatus": 404,
+      "bodyCapStatus": 413
+    },
+    "rollback": {
+      "v1RootStatus": 200,
+      "v1ProbeBearerStatus": 401,
+      "v1SignInExistingUnverifiedStatus": 403,
+      "v1SignInMissingStatus": 401,
+      "recoveredJobState": "completed",
+      "expandColumnPreserved": true
+    }
+  }
+}

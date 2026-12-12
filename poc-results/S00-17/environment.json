@@ -1,0 +1,19 @@
+{
+  "baseCommit": "bee1c026feafe10c6bc7e772379d691d83d8f3a0",
+  "branch": "feat/s00-17-staging-proxy-immutable",
+  "dateLocal": "2026-12-11",
+  "os": "Windows 11 x64 + Docker Desktop 29.9.3 (linux/x86_64)",
+  "node": "24.18.0",
+  "pnpm": "11.7.0",
+  "python": "3.10.6",
+  "typescript": "6.0.3",
+  "vitest": "5.1.2",
+  "stagingStack": {
+    "proxy": "caddy:2-alpine (Caddy v2.11.9, tls internal)",
+    "database": "postgres:18.7",
+    "backendBase": "node:24.18.0-bookworm-slim",
+    "containerUser": "10001:10001 (azync)",
+    "trivyScanner": "aquasec/trivy:0.58.1"
+  },
+  "paidProviderCalls": 0
+}

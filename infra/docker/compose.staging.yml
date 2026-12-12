@@ -1,0 +1,149 @@
+services:
+  postgres:
+    image: postgres:18.7
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    stop_grace_period: 30s
+    pids_limit: 256
+    mem_limit: 512m
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-azync_bootstrap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${AZYNC_PG_DB:?AZYNC_PG_DB is required}
+      PGDATA: /var/lib/postgresql/18/docker
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-azync_bootstrap} -d ${AZYNC_PG_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
+    networks:
+      - azync_data
+
+  migrator:
+    image: ${AZYNC_MIGRATOR_IMAGE:-azync-staging-migrator:local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/backend.Dockerfile
+      target: migrator
+    restart: "no"
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    environment:
+      NODE_ENV: production
+      BOOTSTRAP_DATABASE_URL: ${BOOTSTRAP_DATABASE_URL:-}
+      MIGRATOR_DATABASE_URL: ${MIGRATOR_DATABASE_URL:?MIGRATOR_DATABASE_URL is required}
+      API_RUNTIME_PASSWORD: ${API_RUNTIME_PASSWORD:?API_RUNTIME_PASSWORD is required}
+      WORKER_RUNTIME_PASSWORD: ${WORKER_RUNTIME_PASSWORD:?WORKER_RUNTIME_PASSWORD is required}
+      AZYNC_SIMULATE_EXPAND_V2: ${AZYNC_SIMULATE_EXPAND_V2:-0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - azync_data
+
+  api:
+    image: ${AZYNC_API_IMAGE:-azync-staging-api:local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/backend.Dockerfile
+      target: api
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    stop_grace_period: 15s
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      INTERNAL_PORT: "3001"
+      API_DATABASE_URL: ${API_DATABASE_URL:?API_DATABASE_URL is required}
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET is required}
+      AUTH_BASE_URL: ${AUTH_BASE_URL:-https://127.0.0.1:18443}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+    networks:
+      - azync_edge
+      - azync_data
+
+  worker:
+    image: ${AZYNC_WORKER_IMAGE:-azync-staging-worker:local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/backend.Dockerfile
+      target: worker
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    stop_grace_period: 15s
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    environment:
+      NODE_ENV: production
+      WORKER_DATABASE_URL: ${WORKER_DATABASE_URL:?WORKER_DATABASE_URL is required}
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+    networks:
+      - azync_data
+
+  proxy:
+    image: ${AZYNC_PROXY_IMAGE:-azync-staging-proxy:local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/proxy.Dockerfile
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    stop_grace_period: 15s
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    environment:
+      AZYNC_API_UPSTREAM: api:3000
+    ports:
+      - "127.0.0.1:${AZYNC_STAGING_HTTPS_PORT:-18443}:8443"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - azync_edge
+
+volumes:
+  pgdata:
+    name: ${AZYNC_PG_VOLUME:?AZYNC_PG_VOLUME is required}
+
+networks:
+  azync_edge:
+    name: ${AZYNC_EDGE_NETWORK:?AZYNC_EDGE_NETWORK is required}
+    driver: bridge
+  azync_data:
+    name: ${AZYNC_DATA_NETWORK:?AZYNC_DATA_NETWORK is required}
+    driver: bridge
+    internal: true

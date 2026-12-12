@@ -1,5 +1,30 @@
 # Current Task
 
+## Parallel `/swarm` Active: `S00-16` & `S00-17` — 2026-12-10T20:41+07:00
+
+- **Active readiness state:** `PR #49` (`chore/s00-13-acceptance`, merged into `main` at `279b066`). `/swarm` launched by owner (`2026-12-10T20:40+07:00`).
+- **Parallel Task A (`S00-16` — `Observability, integrated acceptance and quality`, P0):**
+  - **Task card:** [S00-16](../sprints/sprint-00/tasks/S00-16.md) | **Gates:** `P07.6`, `P07.7`, `P07.8`, `P10.4`, `P10.7` | **Blocker:** `B-22` (`CLOSED`, Option A)
+  - **Isolated branch/share:** `feat/s00-16-observability-acceptance` (owns `packages/observability/`, `apps/{api,worker}/src/` probes & ops endpoints, `tests/*s00-16*`, `poc-results/S00-16/`).
+  - **Delegation brief:** [S00-16/agy-prompt.md](../../poc-results/S00-16/agy-prompt.md)
+- **Parallel Task B (`S00-17` — `Staging proxy and immutable build proof`, P0):**
+  - **Task card:** [S00-17](../sprints/sprint-00/tasks/S00-17.md) | **Gates:** `P09.7`, `P09.8`, `P09.10`, `P09.11` | **Blocker:** `B-23` (`CLOSED`, Option A)
+  - **Isolated branch/share:** `feat/s00-17-staging-proxy-immutable` (owns `infra/{docker,proxy,scripts}/`, staging workflow/scan checks, `tests/*s00-17*`, `poc-results/S00-17/`).
+  - **Delegation brief:** [S00-17/agy-prompt.md](../../poc-results/S00-17/agy-prompt.md)
+
+### Parallel Execution Phase Checklist (`S00-16` + `S00-17`)
+- [x] **1. Context recovery:** verified prerequisites (`S00-03`, `S00-04`, `S00-05`, `S00-08`, `S00-09`, `S00-10`, `S00-13`, `S00-15` `DONE`/`ACCEPTED`), `GATES.md` (`P07.6`–`P07.8`, `P09.7`–`P09.11`, `P10.4`, `P10.7`), `INFRA.md`, `QUALITY.md`, `ACCEPTANCE.md`, `packages/observability/`, `infra/`, `validate_handoff.py` workflow rules, and disjoint file ownership between `S00-16` and `S00-17`.
+- [x] **2. Planning & blocker resolution (`B-22`, `B-23`):** closed under Option A defaults (`2026-12-10T20:40+07:00`); launching `/swarm` parallel code workers (`s00-16-worker`, `s00-17-worker` on `Gemini 4 Hydrogen Medium` in isolated `share` workspaces) + cold-context `verifier-2` (`Gemini 4 Carbon High`) + `docs-sync-2` (`Gemini 4 Hydrogen Low`) + `monitor-2`.
+- [ ] **3. Implementation** (`feat/s00-16-observability-acceptance` & `feat/s00-17-staging-proxy-immutable` in isolated `share` workspaces)
+- [ ] **4. Testing** (serialized Docker Testcontainers / Compose on 15.4 GB host RAM)
+- [ ] **5. Self-review**
+- [ ] **6. Independent review / remediation loop** (`verifier-2`)
+- [ ] **7. Evidence validation** (`poc-results/S00-16/*`, `poc-results/S00-17/*`, `pnpm poc:validate`, `python tools/validate_handoff.py`)
+- [ ] **8. Git checkpoint** (two clean separate PR-ready feature branches)
+- [ ] **9. Owner acceptance** (`decision: "PENDING"` until owner accepts)
+
+---
+
 ## S00-13 Notification and REST recovery — 2026-12-10T19:58+07:00
 
 - **Task card:** [S00-13](../sprints/sprint-00/tasks/S00-13.md) (`Priority: P0 dependent`, `Status: DONE` — **Phase 9 owner acceptance recorded `2026-12-10T19:58+07:00` in [owner-acceptance.md](../../poc-results/S00-13/owner-acceptance.md)** after PR [`#48`](https://github.com/iamtichin/azync/pull/48) passed 10/10 GitHub Actions checks on `5d3cd14` and merged into `main` at `dc42c06`).

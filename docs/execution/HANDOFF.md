@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## PR #49 opened (`S00-13` DONE) & Parallel Intake Prepared (`S00-16` + `S00-17`) — 2026-12-10T20:26+07:00 (Asia/Saigon)
+
+1. **Current state:** `PR #49` (`chore/s00-13-acceptance`, `56f11a0`) pushed and opened at `https://github.com/iamtichin/azync/pull/49` (CI running). Leftover `D:\azync-s00-12` worktree removed cleanly (`git worktree list` has `D:\azync` only).
+2. **Parallel readiness prepared on local branch `chore/s00-16-17-intake` (atop `56f11a0`):**
+   - `S00-16` (`Observability, integrated acceptance and quality`, P0): Phase 1 context recovery complete, disjoint file boundaries defined, [agy-prompt.md](../../poc-results/S00-16/agy-prompt.md) staged, `B-22` `OPEN` in [BLOCKERS.md](BLOCKERS.md).
+   - `S00-17` (`Staging proxy and immutable build proof`, P0): Phase 1 context recovery complete, disjoint file boundaries defined, [agy-prompt.md](../../poc-results/S00-17/agy-prompt.md) staged, `B-23` `OPEN` in [BLOCKERS.md](BLOCKERS.md).
+3. **Next step:** Once owner merges `PR #49` (`chore/s00-13-acceptance`) and answers `B-22` & `B-23`, update `main`, create `D:\azync-s00-16` (`feat/s00-16-observability-acceptance`) and `D:\azync-s00-17` (`feat/s00-17-staging-proxy-immutable`), and run both in parallel (serializing heavy Docker test runs on 15.4 GB RAM).
+
+---
+
 ## S00-13 Phase 9 acceptance recorded (DONE) — 2026-12-10T19:58+07:00 (Asia/Saigon)
 
 1. **Current task ID and lifecycle phase:**

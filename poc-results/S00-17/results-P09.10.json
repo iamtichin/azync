@@ -1,0 +1,22 @@
+{
+  "gateId": "P09.10",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "bee1c026feafe10c6bc7e772379d691d83d8f3a0",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": null },
+  "budget": { "paidProviderCalls": 0, "scope": "isolated local Docker Compose staging stack" },
+  "criteria": [
+    {
+      "id": "P09.10.single_migrator_before_boot_and_staging_smoke",
+      "expected": "Single one-shot migrator service provisions scoped roles and completes Drizzle + pg-boss migrations (EXITED 0) before api/worker start; staging smoke passes over TLS.",
+      "actual": "Compose staging started postgres (healthy) -> migrator (EXITED 0, {\"event\":\"migrator.completed\"}) -> api (healthy) + worker (listening on azync.job_run) -> proxy (TLS 200 on /, /api/auth/ok, 401 on /me).",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "logs/staging-smoke-rollback-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Verified against synthetic local PostgreSQL 18.7 in isolated Docker Compose; remote VPS promotion remains PENDING O-12."
+  ]
+}

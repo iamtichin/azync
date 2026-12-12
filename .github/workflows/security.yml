@@ -86,3 +86,83 @@ jobs:
         run: |
           python3 tools/validate_handoff.py
           node tools/validate_evidence.mjs
+
+  staging-image-proof:
+    name: Staging Immutable Image Build & Trivy Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate staging Compose topology
+        env:
+          POSTGRES_PASSWORD: ci_synthetic_pg_password
+          AZYNC_PG_DB: azync_ci_staging
+          AZYNC_PG_VOLUME: azync_ci_pgdata
+          AZYNC_EDGE_NETWORK: azync_ci_edge
+          AZYNC_DATA_NETWORK: azync_ci_data
+          MIGRATOR_DATABASE_URL: postgres://migrator:ci_migrator_pass@postgres:5432/azync_ci_staging
+          API_DATABASE_URL: postgres://api_runtime:ci_api_pass@postgres:5432/azync_ci_staging
+          WORKER_DATABASE_URL: postgres://worker_runtime:ci_worker_pass@postgres:5432/azync_ci_staging
+          API_RUNTIME_PASSWORD: ci_api_pass
+          WORKER_RUNTIME_PASSWORD: ci_worker_pass
+          AUTH_SECRET: ci_synthetic_auth_secret_32_characters_long
+        run: docker compose -f infra/docker/compose.staging.yml config --quiet
+
+      - name: Build local immutable staging images (no registry push)
+        run: |
+          docker build -f infra/docker/backend.Dockerfile --target migrator --build-arg AZYNC_IMAGE_VERSION=ci --build-arg GIT_SHA=${{ github.sha }} -t azync-staging-migrator:ci .
+          docker build -f infra/docker/backend.Dockerfile --target api --build-arg AZYNC_IMAGE_VERSION=ci --build-arg GIT_SHA=${{ github.sha }} -t azync-staging-api:ci .
+          docker build -f infra/docker/backend.Dockerfile --target worker --build-arg AZYNC_IMAGE_VERSION=ci --build-arg GIT_SHA=${{ github.sha }} -t azync-staging-worker:ci .
+          docker build -f infra/docker/proxy.Dockerfile -t azync-staging-proxy:ci .
+          docker image inspect --format '{{.RepoTags}} {{.Id}} user={{.Config.User}}' azync-staging-migrator:ci azync-staging-api:ci azync-staging-worker:ci azync-staging-proxy:ci
+          for img in azync-staging-migrator:ci azync-staging-api:ci azync-staging-worker:ci azync-staging-proxy:ci; do
+            u="$(docker image inspect --format '{{.Config.User}}' "$img")"
+            if [ "$u" != "10001:10001" ]; then
+              echo "Expected non-root user 10001:10001 on $img, got $u"
+              exit 1
+            fi
+          done
+
+      - name: Trivy scan staging migrator image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: "image"
+          image-ref: "azync-staging-migrator:ci"
+          scanners: "vuln,secret"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Trivy scan staging api image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: "image"
+          image-ref: "azync-staging-api:ci"
+          scanners: "vuln,secret"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Trivy scan staging worker image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: "image"
+          image-ref: "azync-staging-worker:ci"
+          scanners: "vuln,secret"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Trivy scan staging proxy image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: "image"
+          image-ref: "azync-staging-proxy:ci"
+          scanners: "vuln,secret"
+          severity: "CRITICAL,HIGH"
+          trivyignores: "infra/docker/.trivyignore"
+          ignore-unfixed: true
+          exit-code: "1"

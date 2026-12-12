@@ -1,0 +1,41 @@
+{
+  "baseCommit": "56099f4f1810f7c297ac75fc6112bcafa9bda08e",
+  "branch": "feat/s00-17-staging-proxy-immutable",
+  "paidProviderCalls": 0,
+  "executedChecks": {
+    "stagingBuildAndTrivy": {
+      "passed": 4,
+      "failed": 0,
+      "unit": "images built locally (migrator, api, worker, proxy) all USER 10001:10001 with Trivy vuln,secret CRITICAL,HIGH pass (scoped .trivyignore CVE-2026-78661 on proxy)",
+      "evidence": "provenance.json"
+    },
+    "stagingSmokeAndRollback": {
+      "passed": 17,
+      "failed": 0,
+      "unit": "checks (13 edge TLS/header/auth-signup/route/body checks + 4 v2->v1 compatible rollback, DB-backed auth_users/auth_sessions, and queue recovery checks)",
+      "evidence": "logs/staging-smoke-rollback-redacted.txt"
+    },
+    "unitTests": {
+      "passed": 49,
+      "failed": 0,
+      "unit": "tests/unit (including 4 S00-17 config tests)",
+      "evidence": "report.md#local-verification-results"
+    },
+    "securityTests": {
+      "passed": 49,
+      "failed": 0,
+      "unit": "tests/security (including 3 S00-17 proxy/container/bootstrap-env tests)",
+      "evidence": "report.md#local-verification-results"
+    },
+    "integrationTests": {
+      "passed": 2,
+      "failed": 0,
+      "unit": "tests/integration/s00-17-staging-proxy.spec.ts (<200ms keep-alive bridge close + 127.0.0.1 staging env)",
+      "evidence": "report.md#local-verification-results"
+    }
+  },
+  "unknowns": [
+    "O-12 live GHCR publish and remote VPS deployment remain PENDING owner authorization.",
+    "Upstream caddy:2-alpine (v2.11.9) carries 2 unpatched HIGH CVEs (golang.org/x/net CVE-2026-78661, github.com/klauspost/compress CVE-2026-116591 in usr/bin/caddy), scoped in infra/docker/.trivyignore for proxy only."
+  ]
+}
