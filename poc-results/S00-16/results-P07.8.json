@@ -1,0 +1,25 @@
+{
+  "gateId": "P07.8",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "bee1c02",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261211 },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "BoundedLogSink and BoundedSanitizingSpanProcessor under sustained sink outage"
+  },
+  "criteria": [
+    {
+      "id": "P07.8.telemetry_failure_bounded_buffers",
+      "expected": "Sustained log sink and OTLP span exporter failures bound buffered/queued entries, increment drop/failure counters deterministically, and never crash or fail /health/ready.",
+      "actual": "PASS: Verified in packages/observability/src/observability.spec.ts (2/2), tests/unit/s00-16-observability-acceptance.spec.ts (6/6), and tests/integration/s00-16-observability-acceptance.spec.ts (2/2).",
+      "result": "PASS",
+      "evidence": ["report.md#local-verification-results", "agy-review.md"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "External OTLP collector endpoint deployment (O-11) remains PENDING."
+  ]
+}

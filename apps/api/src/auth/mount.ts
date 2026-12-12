@@ -2,7 +2,11 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { AzyncDatabase } from '@azync/database';
-import type { SafeLogger } from '@azync/observability';
+import type {
+  LowCardinalityMetricsRegistry,
+  SafeLogger,
+  TelemetryRuntime,
+} from '@azync/observability';
 import { PgAuditTrailRepository } from '@azync/security';
 import { toNodeHandler } from 'better-auth/node';
 import { AppModule } from '../app.module.js';
@@ -62,6 +66,8 @@ export interface StartAzyncApiServerOptions {
   deletionService?: AccountDeletionService;
   notificationService?: NotificationService;
   logger?: SafeLogger;
+  telemetry?: TelemetryRuntime;
+  metricsRegistry?: LowCardinalityMetricsRegistry;
   port?: number;
 }
 
@@ -77,6 +83,8 @@ export async function startAzyncApiServer(options: StartAzyncApiServerOptions = 
     ...(options.deletionService ? { deletionService: options.deletionService } : {}),
     ...(options.notificationService ? { notificationService: options.notificationService } : {}),
     ...(options.logger ? { logger: options.logger } : {}),
+    ...(options.telemetry ? { telemetry: options.telemetry } : {}),
+    ...(options.metricsRegistry ? { metricsRegistry: options.metricsRegistry } : {}),
   });
 
   const app = await NestFactory.create<NestExpressApplication>(moduleRef, {
