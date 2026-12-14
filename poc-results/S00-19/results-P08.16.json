@@ -2,7 +2,7 @@
   "gateId": "P08.16",
   "execution": "PARTIAL",
   "decision": "PENDING",
-  "baseCommitSha": "4a0a39a14b78b37bc443d2b7be47c14b78b37bc4",
+  "baseCommitSha": "4a0a39a14b78b37bc443d2b7be497e5453a01351",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261201, "file": "tests/fixtures/synthetic-accounts.v1.json" },
   "budget": { "paidProviderCalls": 0, "scope": "synthetic isolated postgres:18.7 lost-host drill and incident containment runbook" },

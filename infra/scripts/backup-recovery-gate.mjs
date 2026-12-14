@@ -143,3 +143,51 @@ export function assertWorkerRecoveryGatePassed(gateFilePath) {
   }
   return gate;
 }
+
+export const RevokedSessionRecordSchema = z
+  .object({
+    v: z.literal(1),
+    sessionId: z.string().trim().min(1),
+    userId: z.string().trim().min(1),
+    revokedAt: z.string().datetime(),
+    reason: z.string().trim().min(1).max(64),
+  })
+  .strict();
+
+/**
+ * Reconcile post-RPO revoked Better Auth sessions against a restored database.
+ * Prevents sessions that were active at backup time and revoked post-RPO from resurrecting.
+ */
+export async function reconcileRevokedSessions(pool, rawRecords) {
+  if (!Array.isArray(rawRecords)) {
+    throw new SafeAppError('VALIDATION_FAILED', 'Revoked session journal must be an array');
+  }
+  const sessionIds = [];
+  for (const raw of rawRecords) {
+    const parsed = RevokedSessionRecordSchema.safeParse(raw);
+    if (!parsed.success) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid revoked session journal record');
+    }
+    sessionIds.push(parsed.data.sessionId);
+  }
+  if (sessionIds.length === 0) {
+    return { journalEntries: 0, deletedCount: 0, remainingCount: 0 };
+  }
+  const delRes = await pool.query(
+    `DELETE FROM auth_session WHERE id = ANY($1::text[]) RETURNING id`,
+    [sessionIds],
+  );
+  const checkRes = await pool.query(
+    `SELECT COUNT(*)::int AS cnt FROM auth_session WHERE id = ANY($1::text[])`,
+    [sessionIds],
+  );
+  const remainingCount = Number(checkRes.rows[0]?.cnt ?? 0);
+  if (remainingCount !== 0) {
+    throw new SafeAppError('FORBIDDEN', 'Failed to purge all post-RPO revoked sessions');
+  }
+  return {
+    journalEntries: sessionIds.length,
+    deletedCount: delRes.rowCount ?? delRes.rows.length,
+    remainingCount,
+  };
+}

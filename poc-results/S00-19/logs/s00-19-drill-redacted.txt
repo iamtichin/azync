@@ -1,12 +1,15 @@
 # S00-19 Sanitized Drill Log
-Command: pnpm exec vitest run tests/resilience/s00-19-backup-recovery.spec.ts
-Base Commit: 4a0a39a14b78b37bc443d2b7be47c14b78b37bc4
+Base Commit: 4a0a39a14b78b37bc443d2b7be497e5453a01351
 Postgres Image: postgres:18.7
 
-stdout | tests/resilience/s00-19-backup-recovery.spec.ts
-{"event":"s00_19_synthetic_drill_metrics","backupId":"azync-s19-drill-001","rpoTimestamp":"2026-12-14T01:55:32.153Z","rpoSeconds":0.654,"rtoSeconds":4.967,"verifiedRoles":3,"verifiedRlsTables":21,"repurgedAccounts":1,"processedJobs":1,"scheduleOccurrences":1,"usageReservations":1,"notificationDeliveries":1,"paidProviderCalls":0}
-
- ✓ tests/resilience/s00-19-backup-recovery.spec.ts (1 test) 11637ms
+## 1. Resilience Drill
+Command: pnpm exec vitest run tests/resilience/s00-19-backup-recovery.spec.ts
+{"event":"s00_19_synthetic_drill_metrics","backupId":"azync-s19-drill-001","rpoTimestamp":"2026-12-14T02:19:09.273Z","rpoSeconds":0.96,"rtoSeconds":9.428,"verifiedRoles":3,"verifiedRlsTables":21,"repurgedAccounts":1,"revokedSessionsPurged":1,"processedJobs":1,"scheduleOccurrences":1,"usageReservations":1,"usageEvents":1,"notificationDeliveries":1,"pushSends":1,"paidProviderCalls":0}
+ ✓ tests/resilience/s00-19-backup-recovery.spec.ts (1 test) 20694ms
  Test Files  1 passed (1)
-      Tests  1 passed (1)
-   Duration  15.45s
+
+## 2. Integration Drill
+Command: pnpm exec vitest run tests/integration/s00-19-backup-recovery.spec.ts
+{"event":"s00_19_synthetic_drill_metrics","backupId":"azync-s19-drill-001","rpoTimestamp":"2026-12-14T02:19:38.555Z","rpoSeconds":1.224,"rtoSeconds":9.656,"verifiedRoles":3,"verifiedRlsTables":21,"repurgedAccounts":1,"revokedSessionsPurged":1,"processedJobs":1,"scheduleOccurrences":1,"usageReservations":1,"usageEvents":1,"notificationDeliveries":1,"pushSends":1,"paidProviderCalls":0}
+ ✓ tests/integration/s00-19-backup-recovery.spec.ts (1 test) 21657ms
+ Test Files  1 passed (1)

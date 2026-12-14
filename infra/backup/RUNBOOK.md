@@ -1,6 +1,6 @@
 # Azync Incident Containment & Backup Recovery Runbook (`P08.16`, `P09.9`, `P09.11`)
 
-> **Scope:** Synthetic PoC (`S00-19`) and operational recovery sequence.  
+> **Scope:** Synthetic PoC (`S00-19`) and operational recovery sequence.
 > **Production Note:** Real-data production backup/PITR (`pgBackRest` WAL archiving + off-host staging restore) remains a `REL-01` release gate and requires human owner approval + production credentials.
 
 ## 1. Recovery Objectives & Boundaries

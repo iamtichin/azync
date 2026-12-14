@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { randomBytes } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 import { afterEach, describe, expect, it } from 'vitest';
 import { LocalSyntheticKmsAdapter } from '@azync/security';
 import {
@@ -104,6 +104,73 @@ describe('S00-19 Security boundary negative checks (P09.9, P08.16)', () => {
         backupKey: correctKey,
       }),
     ).toThrow(/Unverified or malformed/i);
+  });
+
+  it('fails closed on tampered inner manifest entry ciphertext, auth tag, and sha256', () => {
+    const backupKey = randomBytes(32);
+    const backupId = 'syn-inner-tamper-01';
+    const keyVersion = 'bk-v1';
+    const signed = createEncryptedBackupBundle({
+      backupId,
+      rpoTimestamp: '2026-12-14T00:00:00.000Z',
+      keyVersion,
+      backupKey,
+      entries: [
+        { name: 'db.dump', kind: 'pg_dump', data: Buffer.from('PGDMP-inner-test', 'utf8') },
+      ],
+    });
+
+    // Decrypt outer manifest, mutate inner entry, and re-seal outer manifest with valid outer tag/sha256
+    const manifestAad = Buffer.from(`azync-backup-manifest|v1|${backupId}|${keyVersion}`, 'utf8');
+    const decipher = createDecipheriv(
+      'aes-256-gcm',
+      backupKey,
+      Buffer.from(signed.iv, 'base64url'),
+      { authTagLength: 16 },
+    );
+    decipher.setAAD(manifestAad);
+    decipher.setAuthTag(Buffer.from(signed.tag, 'base64url'));
+    const manifestObj = JSON.parse(
+      Buffer.concat([
+        decipher.update(Buffer.from(signed.ciphertext, 'base64url')),
+        decipher.final(),
+      ]).toString('utf8'),
+    );
+
+    const resealManifest = (mutatedObj: Record<string, unknown>) => {
+      const jsonBuf = Buffer.from(JSON.stringify(mutatedObj), 'utf8');
+      const iv = randomBytes(12);
+      const cipher = createCipheriv('aes-256-gcm', backupKey, iv, { authTagLength: 16 });
+      cipher.setAAD(manifestAad);
+      const ct = Buffer.concat([cipher.update(jsonBuf), cipher.final()]);
+      return {
+        ...signed,
+        iv: iv.toString('base64url'),
+        tag: cipher.getAuthTag().toString('base64url'),
+        ciphertext: ct.toString('base64url'),
+        manifestSha256: createHash('sha256').update(jsonBuf).digest('hex'),
+      };
+    };
+
+    const clone = () => structuredClone(manifestObj);
+
+    const badEntryCt = clone();
+    badEntryCt.entries[0].ciphertext = flipFirstChar(badEntryCt.entries[0].ciphertext);
+    expect(() =>
+      verifyAndDecryptBackupBundle({ signedManifest: resealManifest(badEntryCt), backupKey }),
+    ).toThrow(/authentication failed/i);
+
+    const badEntryTag = clone();
+    badEntryTag.entries[0].tag = flipFirstChar(badEntryTag.entries[0].tag);
+    expect(() =>
+      verifyAndDecryptBackupBundle({ signedManifest: resealManifest(badEntryTag), backupKey }),
+    ).toThrow(/authentication failed/i);
+
+    const badEntrySha = clone();
+    badEntrySha.entries[0].sha256 = 'f'.repeat(64);
+    expect(() =>
+      verifyAndDecryptBackupBundle({ signedManifest: resealManifest(badEntrySha), backupKey }),
+    ).toThrow(/checksum mismatch/i);
   });
 
   it('fails closed when stored object in SyntheticOffHostObjectStore has corrupted bytes or path traversal', () => {
