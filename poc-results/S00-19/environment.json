@@ -1,0 +1,12 @@
+{
+  "gateId": "S00-19",
+  "baseCommitSha": "4a0a39a14b78b37bc443d2b7be497e5453a01351",
+  "os": "Windows 11 x64 (15.4 GB RAM)",
+  "nodeVersion": "v24.18.0",
+  "pnpmVersion": "11.7.0",
+  "dockerVersion": "29.9.3 (build 5457199)",
+  "postgresImage": "postgres:18.7",
+  "objectStore": "synthetic-local-object-store (write-once, SHA-256 verified, 0 cloud calls)",
+  "encryption": "AES-256-GCM + gzip + SHA-256 manifest + LocalSyntheticKmsAdapter DEK wrapping",
+  "paidProviderCalls": 0
+}

@@ -1,0 +1,44 @@
+{
+  "gateId": "P09.9",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "4a0a39a14b78b37bc443d2b7be497e5453a01351",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261201, "file": "tests/fixtures/synthetic-accounts.v1.json" },
+  "budget": { "paidProviderCalls": 0, "scope": "AES-256-GCM off-host backup, negative boundary checks, lost-host postgres:18.7 restore, wrapped AEAD keyring unwrap, and deletion/session reconciliation" },
+  "criteria": [
+    {
+      "id": "P09.9.encrypted_offhost_backup_and_negative_boundaries",
+      "expected": "Backup bundle encrypted with AES-256-GCM + SHA-256 manifest in immutable off-host store; wrong key, tampered outer/inner ciphertext/tag, corrupted SHA-256, and unverified manifest fail closed.",
+      "actual": "All 3 unit and 5 security negative boundary tests passed (0/5 tampered/wrong-key/corrupt-checksum cases accepted).",
+      "result": "PASS",
+      "evidence": ["report.md#per-criterion-matrix"]
+    },
+    {
+      "id": "P09.9.lost_host_restore_roles_rls_keyring_artifacts",
+      "expected": "After destroying source postgres:18.7 and storage, restore into brand-new isolated postgres:18.7 with NOBYPASSRLS roles, FORCE RLS on 21 tables (unscoped query=0 rows), unwrapped AEAD keyring decrypting legacy v1 data, and verified CV artifact.",
+      "actual": "Restored into fresh postgres:18.7: verifiedRoles=3 (migrator/api_runtime/worker_runtime with NOBYPASSRLS), verifiedRlsTables=21 (FORCE RLS intact), unscoped account_encrypted_payloads query=0 rows, legacy v1 AEAD payload decrypted and matched SHA-256, CV artifact SHA-256 matched.",
+      "result": "PASS",
+      "evidence": ["report.md#per-criterion-matrix", "logs/s00-19-drill-redacted.txt"]
+    },
+    {
+      "id": "P09.9.deletion_tombstone_and_revoked_session_reconcile",
+      "expected": "Deleted account acct_beta remains blocked with 0 restored sessions/artifacts; post-RPO revoked Better Auth session (active at backup time) is purged and stays revoked.",
+      "actual": "reconcileFromTombstoneJournal repurged acct_beta (repurgedAccounts=1, failed=0); assertAccountActiveAndNotDeleted threw FORBIDDEN; acct_beta sessions=0, artifacts=0; reconcileRevokedSessions purged sess-revoked-post-rpo (revokedSessionsPurged=1, remaining=0).",
+      "result": "PASS",
+      "evidence": ["report.md#per-criterion-matrix", "logs/s00-19-drill-redacted.txt"]
+    },
+    {
+      "id": "P09.9.synthetic_rpo_rto_targets",
+      "expected": "Measured synthetic RPO <= 24h (86400s) and RTO < 4h (14400s).",
+      "actual": "Measured synthetic rpoSeconds=0.96 and rtoSeconds=9.428 (resilience) / rpoSeconds=1.224 and rtoSeconds=9.656 (integration).",
+      "result": "PASS",
+      "evidence": ["metrics.json", "logs/s00-19-drill-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Synthetic local object store and isolated postgres:18.7 container; production pgBackRest/PITR remains REL-01."
+  ],
+  "ownerApproval": null
+}
