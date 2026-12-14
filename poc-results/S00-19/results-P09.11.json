@@ -1,0 +1,23 @@
+{
+  "gateId": "P09.11",
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "baseCommitSha": "4a0a39a14b78b37bc443d2b7be47c14b78b37bc4",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261201, "file": "tests/fixtures/synthetic-accounts.v1.json" },
+  "budget": { "paidProviderCalls": 0, "scope": "S00-19 backup/PITR slice completing P09.11 alongside accepted S00-17 v2->v1 rollback slice" },
+  "criteria": [
+    {
+      "id": "P09.11.zero_duplicate_worker_recovery_after_restore",
+      "expected": "After recovery gate passes, worker processes pending pg-boss tasks, due schedule_definitions, usage_reservations, and notification_deliveries with 0 duplicate canonical effects.",
+      "actual": "processedJobs=1 (second fetch=0), scheduleOccurrences=1 across 2 evaluations, usageReservations=1, notificationDeliveries=1 (0 duplicates).",
+      "result": "PASS",
+      "evidence": ["report.md#per-criterion-matrix", "logs/s00-19-drill-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Completes the S00-19 synthetic backup/restore queue recovery slice of P09.11; production pgBackRest/PITR drill remains REL-01."
+  ],
+  "ownerApproval": null
+}

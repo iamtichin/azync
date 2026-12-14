@@ -1,0 +1,30 @@
+{
+  "gateId": "P08.16",
+  "execution": "PARTIAL",
+  "decision": "PENDING",
+  "baseCommitSha": "4a0a39a14b78b37bc443d2b7be47c14b78b37bc4",
+  "environment": { "file": "environment.json" },
+  "fixtures": { "kind": "synthetic", "seed": 20261201, "file": "tests/fixtures/synthetic-accounts.v1.json" },
+  "budget": { "paidProviderCalls": 0, "scope": "synthetic isolated postgres:18.7 lost-host drill and incident containment runbook" },
+  "criteria": [
+    {
+      "id": "P08.16.incident_containment_runbook",
+      "expected": "Documented incident containment, key/session revocation, backup verification, isolated restore, worker gate, and abort criteria.",
+      "actual": "infra/backup/RUNBOOK.md authored covering Phase 1-4 containment, fail-closed verification, reconciliation, RPO/RTO targets, and abort criteria.",
+      "result": "PASS",
+      "evidence": ["report.md#per-criterion-matrix"]
+    },
+    {
+      "id": "P08.16.worker_disabled_until_gate_verified",
+      "expected": "Worker startup fails closed when recovery gate is missing, PENDING, FAILED, tampered, or incomplete.",
+      "actual": "assertWorkerRecoveryGatePassed() threw FORBIDDEN for missing, PENDING, FAILED, tampered, and unreadable gate states in unit/security/resilience tests.",
+      "result": "PASS",
+      "evidence": ["report.md#per-criterion-matrix", "logs/s00-19-drill-redacted.txt"]
+    }
+  ],
+  "metrics": { "file": "metrics.json" },
+  "limitations": [
+    "Synthetic isolated Docker drill only; production pgBackRest/PITR staging/prod drill remains REL-01 release gate."
+  ],
+  "ownerApproval": null
+}
