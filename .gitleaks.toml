@@ -17,3 +17,14 @@ regexes = [
   '''^(p10_fault_key|q05_approval_key)$''',
   '''^(tok_fcm_synthetic_123456|tok_valid_123456|tok_revoked_123456)$''',
 ]
+
+[[allowlists]]
+description = "Allowlist S00-18 synthetic redaction fixture token"
+condition = "AND"
+paths = [
+  '''^tests/security/s00-18-benchmark-boundary\.spec\.ts$''',
+]
+regexTarget = "secret"
+regexes = [
+  '''^ghp_123456789012345678901234$''',
+]
