@@ -1,0 +1,93 @@
+{
+  "version": "1.0.0",
+  "taskId": "S00-18",
+  "status": "PROPOSED_PENDING_HUMAN_REVIEW",
+  "seed": 20261214,
+  "budget": {
+    "paidProviderCalls": 0,
+    "monthlyUsdBudgetCap": 0,
+    "vpsProcurementExecuted": false,
+    "syntheticTokenPricePer1kInputUsd": 0,
+    "syntheticTokenPricePer1kOutputUsd": 0,
+    "notes": "Synthetic PoC only; zero paid AI/cloud/VPS calls."
+  },
+  "corpus": {
+    "syntheticUsers": 12,
+    "syntheticJobs": 48,
+    "syntheticCvTemplates": 3,
+    "fakeAiLatencyMs": {
+      "p50": 45,
+      "p95": 140,
+      "errorRate": 0.05
+    },
+    "fakeJobBoardLatencyMs": {
+      "p50": 30,
+      "p95": 95,
+      "errorRate": 0.02
+    }
+  },
+  "scenarios": {
+    "smoke": {
+      "vus": 2,
+      "duration": "5s",
+      "description": "Sanity check against staging proxy + API + DB"
+    },
+    "baseline": {
+      "vus": 6,
+      "duration": "15s",
+      "description": "Steady-state mixed API reads, auth checks, and health probes"
+    },
+    "burst": {
+      "vus": 16,
+      "duration": "10s",
+      "description": "Short concurrency spike testing connection pool and proxy headroom"
+    },
+    "mixed": {
+      "vus": 10,
+      "duration": "20s",
+      "description": "Mixed API + DB + auth sign-in/me + fake AI/job dispatch + Chromium sandbox"
+    },
+    "soak": {
+      "vus": 6,
+      "duration": "25s",
+      "description": "Sustained load checking RSS growth, WAL growth, and dropped iterations"
+    },
+    "recovery": {
+      "vus": 6,
+      "duration": "12s",
+      "description": "Post-burst & injected-error recovery verifying error rate returns to baseline"
+    }
+  },
+  "proposedThresholds": {
+    "status": "PROPOSED_PENDING_HUMAN_REVIEW",
+    "apiLatencyP95Ms": 250,
+    "apiLatencyP99Ms": 600,
+    "httpErrorRateMax": 0.02,
+    "droppedIterationsMax": 0,
+    "telemetryOverheadPctMax": 5.0,
+    "workerQueueLagSecMax": 10,
+    "containerMemoryHeadroomPctMin": 20
+  },
+  "targetEnvelope": {
+    "candidate": {
+      "name": "4vCPU-8GiB",
+      "vcpu": 4,
+      "memoryGiB": 8,
+      "role": "Primary PoC / early-staging single-node candidate"
+    },
+    "comparators": [
+      {
+        "name": "2vCPU-4GiB",
+        "vcpu": 2,
+        "memoryGiB": 4,
+        "analyticalNote": "Constrained comparator: 512MiB API + 512MiB Worker + 512MiB PG + 256MiB Proxy + 1GiB Chromium leaves <1.25GiB OS/burst headroom; higher OOM/swap risk under concurrent Chromium + PG."
+      },
+      {
+        "name": "8vCPU-16GiB",
+        "vcpu": 8,
+        "memoryGiB": 16,
+        "analyticalNote": "Scale-up comparator: ~2x CPU/RAM headroom for multi-worker concurrency or higher Chromium parallelism; deferred unless 4vCPU/8GiB breaches P06.8/P09.12 thresholds."
+      }
+    ]
+  }
+}

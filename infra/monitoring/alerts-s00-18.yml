@@ -1,0 +1,35 @@
+groups:
+  - name: azync-s00-18-benchmark
+    rules:
+      - alert: AzyncApiHighLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(azync_http_request_duration_ms_bucket[5m])) by (le)) > 250
+        for: 2m
+        labels:
+          severity: warning
+          gate: P06.8
+        annotations:
+          summary: "API p95 latency exceeded proposed 250ms threshold"
+      - alert: AzyncWorkerHeartbeatStale
+        expr: azync_worker_heartbeat_age_seconds > 30
+        for: 1m
+        labels:
+          severity: critical
+          gate: P07.6
+        annotations:
+          summary: "Worker heartbeat age exceeded 30s"
+      - alert: AzyncWorkerQueueLagHigh
+        expr: azync_worker_queue_lag_seconds > 10
+        for: 1m
+        labels:
+          severity: warning
+          gate: P06.8
+        annotations:
+          summary: "Worker queue lag exceeded proposed 10s threshold"
+      - alert: AzyncTelemetryDroppedEntries
+        expr: azync_telemetry_dropped_entries > 0
+        for: 1m
+        labels:
+          severity: warning
+          gate: P07.8
+        annotations:
+          summary: "Bounded telemetry buffers dropped log or span entries"

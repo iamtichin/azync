@@ -1,0 +1,38 @@
+{
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "commitSha": "4a0a39a",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261214
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Isolated Docker Compose staging + PostgreSQL 18.7 + Chromium sandbox + pinned grafana/k6:0.55.0 + 127.0.0.1 fake providers; 0 paid calls, 0 VPS procurement."
+  },
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed on Windows 11 x64 host (15.4 GiB RAM) with isolated Docker containers; 2vCPU/4GiB and 8vCPU/16GiB are analytical comparators.",
+    "Latency, queue lag, and telemetry overhead thresholds are PROPOSED_PENDING_HUMAN_REVIEW.",
+    "O-11 external Prometheus/Grafana SaaS scraping remains deferred."
+  ],
+  "ownerApproval": null,
+  "gateId": "P09.12",
+  "criteria": [
+    {
+      "id": "P09.12.resource_caps_and_headroom",
+      "expected": "Isolated container RSS fits within 4vCPU/8GiB candidate with >= 20% headroom.",
+      "actual": "Measured total container RSS=399.4MiB; 4vCPU/8GiB headroom=7792.6MiB (95.12%).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#capacity-and-comparators",
+        "metrics.json"
+      ]
+    }
+  ]
+}

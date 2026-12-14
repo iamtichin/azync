@@ -1,0 +1,38 @@
+{
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "commitSha": "4a0a39a",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261214
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Isolated Docker Compose staging + PostgreSQL 18.7 + Chromium sandbox + pinned grafana/k6:0.55.0 + 127.0.0.1 fake providers; 0 paid calls, 0 VPS procurement."
+  },
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed on Windows 11 x64 host (15.4 GiB RAM) with isolated Docker containers; 2vCPU/4GiB and 8vCPU/16GiB are analytical comparators.",
+    "Latency, queue lag, and telemetry overhead thresholds are PROPOSED_PENDING_HUMAN_REVIEW.",
+    "O-11 external Prometheus/Grafana SaaS scraping remains deferred."
+  ],
+  "ownerApproval": null,
+  "gateId": "P07.9",
+  "criteria": [
+    {
+      "id": "P07.9.telemetry_instrumentation_overhead",
+      "expected": "API telemetry enabled (OTLP + SafeLogger + LowCardinalityMetrics) vs telemetry off adds < 5% p95 latency overhead.",
+      "actual": "Measured baselineOff p95=5.67ms vs telemetryOn p95=5.78ms -> overheadPct=1.94% (otlpBatches=0).",
+      "result": "PASS",
+      "evidence": [
+        "report.md#telemetry-ab-comparison",
+        "metrics.json"
+      ]
+    }
+  ]
+}
