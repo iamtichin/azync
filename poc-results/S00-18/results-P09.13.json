@@ -1,7 +1,7 @@
 {
   "execution": "COMPLETE",
   "decision": "PENDING",
-  "commitSha": "725bb888d9004d1bd228d578ca0bc6ebd9448719",
+  "commitSha": "4a0a39a14b78b37bc443d2b7be497e5453a01351",
   "environment": {
     "file": "environment.json"
   },
@@ -27,7 +27,7 @@
     {
       "id": "P09.13.synthetic_budget_and_cost_validation",
       "expected": "paidProviderCalls === 0, vpsProcurementExecuted === false, and 4vCPU/8GiB candidate compared analytically against 2vCPU/4GiB and 8vCPU/16GiB before procurement.",
-      "actual": "paidProviderCalls=0, vpsProcurementExecuted=false, fakeAiRequests=1642, comparators=2vCPU-4GiB:88.72%, 4vCPU-8GiB:94.36%, 8vCPU-16GiB:97.18%.",
+      "actual": "paidProviderCalls=0, vpsProcurementExecuted=false, fakeAiRequests=1657, comparators=2vCPU-4GiB:89.02%, 4vCPU-8GiB:94.51%, 8vCPU-16GiB:97.26%.",
       "result": "PASS",
       "evidence": [
         "report.md#capacity-and-comparators",

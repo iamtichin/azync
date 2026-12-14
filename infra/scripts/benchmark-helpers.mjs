@@ -167,7 +167,7 @@ export function buildGateResultFiles({
       {
         id: 'P06.8.mixed_workload_api_queue_db_chromium',
         expected: `Mixed workload maintains API p95 < ${envelope.proposedThresholds.apiLatencyP95Ms}ms, p99 < ${envelope.proposedThresholds.apiLatencyP99Ms}ms, errorRate < ${envelope.proposedThresholds.httpErrorRateMax}, queueLag <= ${envelope.proposedThresholds.workerQueueLagSecMax}s, with DB/WAL and Chromium RSS measured.`,
-        actual: `${allScenariosPassed ? 'PASS' : 'FAIL'}: mixed p95=${mixed.p95Ms}ms, p99=${mixed.p99Ms}ms, errorRate=${mixed.errorRate}, queueLagSec=${queueMetrics.oldestQueueLagSec}, pgActiveConns=${dbMetrics.activeConnections}, dbSizeBytes=${dbMetrics.dbSizeBytes}, chromiumRssMiB=${chromiumStats.rssMiB}.`,
+        actual: `${allScenariosPassed ? 'PASS' : 'FAIL'}: mixed p95=${mixed.p95Ms}ms, p99=${mixed.p99Ms}ms, errorRate=${mixed.errorRate}, completedJobs=${queueMetrics.completedJobs ?? 0}, queuedJobs=${queueMetrics.queuedJobs}, queueLagSec=${queueMetrics.oldestQueueLagSec}, pgActiveConns=${dbMetrics.activeConnections}, dbSizeBytes=${dbMetrics.dbSizeBytes}, chromiumRssMiB=${chromiumStats.rssMiB}.`,
         result: allScenariosPassed && queueMetrics.oldestQueueLagSec <= envelope.proposedThresholds.workerQueueLagSecMax ? 'PASS' : 'FAIL',
         evidence: ['report.md#per-criterion-matrix', 'metrics.json'],
       },
@@ -311,7 +311,7 @@ ${scenarioRows}
 ${comparatorRows}
 
 - DB / WAL / Pool / I/O: activeConnections=\`${dbMetrics.activeConnections}\`, xactCommit=\`${dbMetrics.xactCommit}\`, blksRead=\`${dbMetrics.blksRead}\`, blksHit=\`${dbMetrics.blksHit}\`, walBytes=\`${dbMetrics.walBytes}\`, dbSizeBytes=\`${dbMetrics.dbSizeBytes}\`
-- Worker Queue: queuedJobs=\`${queueMetrics.queuedJobs}\`, oldestQueueLagSec=\`${queueMetrics.oldestQueueLagSec}\`
+- Worker Queue: completedJobs=\`${queueMetrics.completedJobs ?? 0}\`, queuedJobs=\`${queueMetrics.queuedJobs}\`, oldestQueueLagSec=\`${queueMetrics.oldestQueueLagSec}\`
 - Chromium Sandbox: cpuPct=\`${chromiumStats.cpuPct}%\`, rssMiB=\`${chromiumStats.rssMiB} MiB\`, renderDurationMs=\`${chromiumStats.renderDurationMs} ms\`
 
 ## Per-Criterion Matrix

@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { createRuntimeDbConnection } from '@azync/database';
 import {
   createDefaultMetricsRegistry,
   createSafeLogger,
@@ -11,29 +12,43 @@ const telemetryEnabled = (modeIdx >= 0 ? args[modeIdx + 1] : 'off') === 'on';
 const portIdx = args.indexOf('--port');
 const port = portIdx >= 0 && args[portIdx + 1] ? Number.parseInt(args[portIdx + 1], 10) : 3100;
 const otlpEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT?.trim() || 'http://fake-providers:4000/v1/traces';
+const databaseUrl = process.env.API_DATABASE_URL?.trim();
 
+const dbConn = databaseUrl ? createRuntimeDbConnection(process.env, 'api_runtime') : null;
 const logger = telemetryEnabled ? createSafeLogger({ service: 'api-ab' }) : null;
 const metrics = telemetryEnabled ? createDefaultMetricsRegistry() : null;
 const telemetry = telemetryEnabled
   ? createTelemetryRuntime({
       serviceName: 'api-ab',
       otlpEndpoint,
-      maxQueueSize: 512,
-      maxExportBatchSize: 32,
+      maxQueueSize: 4096,
+      maxExportBatchSize: 64,
       exportTimeoutMillis: 2000,
     })
   : null;
 
-let flushTimer = null;
-if (telemetry) {
-  flushTimer = setInterval(() => {
-    void telemetry.forceFlush().catch(() => undefined);
-  }, 500);
-}
-
 const server = http.createServer((req, res) => {
+  if (req.method === 'POST' && req.url === '/flush') {
+    void (async () => {
+      if (telemetry) {
+        await telemetry.forceFlush();
+      }
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ flushed: true }));
+    })().catch((err) => {
+      res.writeHead(500, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ error: err instanceof Error ? err.message : String(err) }));
+    });
+    return;
+  }
+
   const startNs = process.hrtime.bigint();
-  const finish = () => {
+  const handleWork = async () => {
+    let accountCount = 0;
+    if (dbConn) {
+      const result = await dbConn.pool.query('SELECT count(*)::int AS total FROM accounts');
+      accountCount = result.rows[0]?.total ?? 0;
+    }
     if (telemetryEnabled && metrics && logger) {
       const durMs = Number(process.hrtime.bigint() - startNs) / 1e6;
       metrics.incCounter('azync_http_requests_total', 'Total HTTP requests', {
@@ -51,14 +66,14 @@ const server = http.createServer((req, res) => {
       logger.info('api.ab_request', { outcome: 'ok', durationMs: Number(durMs.toFixed(2)) });
     }
     res.writeHead(200, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ ok: true, telemetry: telemetryEnabled ? 'on' : 'off' }));
+    res.end(JSON.stringify({ ok: true, telemetry: telemetryEnabled ? 'on' : 'off', accountCount }));
   };
 
   if (telemetry) {
     void telemetry
-      .withTraceSpan('api.ab_request', async () => {
-        finish();
-      }, { attributes: { 'http.method': req.method ?? 'GET', 'azync.route_group': 'ab_probe' } })
+      .withTraceSpan('api.ab_request', handleWork, {
+        attributes: { 'http.method': req.method ?? 'GET', 'azync.route_group': 'ab_probe' },
+      })
       .catch(() => {
         if (!res.headersSent) {
           res.writeHead(500);
@@ -66,7 +81,12 @@ const server = http.createServer((req, res) => {
         }
       });
   } else {
-    finish();
+    void handleWork().catch(() => {
+      if (!res.headersSent) {
+        res.writeHead(500);
+        res.end();
+      }
+    });
   }
 });
 
@@ -75,8 +95,8 @@ server.listen(port, '0.0.0.0', () => {
 });
 
 const shutdown = async () => {
-  if (flushTimer) clearInterval(flushTimer);
   if (telemetry) await telemetry.shutdown().catch(() => undefined);
+  if (dbConn) await dbConn.close().catch(() => undefined);
   server.close(() => process.exit(0));
 };
 process.once('SIGTERM', () => { void shutdown(); });

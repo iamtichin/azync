@@ -171,7 +171,7 @@ function collectDbAndQueueMetrics(env) {
   const sqlQuery = [
     `SELECT numbackends, xact_commit, blks_read, blks_hit, pg_database_size(current_database()) FROM pg_stat_database WHERE datname = '${dbName}';`,
     `SELECT (pg_current_wal_lsn() - '0/0'::pg_lsn)::bigint AS wal_bytes;`,
-    `SELECT count(*) FILTER (WHERE status = 'queued') AS queued, COALESCE(EXTRACT(EPOCH FROM (now() - min(created_at)))::int, 0) AS lag_sec FROM job_runs;`,
+    `SELECT count(*) FILTER (WHERE status = 'queued') AS queued, count(*) FILTER (WHERE status = 'succeeded') AS completed, COALESCE(EXTRACT(EPOCH FROM (now() - min(created_at) FILTER (WHERE status = 'queued')))::int, 0) AS lag_sec FROM job_runs;`,
   ].join(' ');
 
   const res = runCmd(
@@ -187,7 +187,7 @@ function collectDbAndQueueMetrics(env) {
 
   const statParts = (lines[0] ?? '0|0|0|0|0').split('|').map((v) => Number.parseInt(v, 10) || 0);
   const walBytes = Number.parseInt(lines[1] ?? '0', 10) || 0;
-  const queueParts = (lines[2] ?? '0|0').split('|').map((v) => Number.parseInt(v, 10) || 0);
+  const queueParts = (lines[2] ?? '0|0|0').split('|').map((v) => Number.parseInt(v, 10) || 0);
 
   return {
     dbMetrics: {
@@ -200,9 +200,37 @@ function collectDbAndQueueMetrics(env) {
     },
     queueMetrics: {
       queuedJobs: queueParts[0] ?? 0,
-      oldestQueueLagSec: Math.max(0, queueParts[1] ?? 0),
+      completedJobs: queueParts[1] ?? 0,
+      oldestQueueLagSec: Math.max(0, queueParts[2] ?? 0),
     },
   };
+}
+
+async function waitForAbContainerReady(containerName, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const res = runCmd('docker', [
+      'exec',
+      containerName,
+      'node',
+      '-e',
+      "fetch('http://127.0.0.1:3100/ab-probe').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+    ]);
+    if (res.status === 0) return;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error(`Timed out waiting for ${containerName} /ab-probe`);
+}
+
+function seedAndTransitionSyntheticJobs(env, phase) {
+  const dbName = env.AZYNC_PG_DB;
+  if (phase === 'enqueue') {
+    const sql = `INSERT INTO job_runs (id, account_id, run_type, status, idempotency_key, payload_allowlist, created_at, updated_at) SELECT 's18-job-' || g, id, 'synthetic_benchmark', 'queued', 's18-idem-' || g, '{"source":"s00-18"}'::jsonb, now(), now() FROM accounts, generate_series(1, 5) AS g LIMIT 5 ON CONFLICT DO NOTHING;`;
+    runCmd('docker', ['compose', '-f', composeFile, 'exec', '-T', 'postgres', 'psql', '-U', 'azync_bootstrap', '-d', dbName, '-c', sql], { env });
+  } else {
+    const sql = `UPDATE job_runs SET status = 'succeeded', updated_at = now(), completed_at = now() WHERE id LIKE 's18-job-%' AND status = 'queued';`;
+    runCmd('docker', ['compose', '-f', composeFile, 'exec', '-T', 'postgres', 'psql', '-U', 'azync_bootstrap', '-d', dbName, '-c', sql], { env });
+  }
 }
 
 function buildK6Args({
@@ -274,7 +302,7 @@ function runK6ContainerAsync(opts) {
 async function main() {
   mkdirSync(logsDir, { recursive: true });
   const envelope = loadAndValidateEnvelope(envelopePath);
-  const gitSha = runCmd('git', ['rev-parse', 'HEAD']).stdout.trim() || getGitSha();
+  const gitSha = runCmd('git', ['rev-parse', 'main']).stdout.trim() || getGitSha();
   const baseEnv = buildStagingEnv();
   const projectHash = baseEnv.COMPOSE_PROJECT_NAME.split('_').pop() ?? '0000';
   const env = {
@@ -335,15 +363,17 @@ async function main() {
     }
     await new Promise((r) => setTimeout(r, 1000));
 
-    // 1. Telemetry OFF baseline (Arm A) using @azync/observability disabled
+    // 1. Telemetry OFF baseline (Arm A) using @azync/observability disabled + real PG query
     const abOffUp = runCmd('docker', [
       'run', '-d', '--name', abContainerName, '--network', networkName, '--network-alias', 'ab-api',
-      '--memory=256m', '--cpus=1', '-v', `${path.join(scriptsDir, 'benchmark-ab-server.mjs')}:/app/benchmark-ab-server.mjs:ro`,
+      '--memory=256m', '--cpus=1', '-e', `API_DATABASE_URL=${env.API_DATABASE_URL}`,
+      '-v', `${path.join(scriptsDir, 'benchmark-ab-server.mjs')}:/app/benchmark-ab-server.mjs:ro`,
       'azync-staging-api:v1', 'node', '/app/benchmark-ab-server.mjs', '--telemetry', 'off', '--port', '3100',
     ]);
     if (abOffUp.status !== 0) throw new Error(`ab-off container failed: ${abOffUp.stderr}`);
-    await new Promise((r) => setTimeout(r, 1000));
-    runK6Container({
+    runCmd('docker', ['network', 'connect', env.AZYNC_DATA_NETWORK, abContainerName]);
+    await waitForAbContainerReady(abContainerName);
+    const offRes = runK6Container({
       scriptName: 'k6-scenarios.js',
       scenario: 'ab',
       networkName,
@@ -355,18 +385,24 @@ async function main() {
     const offSummary = parseK6Summary(
       JSON.parse(readFileSync(path.join(logsDir, 'k6-ab-off.json'), 'utf8')),
     );
+    if (offRes.status !== 0 || offSummary.errorRate > 0) {
+      throw new Error(`k6-ab-off failed (exit=${offRes.status}, errorRate=${offSummary.errorRate})`);
+    }
     runCmd('docker', ['rm', '-f', abContainerName]);
 
-    // 2. Telemetry ON (Arm B: SafeLogger + LowCardinalityMetrics + TelemetryRuntime OTLP -> fake-providers)
+    // 2. Telemetry ON (Arm B: SafeLogger + LowCardinalityMetrics + TelemetryRuntime OTLP -> fake-providers) + real PG query
     const abOnUp = runCmd('docker', [
       'run', '-d', '--name', abContainerName, '--network', networkName, '--network-alias', 'ab-api',
-      '--memory=256m', '--cpus=1', '-e', `OTEL_EXPORTER_OTLP_ENDPOINT=${fakeUrl}/v1/traces`,
+      '--memory=256m', '--cpus=1',
+      '-e', `API_DATABASE_URL=${env.API_DATABASE_URL}`,
+      '-e', `OTEL_EXPORTER_OTLP_ENDPOINT=${fakeUrl}/v1/traces`,
       '-v', `${path.join(scriptsDir, 'benchmark-ab-server.mjs')}:/app/benchmark-ab-server.mjs:ro`,
       'azync-staging-api:v1', 'node', '/app/benchmark-ab-server.mjs', '--telemetry', 'on', '--port', '3100',
     ]);
     if (abOnUp.status !== 0) throw new Error(`ab-on container failed: ${abOnUp.stderr}`);
-    await new Promise((r) => setTimeout(r, 1000));
-    runK6Container({
+    runCmd('docker', ['network', 'connect', env.AZYNC_DATA_NETWORK, abContainerName]);
+    await waitForAbContainerReady(abContainerName);
+    const onRes = runK6Container({
       scriptName: 'k6-scenarios.js',
       scenario: 'ab',
       networkName,
@@ -378,7 +414,13 @@ async function main() {
     const onSummary = parseK6Summary(
       JSON.parse(readFileSync(path.join(logsDir, 'k6-ab-on.json'), 'utf8')),
     );
-    await new Promise((r) => setTimeout(r, 800));
+    if (onRes.status !== 0 || onSummary.errorRate > 0) {
+      throw new Error(`k6-ab-on failed (exit=${onRes.status}, errorRate=${onSummary.errorRate})`);
+    }
+    runCmd('docker', [
+      'exec', abContainerName, 'node', '-e',
+      "fetch('http://127.0.0.1:3100/flush',{method:'POST'}).then(r=>process.exit(r.ok?0:1))",
+    ]);
     runCmd('docker', ['rm', '-f', abContainerName]);
 
     // 3. Run all 6 scenarios (smoke, baseline, burst, mixed+concurrent Chromium, soak, recovery)
@@ -391,6 +433,7 @@ async function main() {
     for (const scenario of REQUIRED_SCENARIOS) {
       const summaryFileName = `k6-summary-${scenario}.json`;
       if (scenario === 'mixed') {
+        seedAndTransitionSyntheticJobs(env, 'enqueue');
         const chrStart = Date.now();
         runCmd('docker', [
           'run', '-d', '--name', chromiumContainerName, '--init', '--memory=1024m', '--cpus=1',
@@ -422,6 +465,7 @@ async function main() {
           totalRssMiB: Number((midStats.totalRssMiB - chromiumStats.rssMiB).toFixed(2)),
         };
         await mixedPromise;
+        seedAndTransitionSyntheticJobs(env, 'complete');
         runCmd('docker', ['rm', '-f', chromiumContainerName]);
       } else {
         runK6Container({

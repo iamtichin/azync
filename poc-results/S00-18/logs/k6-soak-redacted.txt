@@ -1,11 +1,11 @@
-$ docker run --rm --network azync_perf_963e14c0_edge -v C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s00-18-worker-90a2f0e6\tests\performance:/scripts:ro -v C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s00-18-worker-90a2f0e6\poc-results\S00-18\logs:/out -e AZYNC_BASE_URL=https://proxy:8443 -e AZYNC_FAKE_PROVIDER_URL=http://fake-providers:4000 -e AZYNC_AUTH_TOKEN=bearer:1MTYkNxLYp5Fm9pGRK08W8ekjBSDKCTi.3rpsY/nhGo0+8f+dKhdrHNyMoeNK/9+xRmI01vRQPtM= -e AZYNC_SCENARIO=soak -e AZYNC_SUMMARY_OUT=/out/k6-summary-soak.json grafana/k6:0.55.0 run /scripts/k6-scenarios.js
+$ docker run --rm --network azync_perf_963e14c0_edge -v C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s00-18-worker-90a2f0e6\tests\performance:/scripts:ro -v C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s00-18-worker-90a2f0e6\poc-results\S00-18\logs:/out -e AZYNC_BASE_URL=https://proxy:8443 -e AZYNC_FAKE_PROVIDER_URL=http://fake-providers:4000 -e AZYNC_AUTH_TOKEN=bearer:hW5GdEcAgU0piYZbjss1fL7oSSwjOAdq.hZwwnqDmg243J0yFcxM1PbZ5S3q8WgMlD49XyTvPNu0= -e AZYNC_SCENARIO=soak -e AZYNC_SUMMARY_OUT=/out/k6-summary-soak.json grafana/k6:0.55.0 run /scripts/k6-scenarios.js
 exit=0
 --- STDOUT ---
 
-         /\      Grafana   /â€¾â€¾/
+         /\      Grafana   /‾‾/
     /\  /  \     |\  __   /  /
-   /  \/    \    | |/ /  /   â€¾â€¾\
-  /          \   |   (  |  (â€¾)  |
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
  / __________ \  |_|\_\  \_____/
 
      execution: local
@@ -16,82 +16,82 @@ exit=0
               * soak: 6 looping VUs for 25s (gracefulStop: 30s)
 
 
-running (01.0s), 6/6 VUs, 82 complete and 0 interrupted iterations
+running (01.0s), 6/6 VUs, 85 complete and 0 interrupted iterations
 soak   [   4% ] 6 VUs  01.0s/25s
 
-running (02.0s), 6/6 VUs, 178 complete and 0 interrupted iterations
+running (02.0s), 6/6 VUs, 177 complete and 0 interrupted iterations
 soak   [   8% ] 6 VUs  02.0s/25s
 
 running (03.0s), 6/6 VUs, 268 complete and 0 interrupted iterations
 soak   [  12% ] 6 VUs  03.0s/25s
 
-running (04.0s), 6/6 VUs, 363 complete and 0 interrupted iterations
+running (04.0s), 6/6 VUs, 359 complete and 0 interrupted iterations
 soak   [  16% ] 6 VUs  04.0s/25s
 
-running (05.0s), 6/6 VUs, 456 complete and 0 interrupted iterations
+running (05.0s), 6/6 VUs, 450 complete and 0 interrupted iterations
 soak   [  20% ] 6 VUs  05.0s/25s
 
-running (06.0s), 6/6 VUs, 545 complete and 0 interrupted iterations
+running (06.0s), 6/6 VUs, 541 complete and 0 interrupted iterations
 soak   [  24% ] 6 VUs  06.0s/25s
 
-running (07.0s), 6/6 VUs, 634 complete and 0 interrupted iterations
+running (07.0s), 6/6 VUs, 624 complete and 0 interrupted iterations
 soak   [  28% ] 6 VUs  07.0s/25s
 
-running (08.0s), 6/6 VUs, 722 complete and 0 interrupted iterations
+running (08.0s), 6/6 VUs, 686 complete and 0 interrupted iterations
 soak   [  32% ] 6 VUs  08.0s/25s
 
-running (09.0s), 6/6 VUs, 816 complete and 0 interrupted iterations
+running (09.0s), 6/6 VUs, 769 complete and 0 interrupted iterations
 soak   [  36% ] 6 VUs  09.0s/25s
 
-running (10.0s), 6/6 VUs, 912 complete and 0 interrupted iterations
+running (10.0s), 6/6 VUs, 857 complete and 0 interrupted iterations
 soak   [  40% ] 6 VUs  10.0s/25s
 
-running (11.0s), 6/6 VUs, 999 complete and 0 interrupted iterations
+running (11.0s), 6/6 VUs, 947 complete and 0 interrupted iterations
 soak   [  44% ] 6 VUs  11.0s/25s
 
-running (12.0s), 6/6 VUs, 1093 complete and 0 interrupted iterations
+running (12.0s), 6/6 VUs, 1038 complete and 0 interrupted iterations
 soak   [  48% ] 6 VUs  12.0s/25s
 
-running (13.0s), 6/6 VUs, 1191 complete and 0 interrupted iterations
+running (13.0s), 6/6 VUs, 1128 complete and 0 interrupted iterations
 soak   [  52% ] 6 VUs  13.0s/25s
 
-running (14.0s), 6/6 VUs, 1279 complete and 0 interrupted iterations
+running (14.0s), 6/6 VUs, 1200 complete and 0 interrupted iterations
 soak   [  56% ] 6 VUs  14.0s/25s
 
-running (15.0s), 6/6 VUs, 1376 complete and 0 interrupted iterations
+running (15.0s), 6/6 VUs, 1295 complete and 0 interrupted iterations
 soak   [  60% ] 6 VUs  15.0s/25s
 
-running (16.0s), 6/6 VUs, 1464 complete and 0 interrupted iterations
+running (16.0s), 6/6 VUs, 1380 complete and 0 interrupted iterations
 soak   [  64% ] 6 VUs  16.0s/25s
 
-running (17.0s), 6/6 VUs, 1547 complete and 0 interrupted iterations
+running (17.0s), 6/6 VUs, 1470 complete and 0 interrupted iterations
 soak   [  68% ] 6 VUs  17.0s/25s
 
-running (18.0s), 6/6 VUs, 1645 complete and 0 interrupted iterations
+running (18.0s), 6/6 VUs, 1554 complete and 0 interrupted iterations
 soak   [  72% ] 6 VUs  18.0s/25s
 
-running (19.0s), 6/6 VUs, 1731 complete and 0 interrupted iterations
+running (19.0s), 6/6 VUs, 1642 complete and 0 interrupted iterations
 soak   [  76% ] 6 VUs  19.0s/25s
 
-running (20.0s), 6/6 VUs, 1823 complete and 0 interrupted iterations
+running (20.0s), 6/6 VUs, 1723 complete and 0 interrupted iterations
 soak   [  80% ] 6 VUs  20.0s/25s
 
-running (21.0s), 6/6 VUs, 1916 complete and 0 interrupted iterations
+running (21.0s), 6/6 VUs, 1815 complete and 0 interrupted iterations
 soak   [  84% ] 6 VUs  21.0s/25s
 
-running (22.0s), 6/6 VUs, 2000 complete and 0 interrupted iterations
+running (22.0s), 6/6 VUs, 1903 complete and 0 interrupted iterations
 soak   [  88% ] 6 VUs  22.0s/25s
 
-running (23.0s), 6/6 VUs, 2094 complete and 0 interrupted iterations
+running (23.0s), 6/6 VUs, 1986 complete and 0 interrupted iterations
 soak   [  92% ] 6 VUs  23.0s/25s
 
-running (24.0s), 6/6 VUs, 2183 complete and 0 interrupted iterations
+running (24.0s), 6/6 VUs, 2081 complete and 0 interrupted iterations
 soak   [  96% ] 6 VUs  24.0s/25s
 
-running (25.0s), 6/6 VUs, 2278 complete and 0 interrupted iterations
+running (25.0s), 6/6 VUs, 2172 complete and 0 interrupted iterations
 soak   [ 100% ] 6 VUs  25.0s/25s
 
-running (25.1s), 0/6 VUs, 2284 complete and 0 interrupted iterations
-soak âœ“ [ 100% ] 6 VUs  25s
+running (25.1s), 0/6 VUs, 2179 complete and 0 interrupted iterations
+soak ✓ [ 100% ] 6 VUs  25s
 
 --- STDERR ---
