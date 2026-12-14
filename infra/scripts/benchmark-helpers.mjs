@@ -17,6 +17,11 @@ export function sanitizeBenchmarkText(input) {
   for (const regex of SECRET_REDACTION_PATTERNS) {
     out = out.replace(regex, '[REDACTED]');
   }
+  out = out
+    .split(/\r?\n/)
+    .map((line) => line.replace(/[ \t]+$/g, ''))
+    .join('\n')
+    .replace(/\n+$/g, '\n');
   return out;
 }
 
@@ -105,7 +110,7 @@ export function parseK6Summary(summaryJson) {
     droppedIterations: Number(dropped.count ?? 0),
     p50Ms: Number((apiDur.med ?? 0).toFixed(2)),
     p95Ms: Number((apiDur['p(95)'] ?? 0).toFixed(2)),
-    p99Ms: Number((apiDur['p(99)'] ?? apiDur.max ?? 0).toFixed(2)),
+    p99Ms: Number((apiDur['p(99)'] ?? 0).toFixed(2)),
     errorRate: Number((apiErr.rate ?? 0).toFixed(4)),
     thresholdsPassed: thresholdFailures.length === 0,
     thresholdFailures,
@@ -162,7 +167,7 @@ export function buildGateResultFiles({
       {
         id: 'P06.8.mixed_workload_api_queue_db_chromium',
         expected: `Mixed workload maintains API p95 < ${envelope.proposedThresholds.apiLatencyP95Ms}ms, p99 < ${envelope.proposedThresholds.apiLatencyP99Ms}ms, errorRate < ${envelope.proposedThresholds.httpErrorRateMax}, queueLag <= ${envelope.proposedThresholds.workerQueueLagSecMax}s, with DB/WAL and Chromium RSS measured.`,
-        actual: `${allScenariosPassed ? 'PASS' : 'FAIL'}: mixed p95=${mixed.p95Ms}ms, p99=${mixed.p99Ms}ms, errorRate=${mixed.errorRate}, queueLagSec=${queueMetrics.oldestQueueLagSec}, pgActiveConns=${dbMetrics.activeConnections}, chromiumRssMiB=${chromiumStats.rssMiB}.`,
+        actual: `${allScenariosPassed ? 'PASS' : 'FAIL'}: mixed p95=${mixed.p95Ms}ms, p99=${mixed.p99Ms}ms, errorRate=${mixed.errorRate}, queueLagSec=${queueMetrics.oldestQueueLagSec}, pgActiveConns=${dbMetrics.activeConnections}, dbSizeBytes=${dbMetrics.dbSizeBytes}, chromiumRssMiB=${chromiumStats.rssMiB}.`,
         result: allScenariosPassed && queueMetrics.oldestQueueLagSec <= envelope.proposedThresholds.workerQueueLagSecMax ? 'PASS' : 'FAIL',
         evidence: ['report.md#per-criterion-matrix', 'metrics.json'],
       },
@@ -175,9 +180,9 @@ export function buildGateResultFiles({
     criteria: [
       {
         id: 'P07.9.telemetry_instrumentation_overhead',
-        expected: `API telemetry enabled (OTLP + SafeLogger + LowCardinalityMetrics) vs telemetry off adds < ${envelope.proposedThresholds.telemetryOverheadPctMax}% p95 latency overhead.`,
-        actual: `Measured baselineOff p95=${telemetryComparison.off.p95Ms}ms vs telemetryOn p95=${telemetryComparison.on.p95Ms}ms -> overheadPct=${telemetryComparison.overheadPct}% (otlpBatches=${telemetryComparison.otlpBatches}).`,
-        result: telemetryComparison.overheadPct <= envelope.proposedThresholds.telemetryOverheadPctMax ? 'PASS' : 'FAIL',
+        expected: `API telemetry enabled (OTLP + SafeLogger + LowCardinalityMetrics) vs telemetry off adds < ${envelope.proposedThresholds.telemetryOverheadPctMax}% p95 latency overhead with OTLP batches exported.`,
+        actual: `Measured baselineOff p95=${telemetryComparison.off.p95Ms}ms vs telemetryOn p95=${telemetryComparison.on.p95Ms}ms -> overheadPct=${telemetryComparison.overheadPct}% (otlpBatches=${telemetryComparison.otlpBatches}, otlpBytes=${telemetryComparison.otlpBytes ?? 0}).`,
+        result: telemetryComparison.otlpBatches > 0 && telemetryComparison.overheadPct <= envelope.proposedThresholds.telemetryOverheadPctMax ? 'PASS' : 'FAIL',
         evidence: ['report.md#telemetry-ab-comparison', 'metrics.json'],
       },
     ],
@@ -227,7 +232,7 @@ export function buildGateResultFiles({
         expected: 'k6 exits non-zero (exit code 99) when a threshold is breached.',
         actual: `Negative threshold test exited with code ${negativeThresholdExitCode} (non-zero=${negativeFailedClosed}).`,
         result: negativeFailedClosed ? 'PASS' : 'FAIL',
-        evidence: ['report.md#k6-scenario-results', 'logs/k6-negative.log'],
+        evidence: ['report.md#k6-scenario-results', 'logs/k6-negative-redacted.txt'],
       },
     ],
   };
@@ -305,7 +310,7 @@ ${scenarioRows}
 |---|---|---|---|---|---|
 ${comparatorRows}
 
-- DB / WAL / Pool / I/O: activeConnections=\`${dbMetrics.activeConnections}\`, xactCommit=\`${dbMetrics.xactCommit}\`, blksRead=\`${dbMetrics.blksRead}\`, blksHit=\`${dbMetrics.blksHit}\`, walBytes=\`${dbMetrics.walBytes}\`
+- DB / WAL / Pool / I/O: activeConnections=\`${dbMetrics.activeConnections}\`, xactCommit=\`${dbMetrics.xactCommit}\`, blksRead=\`${dbMetrics.blksRead}\`, blksHit=\`${dbMetrics.blksHit}\`, walBytes=\`${dbMetrics.walBytes}\`, dbSizeBytes=\`${dbMetrics.dbSizeBytes}\`
 - Worker Queue: queuedJobs=\`${queueMetrics.queuedJobs}\`, oldestQueueLagSec=\`${queueMetrics.oldestQueueLagSec}\`
 - Chromium Sandbox: cpuPct=\`${chromiumStats.cpuPct}%\`, rssMiB=\`${chromiumStats.rssMiB} MiB\`, renderDurationMs=\`${chromiumStats.renderDurationMs} ms\`
 

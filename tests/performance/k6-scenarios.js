@@ -3,8 +3,9 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { Counter, Rate, Trend } from 'k6/metrics';
 
-const BASE_URL = __ENV.AZYNC_BASE_URL || 'https://host.docker.internal:18443';
+const BASE_URL = __ENV.AZYNC_BASE_URL || 'https://proxy:8443';
 const FAKE_PROVIDER_URL = __ENV.AZYNC_FAKE_PROVIDER_URL || '';
+const AUTH_TOKEN = __ENV.AZYNC_AUTH_TOKEN || '';
 const SCENARIO_MODE = __ENV.AZYNC_SCENARIO || 'smoke';
 const SUMMARY_OUT = __ENV.AZYNC_SUMMARY_OUT || '/out/k6-summary.json';
 
@@ -16,6 +17,7 @@ const fakeProviderInjectedErrors = new Counter('fake_provider_injected_errors');
 const SCENARIO_CONFIGS = {
   smoke: { executor: 'constant-vus', vus: 2, duration: '5s' },
   baseline: { executor: 'constant-vus', vus: 6, duration: '15s' },
+  ab: { executor: 'constant-vus', vus: 6, duration: '15s' },
   burst: { executor: 'constant-vus', vus: 16, duration: '10s' },
   mixed: { executor: 'constant-vus', vus: 10, duration: '20s' },
   soak: { executor: 'constant-vus', vus: 6, duration: '25s' },
@@ -26,6 +28,7 @@ const selectedConfig = SCENARIO_CONFIGS[SCENARIO_MODE] || SCENARIO_CONFIGS.smoke
 
 export const options = {
   insecureSkipTLSVerify: true,
+  summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)'],
   scenarios: {
     [SCENARIO_MODE]: selectedConfig,
   },
@@ -37,19 +40,52 @@ export const options = {
 };
 
 export default function () {
-  const roll = Math.random();
+  if (SCENARIO_MODE === 'ab') {
+    const res = http.get(`${BASE_URL}/ab-probe`, { tags: { route_group: 'ab_probe' } });
+    apiDuration.add(res.timings.duration);
+    const ok = check(res, { 'ab-probe is 200': (r) => r.status === 200 });
+    apiErrors.add(!ok);
+    sleep(0.02);
+    return;
+  }
 
-  if (roll < 0.35) {
+  const roll = Math.random();
+  const authHeaders = AUTH_TOKEN
+    ? AUTH_TOKEN.startsWith('cookie:')
+      ? { Cookie: AUTH_TOKEN.slice(7) }
+      : AUTH_TOKEN.startsWith('bearer:')
+        ? { Authorization: `Bearer ${AUTH_TOKEN.slice(7)}` }
+        : { Authorization: `Bearer ${AUTH_TOKEN}` }
+    : {};
+
+  if (AUTH_TOKEN && roll < 0.25) {
+    const res = http.get(`${BASE_URL}/me`, { headers: authHeaders, tags: { route_group: 'auth_me' } });
+    apiDuration.add(res.timings.duration);
+    const ok = check(res, { 'auth me is 200': (r) => r.status === 200 });
+    apiErrors.add(!ok);
+  } else if (AUTH_TOKEN && roll < 0.45) {
+    const res = http.get(`${BASE_URL}/synthetic-items`, {
+      headers: authHeaders,
+      tags: { route_group: 'synthetic_items_rls' },
+    });
+    apiDuration.add(res.timings.duration);
+    const ok = check(res, { 'synthetic-items is 200': (r) => r.status === 200 });
+    apiErrors.add(!ok);
+  } else if (AUTH_TOKEN && roll < 0.55) {
+    const res = http.patch(
+      `${BASE_URL}/me`,
+      JSON.stringify({ displayName: 'Synthetic Bench' }),
+      { headers: { ...authHeaders, 'content-type': 'application/json' }, tags: { route_group: 'auth_me_write' } },
+    );
+    apiDuration.add(res.timings.duration);
+    const ok = check(res, { 'patch me is 200': (r) => r.status === 200 });
+    apiErrors.add(!ok);
+  } else if (roll < 0.72) {
     const res = http.get(`${BASE_URL}/health/ready`, { tags: { route_group: 'health_ready' } });
     apiDuration.add(res.timings.duration);
     const ok = check(res, { 'health/ready is 200': (r) => r.status === 200 });
     apiErrors.add(!ok);
-  } else if (roll < 0.65) {
-    const res = http.get(`${BASE_URL}/`, { tags: { route_group: 'api_root' } });
-    apiDuration.add(res.timings.duration);
-    const ok = check(res, { 'root is 200': (r) => r.status === 200 });
-    apiErrors.add(!ok);
-  } else if (roll < 0.85) {
+  } else if (roll < 0.86) {
     const res = http.get(`${BASE_URL}/me`, { tags: { route_group: 'auth_me_unauth' } });
     apiDuration.add(res.timings.duration);
     const ok = check(res, { 'me unauth is 401': (r) => r.status === 401 });

@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import https from 'node:https';
 import os from 'node:os';
@@ -102,10 +102,74 @@ function sampleDockerStats(containerNames) {
   return { perContainer, totalRssMiB: Number(totalRssMiB.toFixed(2)) };
 }
 
+function httpsRequest(url, { method = 'GET', body = null, headers = {} } = {}) {
+  return new Promise((resolve, reject) => {
+    const req = https.request(url, { method, headers, rejectUnauthorized: false }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        resolve({
+          status: res.statusCode ?? 0,
+          headers: res.headers,
+          body: Buffer.concat(chunks).toString('utf8'),
+        });
+      });
+    });
+    req.on('error', reject);
+    if (body) req.write(body);
+    req.end();
+  });
+}
+
+async function createSyntheticAuthToken(httpsPort, env) {
+  const baseUrl = `https://127.0.0.1:${httpsPort}`;
+  const email = `bench-${Date.now()}@synthetic.local`;
+  const password = 'SyntheticBenchPassword123!';
+  const signUpRes = await httpsRequest(`${baseUrl}/api/auth/sign-up/email`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', Origin: baseUrl },
+    body: JSON.stringify({ email, password, name: 'Synthetic Bench User' }),
+  });
+  if (signUpRes.status !== 200) {
+    throw new Error(`Synthetic sign-up failed with status ${signUpRes.status}: ${signUpRes.body}`);
+  }
+
+  const verifySql = `UPDATE auth_user SET email_verified = true WHERE email = '${email}';`;
+  const verifyRes = runCmd(
+    'docker',
+    ['compose', '-f', composeFile, 'exec', '-T', 'postgres', 'psql', '-U', 'azync_bootstrap', '-d', env.AZYNC_PG_DB, '-c', verifySql],
+    { env },
+  );
+  if (verifyRes.status !== 0) {
+    throw new Error(`Synthetic email verification failed: ${verifyRes.stderr}`);
+  }
+
+  const signInRes = await httpsRequest(`${baseUrl}/api/auth/sign-in/email`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', Origin: baseUrl },
+    body: JSON.stringify({ email, password }),
+  });
+  if (signInRes.status !== 200) {
+    throw new Error(`Synthetic sign-in failed with status ${signInRes.status}: ${signInRes.body}`);
+  }
+
+  const setAuthToken = signInRes.headers['set-auth-token'];
+  if (typeof setAuthToken === 'string' && setAuthToken.trim()) {
+    return `bearer:${setAuthToken.trim()}`;
+  }
+  const parsed = JSON.parse(signInRes.body);
+  if (parsed?.token) return `bearer:${String(parsed.token)}`;
+  const setCookie = signInRes.headers['set-cookie'];
+  if (Array.isArray(setCookie) && setCookie.length > 0) {
+    return `cookie:${setCookie.map((c) => c.split(';')[0]).join('; ')}`;
+  }
+  throw new Error('Synthetic sign-in succeeded but did not return Bearer token or session cookie');
+}
+
 function collectDbAndQueueMetrics(env) {
   const dbName = env.AZYNC_PG_DB;
   const sqlQuery = [
-    `SELECT numbackends, xact_commit, blks_read, blks_hit FROM pg_stat_database WHERE datname = '${dbName}';`,
+    `SELECT numbackends, xact_commit, blks_read, blks_hit, pg_database_size(current_database()) FROM pg_stat_database WHERE datname = '${dbName}';`,
     `SELECT (pg_current_wal_lsn() - '0/0'::pg_lsn)::bigint AS wal_bytes;`,
     `SELECT count(*) FILTER (WHERE status = 'queued') AS queued, COALESCE(EXTRACT(EPOCH FROM (now() - min(created_at)))::int, 0) AS lag_sec FROM job_runs;`,
   ].join(' ');
@@ -121,7 +185,7 @@ function collectDbAndQueueMetrics(env) {
     .map((l) => l.trim())
     .filter(Boolean);
 
-  const statParts = (lines[0] ?? '0|0|0|0').split('|').map((v) => Number.parseInt(v, 10) || 0);
+  const statParts = (lines[0] ?? '0|0|0|0|0').split('|').map((v) => Number.parseInt(v, 10) || 0);
   const walBytes = Number.parseInt(lines[1] ?? '0', 10) || 0;
   const queueParts = (lines[2] ?? '0|0').split('|').map((v) => Number.parseInt(v, 10) || 0);
 
@@ -131,6 +195,7 @@ function collectDbAndQueueMetrics(env) {
       xactCommit: statParts[1] ?? 0,
       blksRead: statParts[2] ?? 0,
       blksHit: statParts[3] ?? 0,
+      dbSizeBytes: statParts[4] ?? 0,
       walBytes,
     },
     queueMetrics: {
@@ -140,18 +205,18 @@ function collectDbAndQueueMetrics(env) {
   };
 }
 
-function runK6Container({
+function buildK6Args({
   scriptName,
   scenario,
   networkName,
   baseUrl,
   fakeProviderUrl,
+  authToken = '',
   summaryFileName,
-  logFileName,
 }) {
   const perfDir = path.join(repoRoot, 'tests', 'performance');
   const containerOut = `/out/${summaryFileName}`;
-  const args = [
+  return [
     'run',
     '--rm',
     '--network',
@@ -165,6 +230,8 @@ function runK6Container({
     '-e',
     `AZYNC_FAKE_PROVIDER_URL=${fakeProviderUrl}`,
     '-e',
+    `AZYNC_AUTH_TOKEN=${authToken}`,
+    '-e',
     `AZYNC_SCENARIO=${scenario}`,
     '-e',
     `AZYNC_SUMMARY_OUT=${containerOut}`,
@@ -172,56 +239,42 @@ function runK6Container({
     'run',
     `/scripts/${scriptName}`,
   ];
+}
+
+function runK6Container(opts) {
+  const args = buildK6Args(opts);
   const res = runCmd('docker', args);
   writeFileSync(
-    path.join(logsDir, logFileName),
-    sanitizeBenchmarkText(`$ ${res.command}\nexit=${res.status}\n--- STDOUT ---\n${res.stdout}\n--- STDERR ---\n${res.stderr}\n`),
+    path.join(logsDir, opts.logFileName),
+    sanitizeBenchmarkText(`$ docker ${args.join(' ')}\nexit=${res.status}\n--- STDOUT ---\n${res.stdout}\n--- STDERR ---\n${res.stderr}\n`),
     'utf8',
   );
   return res;
 }
 
-async function runChromiumSandboxSample(projectHash) {
-  const containerName = `azync_perf_chromium_${projectHash}`;
-  const start = Date.now();
-  let cpuPct = 0;
-  let rssMiB = 0;
-  try {
-    const up = runCmd('docker', [
-      'run',
-      '-d',
-      '--name',
-      containerName,
-      '--init',
-      '--memory=1024m',
-      '--cpus=1',
-      CHROMIUM_IMAGE,
-      'node',
-      '-e',
-      "import('playwright-core').then(async ({ chromium }) => { const b = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] }); const p = await b.newPage(); await p.setContent('<h1>Azync Synthetic CV</h1><p>Benchmark</p>'); await p.pdf({ format: 'A4' }); await new Promise(r => setTimeout(r, 4000)); await b.close(); }).catch(e => { console.error(e); process.exit(1); });",
-    ]);
-    if (up.status === 0) {
-      await new Promise((r) => setTimeout(r, 2500));
-      const stats = sampleDockerStats([containerName]);
-      cpuPct = stats.perContainer[containerName]?.cpuPct ?? 0;
-      rssMiB = stats.perContainer[containerName]?.rssMiB ?? 0;
-      runCmd('docker', ['wait', containerName]);
-    }
-  } finally {
-    runCmd('docker', ['rm', '-f', containerName]);
-  }
-  return {
-    image: CHROMIUM_IMAGE,
-    cpuPct,
-    rssMiB,
-    renderDurationMs: Date.now() - start,
-  };
+function runK6ContainerAsync(opts) {
+  const args = buildK6Args(opts);
+  return new Promise((resolve) => {
+    const child = spawn('docker', args, { cwd: repoRoot, stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (d) => { stdout += d.toString(); });
+    child.stderr.on('data', (d) => { stderr += d.toString(); });
+    child.on('close', (code) => {
+      writeFileSync(
+        path.join(logsDir, opts.logFileName),
+        sanitizeBenchmarkText(`$ docker ${args.join(' ')}\nexit=${code ?? 1}\n--- STDOUT ---\n${stdout}\n--- STDERR ---\n${stderr}\n`),
+        'utf8',
+      );
+      resolve({ status: code ?? 1, stdout, stderr });
+    });
+  });
 }
 
 async function main() {
   mkdirSync(logsDir, { recursive: true });
   const envelope = loadAndValidateEnvelope(envelopePath);
-  const gitSha = getGitSha();
+  const gitSha = runCmd('git', ['rev-parse', 'HEAD']).stdout.trim() || getGitSha();
   const baseEnv = buildStagingEnv();
   const projectHash = baseEnv.COMPOSE_PROJECT_NAME.split('_').pop() ?? '0000';
   const env = {
@@ -240,9 +293,12 @@ async function main() {
   const k6Digest = k6DigestRes.stdout.trim() || K6_IMAGE;
   const networkName = env.AZYNC_EDGE_NETWORK;
   const fakeContainerName = `azync_perf_fake_${projectHash}`;
+  const abContainerName = `azync_perf_ab_${projectHash}`;
+  const chromiumContainerName = `azync_perf_chromium_${projectHash}`;
   const scriptsDir = path.join(repoRoot, 'infra', 'scripts');
   const baseUrl = 'https://proxy:8443';
   const fakeUrl = 'http://fake-providers:4000';
+  const abUrl = 'http://ab-api:3100';
 
   try {
     const upRes = runCmd('docker', ['compose', '-f', composeFile, 'up', '-d'], { env });
@@ -250,6 +306,7 @@ async function main() {
       throw new Error(`docker compose up failed: ${upRes.stderr}`);
     }
     await waitForProxyReady(`https://127.0.0.1:${env.AZYNC_STAGING_HTTPS_PORT}/health/ready`);
+    const authToken = await createSyntheticAuthToken(env.AZYNC_STAGING_HTTPS_PORT, env);
 
     const fakeUp = runCmd('docker', [
       'run',
@@ -278,57 +335,106 @@ async function main() {
     }
     await new Promise((r) => setTimeout(r, 1000));
 
-    // 1. Telemetry OFF baseline (15s)
+    // 1. Telemetry OFF baseline (Arm A) using @azync/observability disabled
+    const abOffUp = runCmd('docker', [
+      'run', '-d', '--name', abContainerName, '--network', networkName, '--network-alias', 'ab-api',
+      '--memory=256m', '--cpus=1', '-v', `${path.join(scriptsDir, 'benchmark-ab-server.mjs')}:/app/benchmark-ab-server.mjs:ro`,
+      'azync-staging-api:v1', 'node', '/app/benchmark-ab-server.mjs', '--telemetry', 'off', '--port', '3100',
+    ]);
+    if (abOffUp.status !== 0) throw new Error(`ab-off container failed: ${abOffUp.stderr}`);
+    await new Promise((r) => setTimeout(r, 1000));
     runK6Container({
       scriptName: 'k6-scenarios.js',
-      scenario: 'baseline',
+      scenario: 'ab',
       networkName,
-      baseUrl,
+      baseUrl: abUrl,
       fakeProviderUrl: '',
       summaryFileName: 'k6-ab-off.json',
-      logFileName: 'k6-ab-off.log',
+      logFileName: 'k6-ab-off-redacted.txt',
     });
     const offSummary = parseK6Summary(
       JSON.parse(readFileSync(path.join(logsDir, 'k6-ab-off.json'), 'utf8')),
     );
+    runCmd('docker', ['rm', '-f', abContainerName]);
 
-    // 2. Enable OTLP telemetry on API & recreate API
-    const envTelOn = {
-      ...env,
-      OTEL_EXPORTER_OTLP_ENDPOINT: `${fakeUrl}/v1/traces`,
-    };
-    const upTel = runCmd('docker', ['compose', '-f', composeFile, 'up', '-d', '--no-deps', '--force-recreate', 'api'], { env: envTelOn });
-    if (upTel.status !== 0) {
-      throw new Error(`docker compose recreate api failed: ${upTel.stderr}`);
-    }
-    await waitForProxyReady(`https://127.0.0.1:${env.AZYNC_STAGING_HTTPS_PORT}/health/ready`);
-
+    // 2. Telemetry ON (Arm B: SafeLogger + LowCardinalityMetrics + TelemetryRuntime OTLP -> fake-providers)
+    const abOnUp = runCmd('docker', [
+      'run', '-d', '--name', abContainerName, '--network', networkName, '--network-alias', 'ab-api',
+      '--memory=256m', '--cpus=1', '-e', `OTEL_EXPORTER_OTLP_ENDPOINT=${fakeUrl}/v1/traces`,
+      '-v', `${path.join(scriptsDir, 'benchmark-ab-server.mjs')}:/app/benchmark-ab-server.mjs:ro`,
+      'azync-staging-api:v1', 'node', '/app/benchmark-ab-server.mjs', '--telemetry', 'on', '--port', '3100',
+    ]);
+    if (abOnUp.status !== 0) throw new Error(`ab-on container failed: ${abOnUp.stderr}`);
+    await new Promise((r) => setTimeout(r, 1000));
     runK6Container({
       scriptName: 'k6-scenarios.js',
-      scenario: 'baseline',
+      scenario: 'ab',
       networkName,
-      baseUrl,
+      baseUrl: abUrl,
       fakeProviderUrl: '',
       summaryFileName: 'k6-ab-on.json',
-      logFileName: 'k6-ab-on.log',
+      logFileName: 'k6-ab-on-redacted.txt',
     });
     const onSummary = parseK6Summary(
       JSON.parse(readFileSync(path.join(logsDir, 'k6-ab-on.json'), 'utf8')),
     );
+    await new Promise((r) => setTimeout(r, 800));
+    runCmd('docker', ['rm', '-f', abContainerName]);
 
-    // 3. Run all 6 scenarios (smoke, baseline, burst, mixed, soak, recovery)
+    // 3. Run all 6 scenarios (smoke, baseline, burst, mixed+concurrent Chromium, soak, recovery)
+    const composePs = runCmd('docker', ['compose', '-f', composeFile, 'ps', '-q'], { env });
+    const composeIds = composePs.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
     const scenarioResults = {};
+    let activeStats = { perContainer: {}, totalRssMiB: 0 };
+    let chromiumStats = { image: CHROMIUM_IMAGE, cpuPct: 0, rssMiB: 0, renderDurationMs: 0 };
+
     for (const scenario of REQUIRED_SCENARIOS) {
       const summaryFileName = `k6-summary-${scenario}.json`;
-      runK6Container({
-        scriptName: 'k6-scenarios.js',
-        scenario,
-        networkName,
-        baseUrl,
-        fakeProviderUrl: fakeUrl,
-        summaryFileName,
-        logFileName: `k6-${scenario}.log`,
-      });
+      if (scenario === 'mixed') {
+        const chrStart = Date.now();
+        runCmd('docker', [
+          'run', '-d', '--name', chromiumContainerName, '--init', '--memory=1024m', '--cpus=1',
+          CHROMIUM_IMAGE, 'node', '-e',
+          "import('playwright-core').then(async ({ chromium }) => { const b = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] }); const p = await b.newPage(); await p.setContent('<h1>Azync Synthetic CV</h1><p>Mixed Load</p>'); await p.pdf({ format: 'A4' }); await new Promise(r => setTimeout(r, 12000)); await b.close(); }).catch(e => { console.error(e); process.exit(1); });",
+        ]);
+        const mixedPromise = runK6ContainerAsync({
+          scriptName: 'k6-scenarios.js',
+          scenario,
+          networkName,
+          baseUrl,
+          fakeProviderUrl: fakeUrl,
+          authToken,
+          summaryFileName,
+          logFileName: `k6-${scenario}-redacted.txt`,
+        });
+        await new Promise((r) => setTimeout(r, 6000));
+        const midStats = sampleDockerStats([...composeIds, chromiumContainerName]);
+        chromiumStats = {
+          image: CHROMIUM_IMAGE,
+          cpuPct: midStats.perContainer[chromiumContainerName]?.cpuPct ?? 0,
+          rssMiB: midStats.perContainer[chromiumContainerName]?.rssMiB ?? 0,
+          renderDurationMs: Date.now() - chrStart,
+        };
+        activeStats = {
+          perContainer: Object.fromEntries(
+            Object.entries(midStats.perContainer).filter(([k]) => k !== chromiumContainerName),
+          ),
+          totalRssMiB: Number((midStats.totalRssMiB - chromiumStats.rssMiB).toFixed(2)),
+        };
+        await mixedPromise;
+        runCmd('docker', ['rm', '-f', chromiumContainerName]);
+      } else {
+        runK6Container({
+          scriptName: 'k6-scenarios.js',
+          scenario,
+          networkName,
+          baseUrl,
+          fakeProviderUrl: fakeUrl,
+          authToken,
+          summaryFileName,
+          logFileName: `k6-${scenario}-redacted.txt`,
+        });
+      }
       scenarioResults[scenario] = parseK6Summary(
         JSON.parse(readFileSync(path.join(logsDir, summaryFileName), 'utf8')),
       );
@@ -342,16 +448,12 @@ async function main() {
       baseUrl,
       fakeProviderUrl: '',
       summaryFileName: 'k6-negative-unused.json',
-      logFileName: 'k6-negative.log',
+      logFileName: 'k6-negative-redacted.txt',
     });
 
-    // 5. Collect container CPU/RSS, Chromium sandbox sample, and DB/WAL/Queue metrics
-    const composePs = runCmd('docker', ['compose', '-f', composeFile, 'ps', '-q'], { env });
-    const containerIds = composePs.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-    const composeStats = sampleDockerStats(containerIds);
-    const chromiumStats = await runChromiumSandboxSample(projectHash);
-    const totalRssMiB = Number((composeStats.totalRssMiB + chromiumStats.rssMiB).toFixed(2));
-    const containerStats = { ...composeStats, chromium: chromiumStats, totalRssMiB };
+    // 5. Compute active peak RSS/CPU and collect DB/WAL/Queue metrics
+    const totalRssMiB = Number((activeStats.totalRssMiB + chromiumStats.rssMiB).toFixed(2));
+    const containerStats = { ...activeStats, chromium: chromiumStats, totalRssMiB };
     const { dbMetrics, queueMetrics } = collectDbAndQueueMetrics(env);
     const comparators = computeEnvelopeComparators(totalRssMiB);
     const fakeStatsRes = runCmd('docker', [
@@ -368,6 +470,7 @@ async function main() {
       on: onSummary,
       overheadPct: computeTelemetryOverheadPct(offSummary.p95Ms, onSummary.p95Ms),
       otlpBatches: fakeStats.otlpBatches,
+      otlpBytes: fakeStats.otlpBytes,
       fakeAiRequests: fakeStats.aiRequests,
     };
 
@@ -433,7 +536,7 @@ async function main() {
     writeFileSync(path.join(outDir, 'report.md'), reportMd, 'utf8');
     console.log(`S00-18 benchmark complete. Evidence written to ${outDir}`);
   } finally {
-    runCmd('docker', ['rm', '-f', fakeContainerName]);
+    runCmd('docker', ['rm', '-f', abContainerName, chromiumContainerName, fakeContainerName]);
     runCmd('docker', ['compose', '-f', composeFile, 'down', '-v', '--remove-orphans'], { env });
   }
 }

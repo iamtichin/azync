@@ -1,17 +1,27 @@
 # S00-18 Self-Review (`SELF_REVIEW`)
 
-- **Reviewer:** `s00-18-worker` (Ponytail `full` discipline)
+- **Reviewer:** `s00-18-worker` (Model: `Gemini 4 Hydrogen (Medium)`, Ponytail `full` discipline)
+- **Timestamp:** `2026-12-14T09:18+07:00`
 - **Branch / Base:** `feat/s00-18-benchmark` atop `4a0a39a`
+- **Phase Checklist:** Context recovery (done) -> Planning (done) -> Implementation (done) -> Testing (done) -> Self-review & Remediation (done) -> Evidence validation (done) -> Git checkpoint (in progress) -> Owner acceptance (PENDING)
 - **Scope:** `tests/performance/**`, `infra/monitoring/**`, `infra/scripts/benchmark-*.mjs`, `tests/{unit,security,integration}/s00-18-*.spec.ts`, `poc-results/S00-18/**`
-- **Shared files touched:** `0` (`package.json`, `pnpm-lock.yaml`, `apps/**`, `packages/**`, `docs/**` untouched)
+- **Shared files touched:** `0` (`package.json`, `pnpm-lock.yaml`, `apps/**`, `packages/**`, `infra/docker/compose.staging.yml`, `docs/**` untouched)
 
-## Findings & Remediations (Run 1 -> Run 2)
-1. **SR-S18-01 (Correctness):** Run 1 hit `/api/auth/ok` via `host.docker.internal`, which returned non-200 (`errorRate=0.25..0.50`). Replaced with deterministic API root `GET /` (200) alongside `/health/ready` (200), `/me` (401), and `/ops/health` (403). **RESOLVED** (Run 2 `errorRate=0` across all 6 scenarios).
-2. **SR-S18-02 (Networking/Scale):** Run 1 bound fake providers on Windows `127.0.0.1`, causing `burst`/`mixed`/`recovery` k6 calls over `host.docker.internal` to stall. Ran `benchmark-fake-providers.mjs --container-bridge` inside an isolated container on `azync_edge` while preserving the default loopback-only guard for host calls (`s00-18-benchmark-boundary.spec.ts`). **RESOLVED** (Run 2 completed `1914` AI + `1946` job requests with `0` dropped iterations).
-3. **SR-S18-03 (Observability/Chromium):** Run 1 Chromium sandbox exited before `docker stats` sampled RSS (`0 MiB`). Passed `executablePath: '/usr/bin/chromium'` with a 4s hold window. **RESOLVED** (Run 2 measured `cpuPct=101.71%`, `rssMiB=197.8 MiB`, `renderDurationMs=10523 ms`).
+## Round 1 Findings & Remediations (`IR-S18-01`..`05`)
+1. **`IR-S18-01` (Gitignored `.log` evidence):** Replaced all `*.log` outputs with `*-redacted.txt` (`logs/k6-negative-redacted.txt`, etc.) and removed untracked `.log` files. **RESOLVED**
+2. **`IR-S18-02` (Real Telemetry A/B):** Added `infra/scripts/benchmark-ab-server.mjs` running inside `azync-staging-api:v1` on `azync_edge`, comparing telemetry-off vs `@azync/observability` (`SafeLogger` + `LowCardinalityMetricsRegistry` `azync_http_request_duration_ms` histogram + `TelemetryRuntime` OTLP -> `fake-providers:4000/v1/traces`). Measured `otlpBatches=153`, `otlpBytes=1641528`, `off p95=2.23ms` vs `on p95=3.12ms` (`+0.89ms` absolute, `39.91%` relative on bare 2.23ms probe -> `P07.9` honestly reported as `FAIL` for owner review). **RESOLVED**
+3. **`IR-S18-03` (Authenticated RLS + Concurrent Chromium + Active `docker stats` + DB Size):** Added `createSyntheticAuthToken` (sign-up -> email verify -> sign-in) so `k6` exercises authenticated `GET /me`, `GET /synthetic-items`, `PATCH /me` alongside `401`/`403` boundaries; ran Chromium (`azync-browser-sandbox:s00-10`) concurrently during `mixed` and sampled active `docker stats` (`totalRssMiB=461.99 MiB`, Chromium `235.8 MiB`, `98.18%` CPU, `4vCPU/8GiB` headroom `94.36%`) + `pg_database_size` (`10942143` bytes). **RESOLVED**
+4. **`IR-S18-04` (Real `p(99)`):** Added `summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)']` to `k6-scenarios.js` and removed `.max` fallback in `benchmark-helpers.mjs`. **RESOLVED**
+5. **`IR-S18-05` (Alignment & Provenance):** Aligned `azync_http_request_duration_ms_bucket` in `alerts-s00-18.yml` with Arm B histogram, recorded full 40-char commit SHA, and completed `agy-review.md` metadata. **RESOLVED**
 
-## Ponytail Priority Check
-- **Correctness:** 6/6 k6 scenarios + negative threshold fail-closed (`exit 99`) + full denominator measured.
-- **Safety:** `paidProviderCalls: 0`, `vpsProcurementExecuted: false`, loopback-only default enforced, secret redaction verified, `0` leftover Docker containers.
-- **Scale & Tests:** 9/9 unit/security/integration tests pass; `pnpm lint`, `pnpm check:ts`, `pnpm poc:validate`, and `git diff --check` pass.
-- **Remaining limitations:** `2vCPU/4GiB` and `8vCPU/16GiB` are analytical comparators; proposed latency/overhead thresholds remain `PROPOSED_PENDING_HUMAN_REVIEW`; `decision: "PENDING"`.
+## Verified Commands & Exit Codes
+- `node infra/scripts/benchmark-s00-18.mjs` -> exit `0` (`0` leftover containers)
+- `pnpm lint` -> exit `0`
+- `pnpm check:ts` -> exit `0`
+- `pnpm exec vitest run tests/unit/s00-18-benchmark-config.spec.ts tests/security/s00-18-benchmark-boundary.spec.ts tests/integration/s00-18-benchmark-harness.spec.ts` -> exit `0` (`3` files, `9/9` passed)
+- `pnpm poc:validate` -> exit `0` (`18` bundles, `92` results files)
+- `python tools/validate_handoff.py` -> exit `0`
+
+## Bounded Trade-offs (`shortcut:`) & Risks
+- `shortcut: A/B telemetry runs against bare benchmark-ab-server.mjs (2.23ms p95) rather than compose.staging.yml api (which omits OTEL_EXPORTER_OTLP_ENDPOINT), upgrade when compose.staging.yml exposes OTEL_EXPORTER_OTLP_ENDPOINT`.
+- **Risks:** On a sub-3ms bare endpoint, `+0.89ms` OTLP/logging/histogram overhead is `39.91%` (exceeding proposed `5%` target for `P07.9`), whereas on the `47.56ms` DB-backed `mixed` workload `+0.89ms` is `~1.9%`; `2vCPU/4GiB` and `8vCPU/16GiB` remain analytical comparators; `decision: "PENDING"`.

@@ -1,7 +1,7 @@
 {
   "execution": "COMPLETE",
   "decision": "PENDING",
-  "commitSha": "4a0a39a",
+  "commitSha": "725bb888d9004d1bd228d578ca0bc6ebd9448719",
   "environment": {
     "file": "environment.json"
   },
@@ -41,7 +41,7 @@
       "result": "PASS",
       "evidence": [
         "report.md#k6-scenario-results",
-        "logs/k6-negative.log"
+        "logs/k6-negative-redacted.txt"
       ]
     }
   ]

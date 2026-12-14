@@ -1,7 +1,7 @@
 {
   "execution": "COMPLETE",
   "decision": "PENDING",
-  "commitSha": "4a0a39a",
+  "commitSha": "725bb888d9004d1bd228d578ca0bc6ebd9448719",
   "environment": {
     "file": "environment.json"
   },
@@ -27,7 +27,7 @@
     {
       "id": "P09.12.resource_caps_and_headroom",
       "expected": "Isolated container RSS fits within 4vCPU/8GiB candidate with >= 20% headroom.",
-      "actual": "Measured total container RSS=399.4MiB; 4vCPU/8GiB headroom=7792.6MiB (95.12%).",
+      "actual": "Measured total container RSS=461.99MiB; 4vCPU/8GiB headroom=7730.01MiB (94.36%).",
       "result": "PASS",
       "evidence": [
         "report.md#capacity-and-comparators",
