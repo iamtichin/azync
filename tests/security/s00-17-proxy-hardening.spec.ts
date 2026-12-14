@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
+import { resolveApiHost } from '../../apps/api/src/host.js';
 import {
   assertBootstrapDbUrl,
   assertStagingRolePassword,
@@ -61,5 +62,18 @@ describe('S00-17 staging proxy and container hardening security boundaries', () 
     expect(
       assertBootstrapDbUrl('postgres://azync_bootstrap:stg_boot_123@postgres:5432/db', 'production'),
     ).toBe('postgres://azync_bootstrap:stg_boot_123@postgres:5432/db');
+  });
+
+  it('pins Caddy base image by sha256 digest, sets expiry dates in .trivyignore, and rejects non-allowlisted HOST values', () => {
+    const proxyDockerfile = readFileSync(path.join(repoRoot, 'infra/docker/proxy.Dockerfile'), 'utf8');
+    expect(proxyDockerfile).toMatch(/^FROM caddy:2-alpine@sha256:[0-9a-f]{64}/m);
+
+    const trivyignore = readFileSync(path.join(repoRoot, 'infra/docker/.trivyignore'), 'utf8');
+    expect(trivyignore).toMatch(/CVE-2026-78661\s+exp:\d{4}-\d{2}-\d{2}/);
+    expect(trivyignore).toMatch(/CVE-2026-116591\s+exp:\d{4}-\d{2}-\d{2}/);
+
+    expect(resolveApiHost(undefined)).toBe('127.0.0.1');
+    expect(() => resolveApiHost('10.0.0.1')).toThrow(/HOST must be one of/);
+    expect(() => resolveApiHost('0.0.0.0:3000')).toThrow(/HOST must be one of/);
   });
 });

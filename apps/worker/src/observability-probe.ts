@@ -3,6 +3,7 @@ import { count, eq, inArray, and, lt, sql } from 'drizzle-orm';
 import {
   jobRuns,
   notificationDeliveries,
+  readGlobalObservabilitySummary,
   withAccountRls,
   type AzyncDatabase,
   type AzyncDbTransaction,
@@ -148,7 +149,22 @@ export class WorkerObservabilityProbe {
       if (options.accountId) {
         await withAccountRls(this.db, options.accountId, queryCounts);
       } else {
-        await queryCounts(this.db);
+        const summary = await readGlobalObservabilitySummary(this.db, now);
+        queuedJobs = summary.queuedJobs;
+        runningJobs = summary.runningJobs;
+        failedJobs = summary.failedJobs;
+        staleLeases = summary.staleLeases;
+        oldestQueueLagSec = summary.oldestQueueLagSec;
+        if (
+          summary.latestHeartbeatAt &&
+          (!latestHeartbeatAt || summary.latestHeartbeatAt.getTime() > latestHeartbeatAt.getTime())
+        ) {
+          latestHeartbeatAt = summary.latestHeartbeatAt;
+        }
+        outboxPending = summary.outboxPending;
+        outboxFailed = summary.outboxFailed;
+        outboxDeadLetters = summary.outboxDeadLetters;
+        oldestOutboxLagSec = summary.oldestOutboxLagSec;
       }
     }
 

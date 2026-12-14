@@ -59,3 +59,63 @@ export async function withAccountRls<T>(
 }
 
 export const withTenantTransaction = withAccountRls;
+
+export interface GlobalObservabilitySummary {
+  queuedJobs: number;
+  runningJobs: number;
+  failedJobs: number;
+  staleLeases: number;
+  oldestQueueLagSec: number;
+  latestHeartbeatAt: Date | null;
+  outboxPending: number;
+  outboxFailed: number;
+  outboxDeadLetters: number;
+  oldestOutboxLagSec: number;
+}
+
+/**
+ * Read global (cross-tenant) aggregate job and outbox metrics via the
+ * `SECURITY DEFINER` function `public.azync_global_observability_summary`.
+ * Returns a single aggregate row with zero PII, account IDs, or row IDs.
+ */
+export async function readGlobalObservabilitySummary(
+  db: AzyncDatabase | AzyncDbTransaction,
+  now: Date = new Date(),
+): Promise<GlobalObservabilitySummary> {
+  const result = await db.execute(
+    sql`SELECT
+      queued_jobs,
+      running_jobs,
+      failed_jobs,
+      stale_leases,
+      oldest_queue_lag_sec,
+      latest_heartbeat_at,
+      outbox_pending,
+      outbox_failed,
+      outbox_dead_letters,
+      oldest_outbox_lag_sec
+    FROM public.azync_global_observability_summary(${now.toISOString()}::timestamptz)`,
+  );
+  const row = (result.rows?.[0] ?? {}) as Record<string, unknown>;
+  const rawHb = row.latest_heartbeat_at;
+  const latestHeartbeatAt =
+    rawHb instanceof Date
+      ? rawHb
+      : typeof rawHb === 'string' && rawHb.length > 0
+        ? new Date(rawHb)
+        : null;
+
+  return {
+    queuedJobs: Number(row.queued_jobs ?? 0),
+    runningJobs: Number(row.running_jobs ?? 0),
+    failedJobs: Number(row.failed_jobs ?? 0),
+    staleLeases: Number(row.stale_leases ?? 0),
+    oldestQueueLagSec: Number(row.oldest_queue_lag_sec ?? 0),
+    latestHeartbeatAt:
+      latestHeartbeatAt && !Number.isNaN(latestHeartbeatAt.getTime()) ? latestHeartbeatAt : null,
+    outboxPending: Number(row.outbox_pending ?? 0),
+    outboxFailed: Number(row.outbox_failed ?? 0),
+    outboxDeadLetters: Number(row.outbox_dead_letters ?? 0),
+    oldestOutboxLagSec: Number(row.oldest_outbox_lag_sec ?? 0),
+  };
+}

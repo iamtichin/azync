@@ -1,48 +1,107 @@
-import http from 'node:http';
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createTcpBridge } from '../../infra/scripts/staging-api-entrypoint.mjs';
 import { buildStagingEnv } from '../../infra/scripts/staging-smoke-rollback.mjs';
 
-const closers: Array<() => Promise<void>> = [];
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const apiDistMain = path.join(repoRoot, 'apps/api/dist/main.js');
+const activeChildren: Array<() => Promise<void>> = [];
 
 afterEach(async () => {
-  while (closers.length > 0) {
-    const close = closers.pop();
-    if (close) await close();
+  while (activeChildren.length > 0) {
+    const stop = activeChildren.pop();
+    if (stop) await stop();
   }
 });
 
-describe('S00-17 staging bridge and isolated environment integration', () => {
-  it('bridges 0.0.0.0 public container port to 127.0.0.1 internal API port and closes keep-alive sockets in <200ms', async () => {
-    const upstream = http.createServer((req, res) => {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ok: true, url: req.url }));
-    });
-    await new Promise<void>((resolve) => upstream.listen(0, '127.0.0.1', () => resolve()));
-    closers.push(() => new Promise<void>((resolve) => upstream.close(() => resolve())));
+async function runCompiledApiAndWaitForLog(envOverrides: Record<string, string | undefined>) {
+  if (!existsSync(apiDistMain)) {
+    throw new Error(`Compiled API entrypoint missing at ${apiDistMain}; run pnpm build:ts first.`);
+  }
 
-    const addr = upstream.address();
-    if (!addr || typeof addr === 'string') {
-      throw new Error('Expected TCP address for upstream test server');
+  const childEnv: NodeJS.ProcessEnv = {
+    ...process.env,
+    NODE_ENV: 'test',
+    PORT: '0',
+    API_DATABASE_URL: '',
+  };
+  for (const [k, v] of Object.entries(envOverrides)) {
+    if (v === undefined) {
+      delete childEnv[k];
+    } else {
+      childEnv[k] = v;
     }
+  }
 
-    const bridge = await createTcpBridge({
-      listenHost: '127.0.0.1',
-      listenPort: 0,
-      targetHost: '127.0.0.1',
-      targetPort: addr.port,
-    });
-
-    const res = await fetch(`http://127.0.0.1:${bridge.port}/`);
-    expect(res.status).toBe(200);
-    const body = (await res.json()) as { ok: boolean; url: string };
-    expect(body).toEqual({ ok: true, url: '/' });
-
-    const start = Date.now();
-    await bridge.close();
-    const elapsedMs = Date.now() - start;
-    expect(elapsedMs).toBeLessThan(200);
+  const child = spawn(process.execPath, [apiDistMain], {
+    cwd: repoRoot,
+    env: childEnv,
+    stdio: ['ignore', 'pipe', 'pipe'],
   });
+
+  activeChildren.push(
+    () =>
+      new Promise<void>((resolve) => {
+        if (child.exitCode !== null || child.killed) {
+          resolve();
+          return;
+        }
+        child.once('exit', () => resolve());
+        child.kill('SIGTERM');
+        setTimeout(() => {
+          if (child.exitCode === null) child.kill('SIGKILL');
+          resolve();
+        }, 3000);
+      }),
+  );
+
+  let stdout = '';
+  let stderr = '';
+  child.stdout?.on('data', (chunk) => {
+    stdout += chunk.toString('utf8');
+  });
+  child.stderr?.on('data', (chunk) => {
+    stderr += chunk.toString('utf8');
+  });
+
+  return { child, getOutput: () => ({ stdout, stderr }) };
+}
+
+describe('S00-17 API HOST binding and isolated staging environment integration', () => {
+  it('rejects non-allowlisted HOST values with non-zero exit in compiled API entrypoint', async () => {
+    const { child, getOutput } = await runCompiledApiAndWaitForLog({ HOST: '192.168.1.50' });
+    const exitCode = await new Promise<number | null>((resolve) => {
+      child.once('exit', (code) => resolve(code));
+    });
+    expect(exitCode).not.toBe(0);
+    const { stderr } = getOutput();
+    expect(stderr).toContain('HOST must be one of');
+  }, 45_000);
+
+  it('binds compiled API to default 127.0.0.1 and explicit HOST=0.0.0.0', async () => {
+    for (const [hostEnv, expectedHost] of [
+      [undefined, '127.0.0.1'],
+      ['0.0.0.0', '0.0.0.0'],
+    ] as const) {
+      const { child, getOutput } = await runCompiledApiAndWaitForLog({ HOST: hostEnv });
+      const deadline = Date.now() + 60_000;
+      let started = false;
+      while (Date.now() < deadline) {
+        const { stdout } = getOutput();
+        if (stdout.includes('"event":"api.listening"') && stdout.includes(`"host":"${expectedHost}"`)) {
+          started = true;
+          break;
+        }
+        if (child.exitCode !== null) {
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      expect(started, `Expected api.listening with host=${expectedHost}; got ${JSON.stringify(getOutput())}`).toBe(true);
+    }
+  }, 150_000);
 
   it('derives isolated non-syn_ staging environment variables aligned to 127.0.0.1 AUTH_BASE_URL', () => {
     const env = buildStagingEnv();
