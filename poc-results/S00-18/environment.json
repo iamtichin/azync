@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETE",
+  "os": "win32 10.0.26300 (x64)",
+  "hostTotalMemoryGiB": 15.36,
+  "node": "v24.18.0",
+  "k6Image": "grafana/k6:0.55.0",
+  "k6Digest": "grafana/k6@sha256:b24f418fc99a26dd57904c952c03bfaf79462be18508acc45aafa07ff68e7df2",
+  "chromiumImage": "azync-browser-sandbox:s00-10",
+  "paidProviderCalls": 0,
+  "vpsProcurementExecuted": false
+}

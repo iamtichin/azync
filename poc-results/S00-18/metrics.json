@@ -1,0 +1,196 @@
+{
+  "status": "COMPLETE",
+  "paidProviderCalls": 0,
+  "fakeProviders": {
+    "paidProviderCalls": 0,
+    "aiRequests": 1657,
+    "aiInjectedErrors": 89,
+    "jobRequests": 1586,
+    "jobInjectedErrors": 26,
+    "otlpBatches": 57,
+    "otlpBytes": 1613934,
+    "syntheticInputTokens": 501760,
+    "syntheticOutputTokens": 282240
+  },
+  "telemetryComparison": {
+    "off": {
+      "requests": 3756,
+      "rps": 250.04,
+      "iterations": 3756,
+      "droppedIterations": 0,
+      "p50Ms": 2.63,
+      "p95Ms": 4.33,
+      "p99Ms": 7.18,
+      "errorRate": 0,
+      "thresholdsPassed": true,
+      "thresholdFailures": []
+    },
+    "on": {
+      "requests": 3586,
+      "rps": 238.67,
+      "iterations": 3586,
+      "droppedIterations": 0,
+      "p50Ms": 3.21,
+      "p95Ms": 6.23,
+      "p99Ms": 16.64,
+      "errorRate": 0,
+      "thresholdsPassed": true,
+      "thresholdFailures": []
+    },
+    "overheadPct": 43.88,
+    "otlpBatches": 57,
+    "otlpBytes": 1613934,
+    "fakeAiRequests": 1657
+  },
+  "scenarios": {
+    "smoke": {
+      "requests": 142,
+      "rps": 28.16,
+      "iterations": 142,
+      "droppedIterations": 0,
+      "p50Ms": 18.32,
+      "p95Ms": 40.77,
+      "p99Ms": 78.89,
+      "errorRate": 0,
+      "thresholdsPassed": true,
+      "thresholdFailures": []
+    },
+    "baseline": {
+      "requests": 1206,
+      "rps": 79.86,
+      "iterations": 1206,
+      "droppedIterations": 0,
+      "p50Ms": 18.51,
+      "p95Ms": 72.95,
+      "p99Ms": 122.05,
+      "errorRate": 0,
+      "thresholdsPassed": true,
+      "thresholdFailures": []
+    },
+    "burst": {
+      "requests": 2232,
+      "rps": 219.03,
+      "iterations": 1116,
+      "droppedIterations": 0,
+      "p50Ms": 19.9,
+      "p95Ms": 107.87,
+      "p99Ms": 228.86,
+      "errorRate": 0,
+      "thresholdsPassed": true,
+      "thresholdFailures": []
+    },
+    "mixed": {
+      "requests": 3076,
+      "rps": 152.75,
+      "iterations": 1538,
+      "droppedIterations": 0,
+      "p50Ms": 15.86,
+      "p95Ms": 57.92,
+      "p99Ms": 112.59,
+      "errorRate": 0,
+      "thresholdsPassed": true,
+      "thresholdFailures": []
+    },
+    "soak": {
+      "requests": 2179,
+      "rps": 86.97,
+      "iterations": 2179,
+      "droppedIterations": 0,
+      "p50Ms": 14.31,
+      "p95Ms": 46.88,
+      "p99Ms": 82.97,
+      "errorRate": 0,
+      "thresholdsPassed": true,
+      "thresholdFailures": []
+    },
+    "recovery": {
+      "requests": 1178,
+      "rps": 97.57,
+      "iterations": 589,
+      "droppedIterations": 0,
+      "p50Ms": 11.52,
+      "p95Ms": 30.59,
+      "p99Ms": 47.76,
+      "errorRate": 0,
+      "thresholdsPassed": true,
+      "thresholdFailures": []
+    }
+  },
+  "negativeThresholdExitCode": 99,
+  "containerStats": {
+    "perContainer": {
+      "azync_perf_963e14c0-api-1": {
+        "cpuPct": 100.06,
+        "rssMiB": 86.23,
+        "rawMem": "86.23MiB / 512MiB"
+      },
+      "azync_perf_963e14c0-postgres-1": {
+        "cpuPct": 41.57,
+        "rssMiB": 60.57,
+        "rawMem": "60.57MiB / 512MiB"
+      },
+      "azync_perf_963e14c0-proxy-1": {
+        "cpuPct": 24.92,
+        "rssMiB": 20.65,
+        "rawMem": "20.65MiB / 256MiB"
+      },
+      "azync_perf_963e14c0-worker-1": {
+        "cpuPct": 0.69,
+        "rssMiB": 51.92,
+        "rawMem": "51.92MiB / 512MiB"
+      }
+    },
+    "totalRssMiB": 449.57,
+    "chromium": {
+      "image": "azync-browser-sandbox:s00-10",
+      "cpuPct": 100.88,
+      "rssMiB": 230.2,
+      "renderDurationMs": 9077
+    }
+  },
+  "dbMetrics": {
+    "activeConnections": 5,
+    "xactCommit": 25658,
+    "blksRead": 516,
+    "blksHit": 154785,
+    "dbSizeBytes": 10958527,
+    "walBytes": 32775832
+  },
+  "queueMetrics": {
+    "queuedJobs": 0,
+    "completedJobs": 5,
+    "oldestQueueLagSec": 0
+  },
+  "comparators": [
+    {
+      "name": "2vCPU-4GiB",
+      "vcpu": 2,
+      "memoryMiB": 4096,
+      "role": "analytical_comparator",
+      "measuredRssMiB": 449.57,
+      "headroomMiB": 3646.43,
+      "headroomPct": 89.02,
+      "fitsHeadroomTarget20Pct": true
+    },
+    {
+      "name": "4vCPU-8GiB",
+      "vcpu": 4,
+      "memoryMiB": 8192,
+      "role": "candidate",
+      "measuredRssMiB": 449.57,
+      "headroomMiB": 7742.43,
+      "headroomPct": 94.51,
+      "fitsHeadroomTarget20Pct": true
+    },
+    {
+      "name": "8vCPU-16GiB",
+      "vcpu": 8,
+      "memoryMiB": 16384,
+      "role": "analytical_comparator",
+      "measuredRssMiB": 449.57,
+      "headroomMiB": 15934.43,
+      "headroomPct": 97.26,
+      "fitsHeadroomTarget20Pct": true
+    }
+  ]
+}

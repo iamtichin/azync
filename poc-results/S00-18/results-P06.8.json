@@ -1,0 +1,38 @@
+{
+  "execution": "COMPLETE",
+  "decision": "PENDING",
+  "commitSha": "4a0a39a14b78b37bc443d2b7be497e5453a01351",
+  "environment": {
+    "file": "environment.json"
+  },
+  "fixtures": {
+    "kind": "synthetic",
+    "seed": 20261214
+  },
+  "budget": {
+    "paidProviderCalls": 0,
+    "scope": "Isolated Docker Compose staging + PostgreSQL 18.7 + Chromium sandbox + pinned grafana/k6:0.55.0 + 127.0.0.1 fake providers; 0 paid calls, 0 VPS procurement."
+  },
+  "metrics": {
+    "file": "metrics.json"
+  },
+  "limitations": [
+    "Executed on Windows 11 x64 host (15.4 GiB RAM) with isolated Docker containers; 2vCPU/4GiB and 8vCPU/16GiB are analytical comparators.",
+    "Latency, queue lag, and telemetry overhead thresholds are PROPOSED_PENDING_HUMAN_REVIEW.",
+    "O-11 external Prometheus/Grafana SaaS scraping remains deferred."
+  ],
+  "ownerApproval": null,
+  "gateId": "P06.8",
+  "criteria": [
+    {
+      "id": "P06.8.mixed_workload_api_queue_db_chromium",
+      "expected": "Mixed workload maintains API p95 < 250ms, p99 < 600ms, errorRate < 0.02, queueLag <= 10s, with DB/WAL and Chromium RSS measured.",
+      "actual": "PASS: mixed p95=57.92ms, p99=112.59ms, errorRate=0, completedJobs=5, queuedJobs=0, queueLagSec=0, pgActiveConns=5, dbSizeBytes=10958527, chromiumRssMiB=230.2.",
+      "result": "PASS",
+      "evidence": [
+        "report.md#per-criterion-matrix",
+        "metrics.json"
+      ]
+    }
+  ]
+}

@@ -4,12 +4,13 @@ title = "Azync Gitleaks Configuration"
 useDefault = true
 
 [allowlist]
-description = "Allowlist exact S00-01 SHA-256 checksum and S00-05 / S00-13 synthetic test false positives"
+description = "Allowlist exact S00-01 SHA-256 checksum and synthetic test false positives"
 condition = "AND"
 paths = [
   '''^poc-results/S00-01/metrics\.json$''',
   '''^tests/integration/s00-05-durable-jobs\.spec\.ts$''',
   '''^tests/unit/s00-13-notifications\.spec\.ts$''',
+  '''^tests/security/s00-18-benchmark-boundary\.spec\.ts$''',
   '''^tests/resilience/s00-19-drill-runner\.ts$''',
   '''^tests/resilience/s00-19-backup-recovery\.spec\.ts$''',
 ]
@@ -18,5 +19,6 @@ regexes = [
   '''^B134328D04DE911B987296984FF1A8C184369E0DEC873587E89A2A1F082379E5$''',
   '''^(p10_fault_key|q05_approval_key)$''',
   '''^(tok_fcm_synthetic_123456|tok_valid_123456|tok_revoked_123456)$''',
+  '''^ghp_123456789012345678901234$''',
   '''^(dedup-notif-s19-1|idem-reconcile-s19-1)$''',
 ]

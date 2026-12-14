@@ -1,0 +1,42 @@
+{
+  "title": "Azync S00-18 Mixed Workload & Resource Benchmark",
+  "uid": "azync-s00-18",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "API HTTP Request Rate by Route Group",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "sum(rate(azync_http_requests_total[1m])) by (route_group, status_class)" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Worker Queue Lag (seconds)",
+      "type": "stat",
+      "targets": [
+        { "expr": "azync_worker_queue_lag_seconds" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Telemetry Dropped Entries & Sink Failures",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "azync_telemetry_dropped_entries" },
+        { "expr": "azync_telemetry_sink_failures" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Outbox Dead Letters & Active Alerts",
+      "type": "stat",
+      "targets": [
+        { "expr": "azync_outbox_dead_letters" },
+        { "expr": "sum(azync_alerts_active)" }
+      ]
+    }
+  ]
+}

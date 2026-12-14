@@ -1,0 +1,37 @@
+$ docker run --rm --network azync_perf_963e14c0_edge -v C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s00-18-worker-90a2f0e6\tests\performance:/scripts:ro -v C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s00-18-worker-90a2f0e6\poc-results\S00-18\logs:/out -e AZYNC_BASE_URL=https://proxy:8443 -e AZYNC_FAKE_PROVIDER_URL=http://fake-providers:4000 -e AZYNC_AUTH_TOKEN=bearer:hW5GdEcAgU0piYZbjss1fL7oSSwjOAdq.hZwwnqDmg243J0yFcxM1PbZ5S3q8WgMlD49XyTvPNu0= -e AZYNC_SCENARIO=smoke -e AZYNC_SUMMARY_OUT=/out/k6-summary-smoke.json grafana/k6:0.55.0 run /scripts/k6-scenarios.js
+exit=0
+--- STDOUT ---
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: /scripts/k6-scenarios.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 35s max duration (incl. graceful stop):
+              * smoke: 2 looping VUs for 5s (gracefulStop: 30s)
+
+
+running (01.0s), 2/2 VUs, 22 complete and 0 interrupted iterations
+smoke   [  20% ] 2 VUs  1.0s/5s
+
+running (02.0s), 2/2 VUs, 52 complete and 0 interrupted iterations
+smoke   [  40% ] 2 VUs  2.0s/5s
+
+running (03.0s), 2/2 VUs, 83 complete and 0 interrupted iterations
+smoke   [  60% ] 2 VUs  3.0s/5s
+
+running (04.0s), 2/2 VUs, 113 complete and 0 interrupted iterations
+smoke   [  80% ] 2 VUs  4.0s/5s
+
+running (05.0s), 2/2 VUs, 140 complete and 0 interrupted iterations
+smoke   [ 100% ] 2 VUs  5.0s/5s
+
+running (05.0s), 0/2 VUs, 142 complete and 0 interrupted iterations
+smoke ✓ [ 100% ] 2 VUs  5s
+
+--- STDERR ---
