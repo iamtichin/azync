@@ -2,5 +2,5 @@
 # - golang.org/x/net v0.60.0 (CVE-2026-78661, HTML parser DoS; not used by reverse proxy)
 # - github.com/klauspost/compress v1.20.1 (CVE-2026-116591, zstd DoS; not used by Caddyfile)
 # Scoped strictly to proxy image so all other CRITICAL/HIGH CVEs and all secret findings still fail Trivy.
-CVE-2026-78661
-CVE-2026-116591
+CVE-2026-78661 exp:2027-01-15
+CVE-2026-116591 exp:2027-01-15

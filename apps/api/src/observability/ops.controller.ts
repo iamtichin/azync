@@ -6,6 +6,7 @@ import {
   auditEvents,
   jobRuns,
   notificationDeliveries,
+  readGlobalObservabilitySummary,
   usageEvents,
   withAccountRls,
   type AzyncDatabase,
@@ -328,7 +329,19 @@ export class OpsController {
         const maskedRepo = new PgOperatorMaskedQueryRepository(this.db);
         maskedAuditEvents = await maskedRepo.queryMaskedAuditEvents({ limit });
         maskedUsageEvents = await maskedRepo.queryMaskedUsageEvents({ limit });
-        await readAggregates(this.db);
+        const summary = await readGlobalObservabilitySummary(this.db, now);
+        queuedJobs = summary.queuedJobs;
+        runningJobs = summary.runningJobs;
+        failedJobs = summary.failedJobs;
+        staleLeases = summary.staleLeases;
+        oldestQueueLagSec = summary.oldestQueueLagSec;
+        heartbeatAgeSec = summary.latestHeartbeatAt
+          ? secondsSince(summary.latestHeartbeatAt, now)
+          : null;
+        outboxPending = summary.outboxPending;
+        outboxFailed = summary.outboxFailed;
+        outboxDeadLetters = summary.outboxDeadLetters;
+        oldestOutboxLagSec = summary.oldestOutboxLagSec;
       }
     }
 

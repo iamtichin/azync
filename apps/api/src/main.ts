@@ -9,6 +9,7 @@ import {
 } from '@azync/observability';
 import { PgAuditTrailRepository } from '@azync/security';
 import { AppModule } from './app.module.js';
+import { resolveApiHost } from './host.js';
 import {
   configureApiApp,
   createAzyncAuth,
@@ -27,6 +28,7 @@ const port = Number(process.env.PORT ?? '3000');
 if (!Number.isInteger(port) || port < 0 || port > 65535) {
   throw new Error('PORT must be an integer from 0 to 65535');
 }
+const host = resolveApiHost(process.env.HOST);
 
 const databaseUrl = process.env.API_DATABASE_URL?.trim();
 let auth: ReturnType<typeof createAzyncAuth> | undefined;
@@ -72,5 +74,5 @@ if (dbClose || telemetry) {
   });
 }
 
-await app.listen(port, '127.0.0.1');
-logger.info('api.listening', { outcome: 'started', meta: { port } });
+await app.listen(port, host);
+logger.info('api.listening', { outcome: 'started', meta: { port, host } });

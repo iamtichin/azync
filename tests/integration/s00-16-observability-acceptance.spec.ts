@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { sql } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   createRuntimeDbConnection,
@@ -336,5 +337,170 @@ describe('S00-16 Integrated Observability & Ops Acceptance (P07.6, P07.8)', () =
         (e) => e.action === 'ops.access_denied' && e.outcome === 'denied',
       ),
     ).toBe(true);
+  });
+
+  it('aggregates global observability summary across tenants under FORCE RLS without leaking tenant IDs or allowing direct table spoofing', async () => {
+    const oldTime = new Date(Date.now() - 300_000);
+    const alphaJobId = `job_s16_alpha_${randomUUID()}`;
+    const alphaNotifId = `ntf_s16_alpha_${randomUUID()}`;
+    const alphaDelivId = `dlv_s16_alpha_${randomUUID()}`;
+    const betaJobId = `job_s16_beta_${randomUUID()}`;
+    const betaNotifId = `ntf_s16_beta_${randomUUID()}`;
+    const betaDelivId = `dlv_s16_beta_${randomUUID()}`;
+
+    try {
+      await withAccountRls(workerConn.db, 'acct_alpha', async (tx) => {
+        await tx.insert(jobRuns).values({
+          id: alphaJobId,
+          accountId: 'acct_alpha',
+          runType: 'matching',
+          status: 'queued',
+          version: 1,
+          idempotencyKey: `idem_${alphaJobId}`,
+          attemptCount: 0,
+          maxAttempts: 3,
+          approvalVersion: 0,
+          approvalState: 'none',
+          consentVersion: 1,
+          payloadAllowlist: { secretProbe: 'alpha_should_not_leak' },
+          createdAt: oldTime,
+          updatedAt: oldTime,
+        });
+        await tx.insert(notifications).values({
+          id: alphaNotifId,
+          accountId: 'acct_alpha',
+          jobRunId: alphaJobId,
+          dedupKey: `dedup_${alphaNotifId}`,
+          eventType: 'task_queued',
+          targetRoute: '/today',
+          revision: 1,
+          accountEpoch: 1,
+          createdAt: oldTime,
+        });
+        await tx.insert(notificationDeliveries).values({
+          id: alphaDelivId,
+          accountId: 'acct_alpha',
+          notificationId: alphaNotifId,
+          dedupKey: `dedup_${alphaDelivId}`,
+          status: 'pending',
+          attemptCount: 0,
+          maxAttempts: 5,
+          createdAt: oldTime,
+          updatedAt: oldTime,
+        });
+      });
+
+      await withAccountRls(workerConn.db, 'acct_beta', async (tx) => {
+        await tx.insert(jobRuns).values({
+          id: betaJobId,
+          accountId: 'acct_beta',
+          runType: 'matching',
+          status: 'running',
+          version: 1,
+          idempotencyKey: `idem_${betaJobId}`,
+          leaseOwner: 'worker-2',
+          leaseToken: 'tok-2',
+          leaseExpiresAt: oldTime,
+          heartbeatAt: oldTime,
+          attemptCount: 1,
+          maxAttempts: 3,
+          approvalVersion: 0,
+          approvalState: 'none',
+          consentVersion: 1,
+          payloadAllowlist: { secretProbe: 'beta_should_not_leak' },
+          createdAt: oldTime,
+          updatedAt: oldTime,
+        });
+        await tx.insert(notifications).values({
+          id: betaNotifId,
+          accountId: 'acct_beta',
+          jobRunId: betaJobId,
+          dedupKey: `dedup_${betaNotifId}`,
+          eventType: 'task_failed',
+          targetRoute: '/today',
+          revision: 1,
+          accountEpoch: 1,
+          createdAt: oldTime,
+        });
+        await tx.insert(notificationDeliveries).values({
+          id: betaDelivId,
+          accountId: 'acct_beta',
+          notificationId: betaNotifId,
+          dedupKey: `dedup_${betaDelivId}`,
+          status: 'dead_letter',
+          attemptCount: 5,
+          maxAttempts: 5,
+          lastErrorCode: 'PROVIDER_UNAVAILABLE',
+          createdAt: oldTime,
+          updatedAt: oldTime,
+        });
+      });
+
+      // (a) Unscoped probe.collectSnapshot() & GET /ops/diagnostics sum across tenants without leaking IDs/payloads
+      const probe = new WorkerObservabilityProbe(workerConn.db, metricsRegistry);
+      const globalSnapshot = await probe.collectSnapshot();
+      expect(globalSnapshot.metrics.queuedJobs).toBe(1);
+      expect(globalSnapshot.metrics.runningJobs).toBe(1);
+      expect(globalSnapshot.metrics.staleLeases).toBe(1);
+      expect(globalSnapshot.metrics.outboxPending).toBe(1);
+      expect(globalSnapshot.metrics.outboxDeadLetters).toBe(1);
+      expect(globalSnapshot.metrics.oldestQueueLagSec).toBeGreaterThanOrEqual(200);
+      expect(globalSnapshot.metrics.oldestOutboxLagSec).toBeGreaterThanOrEqual(200);
+      expect(globalSnapshot.alerts.some((a) => a.name === 'job_stale_leases' && a.triggered)).toBe(true);
+      expect(globalSnapshot.alerts.some((a) => a.name === 'outbox_dead_letters' && a.triggered)).toBe(true);
+
+      const globalOpsRes = await fetch(`${baseUrl}/ops/diagnostics`, {
+        headers: {
+          authorization: `Bearer ${operatorBearer}`,
+          'x-request-id': 'req_ops_global_s16',
+        },
+      });
+      expect(globalOpsRes.status).toBe(200);
+      const globalOpsJson = (await globalOpsRes.json()) as {
+        status: string;
+        targetAccountIdMasked: string | null;
+        alerts: Array<{ name: string; triggered: boolean }>;
+        jobRuns: unknown[];
+        notificationDeliveries: unknown[];
+      };
+      expect(globalOpsJson.status).toBe('ok');
+      expect(globalOpsJson.targetAccountIdMasked).toBeNull();
+      expect(globalOpsJson.alerts.some((a) => a.name === 'job_stale_leases' && a.triggered)).toBe(true);
+      expect(globalOpsJson.alerts.some((a) => a.name === 'outbox_dead_letters' && a.triggered)).toBe(true);
+      expect(globalOpsJson.jobRuns).toEqual([]);
+      expect(globalOpsJson.notificationDeliveries).toEqual([]);
+
+      const serialized = JSON.stringify(globalOpsJson);
+      expect(serialized).not.toContain('acct_alpha');
+      expect(serialized).not.toContain('acct_beta');
+      expect(serialized).not.toContain(alphaJobId);
+      expect(serialized).not.toContain(betaJobId);
+      expect(serialized).not.toContain(alphaDelivId);
+      expect(serialized).not.toContain(betaDelivId);
+      expect(serialized).not.toContain('alpha_should_not_leak');
+      expect(serialized).not.toContain('beta_should_not_leak');
+      assertNoSecretCanaries(globalOpsJson, 'ops.diagnostics.global.integration');
+
+      // (b) Spoof guard: FORCE RLS still returns 0 rows if api_runtime queries job_runs/notification_deliveries
+      // directly even after SET LOCAL app.ops_aggregate_scope = 'summary_only'
+      const spoofedRows = await apiConn.db.transaction(async (tx) => {
+        await tx.execute(sql`SELECT set_config('app.ops_aggregate_scope', 'summary_only', true)`);
+        const jobs = await tx.select({ id: jobRuns.id }).from(jobRuns);
+        const deliveries = await tx
+          .select({ id: notificationDeliveries.id })
+          .from(notificationDeliveries);
+        return { jobs, deliveries };
+      });
+      expect(spoofedRows.jobs).toEqual([]);
+      expect(spoofedRows.deliveries).toEqual([]);
+    } finally {
+      for (const acct of ['acct_alpha', 'acct_beta'] as const) {
+        await withAccountRls(workerConn.db, acct, async (tx) => {
+          await tx.delete(notificationDeliveries);
+          await tx.delete(notifications);
+          await tx.delete(jobRuns);
+        });
+      }
+    }
   });
 });

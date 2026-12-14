@@ -16,8 +16,7 @@ RUN pnpm install --frozen-lockfile \
   && pnpm --filter @azync/api --prod --legacy deploy /out/api \
   && pnpm --filter @azync/worker --prod --legacy deploy /out/worker
 
-RUN rm -rf /out/*/node_modules/.pnpm/*esbuild* /out/*/node_modules/.pnpm/drizzle-kit* \
-  && ln -sf ./.pnpm/node_modules/drizzle-orm /out/api/node_modules/drizzle-orm
+RUN rm -rf /out/*/node_modules/.pnpm/*esbuild* /out/*/node_modules/.pnpm/drizzle-kit*
 
 FROM node:24.18.0-bookworm-slim AS runtime-base
 
@@ -59,11 +58,10 @@ LABEL org.opencontainers.image.title="azync-staging-api" \
       com.azync.version="${AZYNC_IMAGE_VERSION}"
 
 COPY --from=builder --chown=10001:10001 /out/api ./
-COPY --chown=10001:10001 infra/scripts/staging-api-entrypoint.mjs ./infra/scripts/staging-api-entrypoint.mjs
 
 USER 10001:10001
 EXPOSE 3000
-CMD ["node", "/app/infra/scripts/staging-api-entrypoint.mjs"]
+CMD ["node", "/app/dist/main.js"]
 
 FROM runtime-base AS worker
 
