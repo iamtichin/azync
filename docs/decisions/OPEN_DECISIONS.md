@@ -1,20 +1,20 @@
 # Open decisions — owner gates
 | O | Question / resolution point |
 |---|---|
-| O-01 | Explicit Step07 choice before dependent mobile implementation. Candidate A Riverpod + GoRouter + Dio + selective MVVM; BLoC/Cubit fallback. Native harness first allowed. — **ACCEPTED Candidate A (Step 07 dev/synthetic scope, 2026-12-07)** |
-| O-02 | Exact toolchain and package versions from tested combination, not guessed latest — **ACCEPTED (dev/synthetic scope, 2026-12-01)** |
-| O-03 | Permitted source rights, fields, coverage, search budget before live discovery |
-| O-04 | Production LLM/provider privacy/rights, identity/capability; Nghimmo always synthetic-only |
-| O-05 | Freshness/dedup/matching rubric/corpus and thresholds before measured tests |
-| O-06 | Exact CV quota, run/token/tool/time caps, polling, missed schedule grace (5 CV proposed only) |
-| O-07 | Auth verification/recovery provider, expiry/revocation/session policy |
-| O-08 | Two fixed templates/names/layouts/fonts/licenses/assets/revision limits |
-| O-09 | Legal/privacy retention/deletion, encryption fields and KMS/key lifecycle |
-| O-10 | FCM identifier/TTL/binding lifecycle, optional SSE |
-| O-11 | Operator access, trace backend, optional telemetry, audit retention |
-| O-12 | VPS/region/storage/network, RPO/RTO, budget, GitHub visibility/plan — **CONDITIONAL / PARTIAL (GitHub Private Free fallback ACCEPTED 2026-12-02; VPS/budget/RPO/RTO PENDING)** |
-| O-13 | Test corpus, coverage/device matrix and benchmark thresholds |
-| O-14 | Sprint effort, capacity and 3–4 month feasibility; proposed plan, review after foundation |
+| O-01 | Explicit Step07 choice before dependent mobile implementation. Candidate A Riverpod + GoRouter + Dio + selective MVVM; BLoC/Cubit fallback. Native harness first allowed. — **ACCEPTED (`Candidate A`, Step 07 dev/synthetic scope, `2026-12-07`; reconciled `S00-21` `2026-12-15`)** |
+| O-02 | Exact toolchain and package versions from tested combination, not guessed latest — **ACCEPTED (`dev/synthetic/staging scope`, `2026-12-01`–`2026-12-15`; locked in `BASELINE.md` via `S00-21`)** |
+| O-03 | Permitted source rights, fields, coverage, search budget before live discovery — **PENDING (gated at `REL-01`; `S00-07` synthetic `127.0.0.1` only, `paidProviderCalls: 0`)** |
+| O-04 | Production LLM/provider privacy/rights, identity/capability; Nghimmo always synthetic-only — **PENDING (gated at `REL-01`; `Nghimmo` remains synthetic/dev-only, `paidProviderCalls: 0`)** |
+| O-05 | Freshness/dedup/matching rubric/corpus and thresholds before measured tests — **CONDITIONAL (`S00-21`, `2026-12-15`: evidence-based `High/Medium/Low` or `unknown` when evidence missing, DB-only pull-to-refresh; live corpus/calibration `PENDING (gated at REL-01)`)** |
+| O-06 | Exact CV quota, run/token/tool/time caps, polling, missed schedule grace — **CONDITIONAL (`S00-21`, `2026-12-15`: `5` shared CV slots, `1` daily scheduled + `3` manual `Run Now`/day, `120s` job timeout, `12h` grace, `15s` foreground-only REST polling)** |
+| O-07 | Auth verification/recovery provider, expiry/revocation/session policy — **PENDING (gated at `REL-01`; `S00-11` Better Auth + `FakeAuthMailer` synthetic-only)** |
+| O-08 | Two fixed templates/names/layouts/fonts/licenses/assets/revision limits — **PENDING (gated at `REL-01`; `DESIGN_HANDOFF.md` `Modern Intelligence` tokens + Page 22 robot glyph dev reference ready for Sprint 01; production `.svg`/fonts/`BRAND-01..12` gated at `REL-01`)** |
+| O-09 | Legal/privacy retention/deletion, encryption fields and KMS/key lifecycle — **PENDING (gated at `REL-01`; `S00-15`/`S00-19` `LocalSyntheticKmsAdapter` + `21`-table `FORCE RLS` synthetic-only)** |
+| O-10 | FCM identifier/TTL/binding lifecycle, optional SSE — **PENDING (gated at `REL-01`; `S00-13` `FakeCapturingPushSink` + REST recovery synthetic-only; optional SSE `S00-14`/`P06.7` `DEFERRED`)** |
+| O-11 | Operator access, trace backend, optional telemetry, audit retention — **CONDITIONAL (`S00-21`, `2026-12-15`: in-process `@azync/observability` + `OperatorRoleGuard` `/metrics` & `/ops/diagnostics` for Sprint 01–06; external SaaS/OTLP collector `PENDING (gated at REL-01)`)** |
+| O-12 | VPS/region/storage/network, RPO/RTO, budget, GitHub visibility/plan — **CONDITIONAL (`2026-12-02` + `S00-21` `2026-12-15`: Private GitHub Free + manual merge `ACCEPTED`; single VPS `4 vCPU / 8 GiB` + Caddy `2.11.9` + `RPO<=24h`/`RTO<4h` baseline selected; paid VPS procurement/ACME/GHCR push `PENDING (gated at REL-01)`, `vpsProcurementExecuted: false`)** |
+| O-13 | Test corpus, coverage/device matrix and benchmark thresholds — **CONDITIONAL (`S00-21`, `2026-12-15`: `mixed p95 < 250ms`, telemetry `< 5%`, warm PDF `< 5000ms`/cold `< 10000ms` on Linux CI + BlueStacks 5 `Pie64`; `P05.android_viewer_share` -> Sprint 05, `API 33+` `POST_NOTIFICATIONS` & `P08.16` prod PITR -> pre-`REL-01`/`REL-01`)** |
+| O-14 | Sprint effort, capacity and 3–4 month feasibility; proposed plan, review after foundation — **CONDITIONAL (`S00-21`, `2026-12-15`: Sprint 01 vertical slice approved — Entry/Session/Design System/Onboarding `LP-01`,`LP-09`/`LV-01`,`LV-20`,`LV-21`; sprint-by-sprint estimation, no fixed 3–4 month promise)** |
 
 Record decision ID, options, owner, date, rationale, evidence, consequences, linked task and update affected specs. Status PENDING/CONDITIONAL/ACCEPTED/REJECTED/DEFERRED. No automatic approval. ADR template: context; constraints; options; decision/status; compatibility evidence; rollback; impacted contracts/tests; owner approval. Candidate not approved until documented human decision. O-01 may be resolved by accepting conditional candidate, then F tests; no need to pretend PoC succeeded.
 
@@ -136,3 +136,63 @@ Upgrade `iamtichin/azync` to GitHub Pro (or change visibility only after owner p
 
 ### Rollback
 Revert `apps/mobile/` to the bare SDK harness commit (`9c3c1a1`), mark `O-01` `PENDING`, or switch to Candidate B (`BLoC/Cubit`) in a dedicated ADR/PR if `F01`–`F10` uncovers blocking framework limitations.
+
+---
+
+## S00-21 — Sprint 00 Feasibility Review, Architecture Finalization & O-03–O-14 Disposition
+
+- **Decision ID:** `S00-21` (reconciling `O-01`–`O-14`)
+- **Owner:** Human Owner (`"tôi đồng ý, hoàn tất s00-21, trước khi khởi tạo task của srpint 01, tiến hành phân tích sâu trong Azync_Final_Handoff, trong đó có tất cả những gì bạn cần, có logo,...."`, `2026-12-15T15:11:51+07:00`, Asia/Saigon)
+- **Status:** `ACCEPTED` (for Sprint 00 exit, Sprint 01–06 dev/CI/synthetic staging architecture, and `S00-14`/`S00-20` deferral; **zero production approval** — `REL-01` remains `NOT_STARTED` and `PENDING`)
+- **Linked Task:** [`S00-21`](../sprints/sprint-00/tasks/S00-21.md) (PR onto `main` from `feat/s00-21-feasibility-finalization`)
+
+### Context & Constraints
+- All `18/18` mandatory P0 Sprint 00 tasks (`S00-01`–`S00-13`, `S00-15`–`S00-19`) are `DONE` / `ACCEPTED` on `main` (`7503e58`) with `87` accepted PoC gates (`84` `COMPLETE` + `3` `PARTIAL`).
+- All Sprint 00 proofs ran with `paidProviderCalls: 0`, `vpsProcurementExecuted: false`, `pushExecuted: false`, and synthetic-only fixtures (`seed: 20261201`/`20261204`/`20261205`).
+- Owner explicitly directed completing `S00-21` first, then performing a deep review of the local ignored `Azync_Final_Handoff/` archive before initializing Sprint 01 task cards.
+
+### Options
+1. **Option A (Selected):** Lock the exact tested Sprint 00 stack (`O-01`, `O-02`) and Lean MVP operational/sizing/observability/regression rules (`O-05`, `O-06`, `O-11`, `O-12`, `O-13`, `O-14`) as `ACCEPTED`/`CONDITIONAL` for Sprint 01–06 dev/CI/synthetic staging; formally mark optional `S00-14` (`P06.7`) and `S00-20` (`P07.10`, `P10.14`) as `DEFERRED`; and isolate all live provider rights, real-data legal/KMS, production branding, and paid VPS procurement (`O-03`, `O-04`, `O-07`, `O-08`, `O-09`, `O-10`, plus `O-12` procurement) as `PENDING (gated at REL-01)`.
+2. **Option B (Rejected):** Block Sprint 01 until live provider contracts, paid VPS procurement, and external observability SaaS are provisioned now (violates Lean MVP staged gating and zero-unapproved-spend rules).
+
+### Decision & O-01–O-14 Disposition
+1. **`O-01` & `O-02` (`ACCEPTED` — Dev/CI/Synthetic Staging Scope):**
+   - Lock the exact tested Sprint 00 version matrix recorded in [BASELINE.md](../architecture/BASELINE.md#sprint-00-finalized-stack--gate-reconciliation-s00-21-2026-12-15--syntheticdevstaging-scope-no-production-approval) (`Node 24.18.0`, `pnpm@11.7.0`, `typescript@6.0.3`, `vitest@5.1.2`, `@nestjs/*@12.6.3`, `postgres:18.7`, `drizzle-orm@0.45.4`, `pg-boss@12.40.1`, `better-auth@1.7.29`, `pino@10.4.0`, `@opentelemetry/*`, `playwright-core@1.65.2`, `caddy:2-alpine` v2.11.9, `grafana/k6:0.55.0`, `aquasec/trivy:0.58.1`, `Flutter 3.47.7` / `Dart ^3.13.5`, `flutter_riverpod@2.6.1`, `go_router@14.8.1`, `dio@5.8.0+1`, `freezed@4.0.3`, `flutter_secure_storage@9.2.4`, BlueStacks 5 `Pie64`).
+   - Formally mark optional gates `P06.7` (`S00-14` optional SSE) and `P07.10`, `P10.14` (`S00-20` optional specialized tooling) as `"decision": "DEFERRED"` (`"execution": "NOT_RUN"`) in `docs/poc/gate-register.json`, while keeping `S00-14`, `S00-20`, and `REL-01` `"status": "NOT_STARTED"` in `backlog.json`/`backlog.csv`.
+2. **`O-05` (`CONDITIONAL` — Match Tiers & DB-Only Pull-to-Refresh):**
+   - Evidence-based `High / Medium / Low` match tier only when sufficient verified Profile evidence exists; missing evidence returns `unknown` (never fake mismatch `%`).
+   - Jobs pull-to-refresh queries canonical PostgreSQL DB only (never triggers external discovery). Live production corpus/threshold calibration remains `PENDING (gated at REL-01)`.
+3. **`O-06` (`CONDITIONAL` — Lean MVP Operational Budgets for Sprint 01–06):**
+   - **`5` shared CV slots** (counting standalone CVs and Application Kit CVs), **`1` daily scheduled discovery run + up to `3` manual `Run Now` runs/day**, background worker job timeout `120s`, missed-schedule coalescing grace `12h`, foreground-only single-flight REST polling `15s` (stopping immediately on hidden/background/terminal/account-switch).
+4. **`O-13` (`CONDITIONAL` — Regression Thresholds & Carried-Forward Android Checks):**
+   - Lock regression thresholds from `S00-10`/`S00-18`: `mixed` API `p95 < 250ms`, telemetry instrumentation overhead `< 5%`, warm PDF render `< 5000ms` / cold isolated session `< 10000ms`, zero sensitive leak / cross-account read / duplicate logical commit / fabricated JD on GitHub Linux CI + Windows BlueStacks 5 (`Pie64`, Android 9 / API 28).
+5. **`O-12` (`CONDITIONAL` — Target Deployment Sizing; `$0` Spent Now):**
+   - Private GitHub Free + manual human PR review/merge remains `ACCEPTED`.
+   - Select **single VPS `4 vCPU / 8 GiB RAM`** (Docker Compose + digest-pinned Caddy `2.11.9` TLS + encrypted off-host backups targeting **`RPO <= 24h`, `RTO < 4h`**) as target deployment baseline, ruling out `2 vCPU / 4 GiB` due to `~2.29–2.68` core concurrent API + Chromium load measured in `S00-18`. Paid VPS procurement, region selection, public ACME TLS, and live GHCR push remain `PENDING (gated at REL-01)` (`vpsProcurementExecuted: false`).
+6. **`O-11` (`CONDITIONAL` — In-Process Observability for Sprint 01–06):**
+   - Use in-process `@azync/observability` (native Pino redaction, `.unref()` auto-draining `BoundedSanitizingSpanProcessor` at `10%` `sampleRate`, `512`-entry cached `LowCardinalityMetricsRegistry`, `/health/live` + `/health/ready`, and `OperatorRoleGuard`-protected `/metrics` & masked `/ops/diagnostics` writing mandatory `audit_events`) without external Prometheus/Grafana/Langfuse/Sentry SaaS during Sprint 01–06.
+7. **`O-03`, `O-04`, `O-07`, `O-08`, `O-09`, `O-10` (`PENDING` — Gated at `REL-01`):**
+   - Live source rights/search budget (`O-03`), production LLM provider rights/privacy (`O-04`, Nghimmo remains synthetic/dev-only), production SMTP/email & final session SLA (`O-07`), final brand CV templates/font licenses/revision limits (`O-08`), legal retention/production encrypted field list/live cloud KMS (`O-09`), and live Firebase/`google-services.json`/production FCM TTLs (`O-10`) remain explicitly `PENDING` at `REL-01` (`P08.15`, `P09.14`).
+   - Brand asset boundary: `DESIGN_HANDOFF.md` `Modern Intelligence` token hierarchy (`Be Vietnam Pro`, `4pt/8pt` rhythm, `16` radius, tonal surfaces, pure white `#FFFFFF` Light / AMOLED `#000000` Dark) is ready for Sprint 01, with Page 22 approved robot glyph visual reference (`1254×1254` RGBA PNG in local ignored handoff archive) identified as dev visual reference while production `.svg` master vectors, Android adaptive launcher layers, and `BRAND-01..12` production manifest remain gated before `REL-01`.
+8. **`O-14` (`CONDITIONAL` — Sprint 01 Vertical Slice Approved):**
+   - Approve Sprint 01 vertical slice (**Entry, Session, Design System & Minimal Progressive Onboarding** — `LP-01`, `LP-09`; `LV-01`, `LV-20`, `LV-21`): Better Auth session/entry/recovery + `GET /me` + `PATCH /onboarding` (skip + checkpoint, zero auto-AI) + logout device-binding revocation + account deletion (`AccountDeletionService`), `Modern Intelligence` Flutter design system + 5-destination root shell (`Home`, `Jobs`, elevated center `Agent`, `Workspace`, `Profile`), and screens `LS-E01`, `LS-E02`, `LS-E03` (`E03..E03F` progressive onboarding), `LS-E04`, `LS-P06`. Estimate effort sprint-by-sprint without promising a fixed 3–4 month completion date.
+
+### Compatibility Evidence
+- `18/18` mandatory P0 Sprint 00 tasks (`S00-01`–`S00-13`, `S00-15`–`S00-19`) `DONE` / `ACCEPTED` on `main` (`7503e58`).
+- `docs/poc/gate-register.json`: `84` `COMPLETE/ACCEPTED`, `3` `PARTIAL/ACCEPTED`, `3` `NOT_RUN/DEFERRED` (`P06.7`, `P07.10`, `P10.14`), `2` `NOT_RUN/PENDING` (`P08.15`, `P09.14`).
+- Key PoC reports: [S00-10](../../poc-results/S00-10/report.md), [S00-12](../../poc-results/S00-12/report.md), [S00-13](../../poc-results/S00-13/report.md), [S00-16](../../poc-results/S00-16/report.md), [S00-17](../../poc-results/S00-17/report.md), [S00-18](../../poc-results/S00-18/report.md), [S00-19](../../poc-results/S00-19/report.md).
+
+### Carried-Forward Partial / Device & Release Boundaries
+- **`P05.android_viewer_share` (`S00-10` `PARTIAL`):** Android PDF preview/share intent verification carried forward to **Sprint 05**.
+- **Android 13+ (`API 33+`) runtime `POST_NOTIFICATIONS` permission dialog (`S00-12`/`S00-13`):** Tested via `_FakePermissionBridge` in host widget tests; real `API 33+` device/emulator runtime dialog test carried forward to **pre-`REL-01`**.
+- **`P08.16` production `pgBackRest`/PITR restore drill (`S00-19` `PARTIAL`):** Synthetic lost-host restore passed; live VPS `pgBackRest`/PITR drill carried forward to **`REL-01`**.
+
+### Consequences & Impacted Specs
+- Unblocks Sprint 00 exit (`EXIT_GATE.md`) and Sprint 01 architectural readiness after owner PR merge and deep `Azync_Final_Handoff/` review.
+- Updates `docs/architecture/BASELINE.md`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{EXIT_GATE.md,BACKLOG.md,backlog.csv,backlog.json,tasks/S00-14.md,tasks/S00-20.md,tasks/S00-21.md}`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`.
+
+### Rollback
+Revert the `S00-21` PR commit on `feat/s00-21-feasibility-finalization` (documentation/governance files only; `0` runtime/lockfile changes), restoring `S00-21` to `NOT_STARTED` and `P06.7`/`P07.10`/`P10.14` to `PENDING`.
+
+### Owner Approval
+- **Approved by:** Human Owner (`2026-12-15T15:11:51+07:00`, Asia/Saigon) — all 5 `S00-21` decision items approved (`poc-results/S00-21/owner-acceptance.md`); takes effect on `main` upon owner PR review and merge.

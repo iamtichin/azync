@@ -428,7 +428,7 @@
     "gates": [],
     "priority": "Owner decision / dependent slices",
     "proposedOwner": "Owner + reviewer agents",
-    "status": "NOT_STARTED",
+    "status": "DONE",
     "path": "docs/sprints/sprint-00/tasks/S00-21.md"
   },
   {

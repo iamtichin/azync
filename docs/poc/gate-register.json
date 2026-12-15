@@ -397,7 +397,7 @@
       "S00-14"
     ],
     "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "decision": "DEFERRED"
   },
   {
     "id": "P06.8",
@@ -514,7 +514,7 @@
       "S00-20"
     ],
     "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "decision": "DEFERRED"
   },
   {
     "id": "P08.1",
@@ -985,6 +985,6 @@
       "S00-20"
     ],
     "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "decision": "DEFERRED"
   }
 ]
