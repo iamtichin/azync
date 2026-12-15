@@ -1,5 +1,7 @@
 import {
+  INVALID_SPAN_CONTEXT,
   SpanStatusCode,
+  TraceFlags,
   context,
   trace,
   type Context,
@@ -88,12 +90,15 @@ export class BoundedSanitizingSpanProcessor implements SpanProcessor {
   private dropped = 0;
   private exportFailures = 0;
   private isShutdown = false;
+  private drainTimer: ReturnType<typeof setTimeout> | undefined;
+  private flushPromise: Promise<void> | null = null;
 
   constructor(
     private readonly exporter: SpanExporter,
     private readonly maxQueueSize: number,
     private readonly maxExportBatchSize: number,
     private readonly exportTimeoutMillis: number,
+    private readonly scheduledDelayMillis = 250,
   ) {}
 
   onStart(): void {
@@ -112,18 +117,47 @@ export class BoundedSanitizingSpanProcessor implements SpanProcessor {
     }
     this.queue.push(span);
     this.enqueued += 1;
+    if (this.scheduledDelayMillis > 0 && !this.drainTimer) {
+      this.drainTimer = setTimeout(() => {
+        this.drainTimer = undefined;
+        void this.forceFlush();
+      }, this.scheduledDelayMillis);
+      this.drainTimer.unref?.();
+    }
   }
 
   async forceFlush(): Promise<void> {
-    while (this.queue.length > 0) {
-      const batch = this.queue.splice(0, this.maxExportBatchSize);
-      await this.exportBatchSafely(batch);
+    if (this.drainTimer) {
+      clearTimeout(this.drainTimer);
+      this.drainTimer = undefined;
+    }
+    if (this.flushPromise) {
+      await this.flushPromise;
+      if (this.queue.length === 0) return;
+    }
+    const run = (async () => {
+      while (this.queue.length > 0) {
+        const batch = this.queue.splice(0, this.maxExportBatchSize);
+        await this.exportBatchSafely(batch);
+      }
+    })();
+    this.flushPromise = run;
+    try {
+      await run;
+    } finally {
+      if (this.flushPromise === run) {
+        this.flushPromise = null;
+      }
     }
   }
 
   async shutdown(): Promise<void> {
-    await this.forceFlush();
+    if (this.drainTimer) {
+      clearTimeout(this.drainTimer);
+      this.drainTimer = undefined;
+    }
     this.isShutdown = true;
+    await this.forceFlush();
     try {
       await this.exporter.shutdown();
     } catch {
@@ -187,6 +221,8 @@ export interface TelemetryRuntimeOptions {
   maxQueueSize?: number;
   maxExportBatchSize?: number;
   exportTimeoutMillis?: number;
+  scheduledDelayMillis?: number;
+  sampleRate?: number;
 }
 
 export interface TelemetryRuntime {
@@ -204,6 +240,17 @@ export interface TelemetryRuntime {
 }
 
 export function createTelemetryRuntime(options: TelemetryRuntimeOptions): TelemetryRuntime {
+  const sampleRate = options.sampleRate ?? 1;
+  if (!Number.isFinite(sampleRate) || sampleRate < 0 || sampleRate > 1) {
+    throw new Error(`Telemetry sampleRate must be a finite number between 0 and 1 (got ${sampleRate})`);
+  }
+  const scheduledDelayMillis = options.scheduledDelayMillis ?? 250;
+  if (!Number.isFinite(scheduledDelayMillis) || scheduledDelayMillis < 0) {
+    throw new Error(
+      `Telemetry scheduledDelayMillis must be a non-negative finite number (got ${scheduledDelayMillis})`,
+    );
+  }
+
   const exporter: SpanExporter =
     options.exporter ??
     new OTLPTraceExporter({
@@ -216,6 +263,7 @@ export function createTelemetryRuntime(options: TelemetryRuntimeOptions): Teleme
     Math.max(1, options.maxQueueSize ?? 64),
     Math.max(1, options.maxExportBatchSize ?? 16),
     Math.max(50, options.exportTimeoutMillis ?? 1000),
+    scheduledDelayMillis,
   );
 
   const provider = new TracerProvider({
@@ -238,9 +286,23 @@ export function createTelemetryRuntime(options: TelemetryRuntimeOptions): Teleme
       } = {},
     ): Promise<T> {
       const parentCtx = spanOpts.parentContext ?? context.active();
+      if (sampleRate < 1) {
+        const parentSpanContext = trace.getSpanContext(parentCtx);
+        const parentSampled = Boolean(
+          parentSpanContext &&
+            (parentSpanContext.traceFlags & TraceFlags.SAMPLED) === TraceFlags.SAMPLED,
+        );
+        const shouldSample = parentSampled || (sampleRate > 0 && Math.random() < sampleRate);
+        if (!shouldSample) {
+          const noopSpan = trace.wrapSpanContext(INVALID_SPAN_CONTEXT);
+          const noopCtx = trace.setSpan(parentCtx, noopSpan);
+          return await context.with(noopCtx, () => fn(noopSpan, noopCtx));
+        }
+      }
+
       const span = tracer.startSpan(
         name,
-        spanOpts.attributes ? { attributes: redactSensitiveValue(spanOpts.attributes) as Record<string, string | number | boolean> } : undefined,
+        spanOpts.attributes ? { attributes: spanOpts.attributes } : undefined,
         parentCtx,
       );
       const activeCtx = trace.setSpan(parentCtx, span);

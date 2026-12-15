@@ -1,4 +1,4 @@
-$ docker run --rm --network azync_perf_963e14c0_edge -v C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s00-18-worker-90a2f0e6\tests\performance:/scripts:ro -v C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s00-18-worker-90a2f0e6\poc-results\S00-18\logs:/out -e AZYNC_BASE_URL=https://proxy:8443 -e AZYNC_FAKE_PROVIDER_URL= -e AZYNC_AUTH_TOKEN= -e AZYNC_SCENARIO=negative -e AZYNC_SUMMARY_OUT=/out/k6-negative-unused.json grafana/k6:0.55.0 run /scripts/k6-negative-threshold.js
+$ docker run --rm --network azync_perf_9b005d8a_edge -v D:\azync\tests\performance:/scripts:ro -v D:\azync\poc-results\S00-18\logs:/out -e AZYNC_BASE_URL=https://proxy:8443 -e AZYNC_FAKE_PROVIDER_URL= -e AZYNC_AUTH_TOKEN= -e AZYNC_SCENARIO=negative -e AZYNC_SUMMARY_OUT=/out/k6-negative-unused.json grafana/k6:0.55.0 run /scripts/k6-negative-threshold.js
 exit=99
 --- STDOUT ---
 
@@ -19,24 +19,24 @@ exit=99
      ✓ health/live is 200
 
      checks.........................: 100.00% 4 out of 4
-     data_received..................: 3.9 kB  220 kB/s
-     data_sent......................: 1.2 kB  66 kB/s
-     http_req_blocked...............: avg=3.08ms   min=521ns    med=2.86ms   max=6.6ms    p(90)=6.34ms   p(95)=6.47ms
-     http_req_connecting............: avg=407.49µs min=0s       med=388.44µs max=853.11µs p(90)=830.24µs p(95)=841.67µs
-   ✗ http_req_duration..............: avg=4.86ms   min=3.56ms   med=4.68ms   max=6.52ms   p(90)=6.3ms    p(95)=6.41ms
-       { expected_response:true }...: avg=4.86ms   min=3.56ms   med=4.68ms   max=6.52ms   p(90)=6.3ms    p(95)=6.41ms
+     data_received..................: 3.9 kB  225 kB/s
+     data_sent......................: 1.2 kB  67 kB/s
+     http_req_blocked...............: avg=2.95ms   min=671ns    med=2.94ms   max=5.91ms   p(90)=5.9ms    p(95)=5.91ms
+     http_req_connecting............: avg=383.73µs min=0s       med=360.75µs max=813.44µs p(90)=785.86µs p(95)=799.65µs
+   ✗ http_req_duration..............: avg=4.6ms    min=3.54ms   med=4.26ms   max=6.34ms   p(90)=5.84ms   p(95)=6.09ms
+       { expected_response:true }...: avg=4.6ms    min=3.54ms   med=4.26ms   max=6.34ms   p(90)=5.84ms   p(95)=6.09ms
      http_req_failed................: 0.00%   0 out of 4
-     http_req_receiving.............: avg=553.97µs min=244.51µs med=364.73µs max=1.24ms   p(90)=986.97µs p(95)=1.11ms
-     http_req_sending...............: avg=395.39µs min=261.46µs med=397.28µs max=525.56µs p(90)=525.49µs p(95)=525.52µs
-     http_req_tls_handshaking.......: avg=1.45ms   min=0s       med=1.24ms   max=3.33ms   p(90)=3.08ms   p(95)=3.21ms
-     http_req_waiting...............: avg=3.91ms   min=2.93ms   med=3.9ms    max=4.92ms   p(90)=4.87ms   p(95)=4.9ms
-     http_reqs......................: 4       227.071292/s
-     iteration_duration.............: avg=8.34ms   min=3.85ms   med=8.11ms   max=13.29ms  p(90)=12.96ms  p(95)=13.13ms
-     iterations.....................: 4       227.071292/s
+     http_req_receiving.............: avg=318.79µs min=218.65µs med=325.27µs max=405.98µs p(90)=391.49µs p(95)=398.74µs
+     http_req_sending...............: avg=553.13µs min=259.06µs med=575.68µs max=802.11µs p(90)=798.51µs p(95)=800.31µs
+     http_req_tls_handshaking.......: avg=1.39ms   min=0s       med=1.33ms   max=2.9ms    p(90)=2.83ms   p(95)=2.86ms
+     http_req_waiting...............: avg=3.73ms   min=3.06ms   med=3.35ms   max=5.14ms   p(90)=4.65ms   p(95)=4.9ms
+     http_reqs......................: 4       233.371493/s
+     iteration_duration.............: avg=7.96ms   min=3.95ms   med=7.62ms   max=12.62ms  p(90)=12.16ms  p(95)=12.39ms
+     iterations.....................: 4       233.371493/s
 
 
 running (00m00.0s), 0/2 VUs, 4 complete and 0 interrupted iterations
 default ✓ [ 100% ] 2 VUs  00m00.0s/10m0s  4/4 shared iters
 
 --- STDERR ---
-time="2026-12-14T02:34:11Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+time="2026-12-14T03:45:12Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"

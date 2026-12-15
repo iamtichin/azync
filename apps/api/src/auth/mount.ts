@@ -18,13 +18,55 @@ import { SafeErrorExceptionFilter } from './safe-error.filter.js';
 export interface ConfigureApiAppOptions {
   auth?: AzyncAuthInstance;
   logger?: SafeLogger;
+  metricsRegistry?: LowCardinalityMetricsRegistry;
+  telemetry?: TelemetryRuntime;
 }
 
+type ExpressRequestLike = IncomingMessage & {
+  originalUrl?: string;
+  url?: string;
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+};
+
 interface ExpressLikeApp {
+  use(
+    handler: (
+      req: ExpressRequestLike,
+      res: ServerResponse,
+      next: (err?: unknown) => void,
+    ) => void,
+  ): void;
   all(
     path: string,
-    handler: (req: IncomingMessage & { originalUrl?: string }, res: ServerResponse, next: (err?: unknown) => void) => void,
+    handler: (req: ExpressRequestLike, res: ServerResponse, next: (err?: unknown) => void) => void,
   ): void;
+}
+
+function resolveRouteGroup(rawUrl: string | undefined): string {
+  const pathname = (rawUrl ?? '/').split('?')[0] || '/';
+  if (pathname === '/') return 'root';
+  if (pathname === '/health/live') return 'health_live';
+  if (pathname === '/health/ready') return 'health_ready';
+  if (pathname === '/metrics') return 'metrics';
+  if (pathname === '/ops' || pathname.startsWith('/ops/')) return 'ops';
+  if (pathname === '/api/auth' || pathname.startsWith('/api/auth/')) return 'auth';
+  if (pathname === '/me' || pathname.startsWith('/me/')) return 'me';
+  if (pathname === '/synthetic-items' || pathname.startsWith('/synthetic-items/')) {
+    return 'synthetic_items';
+  }
+  if (pathname === '/notifications' || pathname.startsWith('/notifications/')) {
+    return 'notifications';
+  }
+  return 'other';
+}
+
+function resolveStatusClass(statusCode: number): string {
+  if (statusCode >= 500) return '5xx';
+  if (statusCode >= 400) return '4xx';
+  if (statusCode >= 300) return '3xx';
+  if (statusCode >= 200) return '2xx';
+  return '1xx';
 }
 
 /**
@@ -42,6 +84,69 @@ export function configureApiApp(
   app.useGlobalFilters(new SafeErrorExceptionFilter(options.logger));
 
   const expressApp = app.getHttpAdapter().getInstance() as ExpressLikeApp;
+
+  if (
+    process.env.AZYNC_OBSERVABILITY_HTTP !== 'off' &&
+    (options.metricsRegistry || options.telemetry)
+  ) {
+    const { metricsRegistry, telemetry } = options;
+    expressApp.use((req, res, next) => {
+      const startNs = process.hrtime.bigint();
+      const routeGroup = resolveRouteGroup(req.originalUrl ?? req.url);
+      const method = (req.method ?? 'GET').toUpperCase();
+
+      if (metricsRegistry) {
+        res.once('finish', () => {
+          const durationMs = Number(process.hrtime.bigint() - startNs) / 1e6;
+          const labels = {
+            service: 'api',
+            route_group: routeGroup,
+            method,
+            status_class: resolveStatusClass(res.statusCode),
+          };
+          metricsRegistry.incCounter('azync_http_requests_total', 'Total HTTP requests', labels);
+          metricsRegistry.observeHistogram(
+            'azync_http_request_duration_ms',
+            'HTTP request duration in ms',
+            durationMs,
+            labels,
+          );
+        });
+      }
+
+      if (telemetry) {
+        const parentContext = telemetry.extractTraceContext(req.headers);
+        void telemetry
+          .withTraceSpan(
+            'api.http_request',
+            (span) =>
+              new Promise<void>((resolve) => {
+                let settled = false;
+                const onDone = () => {
+                  if (settled) return;
+                  settled = true;
+                  span.setAttribute('http.status_code', res.statusCode);
+                  resolve();
+                };
+                res.once('finish', onDone);
+                res.once('close', onDone);
+                next();
+              }),
+            {
+              parentContext,
+              attributes: {
+                'http.method': method,
+                'azync.route_group': routeGroup,
+              },
+            },
+          )
+          .catch(next);
+        return;
+      }
+
+      next();
+    });
+  }
 
   if (options.auth) {
     const nodeHandler = toNodeHandler(options.auth);
@@ -94,6 +199,8 @@ export async function startAzyncApiServer(options: StartAzyncApiServerOptions = 
   configureApiApp(app, {
     ...(options.auth ? { auth: options.auth } : {}),
     ...(options.logger ? { logger: options.logger } : {}),
+    ...(options.metricsRegistry ? { metricsRegistry: options.metricsRegistry } : {}),
+    ...(options.telemetry ? { telemetry: options.telemetry } : {}),
   });
   await app.listen(options.port ?? 0, '127.0.0.1');
   const address = app.getHttpServer().address() as { port: number };

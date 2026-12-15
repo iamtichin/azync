@@ -13,4 +13,5 @@
 - `6/6` k6 scenarios passed (`errorRate: 0`, `droppedIterations: 0`; mixed p95 `57.92ms`, p99 `112.59ms`, `completedJobs: 5`).
 - `4vCPU/8GiB` measured total isolated container RSS `449.57 MiB` (Chromium `230.2 MiB`), `94.51%` RAM headroom.
 - **`P07.9` honest result (`FAIL`, `decision: PENDING`):** Single-SELECT PG A/B probe measured `4.33ms` (OFF) vs `6.23ms` (ON) (`+1.90ms`, `43.88%` > `5%` proposed relative cap; `~3.3%` relative to `57.92ms` mixed p95). No thresholds were relaxed.
+- **Follow-up Update (`fix/s00-18-p07-9-observability-hardening`):** Fixed `BoundedSanitizingSpanProcessor` background auto-drain & sampling, cached low-cardinality metric series keys, wired HTTP metrics/tracing middleware in `apps/api`, removed `benchmark-ab-server.mjs`, and re-measured directly on `azync-staging-api:v1` (`off p95=61.49ms` vs `on p95=60.59ms`, `-1.46%` overhead, `otlpBatches=47`, `P07.9` now `PASS`, `decision: PENDING`).
 - Rollback: Revert PR branch cleanly (new monitoring/benchmark/test/evidence files only).

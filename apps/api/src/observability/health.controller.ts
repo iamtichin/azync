@@ -46,12 +46,6 @@ export class HealthController {
 
   @Get('live')
   live() {
-    this.metrics?.incCounter('azync_http_requests_total', 'Total HTTP requests', {
-      service: 'api',
-      route_group: 'health_live',
-      method: 'GET',
-      status_class: '2xx',
-    });
     return buildLivenessReport('api');
   }
 
@@ -73,12 +67,6 @@ export class HealthController {
     const missingProdDb = process.env.NODE_ENV === 'production' && database === 'not_configured';
 
     if (report.status === 'not_ready' || missingProdDb) {
-      this.metrics?.incCounter('azync_http_requests_total', 'Total HTTP requests', {
-        service: 'api',
-        route_group: 'health_ready',
-        method: 'GET',
-        status_class: '5xx',
-      });
       throw new SafeAppError(
         'PROVIDER_UNAVAILABLE',
         missingProdDb
@@ -88,12 +76,6 @@ export class HealthController {
       );
     }
 
-    this.metrics?.incCounter('azync_http_requests_total', 'Total HTTP requests', {
-      service: 'api',
-      route_group: 'health_ready',
-      method: 'GET',
-      status_class: '2xx',
-    });
     return report;
   }
 }

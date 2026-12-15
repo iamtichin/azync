@@ -121,20 +121,23 @@ function httpsRequest(url, { method = 'GET', body = null, headers = {} } = {}) {
   });
 }
 
-async function createSyntheticAuthToken(httpsPort, env) {
+async function createSyntheticAuthToken(httpsPort, env, role = 'user') {
   const baseUrl = `https://127.0.0.1:${httpsPort}`;
-  const email = `bench-${Date.now()}@synthetic.local`;
+  const email = `bench-${role}-${Date.now()}-${Math.floor(Math.random() * 10000)}@synthetic.local`;
   const password = 'SyntheticBenchPassword123!';
   const signUpRes = await httpsRequest(`${baseUrl}/api/auth/sign-up/email`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', Origin: baseUrl },
-    body: JSON.stringify({ email, password, name: 'Synthetic Bench User' }),
+    body: JSON.stringify({ email, password, name: `Synthetic Bench ${role}` }),
   });
   if (signUpRes.status !== 200) {
     throw new Error(`Synthetic sign-up failed with status ${signUpRes.status}: ${signUpRes.body}`);
   }
 
-  const verifySql = `UPDATE auth_user SET email_verified = true WHERE email = '${email}';`;
+  const verifySql =
+    role === 'operator'
+      ? `UPDATE auth_user SET email_verified = true, role = 'operator' WHERE email = '${email}';`
+      : `UPDATE auth_user SET email_verified = true WHERE email = '${email}';`;
   const verifyRes = runCmd(
     'docker',
     ['compose', '-f', composeFile, 'exec', '-T', 'postgres', 'psql', '-U', 'azync_bootstrap', '-d', env.AZYNC_PG_DB, '-c', verifySql],
@@ -214,12 +217,12 @@ async function waitForAbContainerReady(containerName, timeoutMs = 15000) {
       containerName,
       'node',
       '-e',
-      "fetch('http://127.0.0.1:3100/ab-probe').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+      "fetch('http://127.0.0.1:3100/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
     ]);
     if (res.status === 0) return;
     await new Promise((r) => setTimeout(r, 250));
   }
-  throw new Error(`Timed out waiting for ${containerName} /ab-probe`);
+  throw new Error(`Timed out waiting for ${containerName} /health/ready`);
 }
 
 function seedAndTransitionSyntheticJobs(env, phase) {
@@ -334,7 +337,8 @@ async function main() {
       throw new Error(`docker compose up failed: ${upRes.stderr}`);
     }
     await waitForProxyReady(`https://127.0.0.1:${env.AZYNC_STAGING_HTTPS_PORT}/health/ready`);
-    const authToken = await createSyntheticAuthToken(env.AZYNC_STAGING_HTTPS_PORT, env);
+    const authToken = await createSyntheticAuthToken(env.AZYNC_STAGING_HTTPS_PORT, env, 'user');
+    const operatorToken = await createSyntheticAuthToken(env.AZYNC_STAGING_HTTPS_PORT, env, 'operator');
 
     const fakeUp = runCmd('docker', [
       'run',
@@ -363,12 +367,20 @@ async function main() {
     }
     await new Promise((r) => setTimeout(r, 1000));
 
-    // 1. Telemetry OFF baseline (Arm A) using @azync/observability disabled + real PG query
+    // 1. Telemetry OFF baseline (Arm A) on real azync-staging-api:v1 container
+    const authBaseUrl = env.AUTH_BASE_URL ?? `https://127.0.0.1:${env.AZYNC_STAGING_HTTPS_PORT}`;
     const abOffUp = runCmd('docker', [
       'run', '-d', '--name', abContainerName, '--network', networkName, '--network-alias', 'ab-api',
-      '--memory=256m', '--cpus=1', '-e', `API_DATABASE_URL=${env.API_DATABASE_URL}`,
-      '-v', `${path.join(scriptsDir, 'benchmark-ab-server.mjs')}:/app/benchmark-ab-server.mjs:ro`,
-      'azync-staging-api:v1', 'node', '/app/benchmark-ab-server.mjs', '--telemetry', 'off', '--port', '3100',
+      '--memory=512m', '--cpus=1',
+      '-e', 'NODE_ENV=production',
+      '-e', 'HOST=0.0.0.0',
+      '-e', 'PORT=3100',
+      '-e', `API_DATABASE_URL=${env.API_DATABASE_URL}`,
+      '-e', `AUTH_SECRET=${env.AUTH_SECRET}`,
+      '-e', `AUTH_BASE_URL=${authBaseUrl}`,
+      '-e', 'AZYNC_OBSERVABILITY_HTTP=off',
+      '-e', 'OTEL_EXPORTER_OTLP_ENDPOINT=',
+      'azync-staging-api:v1', 'node', '/app/dist/main.js',
     ]);
     if (abOffUp.status !== 0) throw new Error(`ab-off container failed: ${abOffUp.stderr}`);
     runCmd('docker', ['network', 'connect', env.AZYNC_DATA_NETWORK, abContainerName]);
@@ -379,6 +391,7 @@ async function main() {
       networkName,
       baseUrl: abUrl,
       fakeProviderUrl: '',
+      authToken,
       summaryFileName: 'k6-ab-off.json',
       logFileName: 'k6-ab-off-redacted.txt',
     });
@@ -390,14 +403,19 @@ async function main() {
     }
     runCmd('docker', ['rm', '-f', abContainerName]);
 
-    // 2. Telemetry ON (Arm B: SafeLogger + LowCardinalityMetrics + TelemetryRuntime OTLP -> fake-providers) + real PG query
+    // 2. Telemetry ON (Arm B: HTTP instrumentation 100% metrics + OTLP sampleRate=0.1 -> fake-providers) on real azync-staging-api:v1
     const abOnUp = runCmd('docker', [
       'run', '-d', '--name', abContainerName, '--network', networkName, '--network-alias', 'ab-api',
-      '--memory=256m', '--cpus=1',
+      '--memory=512m', '--cpus=1',
+      '-e', 'NODE_ENV=production',
+      '-e', 'HOST=0.0.0.0',
+      '-e', 'PORT=3100',
       '-e', `API_DATABASE_URL=${env.API_DATABASE_URL}`,
+      '-e', `AUTH_SECRET=${env.AUTH_SECRET}`,
+      '-e', `AUTH_BASE_URL=${authBaseUrl}`,
       '-e', `OTEL_EXPORTER_OTLP_ENDPOINT=${fakeUrl}/v1/traces`,
-      '-v', `${path.join(scriptsDir, 'benchmark-ab-server.mjs')}:/app/benchmark-ab-server.mjs:ro`,
-      'azync-staging-api:v1', 'node', '/app/benchmark-ab-server.mjs', '--telemetry', 'on', '--port', '3100',
+      '-e', 'OTEL_TRACES_SAMPLER_ARG=0.1',
+      'azync-staging-api:v1', 'node', '/app/dist/main.js',
     ]);
     if (abOnUp.status !== 0) throw new Error(`ab-on container failed: ${abOnUp.stderr}`);
     runCmd('docker', ['network', 'connect', env.AZYNC_DATA_NETWORK, abContainerName]);
@@ -408,6 +426,7 @@ async function main() {
       networkName,
       baseUrl: abUrl,
       fakeProviderUrl: '',
+      authToken,
       summaryFileName: 'k6-ab-on.json',
       logFileName: 'k6-ab-on-redacted.txt',
     });
@@ -417,10 +436,26 @@ async function main() {
     if (onRes.status !== 0 || onSummary.errorRate > 0) {
       throw new Error(`k6-ab-on failed (exit=${onRes.status}, errorRate=${onSummary.errorRate})`);
     }
-    runCmd('docker', [
+    const opHeaderObj = operatorToken.startsWith('cookie:')
+      ? { cookie: operatorToken.slice(7) }
+      : { authorization: `Bearer ${operatorToken.startsWith('bearer:') ? operatorToken.slice(7) : operatorToken}` };
+    const metricsRes = runCmd('docker', [
       'exec', abContainerName, 'node', '-e',
-      "fetch('http://127.0.0.1:3100/flush',{method:'POST'}).then(r=>process.exit(r.ok?0:1))",
+      `fetch('http://127.0.0.1:3100/metrics',{headers:${JSON.stringify(opHeaderObj)}}).then(async r=>{const t=await r.text();if(!r.ok){console.error(t);process.exit(1);}console.log(t);}).catch(e=>{console.error(e);process.exit(1);})`,
     ]);
+    if (metricsRes.status !== 0) {
+      throw new Error(`ab-on /metrics scrape failed: ${metricsRes.stderr}`);
+    }
+    if (!metricsRes.stdout.includes('azync_http_request_duration_ms_bucket')) {
+      throw new Error('ab-on /metrics missing azync_http_request_duration_ms_bucket');
+    }
+    if (!metricsRes.stdout.includes('azync_telemetry_dropped_entries{service="api"} 0')) {
+      throw new Error('ab-on /metrics did not report azync_telemetry_dropped_entries{service="api"} 0');
+    }
+    const stopRes = runCmd('docker', ['stop', '-t', '10', abContainerName]);
+    if (stopRes.status !== 0) {
+      throw new Error(`ab-on graceful docker stop failed: ${stopRes.stderr}`);
+    }
     runCmd('docker', ['rm', '-f', abContainerName]);
 
     // 3. Run all 6 scenarios (smoke, baseline, burst, mixed+concurrent Chromium, soak, recovery)
