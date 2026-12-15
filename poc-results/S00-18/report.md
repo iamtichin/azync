@@ -1,6 +1,6 @@
 # S00-18 Mixed Workload & Budget Benchmark Report
 - Execution: COMPLETE
-- Decision: PENDING
+- Decision: ACCEPTED (recorded `2026-12-15T14:36+07:00` in [owner-acceptance.md](owner-acceptance.md))
 - Hypothesis / scope: Benchmark isolated synthetic staging stack (Caddy proxy + NestJS API + Worker + PostgreSQL 18.7 + Chromium sandbox + local 127.0.0.1 fake providers) using pinned `grafana/k6:0.55.0` (`grafana/k6@sha256:b24f418fc99a26dd57904c952c03bfaf79462be18508acc45aafa07ff68e7df2`) across gates P06.8, P07.9, P09.12, P09.13, and P10.9.
 - Prerequisite evidence: S00-07, S00-08, S00-10, S00-13, S00-16, S00-17.
 - Commit SHA / artifact digest: `86a6f0ec66e41b2b7d01ed0aa79e2b06d64875e0` / `grafana/k6@sha256:b24f418fc99a26dd57904c952c03bfaf79462be18508acc45aafa07ff68e7df2`
@@ -56,4 +56,4 @@ Metrics / denominators / cost: See `metrics.json` (`paidProviderCalls: 0`).
 Limitations and untested conditions: Windows 11 host containers used; 2vCPU/4GiB and 8vCPU/16GiB are analytical comparators; thresholds remain proposed pending human review.
 Failure analysis and fallback: None.
 Recommendation: Review proposed thresholds and 4vCPU/8GiB capacity headroom for Phase 9 acceptance.
-Human acceptance / date: PENDING
+Human acceptance / date: ACCEPTED / 2026-12-15T14:36+07:00 ([owner-acceptance.md](owner-acceptance.md))

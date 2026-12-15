@@ -1,6 +1,6 @@
 {
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "commitSha": "86a6f0ec66e41b2b7d01ed0aa79e2b06d64875e0",
   "environment": {
     "file": "environment.json"
@@ -21,7 +21,12 @@
     "Latency, queue lag, and telemetry overhead thresholds are PROPOSED_PENDING_HUMAN_REVIEW.",
     "O-11 external Prometheus/Grafana SaaS scraping remains deferred."
   ],
-  "ownerApproval": null,
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-15T14:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-18 pinned grafana/k6:0.55.0 harness (6/6 scenarios, 0 dropped iterations, fail-closed negative threshold exit 99)."
+  },
   "gateId": "P10.9",
   "criteria": [
     {

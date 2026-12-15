@@ -16,8 +16,8 @@ S00-14,Optional SSE enhancement,00.3,P1 optional,NOT_STARTED,S00-13,P06.7;F06,Ac
 S00-15,Data security and deletion integration,00.4,P0 capability by dependency,DONE,S00-05;S00-10;S00-11,P08.4;P08.5;P08.12;P08.10,Active agent,docs/sprints/sprint-00/tasks/S00-15.md
 S00-16,"Observability, integrated acceptance and quality",00.4,P0 applicable,DONE,S00-04;S00-05;S00-08;S00-10;S00-13;S00-15,P07.6;P07.7;P07.8;P10.4;P10.7,Active agent (independent review),docs/sprints/sprint-00/tasks/S00-16.md
 S00-17,Staging proxy and immutable build proof,00.4,P0 before release / staging proof,DONE,S00-03;S00-09;S00-15,P09.7;P09.8;P09.10;P09.11,Active agent,docs/sprints/sprint-00/tasks/S00-17.md
-S00-18,Mixed workload and budget benchmark,00.4,P0 before sizing/deployment,NOT_STARTED,S00-07;S00-08;S00-10;S00-13;S00-16;S00-17,P06.8;P07.9;P09.12;P09.13;P10.9,Active agent,docs/sprints/sprint-00/tasks/S00-18.md
-S00-19,Backup restore and recovery drill,00.4,P0 before real data/release; synthetic proof now,NOT_STARTED,S00-15;S00-17,P09.9;P09.11;P08.16,Active agent,docs/sprints/sprint-00/tasks/S00-19.md
+S00-18,Mixed workload and budget benchmark,00.4,P0 before sizing/deployment,DONE,S00-07;S00-08;S00-10;S00-13;S00-16;S00-17,P06.8;P07.9;P09.12;P09.13;P10.9,Active agent,docs/sprints/sprint-00/tasks/S00-18.md
+S00-19,Backup restore and recovery drill,00.4,P0 before real data/release; synthetic proof now,DONE,S00-15;S00-17,P09.9;P09.11;P08.16,Active agent,docs/sprints/sprint-00/tasks/S00-19.md
 S00-20,Optional tooling comparison,00.5,P1 optional,NOT_STARTED,S00-16,P07.10;P10.14,Either,docs/sprints/sprint-00/tasks/S00-20.md
 S00-21,Feasibility review and architecture finalization,00.5,Owner decision / dependent slices,NOT_STARTED,S00-05;S00-06;S00-07;S00-08;S00-10;S00-11;S00-12;S00-13;S00-15;S00-16;S00-17;S00-18;S00-19,,Owner + reviewer agents,docs/sprints/sprint-00/tasks/S00-21.md
 REL-01,Production data and release readiness,release,Release / before real data,NOT_STARTED,S00-21,P08.15;P09.14;P08.16,Owner,docs/sprints/sprint-00/tasks/REL-01.md

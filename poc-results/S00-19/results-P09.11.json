@@ -1,7 +1,7 @@
 {
   "gateId": "P09.11",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "4a0a39a14b78b37bc443d2b7be497e5453a01351",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261201, "file": "tests/fixtures/synthetic-accounts.v1.json" },
@@ -19,5 +19,10 @@
   "limitations": [
     "Completes the S00-19 synthetic backup/restore queue recovery slice of P09.11; production pgBackRest/PITR drill remains REL-01."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-15T14:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-19 zero-duplicate worker recovery slice, completing P09.11 alongside S00-17 compatible rollback slice (PR #55 merged 03636c7); production pgBackRest/PITR drill remains REL-01."
+  }
 }

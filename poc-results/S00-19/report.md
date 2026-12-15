@@ -1,7 +1,7 @@
 # S00-19 Report — Backup Restore and Recovery Drill (`P08.16`, `P09.9`, `P09.11`)
 
 - Execution: `COMPLETE` (synthetic PoC scope; `P08.16` `PARTIAL` pending `REL-01` production drill)
-- Decision: `PENDING` (awaiting independent verifier & human owner acceptance)
+- Decision: `ACCEPTED` (recorded `2026-12-15T14:36+07:00` in [owner-acceptance.md](owner-acceptance.md))
 - Hypothesis / scope: Encrypted off-host backup bundle (`AES-256-GCM` + `gzip` + `SHA-256` manifest) stored in `SyntheticOffHostObjectStore` (`paidProviderCalls: 0`), fail-closed negative boundary checks, lost-host simulation & isolated `postgres:18.7` restore with `NOBYPASSRLS` + `FORCE ROW LEVEL SECURITY`, wrapped AEAD keyring unwrap, deletion tombstone & post-RPO revoked session reconciliation, worker startup gate, and zero-duplicate `job_runs` / `schedule_definitions` / `usage_reservations` / `notification_deliveries` recovery.
 - Prerequisite evidence: `S00-15` (accepted), `S00-17` (accepted)
 - Base commit SHA: `4a0a39a14b78b37bc443d2b7be497e5453a01351`
@@ -31,4 +31,4 @@
 - Metrics / denominators / cost: See `metrics.json` (`paidProviderCalls: 0`).
 - Limitations and untested conditions: Uses synthetic local object store and isolated `postgres:18.7` Testcontainers rather than production `pgBackRest`/WAL PITR (`REL-01` release gate).
 - Recommendation: Approve `S00-19` synthetic PoC scope (`P09.9`, `P09.11` S00-19 slice, `P08.16` synthetic containment/recovery slice); keep `REL-01` production `pgBackRest`/PITR drill gated on production credentials.
-- Human acceptance / date: `PENDING`
+- Human acceptance / date: `ACCEPTED / 2026-12-15T14:36+07:00` ([owner-acceptance.md](owner-acceptance.md))

@@ -1,6 +1,6 @@
 {
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "commitSha": "86a6f0ec66e41b2b7d01ed0aa79e2b06d64875e0",
   "environment": {
     "file": "environment.json"
@@ -21,7 +21,12 @@
     "Latency, queue lag, and telemetry overhead thresholds are PROPOSED_PENDING_HUMAN_REVIEW.",
     "O-11 external Prometheus/Grafana SaaS scraping remains deferred."
   ],
-  "ownerApproval": null,
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-15T14:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-18 synthetic resource headroom proof on 4vCPU/8GiB candidate (510.98 MiB total RSS, 93.76% headroom, ~2.29-2.68 active cores); O-12 VPS procurement remains PENDING."
+  },
   "gateId": "P09.12",
   "criteria": [
     {

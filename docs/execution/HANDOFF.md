@@ -1,5 +1,22 @@
 # Active Agent Handoff
 
+## `S00-18` & `S00-19` Phase 9 Acceptance Recorded (`DONE`) — 2026-12-15T14:36+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - `S00-18` (`Mixed workload and budget benchmark`, P0) — **Phases 1–9 complete (`Status: DONE`, `Acceptance: ACCEPTED`)** ([S00-18/owner-acceptance.md](../../poc-results/S00-18/owner-acceptance.md)).
+   - `S00-19` (`Backup restore and recovery drill`, P0) — **Phases 1–9 complete (`Status: DONE`, `Acceptance: ACCEPTED`)** ([S00-19/owner-acceptance.md](../../poc-results/S00-19/owner-acceptance.md)).
+   - **`18/18` mandatory P0 Sprint 00 tasks are now `DONE` (`87/92` gates `ACCEPTED`: `84` `COMPLETE` + `3` `PARTIAL`).** Remaining tasks (`NOT_STARTED`): Wave `00.5` **`S00-21`** (`Feasibility review and architecture finalization`, now **UNBLOCKED**), optional **`S00-14`** & **`S00-20`**, and **`REL-01`** (gated on `S00-21`).
+2. **Branch and commit SHA:** `chore/s00-18-19-acceptance` atop `origin/main` (`46e15b9`, after PR [`#54`](https://github.com/iamtichin/azync/pull/54) `86a6f0e`, PR [`#55`](https://github.com/iamtichin/azync/pull/55) `03636c7`, and PR [`#56`](https://github.com/iamtichin/azync/pull/56) `46e15b9`).
+3. **Working tree and clean scope:** Phase 9 owner-acceptance updates across `poc-results/S00-18/{owner-acceptance.md,report.md,results-*.json}`, `poc-results/S00-19/{owner-acceptance.md,report.md,results-*.json}`, `docs/poc/gate-register.json`, `docs/decisions/OPEN_DECISIONS.md` (`O-02` `S00-18`/`S00-19` addenda), `docs/sprints/sprint-00/{BACKLOG.md,backlog.csv,backlog.json,tasks/S00-18.md,tasks/S00-19.md}`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`. Pre-existing untracked `poc-results/S00-01/bluestacks-check.png`, warm `apps/mobile/build/`, and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Recorded `S00-18` & `S00-19` `DONE` / `ACCEPTED` (`P06.8`, `P07.9`, `P09.9`, `P09.11`, `P09.12`, `P09.13`, `P10.9` `COMPLETE`/`ACCEPTED`; `P08.16` `PARTIAL`/`ACCEPTED` for `S00-19` synthetic drill; `0` new external npm deps, `paidProviderCalls: 0`, `vpsProcurementExecuted: false`).
+5. **Remaining work:** Push/open/merge `chore/s00-18-19-acceptance` PR into `main`, then proceed to **`S00-21`** (Feasibility review and architecture finalization) or optional `S00-14`/`S00-20`.
+6. **Evidence file paths:** [S00-18/owner-acceptance.md](../../poc-results/S00-18/owner-acceptance.md), [S00-18/agent-review.md](../../poc-results/S00-18/agent-review.md), [P07-9-HARDENING/agent-review.md](../../poc-results/P07-9-HARDENING/agent-review.md), [S00-19/owner-acceptance.md](../../poc-results/S00-19/owner-acceptance.md), [S00-19/agent-review.md](../../poc-results/S00-19/agent-review.md).
+7. **Known blockers:** None.
+8. **Pending decisions:** `O-03`–`O-11`, `O-12` VPS/budget/RPO/RTO/live GHCR push, `O-13`, `O-14` (`S00-21` & `REL-01` scope).
+9. **Exact next action:** Push `chore/s00-18-19-acceptance`, open its PR for owner merge into `main`, and start **`S00-21`**.
+
+---
+
 ## `S00-16` & `S00-17` Phase 9 Acceptance Recorded (`DONE`) — 2026-12-13T04:16+07:00 (Asia/Saigon)
 
 1. **Current task IDs and lifecycle phase:**

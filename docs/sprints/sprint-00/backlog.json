@@ -369,7 +369,7 @@
     ],
     "priority": "P0 before sizing/deployment",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "DONE",
     "path": "docs/sprints/sprint-00/tasks/S00-18.md"
   },
   {
@@ -387,7 +387,7 @@
     ],
     "priority": "P0 before real data/release; synthetic proof now",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "DONE",
     "path": "docs/sprints/sprint-00/tasks/S00-19.md"
   },
   {
