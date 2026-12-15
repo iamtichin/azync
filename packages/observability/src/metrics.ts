@@ -17,6 +17,7 @@ const ALLOWED_LABEL_SET: ReadonlySet<string> = new Set(ALLOWED_METRIC_LABELS);
 const METRIC_NAME_RE = /^[a-zA-Z_:][a-zA-Z0-9_:]*$/;
 const MAX_LABEL_VALUE_LEN = 64;
 const MAX_SERIES_PER_METRIC = 256;
+const MAX_LABEL_CACHE_SIZE = 512;
 
 export type MetricLabels = Partial<Record<AllowedMetricLabelKey, string>>;
 
@@ -68,9 +69,15 @@ interface HistogramDefinition {
   series: Map<string, HistogramSeries>;
 }
 
+interface CachedLabelResolution {
+  labelKey: string;
+  disallowedCount: number;
+}
+
 export class LowCardinalityMetricsRegistry {
   private readonly metrics = new Map<string, MetricDefinition>();
   private readonly histograms = new Map<string, HistogramDefinition>();
+  private readonly labelCache = new Map<string, CachedLabelResolution>();
   private droppedHighCardinalityLabels = 0;
 
   private ensureMetric(name: string, help: string, type: 'counter' | 'gauge'): MetricDefinition {
@@ -102,6 +109,64 @@ export class LowCardinalityMetricsRegistry {
     return dropped;
   }
 
+  private resolveSeriesKey(labels: Record<string, string | undefined>): string {
+    const keys = Object.keys(labels);
+    let rawKey = '';
+    let cacheable = keys.length <= 12;
+
+    if (cacheable) {
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i]!;
+        const v = labels[k];
+        if (
+          k.includes('=') ||
+          k.includes('|') ||
+          (v !== undefined &&
+            (typeof v !== 'string' ||
+              v.length > MAX_LABEL_VALUE_LEN ||
+              v.includes('|') ||
+              v.includes('\0')))
+        ) {
+          cacheable = false;
+          break;
+        }
+        rawKey += `${i > 0 ? '|' : ''}${k}=${v ?? ''}`;
+        if (rawKey.length > 256) {
+          cacheable = false;
+          break;
+        }
+      }
+    }
+
+    if (cacheable) {
+      const cached = this.labelCache.get(rawKey);
+      if (cached) {
+        this.droppedHighCardinalityLabels += cached.disallowedCount;
+        return cached.labelKey;
+      }
+    }
+
+    const disallowedCount = this.countDisallowedLabels(labels);
+    this.droppedHighCardinalityLabels += disallowedCount;
+    const labelKey = serializeLabelKey(sanitizeMetricLabels(labels));
+
+    if (cacheable) {
+      if (this.labelCache.size >= MAX_LABEL_CACHE_SIZE) {
+        const oldestKey = this.labelCache.keys().next().value;
+        if (oldestKey !== undefined) {
+          this.labelCache.delete(oldestKey);
+        }
+      }
+      this.labelCache.set(rawKey, { labelKey, disallowedCount });
+    }
+
+    return labelKey;
+  }
+
+  private canWriteSeries<T>(series: Map<string, T>, key: string): boolean {
+    return series.has(key) || series.size < MAX_SERIES_PER_METRIC;
+  }
+
   incCounter(
     name: string,
     help: string,
@@ -109,13 +174,9 @@ export class LowCardinalityMetricsRegistry {
     delta = 1,
   ): void {
     if (!Number.isFinite(delta) || delta < 0) return;
-    this.droppedHighCardinalityLabels += this.countDisallowedLabels(labels);
     const def = this.ensureMetric(name, help, 'counter');
-    const clean = sanitizeMetricLabels(labels);
-    const key = serializeLabelKey(clean);
-    if (!def.series.has(key) && def.series.size >= MAX_SERIES_PER_METRIC) {
-      return;
-    }
+    const key = this.resolveSeriesKey(labels);
+    if (!this.canWriteSeries(def.series, key)) return;
     def.series.set(key, (def.series.get(key) ?? 0) + delta);
   }
 
@@ -126,13 +187,9 @@ export class LowCardinalityMetricsRegistry {
     labels: Record<string, string | undefined> = {},
   ): void {
     if (!Number.isFinite(value)) return;
-    this.droppedHighCardinalityLabels += this.countDisallowedLabels(labels);
     const def = this.ensureMetric(name, help, 'gauge');
-    const clean = sanitizeMetricLabels(labels);
-    const key = serializeLabelKey(clean);
-    if (!def.series.has(key) && def.series.size >= MAX_SERIES_PER_METRIC) {
-      return;
-    }
+    const key = this.resolveSeriesKey(labels);
+    if (!this.canWriteSeries(def.series, key)) return;
     def.series.set(key, value);
   }
 
@@ -151,7 +208,6 @@ export class LowCardinalityMetricsRegistry {
       throw new Error(`Metric ${name} already registered as ${existingScalar.type}`);
     }
     if (!Number.isFinite(value) || value < 0) return;
-    this.droppedHighCardinalityLabels += this.countDisallowedLabels(labels);
 
     let def = this.histograms.get(name);
     if (!def) {
@@ -164,11 +220,10 @@ export class LowCardinalityMetricsRegistry {
       this.histograms.set(name, def);
     }
 
-    const clean = sanitizeMetricLabels(labels);
-    const key = serializeLabelKey(clean);
+    const key = this.resolveSeriesKey(labels);
     let entry = def.series.get(key);
     if (!entry) {
-      if (def.series.size >= MAX_SERIES_PER_METRIC) return;
+      if (!this.canWriteSeries(def.series, key)) return;
       entry = {
         buckets: new Array(def.leBuckets.length).fill(0),
         sum: 0,

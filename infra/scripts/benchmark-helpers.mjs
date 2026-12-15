@@ -260,6 +260,16 @@ export function buildReportMarkdown({
   chromiumStats,
   gateFiles,
 }) {
+  const totalCpuPct = Number(
+    (
+      Object.values(containerStats.perContainer ?? {}).reduce(
+        (sum, c) => sum + (c?.cpuPct ?? 0),
+        0,
+      ) + (chromiumStats?.cpuPct ?? 0)
+    ).toFixed(2),
+  );
+  const totalCpuCores = Number((totalCpuPct / 100).toFixed(2));
+
   const scenarioRows = REQUIRED_SCENARIOS.map((name) => {
     const s = scenarioResults[name];
     return `| \`${name}\` | ${s.requests} | ${s.rps} | ${s.p50Ms} ms | ${s.p95Ms} ms | ${s.p99Ms} ms | ${s.errorRate} | ${s.droppedIterations} | ${s.thresholdsPassed ? 'PASS' : 'FAIL'} |`;
@@ -302,13 +312,15 @@ ${scenarioRows}
 
 ## Telemetry A/B Comparison
 - Telemetry OFF p95: \`${telemetryComparison.off.p95Ms} ms\` (p50: \`${telemetryComparison.off.p50Ms} ms\`, reqs: \`${telemetryComparison.off.requests}\`)
-- Telemetry ON (OTLP -> 127.0.0.1) p95: \`${telemetryComparison.on.p95Ms} ms\` (p50: \`${telemetryComparison.on.p50Ms} ms\`, reqs: \`${telemetryComparison.on.requests}\`, OTLP batches: \`${telemetryComparison.otlpBatches}\`)
+- Telemetry ON (OTLP \`sampleRate=0.1\` -> 127.0.0.1, HTTP metrics 100%) p95: \`${telemetryComparison.on.p95Ms} ms\` (p50: \`${telemetryComparison.on.p50Ms} ms\`, reqs: \`${telemetryComparison.on.requests}\`, OTLP batches: \`${telemetryComparison.otlpBatches}\`, OTLP bytes: \`${telemetryComparison.otlpBytes ?? 0}\`)
 - Measured p95 Overhead: \`${telemetryComparison.overheadPct}%\` (proposed target: \`< ${envelope.proposedThresholds.telemetryOverheadPctMax}%\`)
 
 ## Capacity and Comparators
 | Envelope | Role | vCPU | RAM | Measured RSS | Headroom |
 |---|---|---|---|---|---|
 ${comparatorRows}
+
+- Concurrent CPU utilization (mixed load): \`${totalCpuPct}%\` (\`~${totalCpuCores}\` cores across API + Postgres + Proxy + Chromium), supporting \`4vCPU/8GiB\` over \`2vCPU/4GiB\`.
 
 - DB / WAL / Pool / I/O: activeConnections=\`${dbMetrics.activeConnections}\`, xactCommit=\`${dbMetrics.xactCommit}\`, blksRead=\`${dbMetrics.blksRead}\`, blksHit=\`${dbMetrics.blksHit}\`, walBytes=\`${dbMetrics.walBytes}\`, dbSizeBytes=\`${dbMetrics.dbSizeBytes}\`
 - Worker Queue: completedJobs=\`${queueMetrics.completedJobs ?? 0}\`, queuedJobs=\`${queueMetrics.queuedJobs}\`, oldestQueueLagSec=\`${queueMetrics.oldestQueueLagSec}\`

@@ -40,15 +40,6 @@ export const options = {
 };
 
 export default function () {
-  if (SCENARIO_MODE === 'ab') {
-    const res = http.get(`${BASE_URL}/ab-probe`, { tags: { route_group: 'ab_probe' } });
-    apiDuration.add(res.timings.duration);
-    const ok = check(res, { 'ab-probe is 200': (r) => r.status === 200 });
-    apiErrors.add(!ok);
-    sleep(0.02);
-    return;
-  }
-
   const roll = Math.random();
   const authHeaders = AUTH_TOKEN
     ? AUTH_TOKEN.startsWith('cookie:')
@@ -57,6 +48,31 @@ export default function () {
         ? { Authorization: `Bearer ${AUTH_TOKEN.slice(7)}` }
         : { Authorization: `Bearer ${AUTH_TOKEN}` }
     : {};
+
+  if (SCENARIO_MODE === 'ab') {
+    let res;
+    let ok;
+    if (AUTH_TOKEN && roll < 0.35) {
+      res = http.get(`${BASE_URL}/me`, { headers: authHeaders, tags: { route_group: 'me' } });
+      ok = check(res, { 'ab me is 200': (r) => r.status === 200 });
+    } else if (AUTH_TOKEN && roll < 0.65) {
+      res = http.get(`${BASE_URL}/synthetic-items`, {
+        headers: authHeaders,
+        tags: { route_group: 'synthetic_items' },
+      });
+      ok = check(res, { 'ab synthetic-items is 200': (r) => r.status === 200 });
+    } else if (roll < 0.85) {
+      res = http.get(`${BASE_URL}/health/ready`, { tags: { route_group: 'health_ready' } });
+      ok = check(res, { 'ab health/ready is 200': (r) => r.status === 200 });
+    } else {
+      res = http.get(`${BASE_URL}/`, { tags: { route_group: 'root' } });
+      ok = check(res, { 'ab root is 200': (r) => r.status === 200 });
+    }
+    apiDuration.add(res.timings.duration);
+    apiErrors.add(!ok);
+    sleep(0.02);
+    return;
+  }
 
   if (AUTH_TOKEN && roll < 0.25) {
     const res = http.get(`${BASE_URL}/me`, { headers: authHeaders, tags: { route_group: 'auth_me' } });

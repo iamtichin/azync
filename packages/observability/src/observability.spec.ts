@@ -91,4 +91,57 @@ describe('@azync/observability unit tests', () => {
     expect(JSON.stringify(finished.map((s) => s.attributes))).not.toContain('SYNTH_CANARY_TOKEN_SPAN');
     await runtime.shutdown();
   });
+
+  it('auto-drains queued spans on scheduledDelayMillis and respects sampleRate', async () => {
+    const autoExporter = new InMemorySpanExporter();
+    const autoRuntime = createTelemetryRuntime({
+      serviceName: 'obs-autodrain',
+      exporter: autoExporter,
+      maxQueueSize: 16,
+      maxExportBatchSize: 4,
+      scheduledDelayMillis: 25,
+    });
+
+    await autoRuntime.withTraceSpan('autodrain.op', async () => 'ok', {
+      attributes: { secret: 'Bearer synth_autodrain_secret' },
+    });
+    await new Promise((r) => setTimeout(r, 80));
+    expect(autoRuntime.getStats().exported).toBe(1);
+    expect(autoExporter.getFinishedSpans()).toHaveLength(1);
+    expect(JSON.stringify(autoExporter.getFinishedSpans()[0]!.attributes)).not.toContain(
+      'synth_autodrain_secret',
+    );
+    await autoRuntime.shutdown();
+
+    const sampledExporter = new InMemorySpanExporter();
+    const sampledRuntime = createTelemetryRuntime({
+      serviceName: 'obs-sampled',
+      exporter: sampledExporter,
+      sampleRate: 0,
+      scheduledDelayMillis: 0,
+    });
+
+    const unsampledResult = await sampledRuntime.withTraceSpan('unsampled.op', async (span) => {
+      return span.isRecording();
+    });
+    expect(unsampledResult).toBe(false);
+
+    // Already-sampled incoming W3C traceparent (-01) must still be honored even when sampleRate=0
+    const parentCtx = sampledRuntime.extractTraceContext({
+      traceparent: '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01',
+    });
+    const honoredResult = await sampledRuntime.withTraceSpan(
+      'sampled.parent.op',
+      async (span) => span.isRecording(),
+      { parentContext: parentCtx },
+    );
+    expect(honoredResult).toBe(true);
+    await sampledRuntime.forceFlush();
+    expect(sampledExporter.getFinishedSpans()).toHaveLength(1);
+    await sampledRuntime.shutdown();
+
+    expect(() =>
+      createTelemetryRuntime({ serviceName: 'bad-rate', exporter: sampledExporter, sampleRate: 1.5 }),
+    ).toThrow(/sampleRate/);
+  });
 });

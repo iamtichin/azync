@@ -46,6 +46,21 @@ describe('@azync/observability metrics, alerts, and health unit tests', () => {
     ).toThrow(/already registered as histogram/);
   });
 
+  it('keeps droppedHighCardinalityLabels accurate across repeated cached label lookups', () => {
+    const registry = createDefaultMetricsRegistry();
+    const labels = {
+      service: 'api',
+      route_group: 'me',
+      method: 'GET',
+      status_class: '2xx',
+      userId: 'usr_cached_1',
+    };
+    registry.incCounter('azync_http_requests_total', 'Total HTTP requests', labels);
+    registry.incCounter('azync_http_requests_total', 'Total HTTP requests', labels);
+    registry.observeHistogram('azync_http_request_duration_ms', 'Duration', 12, labels);
+    expect(registry.getDroppedHighCardinalityLabels()).toBe(3);
+  });
+
   it('evaluates worker heartbeat, queue lag, stale leases, and outbox dead letters', () => {
     const okAlerts = evaluateWorkerHealthAlerts({
       heartbeatAgeSec: 5,

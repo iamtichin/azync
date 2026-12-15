@@ -77,12 +77,6 @@ export class OpsController {
       (logStats?.sinkFailures ?? 0) + (telStats?.exportFailures ?? 0),
       { service: 'api' },
     );
-    this.registry.incCounter('azync_http_requests_total', 'Total HTTP requests', {
-      service: 'api',
-      route_group: 'metrics',
-      method: 'GET',
-      status_class: '2xx',
-    });
     return this.registry.renderPrometheusText();
   }
 

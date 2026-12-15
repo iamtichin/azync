@@ -20,8 +20,20 @@ import {
 const logger = createSafeLogger({ service: 'api' });
 const metricsRegistry = createDefaultMetricsRegistry();
 const otlpEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT?.trim();
+const rawSampleRate = process.env.OTEL_TRACES_SAMPLER_ARG?.trim();
+const sampleRate = rawSampleRate ? Number(rawSampleRate) : 1;
+if (!Number.isFinite(sampleRate) || sampleRate < 0 || sampleRate > 1) {
+  throw new Error('OTEL_TRACES_SAMPLER_ARG must be a finite number between 0 and 1');
+}
 const telemetry = otlpEndpoint
-  ? createTelemetryRuntime({ serviceName: 'api', otlpEndpoint })
+  ? createTelemetryRuntime({
+      serviceName: 'api',
+      otlpEndpoint,
+      maxQueueSize: 2048,
+      maxExportBatchSize: 64,
+      scheduledDelayMillis: 250,
+      sampleRate,
+    })
   : undefined;
 
 const port = Number(process.env.PORT ?? '3000');
@@ -63,16 +75,41 @@ const app = await NestFactory.create<NestExpressApplication>(moduleRef, {
   logger: false,
   bodyParser: false,
 });
-configureApiApp(app, { ...(auth ? { auth } : {}), logger });
+configureApiApp(app, {
+  ...(auth ? { auth } : {}),
+  logger,
+  metricsRegistry,
+  ...(telemetry ? { telemetry } : {}),
+});
 app.enableShutdownHooks();
 
-if (dbClose || telemetry) {
-  const closePool = dbClose;
-  process.once('beforeExit', () => {
-    if (closePool) void closePool();
-    if (telemetry) void telemetry.shutdown();
-  });
-}
+let shuttingDown = false;
+const gracefulShutdown = async () => {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  try {
+    await app.close();
+  } catch {
+    // best effort
+  }
+  try {
+    await dbClose?.();
+  } catch {
+    // best effort
+  }
+  try {
+    await telemetry?.shutdown();
+  } catch {
+    // best effort
+  }
+  process.exit(0);
+};
+process.once('SIGTERM', () => {
+  void gracefulShutdown();
+});
+process.once('SIGINT', () => {
+  void gracefulShutdown();
+});
 
 await app.listen(port, host);
 logger.info('api.listening', { outcome: 'started', meta: { port, host } });

@@ -80,7 +80,7 @@
         "name": "2vCPU-4GiB",
         "vcpu": 2,
         "memoryGiB": 4,
-        "analyticalNote": "Constrained comparator: 512MiB API + 512MiB Worker + 512MiB PG + 256MiB Proxy + 1GiB Chromium leaves <1.25GiB OS/burst headroom; higher OOM/swap risk under concurrent Chromium + PG."
+        "analyticalNote": "Constrained comparator: 512MiB API + 512MiB Worker + 512MiB PG + 256MiB Proxy + 1GiB Chromium leaves <1.25GiB OS/burst headroom; higher OOM/swap risk under concurrent Chromium + PG. Mixed-load concurrent container CPU utilization (~2.68 cores across API+PG+Proxy+Chromium) also exceeds 2 vCPU, supporting 4vCPU/8GiB over 2vCPU/4GiB."
       },
       {
         "name": "8vCPU-16GiB",

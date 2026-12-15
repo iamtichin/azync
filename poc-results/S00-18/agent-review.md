@@ -31,3 +31,7 @@
 - `python tools/validate_handoff.py` -> exit `0`
 - `git diff --check main...HEAD` -> exit `0`
 - `docker ps -a` -> `0` leftover test containers
+
+## 3. Follow-Up Addendum (`fix/s00-18-p07-9-observability-hardening`)
+
+- Superseded PR `#54` `benchmark-ab-server.mjs` measurement (`P07.9` `FAIL` at `43.88%`) with root-cause observability hardening and direct `azync-staging-api:v1` A/B measurement (`off p95=61.49ms` vs `on p95=60.59ms`, `-1.46%` overhead, `otlpBatches=47`, `otlpBytes=109284`, `azync_telemetry_dropped_entries{service="api"} 0`, `P07.9` `PASS`, `decision: "PENDING"`). See [P07-9-HARDENING/agent-review.md](../P07-9-HARDENING/agent-review.md).

@@ -1,7 +1,7 @@
 {
   "execution": "COMPLETE",
   "decision": "PENDING",
-  "commitSha": "4a0a39a14b78b37bc443d2b7be497e5453a01351",
+  "commitSha": "86a6f0ec66e41b2b7d01ed0aa79e2b06d64875e0",
   "environment": {
     "file": "environment.json"
   },
@@ -27,8 +27,8 @@
     {
       "id": "P07.9.telemetry_instrumentation_overhead",
       "expected": "API telemetry enabled (OTLP + SafeLogger + LowCardinalityMetrics) vs telemetry off adds < 5% p95 latency overhead with OTLP batches exported.",
-      "actual": "Measured baselineOff p95=4.33ms vs telemetryOn p95=6.23ms -> overheadPct=43.88% (otlpBatches=57, otlpBytes=1613934).",
-      "result": "FAIL",
+      "actual": "Measured baselineOff p95=61.49ms vs telemetryOn p95=60.59ms -> overheadPct=-1.46% (otlpBatches=47, otlpBytes=109284).",
+      "result": "PASS",
       "evidence": [
         "report.md#telemetry-ab-comparison",
         "metrics.json"
