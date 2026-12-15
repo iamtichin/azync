@@ -1,0 +1,15 @@
+# S00-19 owner acceptance
+
+- **Owner decision:** `ACCEPTED` — `S00-19` is `DONE` (`Backup restore and recovery drill`, AES-256-GCM + gzip + SHA-256 off-host encrypted backup bundle & immutable `SyntheticOffHostObjectStore`, containerized `postgres:18.7` lost-host `pg_dump`/`pg_dumpall --roles-only`/`pg_restore`, wrapped AEAD keyring recovery, deletion tombstone + post-RPO revoked-session reconciliation, fail-closed worker startup gate, zero-duplicate queue/schedule/usage/notification recovery, `0` new external npm dependencies, `paidProviderCalls: 0`).
+- **Recorded:** `2026-12-15T14:36+07:00` (Asia/Saigon).
+- **Owner statements in this session:**
+  - Authorized parallel `/swarm` implementation of `S00-18` & `S00-19` (`"/swarm đã merge, tiến hành triển khai s00 18 và s00 19"`), merged PR [`iamtichin/azync#55`](https://github.com/iamtichin/azync/pull/55) (`feat/s00-19-backup-recovery` @ `03636c7`), and confirmed Step 2 Phase 9 closure (`"tôi đã merge và xác nhận sang bước 2"`).
+- **Accepted gates:**
+  - `P09.9` -> `COMPLETE` / `ACCEPTED` (encrypted off-host backup + immutable store, wrong-key/outer+inner tamper/corrupt SHA-256 fail-closed negative checks `8/8`, isolated `postgres:18.7` lost-host restore preserving `3` `NOBYPASSRLS` roles & `21`-table `FORCE ROW LEVEL SECURITY`, legacy `v1` AEAD decryption, `acct_beta` tombstone re-purge, post-RPO active session revocation purge `revokedSessionsPurged=1`, synthetic `rpoSeconds=1.07–1.22` `<= 24h`, `rtoSeconds=10.78–13.90` `< 4h`).
+  - `P09.11` -> `COMPLETE` / `ACCEPTED` (completes `P09.11` together with accepted `S00-17` `v2 -> v1` compatible rollback slice: `BackupRecoveryGate` blocks worker startup while unverified, then `worker_runtime` executes `acquireLease`/`checkpointStep`/`completeJobRun` + `TASK_TERMINAL` duplicate fence, `evaluateDueSchedules` x2 -> `1` occurrence, `PgUsageLedgerRepository` -> `1` `usage_events`, `NotificationDispatchWorker.sweepAccountOutbox` x2 -> `1` push delivery).
+  - `P08.16` -> `PARTIAL` / `ACCEPTED` for `S00-19` synthetic scope (`infra/backup/RUNBOOK.md` incident containment, fail-closed worker gate, key/session containment drill; `REL-01` production `pgBackRest`/WAL PITR drill remains separate release gate).
+- **O-02 dependency alignment accepted (dev/CI/synthetic scope):** `0` new external npm dependencies; reuses Node `24.18.0` `node:crypto` + `node:zlib`, `postgres:18.7`, `@azync/{database,security,jobs}`, and `better-auth`.
+- **Explicit downstream boundaries (`PENDING`):**
+  - `O-09` legal/privacy retention & live KMS/key lifecycle, `O-12` production RPO/RTO SLA targets, and `REL-01` live `pgBackRest`/PITR backup restore drill remain `PENDING`.
+- **Verification evidence:** [report.md](report.md), [metrics.json](metrics.json), [environment.json](environment.json), [agy self-review](agy-review.md), [independent review](agent-review.md), [PR summary](pr-summary.md), and [drill log](logs/s00-19-drill-redacted.txt).
+- **Dependency effect:** `S00-19` is now **DONE / ACCEPTED** on `main` (`03636c7`), completing all `18/18` mandatory P0 Sprint 00 tasks and clearing `S00-21` prerequisite dependencies.

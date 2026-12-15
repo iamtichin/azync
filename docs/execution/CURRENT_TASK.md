@@ -1,5 +1,30 @@
 # Current Task
 
+## Sprint 00 P0 Execution Complete (`S00-18` & `S00-19` Phase 9 Owner Acceptance `DONE`) — 2026-12-15T14:36+07:00
+
+- **Active readiness state:** **`18/18` mandatory P0 Sprint 00 tasks (`S00-01`–`S00-13`, `S00-15`–`S00-19`) are `DONE` / `ACCEPTED`** (`87/92` gates `ACCEPTED`: `84` `COMPLETE` + `3` `PARTIAL`; remaining `5` `PENDING` gates belong strictly to deferred optional `S00-14`/`S00-20` and `REL-01`). Merged on `main` (`46e15b9`) after PR [`#54`](https://github.com/iamtichin/azync/pull/54) (`S00-18` @ `86a6f0e`), PR [`#55`](https://github.com/iamtichin/azync/pull/55) (`S00-19` @ `03636c7`), and PR [`#56`](https://github.com/iamtichin/azync/pull/56) (`P07.9` observability hardening @ `46e15b9`).
+- **Task `S00-18` (`Mixed workload and budget benchmark`, P0, `Status: DONE`):**
+  - **Task card:** [S00-18](../sprints/sprint-00/tasks/S00-18.md) | **Accepted gates:** `P06.8`, `P07.9`, `P09.12`, `P09.13`, `P10.9` (`COMPLETE` / `ACCEPTED` synthetic scope; `0` new external npm deps, `paidProviderCalls: 0`, `vpsProcurementExecuted: false`).
+  - **PRs:** [`#54`](https://github.com/iamtichin/azync/pull/54) (`feat/s00-18-benchmark` @ `86a6f0e`) & [`#56`](https://github.com/iamtichin/azync/pull/56) (`fix/s00-18-p07-9-observability-hardening` @ `46e15b9`).
+  - **Evidence:** [S00-18/report.md](../../poc-results/S00-18/report.md), [S00-18/agent-review.md](../../poc-results/S00-18/agent-review.md), [P07-9-HARDENING/agent-review.md](../../poc-results/P07-9-HARDENING/agent-review.md), [S00-18/owner-acceptance.md](../../poc-results/S00-18/owner-acceptance.md).
+- **Task `S00-19` (`Backup restore and recovery drill`, P0, `Status: DONE`):**
+  - **Task card:** [S00-19](../sprints/sprint-00/tasks/S00-19.md) | **Accepted gates:** `P09.9`, `P09.11` (`COMPLETE` / `ACCEPTED` alongside `S00-17`), and `P08.16` (`PARTIAL` / `ACCEPTED` synthetic containment & recovery scope; `REL-01` production `pgBackRest`/PITR drill remains downstream).
+  - **PR:** [`#55`](https://github.com/iamtichin/azync/pull/55) (`feat/s00-19-backup-recovery` @ `03636c7`).
+  - **Evidence:** [S00-19/report.md](../../poc-results/S00-19/report.md), [S00-19/agent-review.md](../../poc-results/S00-19/agent-review.md), [S00-19/owner-acceptance.md](../../poc-results/S00-19/owner-acceptance.md).
+
+### Parallel `/swarm` + `P07.9` Remediation Checklist (`S00-18` + `S00-19`)
+- [x] **1. Context recovery:** merged Step 3 pre-`S00-18` hardening PR [`#53`](https://github.com/iamtichin/azync/pull/53) (`4a0a39a`), verified `S00-16`/`S00-17` prerequisites, `GATES.md`, and disjoint worktree scopes (`0` shared files).
+- [x] **2. Planning & parallel `/swarm` dispatch:** spawned isolated `share` workers `s00-18-worker` & `s00-19-worker` (`Gemini 4 Hydrogen Medium`), cold-context `verifier-3` (`Gemini 4 Carbon High`), and `monitor-3`, serializing heavy Docker runs on `15.4 GiB` RAM.
+- [x] **3. Implementation & remediation:** delivered `S00-18` (`40` scoped files, `7/7` `IR-S18-*` closed) and `S00-19` (`20` scoped files, `4/4` `IR-S19-*` closed); then executed Step 1 `P07.9` root-cause hardening PR [`#56`](https://github.com/iamtichin/azync/pull/56) via `agy` (`BoundedSanitizingSpanProcessor` `.unref()` auto-drain & `sampleRate`, `metrics.ts` `512`-entry cache, Express HTTP instrumentation middleware, direct `azync-staging-api:v1` A/B measurement `-1.46%`).
+- [x] **4. Testing:** full sequential post-edit verification passed cleanly (`check:ts`, `lint`, `test:unit` all 11 workspace packages + `16/16` `63/63` root, `test:smoke` `4/4`, `test:security` `15/15` `62/62`, `tests/integration --fileParallelism=false` `15/15` `61/61`, `staging-build-scan` `4/4` Trivy 0, `staging-smoke-rollback` PASS, `benchmark-s00-18` `6/6` + negative `exit 99` + `P07.9` `-1.46%`, `eval:agent` `18/18`, `docker ps -a` `0` test containers).
+- [x] **5–7. Self-review, `INDEPENDENT_REVIEW` & evidence validation:** closed `verifier-3` Rounds 1–3 (`#182`, `#195`) + [P07-9-HARDENING/agent-review.md](../../poc-results/P07-9-HARDENING/agent-review.md), `pnpm poc:validate` (`19` bundles / `95` files), `python tools/validate_handoff.py` (`22` cards / `92` gates / `4` workflows), and `gitleaks` (`0` leaks).
+- [x] **8. Git checkpoints:** merged PR [`#54`](https://github.com/iamtichin/azync/pull/54), PR [`#55`](https://github.com/iamtichin/azync/pull/55), and PR [`#56`](https://github.com/iamtichin/azync/pull/56) cleanly into `main` (`46e15b9`).
+- [x] **9. Owner acceptance:** `ACCEPTED` (`2026-12-15T14:36+07:00`: `S00-18` & `S00-19` -> `DONE`; `18/18` mandatory P0 Sprint 00 tasks `DONE`, `87/92` gates `ACCEPTED`; **`S00-21`** unblocked alongside optional **`S00-14`** / **`S00-20`**).
+
+**Exact next action:** Begin Wave `00.5` **`S00-21`** ([S00-21](../sprints/sprint-00/tasks/S00-21.md) — Feasibility review and architecture finalization across `O-01`–`O-14` before `REL-01` / Sprint 01), or optionally `S00-14` / `S00-20`.
+
+---
+
 ## Parallel `/swarm` Completed: `S00-16` & `S00-17` — Phase 9 Owner Acceptance (`DONE`) — 2026-12-13T04:16+07:00
 
 - **Active readiness state:** PR [`#50`](https://github.com/iamtichin/azync/pull/50) (`S00-16`, `feat/s00-16-observability-acceptance` @ `98fa3da`, `10/10` CI checks) merged into `main` at `18dd09a7` (`2026-12-12T17:12:11Z`) and PR [`#51`](https://github.com/iamtichin/azync/pull/51) (`S00-17`, `feat/s00-17-staging-proxy-immutable` @ `e6cab16`, `11/11` CI checks) merged into `main` at `9cd2ccc4` (`2026-12-12T17:11:55Z`). Phase 9 owner acceptance recorded in [S00-16/owner-acceptance.md](../../poc-results/S00-16/owner-acceptance.md) and [S00-17/owner-acceptance.md](../../poc-results/S00-17/owner-acceptance.md) on `chore/s00-16-17-acceptance`.

@@ -1,7 +1,7 @@
 {
   "gateId": "P09.9",
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "baseCommitSha": "4a0a39a14b78b37bc443d2b7be497e5453a01351",
   "environment": { "file": "environment.json" },
   "fixtures": { "kind": "synthetic", "seed": 20261201, "file": "tests/fixtures/synthetic-accounts.v1.json" },
@@ -40,5 +40,10 @@
   "limitations": [
     "Synthetic local object store and isolated postgres:18.7 container; production pgBackRest/PITR remains REL-01."
   ],
-  "ownerApproval": null
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-15T14:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-19 encrypted off-host backup, negative boundary checks, isolated postgres:18.7 lost-host restore, AEAD keyring recovery, deletion tombstone re-purge, and post-RPO session revocation reconciliation (PR #55 merged 03636c7)."
+  }
 }

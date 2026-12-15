@@ -1,6 +1,6 @@
 {
   "execution": "COMPLETE",
-  "decision": "PENDING",
+  "decision": "ACCEPTED",
   "commitSha": "86a6f0ec66e41b2b7d01ed0aa79e2b06d64875e0",
   "environment": {
     "file": "environment.json"
@@ -21,7 +21,12 @@
     "Latency, queue lag, and telemetry overhead thresholds are PROPOSED_PENDING_HUMAN_REVIEW.",
     "O-11 external Prometheus/Grafana SaaS scraping remains deferred."
   ],
-  "ownerApproval": null,
+  "ownerApproval": {
+    "approvedBy": "Human Owner",
+    "date": "2026-12-15T14:36+07:00",
+    "decision": "ACCEPTED",
+    "note": "Accepted S00-18 synthetic cost validation ($0 paid provider calls, 0 VPS procurement) and analytical 2/4 vs 4/8 vs 8/16 comparators prior to S00-21."
+  },
   "gateId": "P09.13",
   "criteria": [
     {

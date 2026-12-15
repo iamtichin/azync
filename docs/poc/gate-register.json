@@ -405,8 +405,10 @@
     "tasks": [
       "S00-18"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "ACCEPTED",
+    "evidence": "poc-results/S00-18/report.md",
+    "resultsFile": "poc-results/S00-18/results-P06.8.json"
   },
   {
     "id": "P07.1",
@@ -500,8 +502,10 @@
     "tasks": [
       "S00-18"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "ACCEPTED",
+    "evidence": "poc-results/S00-18/report.md",
+    "resultsFile": "poc-results/S00-18/results-P07.9.json"
   },
   {
     "id": "P07.10",
@@ -679,8 +683,10 @@
       "S00-19",
       "REL-01"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "PARTIAL",
+    "decision": "ACCEPTED",
+    "evidence": "poc-results/S00-19/report.md",
+    "resultsFile": "poc-results/S00-19/results-P08.16.json"
   },
   {
     "id": "P09.1",
@@ -770,8 +776,10 @@
     "tasks": [
       "S00-19"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "ACCEPTED",
+    "evidence": "poc-results/S00-19/report.md",
+    "resultsFile": "poc-results/S00-19/results-P09.9.json"
   },
   {
     "id": "P09.10",
@@ -791,10 +799,11 @@
       "S00-17",
       "S00-19"
     ],
-    "execution": "PARTIAL",
+    "execution": "COMPLETE",
     "decision": "ACCEPTED",
     "evidence": "poc-results/S00-17/report.md",
-    "resultsFile": "poc-results/S00-17/results-P09.11.json"
+    "resultsFile": "poc-results/S00-17/results-P09.11.json",
+    "s0019ResultsFile": "poc-results/S00-19/results-P09.11.json"
   },
   {
     "id": "P09.12",
@@ -802,8 +811,10 @@
     "tasks": [
       "S00-18"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "ACCEPTED",
+    "evidence": "poc-results/S00-18/report.md",
+    "resultsFile": "poc-results/S00-18/results-P09.12.json"
   },
   {
     "id": "P09.13",
@@ -811,8 +822,10 @@
     "tasks": [
       "S00-18"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "ACCEPTED",
+    "evidence": "poc-results/S00-18/report.md",
+    "resultsFile": "poc-results/S00-18/results-P09.13.json"
   },
   {
     "id": "P09.14",
@@ -918,8 +931,10 @@
     "tasks": [
       "S00-18"
     ],
-    "execution": "NOT_RUN",
-    "decision": "PENDING"
+    "execution": "COMPLETE",
+    "decision": "ACCEPTED",
+    "evidence": "poc-results/S00-18/report.md",
+    "resultsFile": "poc-results/S00-18/results-P10.9.json"
   },
   {
     "id": "P10.10",
