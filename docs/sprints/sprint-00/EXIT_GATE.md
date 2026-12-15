@@ -1,11 +1,11 @@
 # Sprint 00 exit review (owner only)
-- [ ] S00-01–03 toolchain, harness and required checks verified for affected stack.
-- [ ] Every relevant P0 criterion has actual evidence or reviewed equivalent; failed/blocked dependencies explicitly block affected feature slice.
-- [ ] Step07 explicit decision and F evidence before mobile dependent implementation.
-- [ ] Auth/queue/discovery/agent/PDF/FCM/REST proofs reviewed; optional SSE/tooling defer if not accepted.
-- [ ] Security/observability and integrated recovery verified to required synthetic scope.
-- [ ] Exact compatible versions and alternatives recorded as ADR; no unsupported production claim.
-- [ ] Release-only/provider rights/real-data/purchase decisions separate, explicit blockers and owner.
-- [ ] Owner approves first Sprint01 slices; update backlog from actual capacity.
+- [x] S00-01–03 toolchain, harness and required checks verified for affected stack ([S00-01](../../../poc-results/S00-01/report.md), [S00-02](../../../poc-results/S00-02/report.md), [S00-03](../../../poc-results/S00-03/report.md)).
+- [x] Every relevant P0 criterion has actual evidence or reviewed equivalent; failed/blocked dependencies explicitly block affected feature slice (`84` `COMPLETE/ACCEPTED`, `3` `PARTIAL/ACCEPTED`: [S00-10](../../../poc-results/S00-10/report.md), [S00-12](../../../poc-results/S00-12/report.md), [S00-19](../../../poc-results/S00-19/report.md)).
+- [x] Step07 explicit decision and F evidence before mobile dependent implementation (`O-01` Candidate A `ACCEPTED` in [OPEN_DECISIONS.md](../../decisions/OPEN_DECISIONS.md#o-01--step-07-mobile-architecture-selection-candidate-a); [S00-12](../../../poc-results/S00-12/report.md), [S00-13](../../../poc-results/S00-13/report.md)).
+- [x] Auth/queue/discovery/agent/PDF/FCM/REST proofs reviewed; optional SSE/tooling defer if not accepted ([S00-05](../../../poc-results/S00-05/report.md), [S00-06](../../../poc-results/S00-06/report.md), [S00-07](../../../poc-results/S00-07/report.md), [S00-08](../../../poc-results/S00-08/report.md), [S00-10](../../../poc-results/S00-10/report.md), [S00-11](../../../poc-results/S00-11/report.md), [S00-13](../../../poc-results/S00-13/report.md); `S00-14`/`P06.7` & `S00-20`/`P07.10`,`P10.14` `DEFERRED`).
+- [x] Security/observability and integrated recovery verified to required synthetic scope ([S00-04](../../../poc-results/S00-04/report.md), [S00-09](../../../poc-results/S00-09/report.md), [S00-15](../../../poc-results/S00-15/report.md), [S00-16](../../../poc-results/S00-16/report.md), [S00-17](../../../poc-results/S00-17/report.md), [S00-18](../../../poc-results/S00-18/report.md), [S00-19](../../../poc-results/S00-19/report.md)).
+- [x] Exact compatible versions and alternatives recorded as ADR; no unsupported production claim ([OPEN_DECISIONS.md](../../decisions/OPEN_DECISIONS.md#s00-21--sprint-00-feasibility-review-architecture-finalization--o-03o-14-disposition), [BASELINE.md](../../architecture/BASELINE.md#sprint-00-finalized-stack--gate-reconciliation-s00-21-2026-12-15--syntheticdevstaging-scope-no-production-approval)).
+- [x] Release-only/provider rights/real-data/purchase decisions separate, explicit blockers and owner (`O-03`, `O-04`, `O-07`, `O-08`, `O-09`, `O-10`, plus `O-12` paid VPS procurement remain `PENDING` at `REL-01` / `P08.15`, `P09.14`).
+- [x] Owner approves first Sprint01 slices; update backlog from actual capacity (`O-14` Sprint 01 Entry/Session/Design System/Onboarding approved in [OPEN_DECISIONS.md](../../decisions/OPEN_DECISIONS.md#s00-21--sprint-00-feasibility-review-architecture-finalization--o-03o-14-disposition); [S00-21](../../../poc-results/S00-21/owner-acceptance.md)).
 
-**Current status NOT_STARTED.** Complete report is not same as PASS. Not all release-only or full product E2E must be done before Sprint01. No accepted proof may be invented.
+**Current status: DONE (Owner exit review accepted 2026-12-15 via S00-21 for Sprint 01 synthetic/dev entry; takes effect on main upon PR merge; no production approval — REL-01 remains separate and PENDING).**

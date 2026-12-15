@@ -1,5 +1,28 @@
 # Current Task
 
+## S00-21 Feasibility review and architecture finalization — 2026-12-15T15:28+07:00
+
+- **Task card:** [S00-21](../sprints/sprint-00/tasks/S00-21.md) (`Phase: 00.5`, `Priority: Owner decision / dependent slices`, `Status: DONE`, `Acceptance: ACCEPTED` per owner decision `"tôi đồng ý, hoàn tất s00-21"` at `2026-12-15T15:11:51+07:00`, taking effect on `main` upon PR merge).
+- **Prerequisites verified (`13/13` direct + all `18/18` P0 tasks `DONE` / `ACCEPTED` on `main` `7503e58`):** `S00-01`–`S00-13`, `S00-15`–`S00-19` (`87/92` gates `ACCEPTED`: `84` `COMPLETE` + `3` `PARTIAL`; `3` `NOT_RUN/DEFERRED`: `P06.7`, `P07.10`, `P10.14`; `2` `NOT_RUN/PENDING` at `REL-01`: `P08.15`, `P09.14`).
+- **Active branch / worktree:** `feat/s00-21-feasibility-finalization` in `D:\azync` (branched from `main` @ `7503e58`). Pre-existing untracked `poc-results/S00-01/bluestacks-check.png`, warm `apps/mobile/build/`, and ignored read-only `Azync_Final_Handoff/` preserved untouched.
+- **Scoped deliverables & negative boundaries:**
+  - Recorded owner decisions across `O-01`–`O-14` in [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md), locked tested Sprint 00 version matrix in [BASELINE.md](../architecture/BASELINE.md) (`0` production approval claims), marked optional gates `P06.7` (`S00-14`), `P07.10`, and `P10.14` (`S00-20`) as `DEFERRED` in [gate-register.json](../poc/gate-register.json), completed [EXIT_GATE.md](../sprints/sprint-00/EXIT_GATE.md), reconciled `docs/sprints/sprint-00/*` & `docs/execution/*`, and packaged `poc-results/S00-21/{report.md,owner-acceptance.md,agy-review.md,pr-summary.md}`.
+  - Did **not** initialize Sprint 01 task cards yet until presenting the deep `Azync_Final_Handoff/` analysis requested by the owner (`0` runtime/lockfile edits, `paidProviderCalls: 0`, `vpsProcurementExecuted: false`, never stage `Azync_Final_Handoff/`).
+  - Delegation prompt staged at [agy-prompt.md](../../poc-results/S00-21/agy-prompt.md).
+
+### S00-21 Phase Checklist
+- [x] **1. Context recovery:** task card (`S00-21.md`), all 18 P0 prerequisites (`DONE`/`ACCEPTED` on `main` `7503e58`), `gate-register.json` (`92` gates), `BASELINE.md`, `OPEN_DECISIONS.md` (`O-01`–`O-14`), `EXIT_GATE.md`, and read-only `Azync_Final_Handoff/` inspected.
+- [x] **2. Planning and delegation:** owner approved all 5 `S00-21` decision items (`2026-12-15T15:11:51+07:00`); `agy 1.5.30` & `gemini-4-hydrogen-medium` verified; [agy-prompt.md](../../poc-results/S00-21/agy-prompt.md) staged before launching `agy`.
+- [x] **3. Implementation:** `agy` completed scoped documentation/ADR/gate-register/exit-gate/backlog/evidence changes on `feat/s00-21-feasibility-finalization` (`0` runtime/lockfile edits; `0` Sprint 01 task cards created).
+- [x] **4. Testing:** `agy` ran and recorded `pnpm poc:validate`, `python tools/validate_handoff.py`, `pnpm exec vitest run tests/unit/ci-and-evidence.spec.ts`, `git diff --check`, and `git status -sb`.
+- [x] **5. Self-review:** `agy` wrote [agy-review.md](../../poc-results/S00-21/agy-review.md) with `SELF_REVIEW` (`ponytail-review` order) and exact verification outputs (+ Round 1 remediation note).
+- [x] **6. Independent review/remediation:** receiving agent audited full diff + connected validators, logged `IR-S21-01` (5 broken relative links) & `IR-S21-02` (22-row task/gate index) in [agent-review.md](../../poc-results/S00-21/agent-review.md), dispatched Round 1 remediation to `agy`, and verified **CLOSED / APPROVED** in Round 2.
+- [x] **7. Evidence validation:** final evidence and status records reconciled (`pnpm poc:validate` `19` bundles / `95` files, `python tools/validate_handoff.py` `22` cards / `92` gates / `4` workflows, `vitest run tests/unit/ci-and-evidence.spec.ts` `5/5`, `0` broken Markdown links/anchors across all 15 touched Markdown files).
+- [x] **8. Git checkpoint:** scoped commit on `feat/s00-21-feasibility-finalization` and PR opened for owner merge (`Azync_Final_Handoff/` and `poc-results/S00-01/bluestacks-check.png` unstaged/uncommitted).
+- [x] **9. Owner acceptance:** owner `2026-12-15T15:11:51+07:00` approval recorded in [owner-acceptance.md](../../poc-results/S00-21/owner-acceptance.md); takes effect on `main` upon owner PR review & merge before Sprint 01 task initialization.
+
+---
+
 ## Sprint 00 P0 Execution Complete (`S00-18` & `S00-19` Phase 9 Owner Acceptance `DONE`) — 2026-12-15T14:36+07:00
 
 - **Active readiness state:** **`18/18` mandatory P0 Sprint 00 tasks (`S00-01`–`S00-13`, `S00-15`–`S00-19`) are `DONE` / `ACCEPTED`** (`87/92` gates `ACCEPTED`: `84` `COMPLETE` + `3` `PARTIAL`; remaining `5` `PENDING` gates belong strictly to deferred optional `S00-14`/`S00-20` and `REL-01`). Merged on `main` (`46e15b9`) after PR [`#54`](https://github.com/iamtichin/azync/pull/54) (`S00-18` @ `86a6f0e`), PR [`#55`](https://github.com/iamtichin/azync/pull/55) (`S00-19` @ `03636c7`), and PR [`#56`](https://github.com/iamtichin/azync/pull/56) (`P07.9` observability hardening @ `46e15b9`).

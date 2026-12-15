@@ -1,5 +1,28 @@
 # Active Agent Handoff
 
+## `S00-21` Phases 1–8 Complete (`DONE` / `ACCEPTED`, PR Opened for Owner Merge) — 2026-12-15T15:36+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - `S00-21` (`Feasibility review and architecture finalization`, Wave `00.5`) — **Phases 1–8 complete (`Status: DONE`, `Acceptance: ACCEPTED` `2026-12-15T15:11:51+07:00` in [S00-21/owner-acceptance.md](../../poc-results/S00-21/owner-acceptance.md); Round 2 `INDEPENDENT_REVIEW` approved in [S00-21/agent-review.md](../../poc-results/S00-21/agent-review.md); takes effect on `main` upon owner PR review & merge)**.
+   - **`18/18` mandatory P0 Sprint 00 tasks + `S00-21` are `DONE` (`84` `COMPLETE/ACCEPTED`, `3` `PARTIAL/ACCEPTED`, `3` `NOT_RUN/DEFERRED`, `2` `NOT_RUN/PENDING` at `REL-01`).** Optional `S00-14` (`P06.7`) and `S00-20` (`P07.10`, `P10.14`) are formally `DEFERRED` (`"status": "NOT_STARTED"` in `backlog.json`).
+2. **Branch and commit SHA:** `feat/s00-21-feasibility-finalization` atop `main` (`7503e58`).
+3. **Working tree and clean scope:** Documentation/governance-only updates across `docs/decisions/OPEN_DECISIONS.md`, `docs/architecture/BASELINE.md`, `docs/poc/gate-register.json`, `docs/sprints/sprint-00/{EXIT_GATE.md,BACKLOG.md,backlog.csv,backlog.json,tasks/S00-14.md,tasks/S00-20.md,tasks/S00-21.md}`, `poc-results/S00-21/{agy-prompt.md,report.md,owner-acceptance.md,pr-summary.md,agy-review.md,agent-review.md}`, and `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md}`. `0` runtime/lockfile edits; `0` Sprint 01 task cards created yet; pre-existing untracked `poc-results/S00-01/bluestacks-check.png`, warm `apps/mobile/build/`, and ignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Locked tested Sprint 00 version matrix (`O-01`, `O-02`), recorded `CONDITIONAL` Sprint 01–06 rules (`O-05`, `O-06`, `O-11`, `O-12`, `O-13`, `O-14`), marked `P06.7`/`P07.10`/`P10.14` `DEFERRED`, checked all 8 Sprint 00 exit review items in `EXIT_GATE.md`, isolated `O-03`, `O-04`, `O-07`–`O-10` & paid VPS procurement to `REL-01`, remediated Round 1 `IR-S21-01` & `IR-S21-02`, and closed Round 2 `INDEPENDENT_REVIEW` (`APPROVED FOR PHASE 8 GIT CHECKPOINT & PR`).
+5. **Remaining work:** Owner reviews & merges `feat/s00-21-feasibility-finalization` PR onto `main`, reviews deep `Azync_Final_Handoff/` pre-Sprint-01 analysis, and authorizes initializing `docs/sprints/sprint-01/` task cards.
+6. **Actual check results:** `pnpm poc:validate` (`19` bundles / `95` files, `EXIT 0`), `python tools/validate_handoff.py` (`22` cards / `92` gates / `4` workflows, `EXIT 0`), `pnpm exec vitest run tests/unit/ci-and-evidence.spec.ts` (`5/5` passed, `EXIT 0`), `pnpm exec eslint scripts tools packages apps tests` (`EXIT 0`), `git diff --check` (`EXIT 0`), Python link/anchor crawler (`0` broken links across all 15 touched Markdown files), and `gitleaks` (`0` leaks).
+7. **Evidence file paths:** [S00-21/report.md](../../poc-results/S00-21/report.md), [S00-21/owner-acceptance.md](../../poc-results/S00-21/owner-acceptance.md), [S00-21/pr-summary.md](../../poc-results/S00-21/pr-summary.md), [S00-21/agy-review.md](../../poc-results/S00-21/agy-review.md), [S00-21/agent-review.md](../../poc-results/S00-21/agent-review.md), [EXIT_GATE.md](../sprints/sprint-00/EXIT_GATE.md).
+8. **Known blockers:** None for Sprint 00 exit (`REL-01` gates `P08.15`/`P09.14`/`P08.16` prod remain `PENDING` before real data/production).
+9. **Pending decisions:** `O-03`, `O-04`, `O-07`, `O-08`, `O-09`, `O-10`, plus `O-12` paid VPS procurement/ACME/live GHCR push (`PENDING` at `REL-01`); owner confirmation of Sprint 01 asset/font bundling & task card breakdown after `Azync_Final_Handoff/` analysis.
+10. **Exact next action:** Owner merges `feat/s00-21-feasibility-finalization` PR into `main` and confirms Sprint 01 task card initialization options from the `Azync_Final_Handoff/` deep analysis.
+
+- **Delegation & Review Status:**
+  - `CLI / Model:` `agy --model gemini-4-hydrogen-medium` (`1.5.30`) — baseline + Round 1 remediation (`IR-S21-01`, `IR-S21-02`) complete.
+  - `SELF_REVIEW:` `COMPLETE` ([S00-21/agy-review.md](../../poc-results/S00-21/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` **`APPROVED FOR PHASE 8 GIT CHECKPOINT & PR (Round 2)`** ([S00-21/agent-review.md](../../poc-results/S00-21/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` **`ACCEPTED`** (`2026-12-15T15:11:51+07:00`, [S00-21/owner-acceptance.md](../../poc-results/S00-21/owner-acceptance.md); lands on `main` upon PR merge).
+
+---
+
 ## `S00-18` & `S00-19` Phase 9 Acceptance Recorded (`DONE`) — 2026-12-15T14:36+07:00 (Asia/Saigon)
 
 1. **Current task IDs and lifecycle phase:**
