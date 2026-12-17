@@ -1,0 +1,86 @@
+[
+  {
+    "id": "S01-01",
+    "phase": "01.1",
+    "title": "Backend entry, session and progressive onboarding API",
+    "dependencies": [
+      "S00-21"
+    ],
+    "acceptance": [
+      "LP-01",
+      "LF-01",
+      "LF-02",
+      "LV-01",
+      "LV-21",
+      "E2E-01",
+      "E2E-02",
+      "E2E-10"
+    ],
+    "priority": "P0",
+    "proposedOwner": "Active agent",
+    "status": "NOT_STARTED",
+    "path": "docs/sprints/sprint-01/tasks/S01-01.md"
+  },
+  {
+    "id": "S01-02",
+    "phase": "01.1",
+    "title": "Modern Intelligence design system, Option C brand widgets and 5-tab root shell",
+    "dependencies": [
+      "S00-21"
+    ],
+    "acceptance": [
+      "LP-09",
+      "LV-20",
+      "UI-01..13",
+      "A11Y-01..12",
+      "BRAND"
+    ],
+    "priority": "P0",
+    "proposedOwner": "Active agent",
+    "status": "NOT_STARTED",
+    "path": "docs/sprints/sprint-01/tasks/S01-02.md"
+  },
+  {
+    "id": "S01-03",
+    "phase": "01.2",
+    "title": "Mobile auth (E01-E04), 6-step onboarding (E03..E03F) and settings (P06) integration",
+    "dependencies": [
+      "S01-01",
+      "S01-02"
+    ],
+    "acceptance": [
+      "LP-01",
+      "LP-09",
+      "LF-01",
+      "LF-02",
+      "LF-15",
+      "LV-01",
+      "LV-20",
+      "LV-21"
+    ],
+    "priority": "P0",
+    "proposedOwner": "Active agent",
+    "status": "NOT_STARTED",
+    "path": "docs/sprints/sprint-01/tasks/S01-03.md"
+  },
+  {
+    "id": "S01-04",
+    "phase": "01.3",
+    "title": "Sprint 01 integrated acceptance (LV-01, LV-20, LV-21), dual-OS goldens and BlueStacks verification",
+    "dependencies": [
+      "S01-03"
+    ],
+    "acceptance": [
+      "LV-01",
+      "LV-20",
+      "LV-21",
+      "E2E-01",
+      "E2E-02",
+      "E2E-10"
+    ],
+    "priority": "P0",
+    "proposedOwner": "Active agent (independent review)",
+    "status": "NOT_STARTED",
+    "path": "docs/sprints/sprint-01/tasks/S01-04.md"
+  }
+]

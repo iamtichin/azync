@@ -1,8 +1,8 @@
-# Azync Brand & Logo System (`v1.2`, Option C master)
+# Azync Brand & Logo System (`v1.2` — Official Approved Design Asset)
 
-Master mark: **Option C — Crisp Sharp Geometric** (owner-approved 2026-12-17). Rebuilt geometrically (not auto-traced) from the AZ monogram in the Page 22 crest reference, with flush top/bottom baselines, one uniform slant (`25.6°`), equal bar weights and parallel cut gaps. Ratio `1.54:1`, corner radius `3.5`.
-
-Aligned with [DESIGN_HANDOFF.md](../DESIGN_HANDOFF.md) (Modern Intelligence). Formal licensing / store sign-off (`BRAND-01..12`, `O-08`) stays gated at `REL-01`.
+- **Status:** **`OFFICIAL / ACCEPTED`** — Approved by Human Owner on `2026-12-17T13:59+07:00` (Asia/Saigon) as the canonical vector AZ brand mark and logo system for Azync product UI, Android launcher icons, splash/onboarding, and engineering handoff (`O-08` brand mark slice).
+- **Master Mark:** **Option C — Crisp Sharp Geometric** (reconstructed geometrically from the Page 22 AZ crest monogram with flush horizontal top/bottom baselines, uniform `25.6°` italic slant, equal `54u` horizontal bar weights, parallel `14u` cut gaps, ratio `1.54:1`, and crisp `R=3.5` outer corners).
+- **Authority & Remaining `REL-01` Scope:** Governed alongside [DESIGN_HANDOFF.md](../DESIGN_HANDOFF.md) (*Modern Intelligence* · *Design Foundation v1.0 / Brand v1.2*) and [OPEN_DECISIONS.md](../../decisions/OPEN_DECISIONS.md). Final CV PDF production template layouts/revision caps (`O-08` document slice) and Google Play store-release compliance packaging (`BRAND-01..12` at `REL-01`) remain separate downstream gates.
 
 ## Files
 

@@ -1,0 +1,9 @@
+# Sprint 01 exit review (owner only)
+
+- [ ] `S01-01` Backend entry, Better Auth verification/session/recovery, `GET /me`, `PATCH /onboarding` (`22`-table `FORCE RLS` + mandatory audit + `AccountDeletionService` purge parity), and `POST /account/deletion-requests` verified against real PostgreSQL `18.7` (`0` new npm dependencies, `paidProviderCalls: 0`).
+- [ ] `S01-02` Official `Modern Intelligence` 3-layer token hierarchy (`#FFFFFF` Pure White Light / `#000000` AMOLED Dark, `#6F2FE2` / `#B065FB` Violet, `#222330` Graphite, `0` drop shadows), **Option C Logo System (`v1.2`)** vector widgets & Android `108dp` adaptive launcher icon, bundled offline SIL OFL `Be Vietnam Pro` `.ttf` fonts, centralized Vietnamese `.arb` localization, and 5-destination root shell (`Home`, `Jobs`, elevated `54×54dp` center `Agent`, `Workspace`, `Profile`) verified (`0` new `pubspec.yaml` dependencies).
+- [ ] `S01-03` Full mobile auth (`LS-E01` Sign In, `LS-E02` Sign Up + Verification checkpoint, `LS-E04` Anti-enumeration Recovery), 6-step progressive onboarding (`E03..E03F` + `A04` Agent draft returning to `E03E`, `Để sau` skip on every optional step, server checkpoint resume across cold app restarts, **`0` automatic AI / `job_runs` triggered** — `LV-01`), and `LS-P06` Account Settings (Theme switch, Sign Out device-binding revocation preserving schedules vs Account Deletion full purge — `LV-21`) integrated end-to-end.
+- [ ] `S01-04` `LV-01`, `LV-20` (`320/360/393/430` widths, `1.0x/1.3x/1.6x` text scale, `>= 48dp` touch targets, `>= 4.5:1` contrast, keyboard & Android Back unsaved-edit guard), `LV-21`, dual-OS Windows/Linux Flutter `3.47.7` goldens, and Windows BlueStacks 5 (`Pie64`, `127.0.0.1:5555`) `mobile:bs:test` & `mobile:bs:smoke` verified with `0` crashes.
+- [ ] Independent review (`agent-review.md`) closed on all 4 tasks; owner reviews PRs/evidence and approves Sprint 02 entry (`Career Profile and Jobs DB feed`).
+
+**Current status: NOT_STARTED.**
