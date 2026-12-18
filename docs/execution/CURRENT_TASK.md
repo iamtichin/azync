@@ -1,5 +1,18 @@
 # Current Task
 
+## Official Brand & Logo System (`v1.2` Option C) + Sprint 01 Planning Complete — 2026-12-17T14:12+07:00
+
+- **Active branch / worktree:** `feat/brand-logo-system` in `D:\azync` (branched from `main` @ `a794ad4`, after `S00-21` PR [`#58`](https://github.com/iamtichin/azync/pull/58) passed `11/11` CI checks and merged).
+- **Completed owner-directed deliverables:**
+  1. **Official Brand & Logo System (`v1.2` — Option C Master, `ACCEPTED` `2026-12-17T13:59+07:00`):** Promoted the `25`-SVG vector suite under [docs/design/logo-system/](../design/logo-system/README.md) (`01-monogram/`, `02-app-icons/`, `03-lockups/` + `#6F2FE2` / `#B065FB` / `#222330` brand palette) into official design authority in [DESIGN_HANDOFF.md](../design/DESIGN_HANDOFF.md) and [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md) (`O-08` brand mark slice).
+  2. **Sprint 01 Backlog & Master Implementation Plan (`Entry, Session, Design System & Minimal Progressive Onboarding`):**
+     - Backlog & dependency graph: [sprint-01/BACKLOG.md](../sprints/sprint-01/BACKLOG.md), [sprint-01/DEPENDENCIES.md](../sprints/sprint-01/DEPENDENCIES.md), [sprint-01/EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md), `backlog.json`, `backlog.csv`, and task cards [S01-01](../sprints/sprint-01/tasks/S01-01.md)–[S01-04](../sprints/sprint-01/tasks/S01-04.md).
+     - Master TDD implementation plan: [2026-12-17-sprint-01-entry-session-onboarding.md](../superpowers/plans/2026-12-17-sprint-01-entry-session-onboarding.md) (`0` new npm/pubspec packages; Wave `01.1` `S01-01` Backend & `S01-02` Mobile Design System/5-Tab Shell pre-isolated with `0` shared files for parallel `/swarm` execution).
+- **Working tree invariants:** `0` product runtime/lockfile changes yet; `Azync_Final_Handoff/` (gitignored) and `poc-results/S00-01/bluestacks-check.png` (untracked) preserved untouched.
+- **Exact next action:** Owner reviews the Sprint 01 Master Implementation Plan, authorizes pushing & merging `feat/brand-logo-system` PR onto `main`, and chooses execution mode (recommended: `/swarm` parallel execution of Wave `01.1` **`S01-01` + `S01-02`**).
+
+---
+
 ## S00-21 Feasibility review and architecture finalization — 2026-12-15T15:28+07:00
 
 - **Task card:** [S00-21](../sprints/sprint-00/tasks/S00-21.md) (`Phase: 00.5`, `Priority: Owner decision / dependent slices`, `Status: DONE`, `Acceptance: ACCEPTED` per owner decision `"tôi đồng ý, hoàn tất s00-21"` at `2026-12-15T15:11:51+07:00`, taking effect on `main` upon PR merge).

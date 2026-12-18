@@ -1,0 +1,5 @@
+ID,Title,Phase,Priority,Status,Dependencies,Acceptance,Proposed owner,Task path
+S01-01,"Backend entry, session and progressive onboarding API",01.1,P0,NOT_STARTED,S00-21,LP-01;LF-01;LF-02;LV-01;LV-21;E2E-01;E2E-02;E2E-10,Active agent,docs/sprints/sprint-01/tasks/S01-01.md
+S01-02,"Modern Intelligence design system, Option C brand widgets and 5-tab root shell",01.1,P0,NOT_STARTED,S00-21,LP-09;LV-20;UI-01..13;A11Y-01..12;BRAND,Active agent,docs/sprints/sprint-01/tasks/S01-02.md
+S01-03,"Mobile auth (E01-E04), 6-step onboarding (E03..E03F) and settings (P06) integration",01.2,P0,NOT_STARTED,S01-01;S01-02,LP-01;LP-09;LF-01;LF-02;LF-15;LV-01;LV-20;LV-21,Active agent,docs/sprints/sprint-01/tasks/S01-03.md
+S01-04,"Sprint 01 integrated acceptance (LV-01, LV-20, LV-21), dual-OS goldens and BlueStacks verification",01.3,P0,NOT_STARTED,S01-03,LV-01;LV-20;LV-21;E2E-01;E2E-02;E2E-10,Active agent (independent review),docs/sprints/sprint-01/tasks/S01-04.md
