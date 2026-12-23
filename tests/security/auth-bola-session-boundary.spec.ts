@@ -227,10 +227,23 @@ describe('P08.1 Auth, BOLA, property filtering, and mass-assignment boundaries',
     expect(body).toEqual({
       userId: 'usr_alpha_1',
       accountId: 'acct_alpha',
+      accountEpoch: 1,
       email: 'alice@example.invalid',
       emailVerified: true,
       displayName: 'Alice Synthetic',
       role: 'user',
+      onboarding: {
+        currentStep: 'E03',
+        isCompleted: false,
+        completedAt: null,
+        skippedSteps: [],
+        careerGoal: null,
+        careerContext: null,
+        agentDraft: null,
+        notificationChoice: 'unset',
+        version: 0,
+        updatedAt: null,
+      },
     });
     expect(body).not.toHaveProperty('password');
     expect(body).not.toHaveProperty('passwordHash');

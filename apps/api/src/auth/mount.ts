@@ -13,6 +13,7 @@ import { AppModule } from '../app.module.js';
 import type { AccountDeletionService } from '../security/deletion-coordinator.js';
 import type { NotificationService } from '../notifications/index.js';
 import type { AzyncAuthInstance } from './better-auth.js';
+import type { FakeAuthMailer } from './fake-mailer.js';
 import { SafeErrorExceptionFilter } from './safe-error.filter.js';
 
 export interface ConfigureApiAppOptions {
@@ -52,6 +53,13 @@ function resolveRouteGroup(rawUrl: string | undefined): string {
   if (pathname === '/ops' || pathname.startsWith('/ops/')) return 'ops';
   if (pathname === '/api/auth' || pathname.startsWith('/api/auth/')) return 'auth';
   if (pathname === '/me' || pathname.startsWith('/me/')) return 'me';
+  if (pathname === '/onboarding' || pathname.startsWith('/onboarding/')) return 'onboarding';
+  if (
+    pathname === '/account/deletion-requests' ||
+    pathname.startsWith('/account/deletion-requests/')
+  ) {
+    return 'me';
+  }
   if (pathname === '/synthetic-items' || pathname.startsWith('/synthetic-items/')) {
     return 'synthetic_items';
   }
@@ -170,6 +178,7 @@ export interface StartAzyncApiServerOptions {
   auditRepo?: PgAuditTrailRepository;
   deletionService?: AccountDeletionService;
   notificationService?: NotificationService;
+  mailer?: FakeAuthMailer;
   logger?: SafeLogger;
   telemetry?: TelemetryRuntime;
   metricsRegistry?: LowCardinalityMetricsRegistry;
@@ -187,6 +196,7 @@ export async function startAzyncApiServer(options: StartAzyncApiServerOptions = 
     ...(options.auditRepo ? { auditRepo: options.auditRepo } : {}),
     ...(options.deletionService ? { deletionService: options.deletionService } : {}),
     ...(options.notificationService ? { notificationService: options.notificationService } : {}),
+    ...(options.mailer ? { mailer: options.mailer } : {}),
     ...(options.logger ? { logger: options.logger } : {}),
     ...(options.telemetry ? { telemetry: options.telemetry } : {}),
     ...(options.metricsRegistry ? { metricsRegistry: options.metricsRegistry } : {}),

@@ -739,3 +739,22 @@ export type NotificationRow = typeof notifications.$inferSelect;
 export type NewNotificationRow = typeof notifications.$inferInsert;
 export type NotificationDeliveryRow = typeof notificationDeliveries.$inferSelect;
 export type NewNotificationDeliveryRow = typeof notificationDeliveries.$inferInsert;
+
+export const accountOnboardingStates = pgTable('account_onboarding_states', {
+  accountId: text('account_id')
+    .primaryKey()
+    .references(() => accounts.id, { onDelete: 'cascade' }),
+  currentStep: text('current_step').notNull().default('E03'),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+  skippedSteps: jsonb('skipped_steps').$type<string[]>().notNull().default([]),
+  careerGoal: jsonb('career_goal').$type<Record<string, unknown> | null>(),
+  careerContext: jsonb('career_context').$type<Record<string, unknown> | null>(),
+  agentDraft: jsonb('agent_draft').$type<Record<string, unknown> | null>(),
+  notificationChoice: text('notification_choice').notNull().default('unset'),
+  version: integer('version').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+});
+
+export type AccountOnboardingStateRow = typeof accountOnboardingStates.$inferSelect;
+export type NewAccountOnboardingStateRow = typeof accountOnboardingStates.$inferInsert;

@@ -22,16 +22,20 @@ import {
   OpsController,
   TELEMETRY_RUNTIME,
 } from './observability/index.js';
+import type { AzyncAuthInstance } from './auth/better-auth.js';
 import {
   AUDIT_REPO,
-  AUTH_INSTANCE,
   AuthProtectedController,
-  AuthSessionGuard,
-  type AzyncAuthInstance,
-  DB_CLIENT,
   DELETION_SERVICE,
-  SAFE_LOGGER,
-} from './auth/index.js';
+} from './auth/controller.js';
+import {
+  DevSyntheticMailboxController,
+  FAKE_AUTH_MAILER,
+} from './auth/dev-mailbox.controller.js';
+import type { FakeAuthMailer } from './auth/fake-mailer.js';
+import { AUTH_INSTANCE, AuthSessionGuard, DB_CLIENT } from './auth/guard.js';
+import { ONBOARDING_SERVICE, OnboardingService } from './auth/onboarding.service.js';
+import { SAFE_LOGGER } from './auth/safe-error.filter.js';
 
 export interface AppModuleOptions {
   auth?: AzyncAuthInstance;
@@ -39,6 +43,7 @@ export interface AppModuleOptions {
   auditRepo?: PgAuditTrailRepository;
   deletionService?: AccountDeletionService;
   notificationService?: NotificationService;
+  mailer?: FakeAuthMailer;
   logger?: SafeLogger;
   telemetry?: TelemetryRuntime;
   metricsRegistry?: LowCardinalityMetricsRegistry;
@@ -51,11 +56,14 @@ export interface AppModuleOptions {
     OpsController,
     AuthProtectedController,
     NotificationController,
+    DevSyntheticMailboxController,
   ],
   providers: [
     AppService,
     AuthSessionGuard,
     OperatorRoleGuard,
+    OnboardingService,
+    { provide: ONBOARDING_SERVICE, useExisting: OnboardingService },
     { provide: METRICS_REGISTRY, useFactory: () => createDefaultMetricsRegistry() },
   ],
 })
@@ -66,6 +74,8 @@ export class AppModule {
       AppService,
       AuthSessionGuard,
       OperatorRoleGuard,
+      OnboardingService,
+      { provide: ONBOARDING_SERVICE, useExisting: OnboardingService },
       { provide: METRICS_REGISTRY, useValue: metricsRegistry },
       ...(options.auth ? [{ provide: AUTH_INSTANCE, useValue: options.auth }] : []),
       ...(options.db ? [{ provide: DB_CLIENT, useValue: options.db }] : []),
@@ -76,6 +86,7 @@ export class AppModule {
       ...(options.notificationService
         ? [{ provide: NOTIFICATION_SERVICE, useValue: options.notificationService }]
         : []),
+      ...(options.mailer ? [{ provide: FAKE_AUTH_MAILER, useValue: options.mailer }] : []),
       ...(options.logger ? [{ provide: SAFE_LOGGER, useValue: options.logger }] : []),
       ...(options.telemetry ? [{ provide: TELEMETRY_RUNTIME, useValue: options.telemetry }] : []),
     ];
@@ -88,6 +99,7 @@ export class AppModule {
         OpsController,
         AuthProtectedController,
         NotificationController,
+        DevSyntheticMailboxController,
       ],
       providers,
     };

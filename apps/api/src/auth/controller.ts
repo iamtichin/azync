@@ -28,13 +28,19 @@ import {
 } from '@azync/security';
 import type { AccountDeletionService } from '../security/deletion-coordinator.js';
 import {
+  AUDIT_REPO,
   AuthSessionGuard,
   DB_CLIENT,
   type AuthenticatedRequest,
   type AuthPrincipal,
 } from './guard.js';
+import {
+  defaultOnboardingStateView,
+  ONBOARDING_SERVICE,
+  OnboardingService,
+} from './onboarding.service.js';
 
-export const AUDIT_REPO = Symbol('AZYNC_AUDIT_REPO');
+export { AUDIT_REPO };
 export const DELETION_SERVICE = Symbol('AZYNC_DELETION_SERVICE');
 
 const UpdateMeSchema = z
@@ -63,19 +69,57 @@ export class AuthProtectedController {
     @Optional() @Inject(DB_CLIENT) private readonly db?: AzyncDatabase,
     @Optional() @Inject(AUDIT_REPO) private readonly auditRepo?: PgAuditTrailRepository,
     @Optional() @Inject(DELETION_SERVICE) private readonly deletionService?: AccountDeletionService,
+    @Optional() @Inject(ONBOARDING_SERVICE) private readonly onboardingService?: OnboardingService,
   ) {}
 
   @Get('me')
-  getMe(@Req() req: AuthenticatedRequest) {
+  async getMe(@Req() req: AuthenticatedRequest) {
     const principal = requirePrincipal(req);
+    let accountEpoch = 1;
+    if (this.db && typeof (this.db as { select?: unknown }).select === 'function') {
+      const [acct] = await this.db
+        .select({ accountEpoch: accounts.accountEpoch })
+        .from(accounts)
+        .where(eq(accounts.id, principal.accountId))
+        .limit(1);
+      if (acct?.accountEpoch) {
+        accountEpoch = acct.accountEpoch;
+      }
+    }
+    const onboarding = this.onboardingService
+      ? await this.onboardingService.getForAccount(principal.accountId)
+      : defaultOnboardingStateView();
+
     return {
       userId: principal.userId,
       accountId: principal.accountId,
+      accountEpoch,
       email: principal.email,
       emailVerified: principal.emailVerified,
       displayName: principal.name,
       role: principal.role,
+      onboarding,
     };
+  }
+
+  @Patch('onboarding')
+  async patchOnboarding(@Req() req: AuthenticatedRequest, @Body() body: unknown) {
+    const principal = requirePrincipal(req);
+    if (!this.onboardingService) {
+      throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Onboarding service is not configured');
+    }
+    const requestIdHeader = req.headers['x-request-id'];
+    const requestId =
+      typeof requestIdHeader === 'string' && requestIdHeader.trim().length > 0
+        ? requestIdHeader.trim()
+        : null;
+
+    return this.onboardingService.patchForAccount({
+      accountId: principal.accountId,
+      actorRole: principal.role,
+      requestId,
+      rawBody: body,
+    });
   }
 
   @Patch('me')
@@ -146,6 +190,16 @@ export class AuthProtectedController {
   @Post('me/delete')
   @HttpCode(200)
   async deleteMe(@Req() req: AuthenticatedRequest, @Body() body: unknown) {
+    return this.handleAccountDeletion(req, body);
+  }
+
+  @Post('account/deletion-requests')
+  @HttpCode(200)
+  async requestAccountDeletionAlias(@Req() req: AuthenticatedRequest, @Body() body: unknown) {
+    return this.handleAccountDeletion(req, body);
+  }
+
+  private async handleAccountDeletion(req: AuthenticatedRequest, body: unknown) {
     const principal = requirePrincipal(req);
     const parsed = DeleteMeSchema.safeParse(body ?? {});
     if (!parsed.success) {
