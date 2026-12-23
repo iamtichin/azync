@@ -18,13 +18,13 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "REVIEW",
     "path": "docs/sprints/sprint-01/tasks/S01-01.md"
   },
   {
     "id": "S01-02",
     "phase": "01.1",
-    "title": "Modern Intelligence design system, Option C brand widgets and 5-tab root shell",
+    "title": "Modern Intelligence design system, Option C brand widgets, Android/iOS adaptive seams and 5-tab root shell",
     "dependencies": [
       "S00-21"
     ],
@@ -37,7 +37,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "REVIEW",
     "path": "docs/sprints/sprint-01/tasks/S01-02.md"
   },
   {
@@ -82,5 +82,23 @@
     "proposedOwner": "Active agent (independent review)",
     "status": "NOT_STARTED",
     "path": "docs/sprints/sprint-01/tasks/S01-04.md"
+  },
+  {
+    "id": "S01-05",
+    "phase": "01.S",
+    "title": "Space design authority ingestion (Pages 12-17) and Android/iOS adaptive reconciliation",
+    "dependencies": [
+      "S01-02"
+    ],
+    "acceptance": [
+      "UI-01..13",
+      "A11Y-01..12",
+      "BRAND-01..12",
+      "LV-20"
+    ],
+    "priority": "P1 conditional",
+    "proposedOwner": "Active agent (triggered on Owner Space export)",
+    "status": "BLOCKED",
+    "path": "docs/sprints/sprint-01/tasks/S01-05.md"
   }
 ]

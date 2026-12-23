@@ -16,17 +16,21 @@ bool isAllowedDeepLinkRoute(String route) {
     return false;
   }
   const exactRoutes = <String>{
-    '/today',
+    '/home',
     '/jobs',
-    '/documents',
-    '/activity',
+    '/agent',
+    '/workspace',
     '/profile',
     '/profile/settings',
+    // Legacy PoC aliases retained for backwards-compatible recovery payloads.
+    '/today',
+    '/documents',
+    '/activity',
   };
   if (exactRoutes.contains(route)) return true;
 
   final paramRe = RegExp(
-    r'^/(?:today/task|jobs/detail|documents/preview|activity/run)/[a-zA-Z0-9_-]{1,64}$',
+    r'^/(?:home/task|agent/run|workspace/preview|today/task|jobs/detail|documents/preview|activity/run)/[a-zA-Z0-9_-]{1,64}$',
   );
   return paramRe.hasMatch(route);
 }
@@ -404,7 +408,7 @@ class NotificationRecoveryCoordinator {
             : const <String, dynamic>{};
         final preservedRoute = (isSameTask && !isTerminal)
             ? existingSaved.activeRoute
-            : '/today/task/${primaryTask.taskId}';
+            : '/home/task/${primaryTask.taskId}';
         if (!_isSameSession(startState)) {
           return false;
         }

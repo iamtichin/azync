@@ -1,5 +1,35 @@
 # Current Task
 
+## Sprint 01 Wave `01.1` (`S01-01` & `S01-02`) Phases 1–8 Complete (`REVIEW`) + `S01-05` Space Intake Staged — 2026-12-23T11:52+07:00
+
+- **Active branch / worktree state:** `D:\azync` on `feat/s01-02-design-system-shell` (branched from `main` @ `4b215c7`, after PR [`#59`](https://github.com/iamtichin/azync/pull/59) merged) + landed parallel backend branch `feat/s01-01-entry-onboarding-api` @ `ef101da` (reviewed commit `dcfd116` + Round 2 `agent-review.md` commit `ef101da`, `0` file overlap with `S01-02`).
+- **Parallel Task A (`S01-01` — `Backend entry, session and progressive onboarding API`, P0, `Status: REVIEW`):**
+  - **Task card & branch:** [S01-01](../sprints/sprint-01/tasks/S01-01.md) on `feat/s01-01-entry-onboarding-api` (`ef101da`; `0` new external npm packages, `paidProviderCalls: 0`).
+  - **Scope delivered:** `@azync/contracts` onboarding & `/me` schemas (`packages/contracts/src/onboarding.ts`), Drizzle migration `0010_account_onboarding_states.sql` (`22` `FORCE ROW LEVEL SECURITY` tables in `RLS_ENABLED_TABLES` + `AccountDeletionService` purge), `OnboardingService` (`GET /me`, idempotent `PATCH /onboarding` with `FOR UPDATE` + `VERSION_CONFLICT` + non-regression + masked `onboarding.checkpoint_saved` audit + `0` `job_runs`/`discovery_runs`/`usage_events`), `POST /account/deletion-requests`, fail-closed `GET /api/dev/synthetic-auth-outbox` (`404` unless `AZYNC_DEV_AUTH_MAILBOX === 'true' && NODE_ENV !== 'production'`), `resolveRouteGroup` `/api/dev` & `/onboarding` mapping, `apps/api/src/main.ts` runtime service wiring, and unit/security/Testcontainers `postgres:18.7` tests.
+  - **Evidence (`feat/s01-01-entry-onboarding-api`):** `poc-results/S01-01/report.md`, `poc-results/S01-01/agy-review.md`, `poc-results/S01-01/agent-review.md`, `poc-results/S01-01/pr-summary.md`.
+- **Parallel Task B (`S01-02` — `Modern Intelligence design system, Option C brand widgets, Android/iOS adaptive seams and 5-tab root shell`, P0, `Status: REVIEW`):**
+  - **Task card & branch:** [S01-02](../sprints/sprint-01/tasks/S01-02.md) on `feat/s01-02-design-system-shell` (`0` new `pubspec.yaml`/`pubspec.lock` packages, `0` backend/TS edits).
+  - **Scope delivered:** 3-layer `Modern Intelligence` tokens (`#FFFFFF` Pure White Light / `#000000` AMOLED Dark, `#6F2FE2` / `#B065FB` Violet, `#222330` Graphite, `elevation: 0`), dual-platform Android/iOS `.adaptive` seams (`minTouchTargetAndroid = 48` / `minTouchTargetIos = 44`, `cupertinoOverrideTheme`, `pageTransitionsTheme`, `azync_adaptive_controls.dart` tagged with `shortcut` for `S01-05`), offline SIL OFL `Be Vietnam Pro` `.ttf` fonts + `256×256` RGBA `agent_robot_mascot.png`, Option C `CustomPainter` widgets (`AzyncBadgeVariant.amoled` `#14151C`), Android `108dp` adaptive launcher XML, centralized Vietnamese `app_vi.arb` + `AzyncLocalizations.delegate`, 5-tab `AzyncShellScaffold` (`/home`, `/jobs`, elevated `54×54dp` `/agent`, `/workspace`, `/profile`), and dual-OS Windows/Linux `0%`-drift goldens.
+  - **Evidence:** [S01-02/report.md](../../poc-results/S01-02/report.md), [S01-02/agy-review.md](../../poc-results/S01-02/agy-review.md), [S01-02/agent-review.md](../../poc-results/S01-02/agent-review.md), [S01-02/pr-summary.md](../../poc-results/S01-02/pr-summary.md).
+- **Event-Triggered Task `S01-05` (`Space design authority ingestion & Android/iOS adaptive reconciliation`, P1 conditional, `Status: BLOCKED`):**
+  - **Task card:** [S01-05](../sprints/sprint-01/tasks/S01-05.md) added across Sprint 01 plan, backlog, DAG (`DEPENDENCIES.md`), `EXIT_GATE.md`, and `PRODUCT_SEQUENCE.md` (`BLOCKED` awaiting Owner verbatim export of Space Pages `12–17`; non-blocking for `S01-03`/`S01-04` and carries forward into Sprints `02–07` if still pending at Sprint 01 exit).
+- **Working tree invariants:** Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and ignored `Azync_Final_Handoff/` preserved untouched; `docker ps -a` shows `0` leftover Azync test/golden containers.
+
+### Wave `01.1` (`S01-01` + `S01-02`) Phase Checklist
+- [x] **1. Context recovery:** synced `main` @ `4b215c7` (`PR #59`), verified `S00-21` prerequisites & Brand Logo System `v1.2`, and separated `S01-01` (`share`) vs `S01-02` (`inherit`) scopes (`0` shared product files).
+- [x] **2. Planning & `/swarm` setup:** updated Sprint 01 plan/backlog/DAG with dual-platform Android/iOS adaptive seams and event-triggered `S01-05` Space intake; dispatched `s01-01-worker` & `s01-02-worker` (`Gemini Hydrogen Medium`), cold-context `verifier-4` (`Gemini Carbon High`), and `monitor-4`.
+- [x] **3. Implementation & Round 1 remediation:** `s01-01-worker` delivered `S01-01` + closed `IR-S01-01-01..04`; `s01-02-worker` delivered `S01-02` + closed `IR-S01-02-01..06` (including Linux Docker goldens & Android/iOS `.adaptive` seams).
+- [x] **4. Testing:** full post-remediation checks passed cleanly (`S01-01` unit `17/17` / `67`, security `16/16` / `66`, Testcontainers integration `3/3` / `10` without extra timeout CLI flags, `0` containers; `S01-02` Windows & Linux Docker `flutter test` `47/47` without `--update-goldens`, `flutter analyze` `0`, `s00-16` parity `6/6`, `0` new deps).
+- [x] **5. Self-review:** recorded in `poc-results/S01-01/agy-review.md` (`feat/s01-01-entry-onboarding-api`) and [S01-02/agy-review.md](../../poc-results/S01-02/agy-review.md).
+- [x] **6. Independent review/remediation:** cold-context `verifier-4` closed Round 1 & Round 2 (`#242`, `APPROVED FOR PHASE 8 LOCAL CHECKPOINT`) in `poc-results/S01-01/agent-review.md` (`feat/s01-01-entry-onboarding-api`) and [S01-02/agent-review.md](../../poc-results/S01-02/agent-review.md).
+- [x] **7. Evidence validation:** reconciled `poc-results/S01-01/*`, `poc-results/S01-02/*`, `docs/sprints/sprint-01/*`, `docs/execution/*`, `python tools/validate_handoff.py`, `pnpm poc:validate`, `git diff --check`.
+- [x] **8. Git checkpoint:** `feat/s01-01-entry-onboarding-api` committed (`ef101da`, `0` docs overlap) and `feat/s01-02-design-system-shell` committed locally (push/PR awaiting explicit owner authorization).
+- [ ] **9. Owner acceptance:** owner reviews both `S01-01` & `S01-02` diffs/PRs and accepts them to unblock Wave `01.2` **`S01-03`**.
+
+**Exact next action:** Owner authorizes pushing `feat/s01-01-entry-onboarding-api` & `feat/s01-02-design-system-shell` to open PRs (and once merged/`ACCEPTED`, start Wave `01.2` **`S01-03`**; run **`S01-05`** whenever Space Pages `12–17` arrive).
+
+---
+
 ## Official Brand & Logo System (`v1.2` Option C) + Sprint 01 Planning Complete — 2026-12-17T14:12+07:00
 
 - **Active branch / worktree:** `feat/brand-logo-system` in `D:\azync` (branched from `main` @ `a794ad4`, after `S00-21` PR [`#58`](https://github.com/iamtichin/azync/pull/58) passed `11/11` CI checks and merged).

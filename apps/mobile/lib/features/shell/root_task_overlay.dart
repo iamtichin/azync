@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
 import 'package:mobile/core/theme/app_theme.dart';
+import 'package:mobile/core/theme/component_tokens.dart';
+import 'package:mobile/core/theme/semantic_tokens.dart';
 
 class ActiveTaskOverlayState {
   const ActiveTaskOverlayState({
@@ -70,8 +72,14 @@ class RootTaskOverlay extends ConsumerWidget {
             bottom: 84,
             child: Material(
               key: const Key('root_task_overlay'),
-              elevation: 4,
-              borderRadius: BorderRadius.circular(AzyncTokens.radiusMd),
+              elevation: AzyncComponentTokens.elevation,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AzyncComponentTokens.cardRadius),
+                side: BorderSide(
+                  color: AzyncSemanticColors.of(context).borderHairline,
+                  width: AzyncComponentTokens.hairlineBorderWidth,
+                ),
+              ),
               color: Theme.of(context).colorScheme.secondaryContainer,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

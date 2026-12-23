@@ -1,5 +1,36 @@
 # Active Agent Handoff
 
+## Sprint 01 Wave `01.1` (`S01-01` & `S01-02`) Phases 1–8 Complete (`REVIEW`) + `S01-05` Planned — 2026-12-23T11:52+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - **`S01-01`** (`Backend entry, session and progressive onboarding API`, Wave `01.1`): **Phases 1–8 complete (`Status: REVIEW`, Round 2 `INDEPENDENT_REVIEW` approved in `poc-results/S01-01/agent-review.md` on `feat/s01-01-entry-onboarding-api`)**.
+   - **`S01-02`** (`Modern Intelligence design system, Option C brand widgets, Android/iOS adaptive seams and 5-tab root shell`, Wave `01.1`): **Phases 1–8 complete (`Status: REVIEW`, Round 2 `INDEPENDENT_REVIEW` approved in [S01-02/agent-review.md](../../poc-results/S01-02/agent-review.md))**.
+   - **`S01-05`** (`Space design authority ingestion (Pages 12–17) and Android/iOS adaptive reconciliation`, Wave `01.S`): **`BLOCKED`** event-triggered milestone added to Sprint 01 plan/backlog/DAG (activates when owner sends Space Pages `12–17`; carries forward into Sprint `02–07` if unavailable before Sprint 01 close).
+2. **Branch and commit SHA:**
+   - `feat/s01-01-entry-onboarding-api` @ `ef101da` (code verified at `dcfd116` + `agent-review.md` checkpoint `ef101da`, branched from `main` @ `4b215c7`; `0` shared files with `S01-02`).
+   - `feat/s01-02-design-system-shell` in `D:\azync` (branched from `main` @ `4b215c7`, local Phase 8 commit).
+3. **Working tree and clean scope:**
+   - `feat/s01-01-entry-onboarding-api` contains only `S01-01` scoped changes (`packages/{contracts,database}`, `apps/api/src`, `tests/`, `poc-results/S01-01/`).
+   - `feat/s01-02-design-system-shell` contains `S01-02` scoped mobile UI (`apps/mobile/`), `poc-results/S01-02/`, Sprint 01 `S01-05` plan updates (`docs/sprints/`, `docs/superpowers/plans/`), and `docs/execution/`.
+   - Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched; `0` new external npm/Dart deps; `paidProviderCalls: 0`.
+4. **Completed work:**
+   - Executed Wave `01.1` in parallel via `/swarm` (`s01-01-worker`, `s01-02-worker`, cold-context `verifier-4`, `monitor-4`), closed all Round 1 findings (`IR-S01-01-01..04` and `IR-S01-02-01..06`), landed `feat/s01-01-entry-onboarding-api`, shut down swarm cleanly, and reconciled Sprint 01 execution docs (`S01-05` event-triggered wave included).
+5. **Remaining work:** Owner push/PR authorization for `feat/s01-01-entry-onboarding-api` and `feat/s01-02-design-system-shell`, CI run + owner merge & acceptance, then Wave `01.2` **`S01-03`** (and **`S01-05`** whenever Space Pages `12–17` arrive).
+6. **Actual check results:**
+   - **`S01-01` (`verifier-4` `#242`):** `pnpm check:ts`, `pnpm exec eslint scripts tools packages apps tests`, root unit `17/17` (`67/67`), security `16/16` (`66/66`, `22` RLS tables), Testcontainers `postgres:18.7` integration `3/3` (`10/10`: `s01-01` `2/2`, `s00-15` `3/3` without extra CLI `--testTimeout`, `s00-11` `5/5`), `0` leftover containers. *(Known caveat: `tools/smoke-built.mjs` `15000ms` timeout can flake cold on Windows `C:` worktree; direct `apps/worker/dist/main.js` exited `0`.)*
+   - **`S01-02` + Docs (post-final edit in `D:\azync`):** `node tools/check-flutter-version.mjs` (`3.47.7`), `flutter analyze` (`0`), `pnpm mobile:test` Windows (`47/47`, goldens match without `--update-goldens`), Linux Docker `ghcr.io/gmeligio/flutter-android:3.47.7` `flutter test` (`47/47` without `--update-goldens`, `0` containers), `vitest run tests/unit/s00-16-observability-acceptance.spec.ts` (`6/6`), `python tools/validate_handoff.py` (`PASS`), `pnpm poc:validate` (`PASS`), Sprint 01 5-task DAG & link validation (`PASS`), `git diff --check` (`0`).
+7. **Evidence file paths:** `poc-results/S01-01/{agent-review.md,report.md}` (on `feat/s01-01-entry-onboarding-api`), [S01-02/agent-review.md](../../poc-results/S01-02/agent-review.md), [S01-02/report.md](../../poc-results/S01-02/report.md), [S01-05.md](../sprints/sprint-01/tasks/S01-05.md), [BACKLOG.md](../sprints/sprint-01/BACKLOG.md).
+8. **Known blockers:** `S01-05` is `BLOCKED` waiting for owner Space Pages `12–17` export (does not block `S01-01`–`S01-04`).
+9. **Pending decisions:** Owner authorization to push `feat/s01-01-entry-onboarding-api` and `feat/s01-02-design-system-shell` & open PRs, followed by Phase 9 acceptance of `S01-01` & `S01-02` (`REL-01` gates remain downstream).
+10. **Exact next action:** Owner authorizes pushing both Wave `01.1` branches (`feat/s01-01-entry-onboarding-api` and `feat/s01-02-design-system-shell`) for CI + merge review, unlocking Wave `01.2` **`S01-03`**.
+
+- **Review Status:**
+  - `SELF_REVIEW:` `COMPLETE` (`poc-results/S01-01/agy-review.md` on `feat/s01-01-entry-onboarding-api`, [S01-02/agy-review.md](../../poc-results/S01-02/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`** (`verifier-4`, cold-context Round 2 in `poc-results/S01-01/agent-review.md` & [S01-02/agent-review.md](../../poc-results/S01-02/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
 ## Official Brand & Logo System (`v1.2` Option C) + Sprint 01 Master Plan Checkpointed — 2026-12-17T14:12+07:00 (Asia/Saigon)
 
 1. **Current task IDs and lifecycle phase:**

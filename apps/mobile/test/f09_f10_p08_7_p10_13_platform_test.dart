@@ -6,9 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
 import 'package:mobile/core/lifecycle/task_state_store.dart';
+import 'package:mobile/core/l10n/azync_localizations.dart';
 import 'package:mobile/core/router/app_router.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
-import 'package:mobile/core/theme/app_theme.dart';
 
 String _readRepoFile(String relativeFromMobile) {
   final candidates = <String>[
@@ -31,7 +31,7 @@ void main() {
         (tester) async {
       for (final scale in <double>[1.0, 1.3, 2.0]) {
         for (final mode in <ThemeMode>[ThemeMode.light, ThemeMode.dark]) {
-          final router = createAppRouter(initialLocation: '/today');
+          final router = createAppRouter(initialLocation: '/home');
           await tester.pumpWidget(
             ProviderScope(
               overrides: <Override>[
@@ -51,7 +51,7 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(tester.takeException(), isNull);
-          expect(find.text(AzyncStringsVi.tabToday), findsOneWidget);
+          expect(find.text(AzyncLocalizationsVi.navHome), findsOneWidget);
         }
       }
     });
