@@ -1,3 +1,6 @@
+import { rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
@@ -16,6 +19,13 @@ import {
   FakeAuthMailer,
   validateAuthSecret,
 } from './auth/index.js';
+import { NotificationService } from './notifications/index.js';
+import {
+  AccountDeletionService,
+  FakeProcessorDeletionSink,
+  FileDeletionTombstoneJournal,
+  type AccountArtifactPurgePort,
+} from './security/index.js';
 
 const logger = createSafeLogger({ service: 'api' });
 const metricsRegistry = createDefaultMetricsRegistry();
@@ -59,10 +69,29 @@ if (databaseUrl) {
   const baseURL = process.env.AUTH_BASE_URL?.trim() || `http://127.0.0.1:${port}`;
   auth = createAzyncAuth({ db: conn.db, secret, baseURL, mailer, logger });
   const auditRepo = new PgAuditTrailRepository(conn.db);
+  const notificationService = new NotificationService(conn.db);
+  const runtimeStateDir =
+    process.env.AZYNC_ARTIFACT_STORAGE_DIR?.trim() || path.join(tmpdir(), 'azync-api-runtime');
+  const artifactPurge: AccountArtifactPurgePort = {
+    purgeAccountArtifacts(accountId: string): number {
+      const targetDir = path.join(runtimeStateDir, 'artifacts', accountId);
+      rmSync(targetDir, { recursive: true, force: true });
+      return 0;
+    },
+  };
+  const deletionService = new AccountDeletionService(
+    conn.db,
+    artifactPurge,
+    new FakeProcessorDeletionSink(),
+    new FileDeletionTombstoneJournal(path.join(runtimeStateDir, 'deletion-tombstones.jsonl')),
+  );
   moduleRef = AppModule.forRoot({
     auth,
     db: conn.db,
     auditRepo,
+    deletionService,
+    notificationService,
+    mailer,
     logger,
     metricsRegistry,
     ...(telemetry ? { telemetry } : {}),

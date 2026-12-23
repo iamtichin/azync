@@ -1,5 +1,5 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import {
   OnboardingAgentDraftSchema,
   OnboardingCareerContextSchema,
@@ -151,6 +151,8 @@ export class OnboardingService {
         now,
       },
       async (tx) => {
+        await tx.execute(sql`SELECT id FROM accounts WHERE id = ${params.accountId} FOR UPDATE`);
+
         const [existing] = await tx
           .select()
           .from(accountOnboardingStates)

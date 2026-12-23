@@ -52,6 +52,7 @@ function resolveRouteGroup(rawUrl: string | undefined): string {
   if (pathname === '/metrics') return 'metrics';
   if (pathname === '/ops' || pathname.startsWith('/ops/')) return 'ops';
   if (pathname === '/api/auth' || pathname.startsWith('/api/auth/')) return 'auth';
+  if (pathname === '/api/dev' || pathname.startsWith('/api/dev/')) return 'dev_mailbox';
   if (pathname === '/me' || pathname.startsWith('/me/')) return 'me';
   if (pathname === '/onboarding' || pathname.startsWith('/onboarding/')) return 'onboarding';
   if (

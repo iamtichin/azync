@@ -75,31 +75,7 @@ export class AuthProtectedController {
   @Get('me')
   async getMe(@Req() req: AuthenticatedRequest) {
     const principal = requirePrincipal(req);
-    let accountEpoch = 1;
-    if (this.db && typeof (this.db as { select?: unknown }).select === 'function') {
-      const [acct] = await this.db
-        .select({ accountEpoch: accounts.accountEpoch })
-        .from(accounts)
-        .where(eq(accounts.id, principal.accountId))
-        .limit(1);
-      if (acct?.accountEpoch) {
-        accountEpoch = acct.accountEpoch;
-      }
-    }
-    const onboarding = this.onboardingService
-      ? await this.onboardingService.getForAccount(principal.accountId)
-      : defaultOnboardingStateView();
-
-    return {
-      userId: principal.userId,
-      accountId: principal.accountId,
-      accountEpoch,
-      email: principal.email,
-      emailVerified: principal.emailVerified,
-      displayName: principal.name,
-      role: principal.role,
-      onboarding,
-    };
+    return this.buildMeProfileResponse(principal, principal.name);
   }
 
   @Patch('onboarding')
@@ -177,13 +153,34 @@ export class AuthProtectedController {
       },
     );
 
+    return this.buildMeProfileResponse(principal, parsed.data.displayName);
+  }
+
+  private async buildMeProfileResponse(principal: AuthPrincipal, displayName: string) {
+    let accountEpoch = 1;
+    if (this.db && typeof (this.db as { select?: unknown }).select === 'function') {
+      const [acct] = await this.db
+        .select({ accountEpoch: accounts.accountEpoch })
+        .from(accounts)
+        .where(eq(accounts.id, principal.accountId))
+        .limit(1);
+      if (acct?.accountEpoch) {
+        accountEpoch = acct.accountEpoch;
+      }
+    }
+    const onboarding = this.onboardingService
+      ? await this.onboardingService.getForAccount(principal.accountId)
+      : defaultOnboardingStateView();
+
     return {
       userId: principal.userId,
       accountId: principal.accountId,
+      accountEpoch,
       email: principal.email,
       emailVerified: principal.emailVerified,
-      displayName: parsed.data.displayName,
+      displayName,
       role: principal.role,
+      onboarding,
     };
   }
 

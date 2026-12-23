@@ -256,7 +256,9 @@ describe('S01-01 Entry, Session & Progressive Onboarding Integration (PostgreSQL
     });
     expect(zeroAiCheck).toEqual({ jobs: 0, disc: 0, usage: 0 });
 
-    // 7. Stale expectedVersion fails with VERSION_CONFLICT (409)
+    // 7. Stale expectedVersion fails with VERSION_CONFLICT (409),
+    //    completed non-regression fails with VALIDATION_FAILED (400),
+    //    and idempotent completed retry preserves version (4).
     const staleRes = await fetch(`${baseUrl}/onboarding`, {
       method: 'PATCH',
       headers: {
@@ -270,6 +272,35 @@ describe('S01-01 Entry, Session & Progressive Onboarding Integration (PostgreSQL
     });
     expect(staleRes.status).toBe(409);
     expect((await staleRes.json()).errorCode).toBe('VERSION_CONFLICT');
+
+    const regressRes = await fetch(`${baseUrl}/onboarding`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${bearer}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        nextStep: 'E03B',
+        expectedVersion: 4,
+      }),
+    });
+    expect(regressRes.status).toBe(400);
+    expect((await regressRes.json()).errorCode).toBe('VALIDATION_FAILED');
+
+    const idempotentRetry = await fetch(`${baseUrl}/onboarding`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${bearer}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        nextStep: 'COMPLETED',
+        notificationChoice: 'skipped',
+        expectedVersion: 4,
+      }),
+    });
+    expect(idempotentRetry.status).toBe(200);
+    expect((await idempotentRetry.json()).version).toBe(4);
 
     // 8. Seed a device binding and schedule definition, then Sign Out
     const now = new Date();
@@ -372,5 +403,78 @@ describe('S01-01 Entry, Session & Progressive Onboarding Integration (PostgreSQL
       sessionCount: 0,
       ledgerCount: 1,
     });
+  }, 60_000);
+
+  it('serializes concurrent initial PATCH /onboarding (no 500) and enforces LF-01 password-reset anti-enumeration & session revocation', async () => {
+    const betaEmail = 'beta.synthetic@example.invalid';
+    const betaPass1 = 'SyntheticBetaPass!2026';
+    const betaPass2 = 'SyntheticBetaPassNew!2026';
+
+    const signUp = await fetch(`${baseUrl}/api/auth/sign-up/email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: betaEmail, password: betaPass1, name: 'Beta Synthetic' }),
+    });
+    expect(signUp.status).toBe(200);
+
+    const verifMail = mailer.getLatest('verification', betaEmail);
+    expect(verifMail).toBeDefined();
+    const verifyRes = await fetch(
+      `${baseUrl}/api/auth/verify-email?token=${encodeURIComponent(verifMail!.token)}`,
+    );
+    expect(verifyRes.status).toBe(200);
+
+    const signIn = await fetch(`${baseUrl}/api/auth/sign-in/email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: betaEmail, password: betaPass1 }),
+    });
+    expect(signIn.status).toBe(200);
+    const betaBearer = ((await signIn.json()) as { token: string }).token;
+
+    // Concurrent initial PATCH /onboarding with expectedVersion: 0 -> one 200 (v1), one 409 VERSION_CONFLICT (never 500)
+    const [r1, r2] = await Promise.all([
+      fetch(`${baseUrl}/onboarding`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${betaBearer}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nextStep: 'E03B', expectedVersion: 0 }),
+      }),
+      fetch(`${baseUrl}/onboarding`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${betaBearer}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nextStep: 'E03C', markSkippedStep: 'E03B', expectedVersion: 0 }),
+      }),
+    ]);
+    const statuses = [r1.status, r2.status].sort((a, b) => a - b);
+    expect(statuses).toEqual([200, 409]);
+
+    // LF-01: Uniform non-enumerating password reset request for unknown and registered emails
+    const unknownReset = await fetch(`${baseUrl}/api/auth/request-password-reset`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'unknown.nobody@example.invalid', redirectTo: `${baseUrl}/reset` }),
+    });
+    const knownReset = await fetch(`${baseUrl}/api/auth/request-password-reset`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: betaEmail, redirectTo: `${baseUrl}/reset` }),
+    });
+    expect(unknownReset.status).toBe(200);
+    expect(knownReset.status).toBe(200);
+
+    const resetMail = mailer.getLatest('reset_password', betaEmail);
+    expect(resetMail).toBeDefined();
+    const resetRes = await fetch(`${baseUrl}/api/auth/reset-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ newPassword: betaPass2, token: resetMail!.token }),
+    });
+    expect(resetRes.status).toBe(200);
+
+    // Prior session revoked after password reset
+    const meAfterReset = await fetch(`${baseUrl}/me`, {
+      headers: { Authorization: `Bearer ${betaBearer}` },
+    });
+    expect(meAfterReset.status).toBe(401);
   }, 60_000);
 });
