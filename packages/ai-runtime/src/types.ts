@@ -1,3 +1,4 @@
+import type { FormFieldType } from '@azync/contracts';
 import type { NormalizedUsage } from '@azync/security';
 import type { z } from 'zod';
 
@@ -19,13 +20,7 @@ export interface StructuredOutputSpec {
   validator?: z.ZodType<unknown>;
 }
 
-export type DynamicFormFieldType =
-  | 'text'
-  | 'textarea'
-  | 'select'
-  | 'multiselect'
-  | 'boolean'
-  | 'number';
+export type DynamicFormFieldType = FormFieldType;
 
 export interface DynamicFormField {
   fieldId: string;

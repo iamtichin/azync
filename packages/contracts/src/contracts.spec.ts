@@ -140,4 +140,18 @@ describe('@azync/contracts', () => {
       NotificationPreferencesViewSchema.parse({ pushConsentEnabled: false, updatedBindings: 1 }),
     ).toEqual({ pushConsentEnabled: false, updatedBindings: 1 });
   });
+
+  it('supports date and date_range in AdaptiveFormSchemaContract', () => {
+    const parsed = AdaptiveFormSchemaContract.parse({
+      schemaVersion: '1.0',
+      formId: 'dates_contract_test',
+      revision: 1,
+      title: 'Dates',
+      fields: [
+        { fieldId: 'd1', type: 'date', label: 'Start', required: true },
+        { fieldId: 'd2', type: 'date_range', label: 'Range', required: false },
+      ],
+    });
+    expect(parsed.fields).toHaveLength(2);
+  });
 });

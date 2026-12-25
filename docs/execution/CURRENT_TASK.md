@@ -1,5 +1,28 @@
 # Current Task
 
+## SPACE-REMEDIATION Waves 1–2 (`S01-05` + API Hardening/Page 41 Routes + `date`/`date_range` Forms) — 2026-12-25T15:46+07:00 (Asia/Saigon)
+
+- Task: Execute Tasks 0, 1 (`S01-05`), 2, and 3 of [2026-12-25-space-drift-remediation.md](../superpowers/plans/2026-12-25-space-drift-remediation.md) via `/swarm` (`Gemini Hydrogen (Medium)`) to resolve Space drift/gap findings before resuming `S01-03`.
+- Branch/worktree: `feat/s01-space-remediation` in `D:\azync` (brings together `chore/space-rd-import` @ `371db62`, `feat/s01-01-entry-onboarding-api` @ `ef101da`, `ca77b09` `S01-05`, `59b9eda`/`8ab535c` Wave 1 backend, and Wave 2 Task 3; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched; `0` push/PR/merge).
+- Scope delivered:
+  - **Task 0 (`371db62`, `df446ea`):** Committed `chore/space-rd-import` (44-page Space archive + 18 synced docs) and merged `feat/s01-01-entry-onboarding-api` (`ef101da`, `0` conflicts) into `feat/s01-space-remediation`.
+  - **Task 1 (`S01-05`, `ca77b09`):** Reconciled `apps/mobile` 3-layer tokens (`primitive_tokens.dart`, `semantic_tokens.dart`, `component_tokens.dart`), explicit Page `14` typography (`Body 15/22` in `app_theme.dart`), `AzyncLabeledField` / `AzyncAdaptiveAppBar` / `showAzyncAdaptiveBottomSheet`, external persistent form labels (`form_registry.dart`), `64x64` `brandAccent` Agent orb + `BackdropFilter` glass pill with `A11Y-08` solid fallback + keyboard-open hiding + iOS capsule vs Android indicator (`azync_shell_scaffold.dart`), `<monochrome>` Android 13+ launcher layer (`ic_launcher{,_round}.xml`), refreshed `_windows.png`/`_linux.png` goldens, and `poc-results/S01-05/*`.
+  - **Task 2 (`59b9eda`, `8ab535c`):** Added 7 HTTP security headers (`X-Powered-By` stripped), bounded sliding-window rate limiter (`maxTrackedKeys: 4096`, `/health/live` & `/health/ready` exempt, Bearer/socket keying) and `/devices` route group in `apps/api/src/auth/mount.ts`; added Page `41` §2 routes (`PUT/DELETE /devices/:installationId`, `GET /notifications`, `GET /notifications/unread-count`, `PATCH /notifications/:id/read`, `PUT /notifications/preferences`) with `withAccountRls` & cross-account `NOT_FOUND` isolation while keeping `S00-13` routes intact; updated `tools/smoke-built.mjs` (`30s` default + `stderr` buffer); pinned by `tests/security/s01-space-backend-hardening.spec.ts` and `tests/integration/s01-space-notifications-routes.spec.ts`.
+  - **Task 3 (Wave 2):** Added ISO `date` & `date_range` (`YYYY-MM-DD`, Gregorian check, `end == null || end >= start`) across `packages/contracts/src/forms.ts`, `packages/ai-runtime/src/forms.ts` (reusing `FORM_FIELD_TYPES`), `apps/mobile/lib/core/contracts/mobile_contracts.{dart,freezed.dart,g.dart}`, and `apps/mobile/lib/features/forms/form_registry.dart` (`AzyncLabeledField`), verified by `tests/unit/s01-space-form-dates.spec.ts`, `apps/mobile/test/f04_p10_4_contracts_forms_test.dart`, and `tests/unit/s00-16-observability-acceptance.spec.ts`.
+
+### Phase checklist
+- [x] **1. Context recovery:** verified `chore/space-rd-import` and `feat/s01-01-entry-onboarding-api` zero-overlap merge.
+- [x] **2. Planning & `/swarm` setup:** approved [2026-12-25-space-drift-remediation.md](../superpowers/plans/2026-12-25-space-drift-remediation.md); deployed `s01-05-mobile`, `s01-05-backend`, `verifier-6`, `monitor-6` on `Gemini Hydrogen (Medium)`.
+- [x] **3. Implementation & remediation:** delivered Tasks 0–3 (`0` new npm/Dart deps, `paidProviderCalls: 0`, `0` new DB migrations).
+- [x] **4. Testing:** `pnpm build:ts`, `pnpm check:ts`, `pnpm exec eslint scripts tools packages apps tests`, `pnpm mobile:analyze`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `pnpm mobile:test` (Windows & Linux Docker goldens), integration tests (`s01-space-notifications-routes`, `s01-01-entry-onboarding`, `s00-13-notifications`), `verify_archive.py`, `validate_handoff.py`, `pnpm poc:validate`, and `git diff --check` verified. *(Note: top-level `pnpm lint` hits pre-existing `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs` outside repo source scope.)*
+- [x] **5. Self-review:** `SELF_REVIEW` recorded for Wave 1 & Wave 2 (`poc-results/S01-05/agy-review.md` & `#272`/`#279`).
+- [x] **6. Independent review/remediation:** cold-context `verifier-6` closed `IR-1`/`IR-2` and passed Wave 1 (`#275`) and Wave 2 (`#282`) with 0 unresolved findings ([agent-review.md](../../poc-results/S01-05/agent-review.md)).
+- [x] **7. Evidence validation:** `verify_archive.py`, `validate_handoff.py`, `pnpm poc:validate`, and `git diff --check` pass (`0` leftover Docker containers).
+- [x] **8. Git checkpoint:** committed locally on `feat/s01-space-remediation` (no push/merge).
+- [ ] **9. Owner acceptance:** pending owner review to accept `S01-05` + Wave 1–2 remediation (`Task 0–3`) and authorize resuming **Task 4 (`S01-03` -> `S01-04`)** (which switches unauthenticated deep links `/profile` -> `/auth/sign-in`).
+
+---
+
 ## SPACE-SYNC-AUDIT — Space doc synchronization & code compliance audit — 2026-12-25T14:26+07:00 (Asia/Saigon)
 
 - Task: Synchronize repository documentation (`docs/**`) with the recovered 44-page Space archive (`docs/sources/ai-career-agent-research-development/`) while preserving newer owner-approved decisions (`Option C Logo System v1.2`, `S00-21` `OPEN_DECISIONS.md`, `S00-01` Windows/BlueStacks + Linux CI target matrix), pause Sprint 01 (`S01-01` @ `ef101da` and `S01-02` @ `5b429ae` preserved locally), and audit implemented Sprint 00 + Sprint 01 code against Space requirements.

@@ -35,6 +35,19 @@ class FormSubmissionOutcome {
 /// Validates and builds an [AdaptiveFormSubmission] with stale-revision and
 /// unknown-field fail-safe guards (`F04`).
 class AdaptiveFormController {
+  static final RegExp _isoCalendarDateRegex = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');
+
+  static bool _isValidIsoCalendarDate(String value) {
+    final match = _isoCalendarDateRegex.firstMatch(value);
+    if (match == null) return false;
+    final year = int.parse(match.group(1)!);
+    final month = int.parse(match.group(2)!);
+    final day = int.parse(match.group(3)!);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+    final utc = DateTime.utc(year, month, day);
+    return utc.year == year && utc.month == month && utc.day == day;
+  }
+
   FormSubmissionOutcome buildSubmission({
     required AdaptiveFormSchema schema,
     required int serverLatestRevision,
@@ -60,9 +73,15 @@ class AdaptiveFormController {
       }
 
       final value = rawAnswers[field.fieldId];
+      final isEmptyMap = value is Map &&
+          ((value['start'] == null ||
+                  value['start'].toString().trim().isEmpty) &&
+              (value['end'] == null ||
+                  value['end'].toString().trim().isEmpty));
       final isEmpty = value == null ||
           (value is String && value.trim().isEmpty) ||
-          (value is List && value.isEmpty);
+          (value is List && value.isEmpty) ||
+          isEmptyMap;
 
       if (effectiveSkips.contains(field.fieldId)) {
         if (field.required && field.skippable != true) {
@@ -82,7 +101,51 @@ class AdaptiveFormController {
       }
 
       if (!isEmpty) {
-        validAnswers[field.fieldId] = value;
+        if (field.type == AdaptiveFormFieldType.date) {
+          if (value is! String || !_isValidIsoCalendarDate(value.trim())) {
+            return FormSubmissionOutcome.rejected(
+              errorCode: CanonicalErrorCode.validationFailed,
+              message: AzyncLocalizationsVi.formInvalidDateMessage(field.label),
+            );
+          }
+          validAnswers[field.fieldId] = value.trim();
+        } else if (field.type == AdaptiveFormFieldType.dateRange) {
+          if (value is! Map) {
+            return FormSubmissionOutcome.rejected(
+              errorCode: CanonicalErrorCode.validationFailed,
+              message:
+                  AzyncLocalizationsVi.formInvalidDateRangeMessage(field.label),
+            );
+          }
+          final startRaw = value['start'];
+          final endRaw = value['end'];
+          final start =
+              startRaw is String ? startRaw.trim() : null;
+          final end = endRaw is String && endRaw.trim().isNotEmpty
+              ? endRaw.trim()
+              : null;
+          if (start == null || !_isValidIsoCalendarDate(start)) {
+            return FormSubmissionOutcome.rejected(
+              errorCode: CanonicalErrorCode.validationFailed,
+              message:
+                  AzyncLocalizationsVi.formInvalidDateRangeMessage(field.label),
+            );
+          }
+          if (end != null &&
+              (!_isValidIsoCalendarDate(end) || end.compareTo(start) < 0)) {
+            return FormSubmissionOutcome.rejected(
+              errorCode: CanonicalErrorCode.validationFailed,
+              message:
+                  AzyncLocalizationsVi.formInvalidDateRangeMessage(field.label),
+            );
+          }
+          validAnswers[field.fieldId] = <String, dynamic>{
+            'start': start,
+            'end': end,
+          };
+        } else {
+          validAnswers[field.fieldId] = value;
+        }
       }
     }
 
@@ -250,6 +313,62 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
             onChanged: (value) {
               setState(() => _answers[field.fieldId] = value);
             },
+          ),
+        );
+      case AdaptiveFormFieldType.date:
+        return AzyncLabeledField(
+          label: field.label,
+          requiredField: field.required,
+          child: TextFormField(
+            key: Key('form_date_${field.fieldId}'),
+            keyboardType: TextInputType.datetime,
+            decoration: const InputDecoration(
+              hintText: AzyncLocalizationsVi.formDatePlaceholder,
+            ),
+            onChanged: (value) => _answers[field.fieldId] = value,
+          ),
+        );
+      case AdaptiveFormFieldType.dateRange:
+        return AzyncLabeledField(
+          label: field.label,
+          requiredField: field.required,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              TextFormField(
+                key: Key('form_date_range_start_${field.fieldId}'),
+                keyboardType: TextInputType.datetime,
+                decoration: const InputDecoration(
+                  hintText:
+                      '${AzyncLocalizationsVi.formDateRangeStartLabel} (${AzyncLocalizationsVi.formDatePlaceholder})',
+                ),
+                onChanged: (value) {
+                  final prev = Map<String, dynamic>.from(
+                    (_answers[field.fieldId] as Map?) ??
+                        const <String, dynamic>{},
+                  );
+                  prev['start'] = value;
+                  _answers[field.fieldId] = prev;
+                },
+              ),
+              const SizedBox(height: AzyncPrimitiveTokens.space8),
+              TextFormField(
+                key: Key('form_date_range_end_${field.fieldId}'),
+                keyboardType: TextInputType.datetime,
+                decoration: const InputDecoration(
+                  hintText:
+                      '${AzyncLocalizationsVi.formDateRangeEndLabel} (${AzyncLocalizationsVi.formDatePlaceholder})',
+                ),
+                onChanged: (value) {
+                  final prev = Map<String, dynamic>.from(
+                    (_answers[field.fieldId] as Map?) ??
+                        const <String, dynamic>{},
+                  );
+                  prev['end'] = value.trim().isEmpty ? null : value;
+                  _answers[field.fieldId] = prev;
+                },
+              ),
+            ],
           ),
         );
       case AdaptiveFormFieldType.multiselect:

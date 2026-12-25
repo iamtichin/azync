@@ -79,6 +79,16 @@ class AzyncLocalizationsVi {
   static String formPreparedStatusMessage(int revision) =>
       'Đã chuẩn bị dữ liệu hợp lệ (phiên bản $revision).';
 
+  static const String formDatePlaceholder = 'YYYY-MM-DD';
+  static const String formDateRangeStartLabel = 'Từ ngày';
+  static const String formDateRangeEndLabel = 'Đến ngày (tùy chọn)';
+
+  static String formInvalidDateMessage(String label) =>
+      'Ngày "$label" phải đúng định dạng YYYY-MM-DD hợp lệ.';
+
+  static String formInvalidDateRangeMessage(String label) =>
+      'Khoảng thời gian "$label" không hợp lệ.';
+
   // Account epoch demo labels
   static const String accountSignedOut = 'Chưa đăng nhập';
   static const String accountSignInDemo = 'Đăng nhập tài khoản mẫu';

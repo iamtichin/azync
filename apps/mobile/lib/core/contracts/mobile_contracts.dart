@@ -83,6 +83,10 @@ enum AdaptiveFormFieldType {
   boolean,
   @JsonValue('number')
   number,
+  @JsonValue('date')
+  date,
+  @JsonValue('date_range')
+  dateRange,
   @JsonValue('question')
   question,
   @JsonValue('single_choice')

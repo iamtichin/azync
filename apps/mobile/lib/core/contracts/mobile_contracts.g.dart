@@ -90,6 +90,8 @@ const _$AdaptiveFormFieldTypeEnumMap = {
   AdaptiveFormFieldType.multiselect: 'multiselect',
   AdaptiveFormFieldType.boolean: 'boolean',
   AdaptiveFormFieldType.number: 'number',
+  AdaptiveFormFieldType.date: 'date',
+  AdaptiveFormFieldType.dateRange: 'date_range',
   AdaptiveFormFieldType.question: 'question',
   AdaptiveFormFieldType.singleChoice: 'single_choice',
   AdaptiveFormFieldType.multiChoice: 'multi_choice',

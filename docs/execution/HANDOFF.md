@@ -1,5 +1,17 @@
 # Active Agent Handoff
 
+## `SPACE-REMEDIATION` Waves 1–2 Complete (`REVIEW` / Ready to Resume `S01-03`) — 2026-12-25T15:46+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - **Task 0 + `S01-05` (Task 1) + Backend/Smoke Remediation (Task 2) + Cross-Stack `date`/`date_range` Forms (Task 3):** **Phases 1–8 complete (`Status: REVIEW`, `verifier-6` `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings across Wave 1 & Wave 2)**.
+   - **Next Planned Wave (`Task 4` = `S01-03` -> `S01-04`):** Awaits owner acceptance/greenlight to mount `LS-E01..E04` / `LS-P06` and switch unauthenticated deep links (`'/profile'` -> `'/auth/sign-in'`).
+2. **Branch and commit SHA:** `feat/s01-space-remediation` in `D:\azync` (unified `chore/space-rd-import` @ `371db62`, `feat/s01-01-entry-onboarding-api` @ `ef101da`, `S01-05`, Wave 1 backend `59b9eda`/`8ab535c`, and Wave 2 Task 3 local commit; `0` pushes/merges to `main`).
+3. **Working tree invariants:** `0` new external npm or `pubspec` dependencies (`package.json`/`pnpm-lock.yaml`/`pubspec.yaml` untouched), `paidProviderCalls: 0`, `0` new DB migrations, `0` leftover Docker containers, pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Reconciled Page `14` tokens/`Body 15` typography/`64x64` `brandAccent` orb/frosted glass pill + `A11Y-08` fallback/iOS capsule vs Android indicator/`AzyncLabeledField` external labels/`<monochrome>` launcher XML + Windows/Linux goldens (`poc-results/S01-05/*`); hardened `apps/api/src/auth/mount.ts` with 7 security headers & bounded sliding-window rate limiter; added Page `41` §2 notification/device endpoints (`PUT/DELETE /devices/:installationId`, inbox/unread/read/preferences) under `FORCE RLS`; fixed `tools/smoke-built.mjs` Windows timeout (`30s` + `stderr`); added Gregorian ISO `date`/`date_range` form validation & Freezed Dart parity across `@azync/contracts`, `@azync/ai-runtime`, and `apps/mobile`.
+5. **Known caveats:** `pnpm lint` hits pre-existing `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs` outside repo code (`pnpm exec eslint scripts tools packages apps tests` passes `0`); iOS verified via `TargetPlatform.iOS` widget tests (no physical Apple hardware); BlueStacks 5 `Pie64` runtime execution & placeholder `_HomeBranchScreen` `320dp x 1.6x` check wait for `S01-03`/`S01-04`; `date`/`date_range` uses ISO `YYYY-MM-DD` keyboard inputs until OS calendar pickers are layered in later slices; in-memory API rate limiter is single-instance scoped.
+
+---
+
 ## `SPACE-SYNC-AUDIT` Complete (`REVIEW` / Sprint 01 Paused) — 2026-12-25T14:26+07:00 (Asia/Saigon)
 
 1. **Current task IDs and lifecycle phase:**
