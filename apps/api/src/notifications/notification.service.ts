@@ -2,16 +2,30 @@ import { randomUUID } from 'node:crypto';
 import {
   DeviceBindingViewSchema,
   NotificationEventTypeSchema,
+  NotificationInboxItemSchema,
+  NotificationInboxListQuerySchema,
+  NotificationInboxListResponseSchema,
+  NotificationPreferencesViewSchema,
+  NotificationUnreadCountResponseSchema,
   RegisterDeviceBindingInputSchema,
   RestRecoveryDeltaQuerySchema,
   RestRecoveryDeltaResponseSchema,
   S00_13_SYNTHETIC_LIMITS,
   SafeDeepLinkRouteSchema,
+  UpdateNotificationPreferencesInputSchema,
+  UpsertInstallationDeviceInputSchema,
   type DeviceBindingView,
   type NotificationEventType,
+  type NotificationInboxItem,
+  type NotificationInboxListQuery,
+  type NotificationInboxListResponse,
+  type NotificationPreferencesView,
+  type NotificationUnreadCountResponse,
   type RegisterDeviceBindingInput,
   type RestRecoveryDeltaQuery,
   type RestRecoveryDeltaResponse,
+  type UpdateNotificationPreferencesInput,
+  type UpsertInstallationDeviceInput,
 } from '@azync/contracts';
 import {
   accounts,
@@ -30,7 +44,7 @@ import {
   type NotificationRow,
 } from '@azync/database';
 import { SafeAppError } from '@azync/security';
-import { and, asc, desc, eq, gt, inArray, isNull, ne, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, inArray, isNull, lt, ne, or, sql } from 'drizzle-orm';
 import { assertAccountActiveAndNotDeleted } from '../security/deletion-coordinator.js';
 
 export interface NotificationEnqueueDispatcher {
@@ -63,6 +77,37 @@ async function assertNotInDeletionLedger(
   if (ledger) {
     throw new SafeAppError('FORBIDDEN', 'Account is deleted');
   }
+}
+
+const INSTALLATION_ID_RE = /^[a-zA-Z0-9._-]{3,128}$/;
+
+async function requireActiveAccountInTx(
+  tx: AzyncDbTransaction,
+  accountId: string,
+): Promise<{ id: string; status: string; accountEpoch: number }> {
+  const [account] = await tx
+    .select({ id: accounts.id, status: accounts.status, accountEpoch: accounts.accountEpoch })
+    .from(accounts)
+    .where(eq(accounts.id, accountId))
+    .limit(1);
+
+  if (!account || account.status !== 'active') {
+    throw new SafeAppError('FORBIDDEN', 'Account is not active');
+  }
+  await assertNotInDeletionLedger(tx, accountId);
+  return account;
+}
+
+function toInboxItem(row: NotificationRow): NotificationInboxItem {
+  return NotificationInboxItemSchema.parse({
+    id: row.id,
+    eventType: row.eventType,
+    targetRoute: row.targetRoute,
+    revision: row.revision,
+    jobRunId: row.jobRunId,
+    readAt: row.readAt ? row.readAt.toISOString() : null,
+    createdAt: row.createdAt.toISOString(),
+  });
 }
 
 function toBindingView(row: DeviceBindingRow): DeviceBindingView {
@@ -590,6 +635,207 @@ export class NotificationService {
           updatedAt: row.updatedAt.toISOString(),
         })),
         pollIntervalSec: S00_13_SYNTHETIC_LIMITS.restRecoveryPollIntervalSec,
+      });
+    });
+  }
+
+  async upsertDeviceByInstallationId(
+    accountId: string,
+    installationId: string,
+    rawInput: UpsertInstallationDeviceInput,
+    now = new Date(),
+  ): Promise<DeviceBindingView> {
+    if (!INSTALLATION_ID_RE.test(installationId)) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid installationId');
+    }
+    const parsed = UpsertInstallationDeviceInputSchema.safeParse(rawInput);
+    if (!parsed.success) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid device payload');
+    }
+    return this.registerBinding(
+      accountId,
+      {
+        ...parsed.data,
+        installationId,
+        deviceId: parsed.data.deviceId ?? installationId,
+      },
+      now,
+    );
+  }
+
+  async unregisterByInstallationId(
+    accountId: string,
+    installationId: string,
+    reason = 'device_unregistered',
+    now = new Date(),
+  ): Promise<DeviceBindingView> {
+    if (!INSTALLATION_ID_RE.test(installationId)) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid installationId');
+    }
+    const safeReason = /^[a-z0-9_-]{1,64}$/i.test(reason)
+      ? reason.toLowerCase()
+      : 'device_unregistered';
+
+    return withAccountRls(this.db, accountId, async (tx) => {
+      await requireActiveAccountInTx(tx, accountId);
+
+      const updated = await tx
+        .update(deviceBindings)
+        .set({
+          status: 'revoked',
+          revokedReason: safeReason,
+          revokedAt: now,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(deviceBindings.accountId, accountId),
+            eq(deviceBindings.installationId, installationId),
+            isNull(deviceBindings.deletedAt),
+            ne(deviceBindings.status, 'revoked'),
+          ),
+        )
+        .returning();
+
+      if (updated.length === 0) {
+        throw new SafeAppError('NOT_FOUND', 'Device binding not found');
+      }
+
+      await tx.delete(devicePushClaims).where(
+        and(
+          eq(devicePushClaims.ownerAccountId, accountId),
+          inArray(
+            devicePushClaims.ownerBindingId,
+            updated.map((r) => r.id),
+          ),
+        ),
+      );
+
+      return toBindingView(updated[0]!);
+    });
+  }
+
+  async listNotifications(
+    accountId: string,
+    rawQuery: Partial<NotificationInboxListQuery> = {},
+  ): Promise<NotificationInboxListResponse> {
+    const parsed = NotificationInboxListQuerySchema.safeParse(rawQuery);
+    if (!parsed.success) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid notification query parameters');
+    }
+    const query = parsed.data;
+
+    return withAccountRls(this.db, accountId, async (tx) => {
+      const account = await requireActiveAccountInTx(tx, accountId);
+      const whereClause =
+        query.cursor !== undefined
+          ? and(
+              eq(notifications.accountId, accountId),
+              eq(notifications.accountEpoch, account.accountEpoch),
+              lt(notifications.revision, query.cursor),
+            )
+          : and(
+              eq(notifications.accountId, accountId),
+              eq(notifications.accountEpoch, account.accountEpoch),
+            );
+
+      const rows = await tx
+        .select()
+        .from(notifications)
+        .where(whereClause)
+        .orderBy(desc(notifications.revision))
+        .limit(query.limit + 1);
+
+      const hasMore = rows.length > query.limit;
+      const items = rows.slice(0, query.limit).map(toInboxItem);
+      const nextCursor = hasMore && items.length > 0 ? items[items.length - 1]!.revision : null;
+
+      return NotificationInboxListResponseSchema.parse({ items, nextCursor });
+    });
+  }
+
+  async getUnreadCount(accountId: string): Promise<NotificationUnreadCountResponse> {
+    return withAccountRls(this.db, accountId, async (tx) => {
+      const account = await requireActiveAccountInTx(tx, accountId);
+      const [row] = await tx
+        .select({ count: sql<number>`COUNT(*)::int` })
+        .from(notifications)
+        .where(
+          and(
+            eq(notifications.accountId, accountId),
+            eq(notifications.accountEpoch, account.accountEpoch),
+            isNull(notifications.readAt),
+          ),
+        );
+      return NotificationUnreadCountResponseSchema.parse({ unreadCount: row?.count ?? 0 });
+    });
+  }
+
+  async markNotificationRead(
+    accountId: string,
+    notificationId: string,
+    now = new Date(),
+  ): Promise<{ notification: NotificationInboxItem }> {
+    const trimmedId = notificationId.trim();
+    if (!trimmedId || trimmedId.length > 128) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid notification id');
+    }
+
+    return withAccountRls(this.db, accountId, async (tx) => {
+      const account = await requireActiveAccountInTx(tx, accountId);
+      const [updated] = await tx
+        .update(notifications)
+        .set({
+          readAt: sql`COALESCE(${notifications.readAt}, ${now})`,
+        })
+        .where(
+          and(
+            eq(notifications.id, trimmedId),
+            eq(notifications.accountId, accountId),
+            eq(notifications.accountEpoch, account.accountEpoch),
+          ),
+        )
+        .returning();
+
+      if (!updated) {
+        throw new SafeAppError('NOT_FOUND', 'Notification not found');
+      }
+
+      return { notification: toInboxItem(updated) };
+    });
+  }
+
+  async updateNotificationPreferences(
+    accountId: string,
+    rawInput: UpdateNotificationPreferencesInput,
+    now = new Date(),
+  ): Promise<NotificationPreferencesView> {
+    const parsed = UpdateNotificationPreferencesInputSchema.safeParse(rawInput);
+    if (!parsed.success) {
+      throw new SafeAppError('VALIDATION_FAILED', 'Invalid notification preferences payload');
+    }
+
+    return withAccountRls(this.db, accountId, async (tx) => {
+      const account = await requireActiveAccountInTx(tx, accountId);
+      const updated = await tx
+        .update(deviceBindings)
+        .set({
+          pushConsentEnabled: parsed.data.pushConsentEnabled,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(deviceBindings.accountId, accountId),
+            eq(deviceBindings.accountEpoch, account.accountEpoch),
+            eq(deviceBindings.status, 'active'),
+            isNull(deviceBindings.deletedAt),
+          ),
+        )
+        .returning({ id: deviceBindings.id });
+
+      return NotificationPreferencesViewSchema.parse({
+        pushConsentEnabled: parsed.data.pushConsentEnabled,
+        updatedBindings: updated.length,
       });
     });
   }

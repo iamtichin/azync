@@ -168,3 +168,63 @@ export const RestRecoveryDeltaResponseSchema = z
   .strict();
 
 export type RestRecoveryDeltaResponse = z.infer<typeof RestRecoveryDeltaResponseSchema>;
+
+export const UpsertInstallationDeviceInputSchema = z
+  .object({
+    deviceId: z.string().regex(/^[a-zA-Z0-9._-]{3,128}$/).optional(),
+    pushToken: z.string().min(8).max(512),
+    platform: DevicePlatformSchema.default('android_synthetic'),
+    osPermissionGranted: z.boolean(),
+    pushConsentEnabled: z.boolean(),
+  })
+  .strict();
+
+export type UpsertInstallationDeviceInput = z.infer<typeof UpsertInstallationDeviceInputSchema>;
+
+export const NotificationInboxItemSchema = RecoveryNotificationItemSchema;
+export type NotificationInboxItem = z.infer<typeof NotificationInboxItemSchema>;
+
+export const NotificationInboxListQuerySchema = z
+  .object({
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    cursor: z.coerce.number().int().min(1).optional(),
+  })
+  .strict();
+
+export type NotificationInboxListQuery = z.infer<typeof NotificationInboxListQuerySchema>;
+
+export const NotificationInboxListResponseSchema = z
+  .object({
+    items: z.array(NotificationInboxItemSchema),
+    nextCursor: z.number().int().min(1).nullable(),
+  })
+  .strict();
+
+export type NotificationInboxListResponse = z.infer<typeof NotificationInboxListResponseSchema>;
+
+export const NotificationUnreadCountResponseSchema = z
+  .object({
+    unreadCount: z.number().int().min(0),
+  })
+  .strict();
+
+export type NotificationUnreadCountResponse = z.infer<typeof NotificationUnreadCountResponseSchema>;
+
+export const UpdateNotificationPreferencesInputSchema = z
+  .object({
+    pushConsentEnabled: z.boolean(),
+  })
+  .strict();
+
+export type UpdateNotificationPreferencesInput = z.infer<
+  typeof UpdateNotificationPreferencesInputSchema
+>;
+
+export const NotificationPreferencesViewSchema = z
+  .object({
+    pushConsentEnabled: z.boolean(),
+    updatedBindings: z.number().int().min(0),
+  })
+  .strict();
+
+export type NotificationPreferencesView = z.infer<typeof NotificationPreferencesViewSchema>;

@@ -11,6 +11,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import type { AccountDeletionService } from './security/deletion-coordinator.js';
 import {
+  DevicesController,
   NOTIFICATION_SERVICE,
   NotificationController,
   type NotificationService,
@@ -56,6 +57,7 @@ export interface AppModuleOptions {
     OpsController,
     AuthProtectedController,
     NotificationController,
+    DevicesController,
     DevSyntheticMailboxController,
   ],
   providers: [
@@ -99,6 +101,7 @@ export class AppModule {
         OpsController,
         AuthProtectedController,
         NotificationController,
+        DevicesController,
         DevSyntheticMailboxController,
       ],
       providers,
