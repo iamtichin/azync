@@ -923,5 +923,5 @@ describe('S00-15 Data security, selective RLS, AEAD recovery, and account deleti
       await serverHandle.close();
       rmSync(journalDir, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 });

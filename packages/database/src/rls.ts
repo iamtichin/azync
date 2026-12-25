@@ -30,6 +30,7 @@ export const RLS_ENABLED_TABLES = [
   'device_bindings',
   'notifications',
   'notification_deliveries',
+  'account_onboarding_states',
 ] as const;
 
 export async function setAccountRlsInTx(

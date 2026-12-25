@@ -8,6 +8,7 @@ import type { AzyncAuthInstance } from './better-auth.js';
 
 export const AUTH_INSTANCE = Symbol('AZYNC_AUTH_INSTANCE');
 export const DB_CLIENT = Symbol('AZYNC_DB_CLIENT');
+export const AUDIT_REPO = Symbol('AZYNC_AUDIT_REPO');
 
 export interface AuthPrincipal {
   userId: string;

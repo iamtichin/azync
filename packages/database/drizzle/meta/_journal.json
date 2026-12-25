@@ -71,6 +71,13 @@
       "when": 1797111642232,
       "tag": "0009_global_observability_summary",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797576418376,
+      "tag": "0010_account_onboarding_states",
+      "breakpoints": true
     }
   ]
 }

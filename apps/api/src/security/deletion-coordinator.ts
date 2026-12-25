@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { and, asc, eq, inArray, or } from 'drizzle-orm';
 import {
   accountEncryptedPayloads,
+  accountOnboardingStates,
   accounts,
   agentFormCheckpoints,
   agentToolExecutions,
@@ -572,6 +573,9 @@ export class AccountDeletionService {
         .where(eq(notificationDeliveries.accountId, input.accountId));
       await tx.delete(notifications).where(eq(notifications.accountId, input.accountId));
       await tx.delete(deviceBindings).where(eq(deviceBindings.accountId, input.accountId));
+      await tx
+        .delete(accountOnboardingStates)
+        .where(eq(accountOnboardingStates.accountId, input.accountId));
 
       await tx.insert(auditEvents).values({
         id: `aud_${randomUUID()}`,
