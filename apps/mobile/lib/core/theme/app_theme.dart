@@ -95,35 +95,70 @@ abstract final class AzyncTheme {
     );
 
     final textTheme = baseTextTheme.copyWith(
-      headlineMedium: baseTextTheme.headlineMedium?.copyWith(
+      displayLarge: baseTextTheme.displayLarge?.copyWith(
         fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
-        fontWeight: FontWeight.w700,
+        fontSize: 32,
+        height: 40 / 32,
+        fontWeight: FontWeight.w600,
         letterSpacing: -0.5,
       ),
-      headlineSmall: baseTextTheme.headlineSmall?.copyWith(
+      headlineLarge: baseTextTheme.headlineLarge?.copyWith(
         fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
+        fontSize: 28,
+        height: 36 / 28,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.4,
+      ),
+      headlineMedium: baseTextTheme.headlineMedium?.copyWith(
+        fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
+        fontSize: 24,
+        height: 32 / 24,
         fontWeight: FontWeight.w600,
         letterSpacing: -0.3,
       ),
+      headlineSmall: baseTextTheme.headlineSmall?.copyWith(
+        fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
+        fontSize: 20,
+        height: 28 / 20,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.2,
+      ),
       titleMedium: baseTextTheme.titleMedium?.copyWith(
         fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
+        fontSize: 18,
+        height: 26 / 18,
         fontWeight: FontWeight.w600,
       ),
       bodyLarge: baseTextTheme.bodyLarge?.copyWith(
         fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
+        fontSize: 15,
+        height: 22 / 15,
         fontWeight: FontWeight.w400,
       ),
       bodyMedium: baseTextTheme.bodyMedium?.copyWith(
         fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
+        fontSize: 15,
+        height: 22 / 15,
         fontWeight: FontWeight.w400,
       ),
       bodySmall: baseTextTheme.bodySmall?.copyWith(
         fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
+        fontSize: 14,
+        height: 20 / 14,
+        fontWeight: FontWeight.w400,
         color: semantic.textSecondary,
       ),
       labelLarge: baseTextTheme.labelLarge?.copyWith(
         fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
-        fontWeight: FontWeight.w600,
+        fontSize: 14,
+        height: 20 / 14,
+        fontWeight: FontWeight.w500,
+      ),
+      labelSmall: baseTextTheme.labelSmall?.copyWith(
+        fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
+        fontSize: 12,
+        height: 18 / 12,
+        fontWeight: FontWeight.w400,
       ),
     );
 
@@ -155,8 +190,9 @@ abstract final class AzyncTheme {
         textTheme: CupertinoTextThemeData(
           primaryColor: semantic.brandAccent,
           textStyle: TextStyle(
+            fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
             color: semantic.textPrimary,
-            fontSize: 16,
+            fontSize: 15,
           ),
         ),
       ),
@@ -183,7 +219,7 @@ abstract final class AzyncTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AzyncComponentTokens.cardRadius),
           side: BorderSide(
-            color: semantic.borderHairline,
+            color: semantic.borderControl,
             width: AzyncComponentTokens.hairlineBorderWidth,
           ),
         ),
@@ -214,7 +250,7 @@ abstract final class AzyncTheme {
           elevation: AzyncComponentTokens.elevation,
           minimumSize: minCtaSize,
           side: BorderSide(
-            color: semantic.borderHairline,
+            color: semantic.borderControl,
             width: AzyncComponentTokens.hairlineBorderWidth,
           ),
           shape: ctaShape,
@@ -229,17 +265,20 @@ abstract final class AzyncTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: semantic.surfaceCard,
+        constraints: const BoxConstraints(
+          minHeight: AzyncComponentTokens.inputMinHeight,
+        ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AzyncPrimitiveTokens.space16,
           vertical: AzyncPrimitiveTokens.space12,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AzyncComponentTokens.inputRadius),
-          borderSide: BorderSide(color: semantic.borderHairline),
+          borderSide: BorderSide(color: semantic.borderControl),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AzyncComponentTokens.inputRadius),
-          borderSide: BorderSide(color: semantic.borderHairline),
+          borderSide: BorderSide(color: semantic.borderControl),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AzyncComponentTokens.inputRadius),

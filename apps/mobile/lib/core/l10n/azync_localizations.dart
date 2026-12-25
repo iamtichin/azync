@@ -70,6 +70,15 @@ class AzyncLocalizationsVi {
   static const String formStaleRevisionError =
       'Biểu mẫu đã thay đổi phiên bản, vui lòng tải lại.';
 
+  static String formRequiredSkipMessage(String label) =>
+      'Trường bắt buộc "$label" không thể bỏ qua.';
+
+  static String formRequiredInputMessage(String label) =>
+      'Vui lòng nhập "$label".';
+
+  static String formPreparedStatusMessage(int revision) =>
+      'Đã chuẩn bị dữ liệu hợp lệ (phiên bản $revision).';
+
   // Account epoch demo labels
   static const String accountSignedOut = 'Chưa đăng nhập';
   static const String accountSignInDemo = 'Đăng nhập tài khoản mẫu';

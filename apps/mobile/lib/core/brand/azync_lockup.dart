@@ -4,6 +4,8 @@ import 'package:mobile/core/l10n/azync_localizations.dart';
 import 'package:mobile/core/theme/primitive_tokens.dart';
 import 'package:mobile/core/theme/semantic_tokens.dart';
 
+// shortcut: BRAND-03 outlined SVG wordmark deferred to REL-01; uses BeVietnamPro theme tokens until SVG export lands.
+
 /// Horizontal Option C lockup (Squircle badge + `Azync` wordmark + optional tagline).
 class AzyncHorizontalLockup extends StatelessWidget {
   const AzyncHorizontalLockup({
@@ -18,8 +20,10 @@ class AzyncHorizontalLockup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final semantic = AzyncSemanticColors.of(context);
+    final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final badgeSize = compact ? 32.0 : 40.0;
+    final badgeSize =
+        compact ? AzyncPrimitiveTokens.space32 : AzyncPrimitiveTokens.space40;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -30,7 +34,11 @@ class AzyncHorizontalLockup extends StatelessWidget {
               ? AzyncBadgeVariant.amoled
               : AzyncBadgeVariant.violet,
         ),
-        SizedBox(width: compact ? 8 : 12),
+        SizedBox(
+          width: compact
+              ? AzyncPrimitiveTokens.space8
+              : AzyncPrimitiveTokens.space12,
+        ),
         Flexible(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -40,9 +48,10 @@ class AzyncHorizontalLockup extends StatelessWidget {
                 AzyncLocalizationsVi.appTitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
-                  fontSize: compact ? 18 : 22,
+                style: (compact
+                        ? textTheme.titleMedium
+                        : textTheme.headlineSmall)
+                    ?.copyWith(
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.4,
                   color: semantic.textPrimary,
@@ -53,9 +62,7 @@ class AzyncHorizontalLockup extends StatelessWidget {
                   AzyncLocalizationsVi.brandTagline,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
-                    fontSize: 12,
+                  style: textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     color: semantic.textSecondary,
                   ),
@@ -80,6 +87,7 @@ class AzyncStackedHeroLockup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final semantic = AzyncSemanticColors.of(context);
+    final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Column(
@@ -91,24 +99,20 @@ class AzyncStackedHeroLockup extends StatelessWidget {
               ? AzyncBadgeVariant.amoled
               : AzyncBadgeVariant.violet,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AzyncPrimitiveTokens.space16),
         Text(
           AzyncLocalizationsVi.appTitle,
-          style: TextStyle(
-            fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
-            fontSize: 28,
+          style: textTheme.headlineLarge?.copyWith(
             fontWeight: FontWeight.w700,
             letterSpacing: -0.6,
             color: semantic.textPrimary,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AzyncPrimitiveTokens.space4),
         Text(
           AzyncLocalizationsVi.brandTagline,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
-            fontSize: 14,
+          style: textTheme.bodySmall?.copyWith(
             fontWeight: FontWeight.w500,
             color: semantic.textSecondary,
           ),

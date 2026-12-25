@@ -261,7 +261,7 @@ void main() {
   });
 
   group('S01-02 5-tab root shell, touch targets, and 320dp x 1.6x responsiveness', () {
-    testWidgets('renders Home, Jobs, elevated 54x54 Agent, Workspace, Profile with >=48dp targets',
+    testWidgets('renders Home, Jobs, elevated 64x64 Agent, Workspace, Profile with >=48dp targets',
         (tester) async {
       tester.view.physicalSize = const Size(393, 852);
       tester.view.devicePixelRatio = 1.0;
@@ -289,8 +289,8 @@ void main() {
       expect(find.text(AzyncLocalizations.vi.navProfileLabel), findsOneWidget);
 
       final agentOrbSize = tester.getSize(find.byKey(const Key('nav_agent_orb')));
-      expect(agentOrbSize.width, 54);
-      expect(agentOrbSize.height, 54);
+      expect(agentOrbSize.width, 64);
+      expect(agentOrbSize.height, 64);
 
       for (final key in const <Key>[
         Key('nav_item_home'),

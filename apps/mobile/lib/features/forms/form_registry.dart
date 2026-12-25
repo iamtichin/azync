@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
-import 'package:mobile/core/theme/app_theme.dart';
+import 'package:mobile/core/l10n/azync_localizations.dart';
+import 'package:mobile/core/theme/primitive_tokens.dart';
+import 'package:mobile/core/widgets/azync_adaptive_controls.dart';
 
 /// Result of validating/submitting an [AdaptiveFormSchema].
 class FormSubmissionOutcome {
@@ -44,7 +46,7 @@ class AdaptiveFormController {
     if (schema.revision != serverLatestRevision) {
       return FormSubmissionOutcome.rejected(
         errorCode: CanonicalErrorCode.versionConflict,
-        message: AzyncStringsVi.formStaleRevisionError,
+        message: AzyncLocalizationsVi.formStaleRevisionError,
       );
     }
 
@@ -66,7 +68,7 @@ class AdaptiveFormController {
         if (field.required && field.skippable != true) {
           return FormSubmissionOutcome.rejected(
             errorCode: CanonicalErrorCode.validationFailed,
-            message: 'Trường bắt buộc "${field.label}" không thể bỏ qua.',
+            message: AzyncLocalizationsVi.formRequiredSkipMessage(field.label),
           );
         }
         continue;
@@ -75,7 +77,7 @@ class AdaptiveFormController {
       if (field.required && isEmpty) {
         return FormSubmissionOutcome.rejected(
           errorCode: CanonicalErrorCode.validationFailed,
-          message: 'Vui lòng nhập "${field.label}".',
+          message: AzyncLocalizationsVi.formRequiredInputMessage(field.label),
         );
       }
 
@@ -133,7 +135,9 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
     );
     setState(() {
       _statusMessage = outcome.accepted
-          ? 'Đã chuẩn bị dữ liệu hợp lệ (phiên bản ${widget.schema.revision}).'
+          ? AzyncLocalizationsVi.formPreparedStatusMessage(
+              widget.schema.revision,
+            )
           : outcome.message;
     });
     widget.onSubmit?.call(outcome);
@@ -149,14 +153,16 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
             widget.schema.title,
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          const SizedBox(height: AzyncTokens.spacingSm),
+          const SizedBox(height: AzyncPrimitiveTokens.space12),
           for (final field in widget.schema.fields) ...<Widget>[
             _buildFieldWidget(context, field),
-            const SizedBox(height: AzyncTokens.spacingSm),
+            const SizedBox(height: AzyncPrimitiveTokens.space12),
           ],
           if (_statusMessage != null)
             Padding(
-              padding: const EdgeInsets.only(bottom: AzyncTokens.spacingSm),
+              padding: const EdgeInsets.only(
+                bottom: AzyncPrimitiveTokens.space8,
+              ),
               child: Text(
                 _statusMessage!,
                 key: const Key('adaptive_form_status'),
@@ -164,18 +170,18 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
               ),
             ),
           Wrap(
-            spacing: AzyncTokens.spacingSm,
-            runSpacing: AzyncTokens.spacingSm,
+            spacing: AzyncPrimitiveTokens.space8,
+            runSpacing: AzyncPrimitiveTokens.space8,
             children: <Widget>[
               FilledButton(
                 key: const Key('adaptive_form_submit'),
                 onPressed: () => _handleSubmit(AdaptiveFormAction.answer),
-                child: const Text(AzyncStringsVi.formSubmit),
+                child: const Text(AzyncLocalizationsVi.formSubmit),
               ),
               OutlinedButton(
                 key: const Key('adaptive_form_skip'),
                 onPressed: () => _handleSubmit(AdaptiveFormAction.skip),
-                child: const Text(AzyncStringsVi.formSkip),
+                child: const Text(AzyncLocalizationsVi.formSkip),
               ),
             ],
           ),
@@ -190,25 +196,26 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
         return Card(
           key: Key('form_unknown_${field.fieldId}'),
           child: const Padding(
-            padding: EdgeInsets.all(12),
-            child: Text(AzyncStringsVi.formUnsupportedFallback),
+            padding: EdgeInsets.all(AzyncPrimitiveTokens.space12),
+            child: Text(AzyncLocalizationsVi.formUnsupportedFallback),
           ),
         );
       case AdaptiveFormFieldType.text:
       case AdaptiveFormFieldType.textarea:
       case AdaptiveFormFieldType.question:
       case AdaptiveFormFieldType.number:
-        return TextFormField(
-          key: Key('form_input_${field.fieldId}'),
-          maxLines: field.type == AdaptiveFormFieldType.textarea ? 3 : 1,
-          keyboardType: field.type == AdaptiveFormFieldType.number
-              ? TextInputType.number
-              : TextInputType.text,
-          decoration: InputDecoration(
-            labelText: field.label,
-            border: const OutlineInputBorder(),
+        return AzyncLabeledField(
+          label: field.label,
+          requiredField: field.required,
+          child: TextFormField(
+            key: Key('form_input_${field.fieldId}'),
+            maxLines: field.type == AdaptiveFormFieldType.textarea ? 3 : 1,
+            keyboardType: field.type == AdaptiveFormFieldType.number
+                ? TextInputType.number
+                : TextInputType.text,
+            decoration: const InputDecoration(),
+            onChanged: (value) => _answers[field.fieldId] = value,
           ),
-          onChanged: (value) => _answers[field.fieldId] = value,
         );
       case AdaptiveFormFieldType.boolean:
       case AdaptiveFormFieldType.confirm:
@@ -225,58 +232,56 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
       case AdaptiveFormFieldType.singleChoice:
         final options = field.options ?? const <String>[];
         final selected = _answers[field.fieldId] as String?;
-        return DropdownButtonFormField<String>(
-          key: Key('form_select_${field.fieldId}'),
-          initialValue: options.contains(selected) ? selected : null,
-          decoration: InputDecoration(
-            labelText: field.label,
-            border: const OutlineInputBorder(),
+        return AzyncLabeledField(
+          label: field.label,
+          requiredField: field.required,
+          child: DropdownButtonFormField<String>(
+            key: Key('form_select_${field.fieldId}'),
+            initialValue: options.contains(selected) ? selected : null,
+            decoration: const InputDecoration(),
+            items: options
+                .map(
+                  (opt) => DropdownMenuItem<String>(
+                    value: opt,
+                    child: Text(opt, overflow: TextOverflow.ellipsis),
+                  ),
+                )
+                .toList(),
+            onChanged: (value) {
+              setState(() => _answers[field.fieldId] = value);
+            },
           ),
-          items: options
-              .map(
-                (opt) => DropdownMenuItem<String>(
-                  value: opt,
-                  child: Text(opt, overflow: TextOverflow.ellipsis),
-                ),
-              )
-              .toList(),
-          onChanged: (value) {
-            setState(() => _answers[field.fieldId] = value);
-          },
         );
       case AdaptiveFormFieldType.multiselect:
       case AdaptiveFormFieldType.multiChoice:
         final options = field.options ?? const <String>[];
         final current =
             (_answers[field.fieldId] as List<String>?) ?? <String>[];
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(field.label, style: Theme.of(context).textTheme.bodyMedium),
-            const SizedBox(height: 4),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: options.map((opt) {
-                final isSelected = current.contains(opt);
-                return FilterChip(
-                  label: Text(opt),
-                  selected: isSelected,
-                  onSelected: (selected) {
-                    setState(() {
-                      final next = List<String>.from(current);
-                      if (selected) {
-                        next.add(opt);
-                      } else {
-                        next.remove(opt);
-                      }
-                      _answers[field.fieldId] = next;
-                    });
-                  },
-                );
-              }).toList(),
-            ),
-          ],
+        return AzyncLabeledField(
+          label: field.label,
+          requiredField: field.required,
+          child: Wrap(
+            spacing: AzyncPrimitiveTokens.space8,
+            runSpacing: AzyncPrimitiveTokens.space8,
+            children: options.map((opt) {
+              final isSelected = current.contains(opt);
+              return FilterChip(
+                label: Text(opt),
+                selected: isSelected,
+                onSelected: (selected) {
+                  setState(() {
+                    final next = List<String>.from(current);
+                    if (selected) {
+                      next.add(opt);
+                    } else {
+                      next.remove(opt);
+                    }
+                    _answers[field.fieldId] = next;
+                  });
+                },
+              );
+            }).toList(),
+          ),
         );
     }
   }

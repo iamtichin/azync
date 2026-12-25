@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:mobile/core/theme/primitive_tokens.dart';
 
 /// Layer 3: Component geometry & interaction constants (`Modern Intelligence`).
 abstract final class AzyncComponentTokens {
   static const double cardRadius = 16;
   static const double ctaRadius = 16;
-  static const double inputRadius = 12;
+  static const double inputRadius = 16;
+  static const double inputMinHeight = 56;
   static const double navPillRadius = 22;
   static const double navItemActiveRadius = 12;
   static const double hairlineBorderWidth = 1;
@@ -27,8 +29,19 @@ abstract final class AzyncComponentTokens {
     }
   }
 
-  static const double agentCenterFabSize = 54;
-  static const double agentCenterFabOffset = -24;
+  static double horizontalMarginForWidth(double width) {
+    if (width < 360) return AzyncPrimitiveTokens.space16;
+    if (width < 400) return AzyncPrimitiveTokens.space20;
+    if (width < 600) return AzyncPrimitiveTokens.space24;
+    return AzyncPrimitiveTokens.space32;
+  }
 
-  static const Duration motionStandard = Duration(milliseconds: 180);
+  static const double agentCenterFabSize = 64;
+  static const double agentCenterFabOffset = -24;
+  static const double navGlassBlur = 16;
+
+  static const Duration motionFast = Duration(milliseconds: 150);
+  static const Duration motionNormal = Duration(milliseconds: 200);
+  static const Duration motionStandard = motionNormal;
+  static const Duration motionSlow = Duration(milliseconds: 350);
 }
