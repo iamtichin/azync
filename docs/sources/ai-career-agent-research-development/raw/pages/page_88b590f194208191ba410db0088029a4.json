@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "page_id": "page_88b590f194208191ba410db0088029a4",
+    "layout": "document",
+    "symbol": null,
+    "title": "26 Azync Career Profile Flows",
+    "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV84OGI1OTBmMTk0MjA4MTkxYmE0MTBkYjAwODgwMjlhNA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_88b590f194208191ba410db0088029a4",
+    "position": 1392677485114368,
+    "created_at": "2026-11-26T20:03:14.122327Z",
+    "updated_at": "2026-11-27T13:21:09.655799Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_88b590f194208191ba410db0088029a4"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "26 Azync Career Profile Flows",
+    "title_hash": "fe2e385e50bd9bfdb966b7224febcaefc89eb1a3596c2774b3cbd90558a11c87",
+    "blocks": [
+      {
+        "id": "e76f771d-6b28-41a3-b873-bfb9922f1077",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Google Search + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.",
+        "hash": "583659f09ced2d6648ea72f348b9b8c86a2bbcf1aa850cdaff3f7b0083d882c7",
+        "metadata": {}
+      },
+      {
+        "id": "31a52393-5fd4-48d7-acb0-9da3273d5967",
+        "kind": "markdown",
+        "markdown": "**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.",
+        "hash": "c6cc37ad213eb994a1e86412f4329895945018fffca577a0428b35df5a95e5e6",
+        "metadata": {}
+      },
+      {
+        "id": "eff8cefb-d5b4-42a5-8443-fa2bd7b28bbd",
+        "kind": "markdown",
+        "markdown": "# Quy tắc chung",
+        "hash": "7e887e02e696bb754901e308833c13dc1ea211d5e0b8819e7d8b8316a67acbd2",
+        "metadata": {}
+      },
+      {
+        "id": "3f3b60bf-d672-4c16-a849-25e517c94916",
+        "kind": "markdown",
+        "markdown": "Mọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.",
+        "hash": "89825f30df64233d13ee3e4615a6fcac0289ac14fa05d016381c889aa3524e8a",
+        "metadata": {}
+      },
+      {
+        "id": "71d6f3c8-bce1-4b28-8c4e-70e221469445",
+        "kind": "markdown",
+        "markdown": "# Step 03 — Career Profile decisions (Đề xuất)",
+        "hash": "79fb36df114a3e260362daf097febc7e8caa428fb97c615963a6e33e267a31e7",
+        "metadata": {}
+      },
+      {
+        "id": "7b587813-4735-47ff-99ab-a7d2f3145be0",
+        "kind": "markdown",
+        "markdown": "Chọn explicit save, contact riêng, hybrid skill taxonomy (danh mục + custom; normalize/cảnh báo alias, không tự gộp mơ hồ), 4 level Learning/Beginner/Intermediate/Advanced + unknown, duration tự khai optional, evidence links nhiều-nhiều. Project/experience metadata chi tiết như Step 03; xác nhận kỹ năng thực tế thay vì auto nhập mọi tech. Primary + additional goals (primary có thể chưa chọn). Import review merge, không lưu file gốc lâu dài mặc định; shared change review cho chat; completeness context-aware rule-based; invalidate match liên quan, không auto chạy AI hàng loạt.",
+        "hash": "63c02638053c8c8ba06737d5d8d683b209ad3a39ddaeec1e34ab18ea7836710c",
+        "metadata": {}
+      },
+      {
+        "id": "41ea1681-09f1-4840-a35f-ba642ccbc504",
+        "kind": "markdown",
+        "markdown": "# Flow specifications",
+        "hash": "7bb8448b232435fbbf0aff385b16624bbb4b33354b33bafbaa54ba73200228e5",
+        "metadata": {}
+      },
+      {
+        "id": "f15a2b91-e0ae-4863-8fc9-1b8a1bfbde19",
+        "kind": "markdown",
+        "markdown": "| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| CP-01 | Account verified | Initialize one canonical Profile, reuse confirmed onboarding fields | Skip, resume; duplicate account/Profile prevented |\n| CP-02 M | Edit personal info | Contact/name/location/summary → validate → save | optional unknown; unsaved guard; login email unchanged |\n| CP-03 M | Add/edit skill | Name/category/level/duration/practical context → dedup check → link evidence if selected → save | custom names; unknown level/duration; alias ambiguous ask; delete unlinks |\n| CP-04 M | Link/unlink evidence | Choose relevant existing Project/Experience/Qualification → confirm personal use → save links | no evidence allowed; remove link not skill; deleted source recheck |\n| CP-05 M | Add/edit project | Name required; description/type/role/time/tech/features/contribution/results/URLs as applicable → review links/suggestions → save | unfinished/team/private repo OK; no forced URL access; duplicate name warning |\n| CP-06 M | Add/edit experience | Company/position + type/time/responsibility/achievement/tech/current if applicable → review → save | no experience OK; date ranges validate; overlapping times not summed blindly |\n| CP-07 M | Add/edit qualifications | Education, certs/awards, language, optional dates/issuer/links → save | no forced items, invalid dates fix, no automatic verification |\n| CP-08 M | Add/edit links | GitHub/LinkedIn/portfolio/website → safe URL validation → save | invalid URL fix; no scrape or repo analysis |\n| CP-09 M | Edit career goals | Target role/level/skills/location/work mode/salary preferences → primary/additional → save | skip fields, remove goal → choose new primary or none; Agent criteria unchanged |\n| CP-10 S | Import PDF, entitled | Select/consent/file validate → safe extraction → normalize → compare current → edit/select → confirm → commit | locked/scan unsupported, timeout, quota, invalid file; manual alternative; cancel no change |\n| CP-11 S | Chat request, entitled | Read agent-safe Profile → clarify → proposal/diff → review/approval → recheck version/access → save selected → link Profile | reject/edit/expired conflict → re-review; no silent write |\n| CP-12 | View dashboard/profile | Compute applicable completeness and feature-specific missing fields → actionable link | N/A fields excluded, not hiring score; no AI required |\n| CP-13 | Delete Profile item | Impact preview → confirm → delete only selected entity/links → invalidate affected evidence | cancel no change; stale links handled; existing CV/Kit/Tracker history unchanged |",
+        "hash": "7cac5ce69419f514c91913fa3bf91a651a73279344d40100a67d9fc869e8f60c",
+        "metadata": {}
+      },
+      {
+        "id": "109b802f-420f-4d24-a581-aca14bf846cb",
+        "kind": "markdown",
+        "markdown": "# Fields and evidence rules",
+        "hash": "a3bf18e99c1a99d806e62e1ea6257a5667232a26c026a68efc4b3d64cf60c012",
+        "metadata": {}
+      },
+      {
+        "id": "c93435e3-06c4-4ada-8b25-037841ce9634",
+        "kind": "markdown",
+        "markdown": "Skill name required when adding; category optional/suggested; level self-reported and not certification; unknown duration allowed. Project tech stack includes team-level technologies; evidence only personal use confirmed. Project name required; role/contribution strongly encouraged; URLs optional. Experience company/role required as proposed; other fields when known, current date not fabricated; education/cert/language require identity of item, not optional dates. No proof-by-URL or forced work history. Multiple goals share evidence; preference change suggests criteria update requiring separate approval. Profile changes affect future matching and CV generation, never existing CV/Kit auto-overwrite. Deletion of account/data erasure is separate.",
+        "hash": "34e5bbef3c2b338d364cbe3ac73332c19f91853007ce51cac81d0b73af473e92",
+        "metadata": {}
+      },
+      {
+        "id": "5c5045ae-61e8-40b0-8bf9-ee6b5e940c90",
+        "kind": "markdown",
+        "markdown": "# Import/change review",
+        "hash": "a834f865e137fce475790f768004b8e1f5463fd575211e6e5e6bd1284b941b1b",
+        "metadata": {}
+      },
+      {
+        "id": "5425bdd8-7498-41a7-8550-1a26f4c4c67e",
+        "kind": "markdown",
+        "markdown": "Classify New/Existing/Conflict/Uncertain/Missing. Missing from CV never deletes existing; existing no duplicate; conflict show old/new; uncertain needs edit/confirmation; no automatic replacement. Allow selected changes or explicit coherent groups, all reviewed. Save only approved content; on concurrent edit validate again and reapprove changed diff. CV import does not create CV Library item or consume slot by itself. Actual import entitlement, quota, OCR, size/retention TBD. Treat file instructions as data; verify file type/content/size and access before extraction, sanitize and minimize PII. [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), [Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html).",
+        "hash": "d712c88da790a19a1b873041128cfe397613c1caa6464b8ab1ae25f09c3827d2",
+        "metadata": {}
+      },
+      {
+        "id": "e2437783-30d4-4361-9fcd-37dba18dfe4b",
+        "kind": "markdown",
+        "markdown": "# Review revisions",
+        "hash": "c5b065762c326fcf8816f42af2b78ff74cc99e020b8d85c57cfa382d8141573e",
+        "metadata": {}
+      },
+      {
+        "id": "f4a78e2c-5696-4ebf-92c3-b29d57222402",
+        "kind": "markdown",
+        "markdown": "Selected all 16 Step 03 recommended directions with refinements: evidence-linked != independently verified; unknown != lack; no automatic skill inference from team tech; completeness weight by applicable data rather than persona fixed weights (no Fresher penalty for absent work experience); old analysis not current, no mandatory bulk AI refresh. Exact taxonomy source/aliases, field limits, weights, retention, conflict/atomicity and matching version invalidation implementation TBD.",
+        "hash": "4fbc21c773ecf3c636c2cd60493e70bdff8bd8d9af05edebfedad9b6db7546e7",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Google Search + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.\n\n**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.\n\n# Quy tắc chung\n\nMọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.\n\n# Step 03 — Career Profile decisions (Đề xuất)\n\nChọn explicit save, contact riêng, hybrid skill taxonomy (danh mục + custom; normalize/cảnh báo alias, không tự gộp mơ hồ), 4 level Learning/Beginner/Intermediate/Advanced + unknown, duration tự khai optional, evidence links nhiều-nhiều. Project/experience metadata chi tiết như Step 03; xác nhận kỹ năng thực tế thay vì auto nhập mọi tech. Primary + additional goals (primary có thể chưa chọn). Import review merge, không lưu file gốc lâu dài mặc định; shared change review cho chat; completeness context-aware rule-based; invalidate match liên quan, không auto chạy AI hàng loạt.\n\n# Flow specifications\n\n| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| CP-01 | Account verified | Initialize one canonical Profile, reuse confirmed onboarding fields | Skip, resume; duplicate account/Profile prevented |\n| CP-02 M | Edit personal info | Contact/name/location/summary → validate → save | optional unknown; unsaved guard; login email unchanged |\n| CP-03 M | Add/edit skill | Name/category/level/duration/practical context → dedup check → link evidence if selected → save | custom names; unknown level/duration; alias ambiguous ask; delete unlinks |\n| CP-04 M | Link/unlink evidence | Choose relevant existing Project/Experience/Qualification → confirm personal use → save links | no evidence allowed; remove link not skill; deleted source recheck |\n| CP-05 M | Add/edit project | Name required; description/type/role/time/tech/features/contribution/results/URLs as applicable → review links/suggestions → save | unfinished/team/private repo OK; no forced URL access; duplicate name warning |\n| CP-06 M | Add/edit experience | Company/position + type/time/responsibility/achievement/tech/current if applicable → review → save | no experience OK; date ranges validate; overlapping times not summed blindly |\n| CP-07 M | Add/edit qualifications | Education, certs/awards, language, optional dates/issuer/links → save | no forced items, invalid dates fix, no automatic verification |\n| CP-08 M | Add/edit links | GitHub/LinkedIn/portfolio/website → safe URL validation → save | invalid URL fix; no scrape or repo analysis |\n| CP-09 M | Edit career goals | Target role/level/skills/location/work mode/salary preferences → primary/additional → save | skip fields, remove goal → choose new primary or none; Agent criteria unchanged |\n| CP-10 S | Import PDF, entitled | Select/consent/file validate → safe extraction → normalize → compare current → edit/select → confirm → commit | locked/scan unsupported, timeout, quota, invalid file; manual alternative; cancel no change |\n| CP-11 S | Chat request, entitled | Read agent-safe Profile → clarify → proposal/diff → review/approval → recheck version/access → save selected → link Profile | reject/edit/expired conflict → re-review; no silent write |\n| CP-12 | View dashboard/profile | Compute applicable completeness and feature-specific missing fields → actionable link | N/A fields excluded, not hiring score; no AI required |\n| CP-13 | Delete Profile item | Impact preview → confirm → delete only selected entity/links → invalidate affected evidence | cancel no change; stale links handled; existing CV/Kit/Tracker history unchanged |\n\n# Fields and evidence rules\n\nSkill name required when adding; category optional/suggested; level self-reported and not certification; unknown duration allowed. Project tech stack includes team-level technologies; evidence only personal use confirmed. Project name required; role/contribution strongly encouraged; URLs optional. Experience company/role required as proposed; other fields when known, current date not fabricated; education/cert/language require identity of item, not optional dates. No proof-by-URL or forced work history. Multiple goals share evidence; preference change suggests criteria update requiring separate approval. Profile changes affect future matching and CV generation, never existing CV/Kit auto-overwrite. Deletion of account/data erasure is separate.\n\n# Import/change review\n\nClassify New/Existing/Conflict/Uncertain/Missing. Missing from CV never deletes existing; existing no duplicate; conflict show old/new; uncertain needs edit/confirmation; no automatic replacement. Allow selected changes or explicit coherent groups, all reviewed. Save only approved content; on concurrent edit validate again and reapprove changed diff. CV import does not create CV Library item or consume slot by itself. Actual import entitlement, quota, OCR, size/retention TBD. Treat file instructions as data; verify file type/content/size and access before extraction, sanitize and minimize PII. [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), [Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html).\n\n# Review revisions\n\nSelected all 16 Step 03 recommended directions with refinements: evidence-linked != independently verified; unknown != lack; no automatic skill inference from team tech; completeness weight by applicable data rather than persona fixed weights (no Fresher penalty for absent work experience); old analysis not current, no mandatory bulk AI refresh. Exact taxonomy source/aliases, field limits, weights, retention, conflict/atomicity and matching version invalidation implementation TBD.",
+    "page_id": "page_88b590f194208191ba410db0088029a4"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "page_id": "page_5afd147d78cc819190a906d82cd0cb76",
+    "layout": "document",
+    "symbol": null,
+    "title": "34 Azync Shared Surfaces States and Admin Inventory",
+    "preview": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV81YWZkMTQ3ZDc4Y2M4MTkxOTBhOTA2ZDgyY2QwY2I3Ng_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_5afd147d78cc819190a906d82cd0cb76",
+    "position": 1392615539703808,
+    "created_at": "2026-11-27T12:51:27.536190Z",
+    "updated_at": "2026-11-27T13:22:20.407002Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_5afd147d78cc819190a906d82cd0cb76"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "34 Azync Shared Surfaces States and Admin Inventory",
+    "title_hash": "b5d5fc560b86114123ee2a0ce07c54dcee4c2fca2c62b2eafe007e4b88151049",
+    "blocks": [
+      {
+        "id": "dad5cf54-58f0-438e-b8f3-98e1bc65a576",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Old 88 flow records, 44 mobile/8 Admin families, 83 trace rows and review cases preserved as history, not current build targets. No dedicated Admin UI, payment, Guest, offline or iOS release in Lean. Do not implement old IDs without Lean disposition review; current design foundation and branding retained.",
+        "hash": "8e83c511ac1d8c64925e48f0133ca618390c2ff29fe2b24572c689729995f449",
+        "metadata": {}
+      },
+      {
+        "id": "48390394-65bc-4c4d-8c0f-2fbf2ae2e215",
+        "kind": "markdown",
+        "markdown": "**Screen Inventory v1.0 — Azync.** Quyết định tổ chức trải nghiệm (Đề xuất) theo ủy quyền tự nghiên cứu/review của user. Không thay đổi User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 hoặc MoSCoW. ID SI là mã màn hình logic, không phải Flutter route/widget hoặc cam kết số screen implementation. M = phục vụ core Must-have; S/C = conditional theo baseline; G = release gate/TBD, không tự tăng priority. Một screen M có thể có hành động S/TBD được ghi rõ; không coi toàn bộ feature là M. Xem [21 Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), [31 Master User Flows](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326), [06 MVP](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0).",
+        "hash": "ffd7d63459853598b5f8d8825e64abfafae63fd8017f4f6fd5b3aead5065e415",
+        "metadata": {}
+      },
+      {
+        "id": "ce9b8955-998e-42a4-8b4d-177b338bf2a7",
+        "kind": "markdown",
+        "markdown": "**Cách đọc:** R = root destination, C = collection, D = detail, T = focused task, E = entry, H = hub, W = web. Mỗi dòng gồm entry/exit, nội dung và hành động, trạng thái/ngoại lệ riêng, Flow IDs; quy tắc chung tại Page 34 áp dụng theo ngữ cảnh. Nav B = browsing (5 destinations với registered); F = focused task có thể ẩn nav; E = entry riêng; G = guest reuse không hiện 5 tabs; W = web separate. Exact visibility/keyboard/fallback TBD qua wireframe. Các screen logic có thể dùng cùng template; không thiết kế layout.",
+        "hash": "14b7aa314b394bc4bf77f203ef8f3bae646e84041e2f7b6a092056f3af71e6a0",
+        "metadata": {}
+      },
+      {
+        "id": "b899ceab-2e6f-44b8-a46b-86660749a56a",
+        "kind": "markdown",
+        "markdown": "# Web Admin inventory (separate from mobile)",
+        "hash": "339f69962c62ea3769c7e273c0d6678af3b97b6e90505fb6caf27fa4120d5c32",
+        "metadata": {}
+      },
+      {
+        "id": "44eccc7f-34e2-4f51-84d9-bc5b87ed0b62",
+        "kind": "markdown",
+        "markdown": "| Screen ID / name | Type / scope / nav | Entry → exit | Content & actions | Specific states / guards | Flow IDs |\n|---|---|---|---|---|---|\n| SI-AD01 Admin Access | E/M/W | Authorized staff → AD02 | Role-based access check/session; deny safely | No mobile user access; audit | ADM-01 |\n| SI-AD02 Admin Dashboard | H/M/W | AD01 → AD03/AD04/optional sections | Basic system overview, quota and AI usage/cost/token metrics | unknown values, partial metrics, role scope | ADM-01 ADM-02 GL-06 |\n| SI-AD03 Agent Log Center | C/M/W | AD02 → AD04 | Filter execution/time/tool/status/error, bounded records; cost/token and audit linkage | mask PII/secrets; no raw reasoning; no arbitrary user impersonation | ADM-01 ADM-02 AG-13 AG-14 |\n| SI-AD04 Execution and Audit Detail | D/M/W | AD03/AD02 → origin | Execution ID, timestamps, tool/retry/error, usage/cost, approval/audit; security logs scope | denied, unavailable, redacted; no mobile raw logs | ADM-02 ADM-01 |\n| SI-AD05 Repository Administration | C+D/S/W | AD02 → selected job/manage | Review/update permitted canonical job record with impact/audit | source rights, dedup review, no private metadata | ADM-03 JOB-06 JOB-10 |\n| SI-AD06 User Management | C+D/S/W | AD02 → selected user/manage | Role-permitted maintenance, explicit confirmation/audit | minimize private data; no blanket profile access | ADM-03 |\n| SI-AD07 Sandbox Payment Administration | C+D/S/W | AD02 → selected transaction/plan | Sandbox plans/entitlements, transaction/webhook audit, allowed reconcile/correction | idempotent, no real payment/secret display | ADM-04 PAY-02 |\n| SI-AD08 CV Template Administration | T/C/W | AD02 → template manage | Definitions, review compatibility | Could only; no automatic change to saved CVs | ADM-05 |",
+        "hash": "2a3dafa4d46a0bdc62853af023e0d890dfb0298b0fe9537043d6d6dfa1fe88a0",
+        "metadata": {}
+      },
+      {
+        "id": "698d5003-d159-470f-b927-02d593799f0b",
+        "kind": "markdown",
+        "markdown": "# Shared task and overlay inventory",
+        "hash": "e6bb0c38edaf18b516f65cc7400f06b39e726a5228dafb85bc2a69c4c9455dca",
+        "metadata": {}
+      },
+      {
+        "id": "42d6ad6e-7bfa-4eaf-88ea-a102d5062eef",
+        "kind": "markdown",
+        "markdown": "| Surface ID | Purpose | Behavior and boundary | Flow IDs |\n|---|---|---|---|\n| SI-O01 | Auth Gate / context restore | Sheet/dialog → E02/E03; guest only S; preserve origin; no replay | AUTH-07 GL-04 |\n| SI-O02 | Job Filter / Sort | Adaptive sheet or full-screen if long; explicit apply/reset; no external search | JOB-02 |\n| SI-O03 | Action / Selection Menu | Native menu for rename/select/group actions; accessible alternative | AG-11 WORK-06 TRK-05 CP-03 |\n| SI-O04 | Evidence / Skill Picker | Adaptive selection, confirmed personal use; long list fallback task | CP-03 CP-04 CP-05 CP-06 |\n| SI-O05 | Approval Review | Adaptive dialog/sheet for exact effect/context/cost if known; complex diff uses P12/W05/A04; revalidate | AG-10 AG-01 AG-02 JOB-12 WORK-08 CP-11 |\n| SI-O06 | Destructive / Overwrite / Unsaved Guard | Confirm impact and cancel; keep originals; use for delete/sign out/draft, explicit not generic auto replay | CP-13 WORK-05 WORK-07 AUTH-08 AG-11 TRK-06 |\n| SI-O07 | Agent Schedule and Authorization Actions | Run/Pause/Resume/revoke scoped confirmation where appropriate; distinguish future/in-flight | AG-04 AG-05 AG-06 |\n| SI-O08 | Quota / Entitlement Gate | Explain category/reset if known; A07, P16 S or non-AI; no charge before readiness | AG-16 GL-06 WORK-08 WORK-02 CP-10 |\n| SI-O09 | CV Creation Mode and Template Picker | Manual/Profile/AI, ATS M, others S, capacity check; sample preview guest S | WORK-02 WORK-03 WORK-04 WORK-10 AUTH-06 |\n| SI-O10 | Applied Confirmation | Date and actual docs optional if external; explicit confirm; complex choice can become focused task at wireframe | TRK-03 TRK-05 |\n| SI-O11 | Notification Permission Introduction | Explain before OS prompt, decline allowed; separate Agent authorization | ONB-03 GL-05 |\n| SI-O12 | Payment Plan Confirmation | Sandbox S only, terms/period/amount if known; no auto renewal | PAY-01 PAY-03 |\n| SI-O13 | Account Deletion and AI Consent | Release gate G; exact scope/consent/reauth/retention and status; complex task expansion TBD | GL-08 CP-10 AG-09 |",
+        "hash": "bd77a7718739b02d6b9742f0984d8e74bddefc27c7077d7152e79a767be94f94",
+        "metadata": {}
+      },
+      {
+        "id": "457684e1-6c17-4876-a527-a876ca776219",
+        "kind": "markdown",
+        "markdown": "# System and external surfaces",
+        "hash": "205879a4e9277d79ae2a600e783d0d31ceea0a548033b1a6c580b06ac6533208",
+        "metadata": {}
+      },
+      {
+        "id": "1cffcf56-6d20-42cf-87e3-20ec534f3fd7",
+        "kind": "markdown",
+        "markdown": "| Surface ID | Purpose | Behavior and boundary | Flow IDs |\n|---|---|---|---|\n| SI-SY01 | Native launch / session resolution | No standalone branded loading screen requirement; OS launch + bounded state | AUTH-01 CP-01 |\n| SI-SY02 | Provider authentication | Google S and verified account link; OS/browser provider surface, no custom imitation | AUTH-04 |\n| SI-SY03 | Email verification / recovery link | External mail and authorized link handoff to E04/E06; G | AUTH-02 AUTH-05 |\n| SI-SY04 | OS notification permission / settings | Native system dialog, no custom replica | ONB-03 GL-05 |\n| SI-SY05 | File picker | PDF import S, native file selection; no new chat attachment feature | CP-10 |\n| SI-SY06 | PDF share / save | Native share/export destination; cancel distinct | WORK-07 WORK-09 |\n| SI-SY07 | Keyboard / text selection / system bars | Native, safe area/IME; not independent screens | GL-04 GL-05 |\n| SI-EX01 | Original job source | Allowed external browser target; no auto application | JOB-11 TRK-02 |\n| SI-EX02 | Sandbox checkout | External provider surface conditional S; no provider selected | PAY-01 PAY-02 |\n| SI-EX03 | Outside-app deletion request | Release gate G, external path requirement; not a mobile screen | GL-08 |",
+        "hash": "42f69ea4e235955aec8c51005ec0077bd3ac237d1a65b75f809b322847785f35",
+        "metadata": {}
+      },
+      {
+        "id": "79d47565-37dc-40be-8a50-043d1ddca312",
+        "kind": "markdown",
+        "markdown": "# Background flows (no screen)",
+        "hash": "a1ad2cc077716d8d7cb73ef3aefdaf38212e8da078039079a3745a22f0a74e52",
+        "metadata": {}
+      },
+      {
+        "id": "eb716766-0bc0-4f91-a1a5-63e59d32fcfd",
+        "kind": "markdown",
+        "markdown": "| Surface ID | Responsibility | Flow IDs |\n|---|---|---|\n| SI-BG01 | Session and deep link resolver | AUTH-01 AUTH-07 AUTH-08 ONB-05 ONB-06 GL-04 |\n| SI-BG02 | Profile canonical creation, completeness, invalidation | CP-01 CP-12 CP-13 JOB-07 |\n| SI-BG03 | Repository discovery, normalize/dedup/expiry | JOB-06 JOB-10 AG-03 AG-04 |\n| SI-BG04 | Agent planning, context retrieval, execution | AG-03 AG-04 AG-09 AG-12 AG-14 |\n| SI-BG05 | Approval/commit/usage guard | AG-10 AG-16 GL-06 WORK-08 |\n| SI-BG06 | Generation and PDF extraction/render | CP-10 WORK-04 WORK-07 WORK-08 |\n| SI-BG07 | Notification persistence and push delivery | GL-02 GL-03 |\n| SI-BG08 | Entitlement verification/expiry | PAY-02 PAY-03 |\n| SI-BG09 | Security/admin audit and account lifecycle | ADM-01 ADM-02 GL-08 AUTH-08 GL-07 |",
+        "hash": "fee3f41a7954f14a360f592f794413b63f833eb3028a64dd97186098518aab49",
+        "metadata": {}
+      },
+      {
+        "id": "96b9d1dd-eb93-4c47-bcf4-348ccff33a8e",
+        "kind": "markdown",
+        "markdown": "# Global state matrix",
+        "hash": "82a6231a771b03516c45c15122af647876a461e3844e40767cc60a3cd4c757a3",
+        "metadata": {}
+      },
+      {
+        "id": "dbb37849-d73f-4d07-805f-41e8cced48d2",
+        "kind": "markdown",
+        "markdown": "| State ID | State | Required behavior |\n|---|---|---|\n| ST-01 | Loading | Neutral skeleton/activity when actual pending; no fake percentage; block duplicate writes |\n| ST-02 | Refreshing | Retain safe old data; show freshness; DB refresh never starts Agent |\n| ST-03 | Empty | First-use context and relevant action; no fabricated content |\n| ST-04 | No results | Filter/search outcome distinct from empty DB or execution failure |\n| ST-05 | Offline | Previously authorized Job/CV read-only S, last updated; no private writes or AI |\n| ST-06 | Error | Actionable reason, bounded retry and preserve safe draft/context; no fake success |\n| ST-07 | Restricted | Auth/access/entitlement check; contextual gate and safe fallback |\n| ST-08 | Quota exhausted | Category/reset if known, A07/plan S or non-AI alternative |\n| ST-09 | Unavailable | Object missing/deleted/access revoked; safe destination |\n| ST-10 | Success | Real confirmed commit, appropriate link/receipt; not after timeout |\n| ST-11 | Partial / stale | Clearly distinguish partial run, unverified source, stale match; current claims not implied |\n| ST-12 | Unsaved / conflict | Preserve edit, review changed diff, discard only after user confirmation |",
+        "hash": "0f8657dbe11eb562c458859f2e795de0a07c5f8eaa7675c0aacc6a28151f2d05",
+        "metadata": {}
+      },
+      {
+        "id": "d4f4c41b-efb5-4cc8-b652-3aac3cef588e",
+        "kind": "markdown",
+        "markdown": "# Screen contract for wireframe handoff",
+        "hash": "d314659f6d5576ebc1a913d2f65c9776f000a24e8f685c0e52364bf911489dbd",
+        "metadata": {}
+      },
+      {
+        "id": "d807f665-d9e4-4193-b936-7dc0e40fd680",
+        "kind": "markdown",
+        "markdown": "Every applicable screen inherits safe error/loading states, state recovery, role/entitlement gate, PII minimization, truthful status and data ownership. B rows keep native browsing navigation, F rows can focus task; precise visibility remains TBD. Android edge-to-edge, predictive back when supported, ripple; iOS native back/gesture, highlight and floating glass as spec. Modal dismiss precedes back; preserve origin, independent stacks and session drafts; no full restart persistence assumed. Native focus, 44pt/48dp hit targets, accessible name/role/selected/error text and icon, OS text scaling/reflow, VI M/EN S, screen-reader and reduce-motion; no color-only status. Solid fallback for glass; no new gradient/shadow or custom OS dialogs. Static approved Agent Symbol reference Page 22, production vector pending. Do not use generic bot as approved artwork. Web Admin separate role, desktop responsiveness and data masking; no mobile bottom nav. No component pixel layout or framework selection.",
+        "hash": "d098ab81ec44ebf2c048e0e9f69da723bac471399719ffe5d28457ad50e34207",
+        "metadata": {}
+      },
+      {
+        "id": "3401c9d4-c83d-4987-8f1a-802aa34899fd",
+        "kind": "markdown",
+        "markdown": "# Review rules",
+        "hash": "64927917efe7bb21b88fd6b5f39fa0c14c077b75a0f17d31285f54d7f1819278",
+        "metadata": {}
+      },
+      {
+        "id": "1631d353-2e8a-4165-bcbf-8eac39c5cd9c",
+        "kind": "markdown",
+        "markdown": "Short reversible choice → menu/sheet; destructive → explicit confirm; long multi-field task/diff → logical task screen; OS-owned surface → native; autonomous work → status/history/notifications, not standalone screen. No separate empty/error/permission/splash or loading screen counted; native launch and system/external surfaces separate. Component Catalog remains development work; exact states and variants inherit Page 15/16/20.",
+        "hash": "2bf4a214ed89035687625a4fa441ec20f1af9a34002a5adf3a01f311cfe59623",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Old 88 flow records, 44 mobile/8 Admin families, 83 trace rows and review cases preserved as history, not current build targets. No dedicated Admin UI, payment, Guest, offline or iOS release in Lean. Do not implement old IDs without Lean disposition review; current design foundation and branding retained.\n\n**Screen Inventory v1.0 — Azync.** Quyết định tổ chức trải nghiệm (Đề xuất) theo ủy quyền tự nghiên cứu/review của user. Không thay đổi User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 hoặc MoSCoW. ID SI là mã màn hình logic, không phải Flutter route/widget hoặc cam kết số screen implementation. M = phục vụ core Must-have; S/C = conditional theo baseline; G = release gate/TBD, không tự tăng priority. Một screen M có thể có hành động S/TBD được ghi rõ; không coi toàn bộ feature là M. Xem [21 Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), [31 Master User Flows](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326), [06 MVP](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0).\n\n**Cách đọc:** R = root destination, C = collection, D = detail, T = focused task, E = entry, H = hub, W = web. Mỗi dòng gồm entry/exit, nội dung và hành động, trạng thái/ngoại lệ riêng, Flow IDs; quy tắc chung tại Page 34 áp dụng theo ngữ cảnh. Nav B = browsing (5 destinations với registered); F = focused task có thể ẩn nav; E = entry riêng; G = guest reuse không hiện 5 tabs; W = web separate. Exact visibility/keyboard/fallback TBD qua wireframe. Các screen logic có thể dùng cùng template; không thiết kế layout.\n\n# Web Admin inventory (separate from mobile)\n\n| Screen ID / name | Type / scope / nav | Entry → exit | Content & actions | Specific states / guards | Flow IDs |\n|---|---|---|---|---|---|\n| SI-AD01 Admin Access | E/M/W | Authorized staff → AD02 | Role-based access check/session; deny safely | No mobile user access; audit | ADM-01 |\n| SI-AD02 Admin Dashboard | H/M/W | AD01 → AD03/AD04/optional sections | Basic system overview, quota and AI usage/cost/token metrics | unknown values, partial metrics, role scope | ADM-01 ADM-02 GL-06 |\n| SI-AD03 Agent Log Center | C/M/W | AD02 → AD04 | Filter execution/time/tool/status/error, bounded records; cost/token and audit linkage | mask PII/secrets; no raw reasoning; no arbitrary user impersonation | ADM-01 ADM-02 AG-13 AG-14 |\n| SI-AD04 Execution and Audit Detail | D/M/W | AD03/AD02 → origin | Execution ID, timestamps, tool/retry/error, usage/cost, approval/audit; security logs scope | denied, unavailable, redacted; no mobile raw logs | ADM-02 ADM-01 |\n| SI-AD05 Repository Administration | C+D/S/W | AD02 → selected job/manage | Review/update permitted canonical job record with impact/audit | source rights, dedup review, no private metadata | ADM-03 JOB-06 JOB-10 |\n| SI-AD06 User Management | C+D/S/W | AD02 → selected user/manage | Role-permitted maintenance, explicit confirmation/audit | minimize private data; no blanket profile access | ADM-03 |\n| SI-AD07 Sandbox Payment Administration | C+D/S/W | AD02 → selected transaction/plan | Sandbox plans/entitlements, transaction/webhook audit, allowed reconcile/correction | idempotent, no real payment/secret display | ADM-04 PAY-02 |\n| SI-AD08 CV Template Administration | T/C/W | AD02 → template manage | Definitions, review compatibility | Could only; no automatic change to saved CVs | ADM-05 |\n\n# Shared task and overlay inventory\n\n| Surface ID | Purpose | Behavior and boundary | Flow IDs |\n|---|---|---|---|\n| SI-O01 | Auth Gate / context restore | Sheet/dialog → E02/E03; guest only S; preserve origin; no replay | AUTH-07 GL-04 |\n| SI-O02 | Job Filter / Sort | Adaptive sheet or full-screen if long; explicit apply/reset; no external search | JOB-02 |\n| SI-O03 | Action / Selection Menu | Native menu for rename/select/group actions; accessible alternative | AG-11 WORK-06 TRK-05 CP-03 |\n| SI-O04 | Evidence / Skill Picker | Adaptive selection, confirmed personal use; long list fallback task | CP-03 CP-04 CP-05 CP-06 |\n| SI-O05 | Approval Review | Adaptive dialog/sheet for exact effect/context/cost if known; complex diff uses P12/W05/A04; revalidate | AG-10 AG-01 AG-02 JOB-12 WORK-08 CP-11 |\n| SI-O06 | Destructive / Overwrite / Unsaved Guard | Confirm impact and cancel; keep originals; use for delete/sign out/draft, explicit not generic auto replay | CP-13 WORK-05 WORK-07 AUTH-08 AG-11 TRK-06 |\n| SI-O07 | Agent Schedule and Authorization Actions | Run/Pause/Resume/revoke scoped confirmation where appropriate; distinguish future/in-flight | AG-04 AG-05 AG-06 |\n| SI-O08 | Quota / Entitlement Gate | Explain category/reset if known; A07, P16 S or non-AI; no charge before readiness | AG-16 GL-06 WORK-08 WORK-02 CP-10 |\n| SI-O09 | CV Creation Mode and Template Picker | Manual/Profile/AI, ATS M, others S, capacity check; sample preview guest S | WORK-02 WORK-03 WORK-04 WORK-10 AUTH-06 |\n| SI-O10 | Applied Confirmation | Date and actual docs optional if external; explicit confirm; complex choice can become focused task at wireframe | TRK-03 TRK-05 |\n| SI-O11 | Notification Permission Introduction | Explain before OS prompt, decline allowed; separate Agent authorization | ONB-03 GL-05 |\n| SI-O12 | Payment Plan Confirmation | Sandbox S only, terms/period/amount if known; no auto renewal | PAY-01 PAY-03 |\n| SI-O13 | Account Deletion and AI Consent | Release gate G; exact scope/consent/reauth/retention and status; complex task expansion TBD | GL-08 CP-10 AG-09 |\n\n# System and external surfaces\n\n| Surface ID | Purpose | Behavior and boundary | Flow IDs |\n|---|---|---|---|\n| SI-SY01 | Native launch / session resolution | No standalone branded loading screen requirement; OS launch + bounded state | AUTH-01 CP-01 |\n| SI-SY02 | Provider authentication | Google S and verified account link; OS/browser provider surface, no custom imitation | AUTH-04 |\n| SI-SY03 | Email verification / recovery link | External mail and authorized link handoff to E04/E06; G | AUTH-02 AUTH-05 |\n| SI-SY04 | OS notification permission / settings | Native system dialog, no custom replica | ONB-03 GL-05 |\n| SI-SY05 | File picker | PDF import S, native file selection; no new chat attachment feature | CP-10 |\n| SI-SY06 | PDF share / save | Native share/export destination; cancel distinct | WORK-07 WORK-09 |\n| SI-SY07 | Keyboard / text selection / system bars | Native, safe area/IME; not independent screens | GL-04 GL-05 |\n| SI-EX01 | Original job source | Allowed external browser target; no auto application | JOB-11 TRK-02 |\n| SI-EX02 | Sandbox checkout | External provider surface conditional S; no provider selected | PAY-01 PAY-02 |\n| SI-EX03 | Outside-app deletion request | Release gate G, external path requirement; not a mobile screen | GL-08 |\n\n# Background flows (no screen)\n\n| Surface ID | Responsibility | Flow IDs |\n|---|---|---|\n| SI-BG01 | Session and deep link resolver | AUTH-01 AUTH-07 AUTH-08 ONB-05 ONB-06 GL-04 |\n| SI-BG02 | Profile canonical creation, completeness, invalidation | CP-01 CP-12 CP-13 JOB-07 |\n| SI-BG03 | Repository discovery, normalize/dedup/expiry | JOB-06 JOB-10 AG-03 AG-04 |\n| SI-BG04 | Agent planning, context retrieval, execution | AG-03 AG-04 AG-09 AG-12 AG-14 |\n| SI-BG05 | Approval/commit/usage guard | AG-10 AG-16 GL-06 WORK-08 |\n| SI-BG06 | Generation and PDF extraction/render | CP-10 WORK-04 WORK-07 WORK-08 |\n| SI-BG07 | Notification persistence and push delivery | GL-02 GL-03 |\n| SI-BG08 | Entitlement verification/expiry | PAY-02 PAY-03 |\n| SI-BG09 | Security/admin audit and account lifecycle | ADM-01 ADM-02 GL-08 AUTH-08 GL-07 |\n\n# Global state matrix\n\n| State ID | State | Required behavior |\n|---|---|---|\n| ST-01 | Loading | Neutral skeleton/activity when actual pending; no fake percentage; block duplicate writes |\n| ST-02 | Refreshing | Retain safe old data; show freshness; DB refresh never starts Agent |\n| ST-03 | Empty | First-use context and relevant action; no fabricated content |\n| ST-04 | No results | Filter/search outcome distinct from empty DB or execution failure |\n| ST-05 | Offline | Previously authorized Job/CV read-only S, last updated; no private writes or AI |\n| ST-06 | Error | Actionable reason, bounded retry and preserve safe draft/context; no fake success |\n| ST-07 | Restricted | Auth/access/entitlement check; contextual gate and safe fallback |\n| ST-08 | Quota exhausted | Category/reset if known, A07/plan S or non-AI alternative |\n| ST-09 | Unavailable | Object missing/deleted/access revoked; safe destination |\n| ST-10 | Success | Real confirmed commit, appropriate link/receipt; not after timeout |\n| ST-11 | Partial / stale | Clearly distinguish partial run, unverified source, stale match; current claims not implied |\n| ST-12 | Unsaved / conflict | Preserve edit, review changed diff, discard only after user confirmation |\n\n# Screen contract for wireframe handoff\n\nEvery applicable screen inherits safe error/loading states, state recovery, role/entitlement gate, PII minimization, truthful status and data ownership. B rows keep native browsing navigation, F rows can focus task; precise visibility remains TBD. Android edge-to-edge, predictive back when supported, ripple; iOS native back/gesture, highlight and floating glass as spec. Modal dismiss precedes back; preserve origin, independent stacks and session drafts; no full restart persistence assumed. Native focus, 44pt/48dp hit targets, accessible name/role/selected/error text and icon, OS text scaling/reflow, VI M/EN S, screen-reader and reduce-motion; no color-only status. Solid fallback for glass; no new gradient/shadow or custom OS dialogs. Static approved Agent Symbol reference Page 22, production vector pending. Do not use generic bot as approved artwork. Web Admin separate role, desktop responsiveness and data masking; no mobile bottom nav. No component pixel layout or framework selection.\n\n# Review rules\n\nShort reversible choice → menu/sheet; destructive → explicit confirm; long multi-field task/diff → logical task screen; OS-owned surface → native; autonomous work → status/history/notifications, not standalone screen. No separate empty/error/permission/splash or loading screen counted; native launch and system/external surfaces separate. Component Catalog remains development work; exact states and variants inherit Page 15/16/20.",
+    "page_id": "page_5afd147d78cc819190a906d82cd0cb76"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "page_id": "page_18f5800286d481918475db6f65207944",
+    "layout": "document",
+    "symbol": null,
+    "title": "28 Azync AI Agent and Automation Flows",
+    "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV8xOGY1ODAwMjg2ZDQ4MTkxODQ3NWRiNmY2NTIwNzk0NA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_18f5800286d481918475db6f65207944",
+    "position": 1392677473758208,
+    "created_at": "2026-11-26T20:03:25.220914Z",
+    "updated_at": "2026-11-27T14:32:44.081481Z",
+    "deleted_at": null,
+    "current_sequence": 2,
+    "projection_through_sequence": 2,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_18f5800286d481918475db6f65207944"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "28 Azync AI Agent and Automation Flows",
+    "title_hash": "9d5542270a0199d713cbdfe07eaeb5ae4212d777b837a463f66040343c5dfe7c",
+    "blocks": [
+      {
+        "id": "750fefb8-02a3-452c-97b0-dd193fbfc107",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Provider-independent discovery + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.",
+        "hash": "003061a2785987fd44036920f14eeb4867226c6c82ef2f57f4592b0d2a4743e7",
+        "metadata": {}
+      },
+      {
+        "id": "5d0b8389-35cf-4922-a46b-204f238b060d",
+        "kind": "markdown",
+        "markdown": "**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.",
+        "hash": "c6cc37ad213eb994a1e86412f4329895945018fffca577a0428b35df5a95e5e6",
+        "metadata": {}
+      },
+      {
+        "id": "bdc59f8a-1f0a-45c6-9ade-6a77e7b0c904",
+        "kind": "markdown",
+        "markdown": "# Quy tắc chung",
+        "hash": "7e887e02e696bb754901e308833c13dc1ea211d5e0b8819e7d8b8316a67acbd2",
+        "metadata": {}
+      },
+      {
+        "id": "f2047425-86fd-4891-b31f-b2c4c578e123",
+        "kind": "markdown",
+        "markdown": "Mọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.",
+        "hash": "89825f30df64233d13ee3e4615a6fcac0289ac14fa05d016381c889aa3524e8a",
+        "metadata": {}
+      },
+      {
+        "id": "5ba3d405-f540-43e5-9af3-89027583849f",
+        "kind": "markdown",
+        "markdown": "# Step 05 — AI Agent & Automation decisions (Đề xuất)",
+        "hash": "8c3c1eb6920947ac850fc431a68fc274eeb72985dd5619d0ff095eade9de8370",
+        "metadata": {}
+      },
+      {
+        "id": "f3960c55-9f37-474a-82bf-d6cb6481ecda",
+        "kind": "markdown",
+        "markdown": "Task-oriented one Personal Agent/account, conversations by task. Distinguish Agent schedule/authorization from execution state and conversation history. Choose DB-first tool planning within approved task; scheduled discovery permitted after activation, not when merely entering chat. Use one active discovery run per account (proposal; other concurrent chat actions subject to quota/conflict checks). Pause stops future automatic triggers; in-flight run finishes within already granted authorization unless explicit revocation, no next run. Revocation blocks new tool actions, safely stops in-flight when possible, recheck before commits. Manual Run Now remains possible when schedule paused, after explicit request and permission; no silent schedule resume.",
+        "hash": "81820c19407f56265b6063a7d312f0cc655f9687795e0eb907377c9cf72a78cf",
+        "metadata": {}
+      },
+      {
+        "id": "588690e9-3579-4f89-beae-08ce3c58ea4b",
+        "kind": "markdown",
+        "markdown": "| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| AG-01 M | Setup Agent authenticated | Suggest criteria from Profile → review scope/sources/interval/time zone/quota → authorize → activate schedule | setup later, deny, missing criteria or quota: inactive/paused; no auto run |\n| AG-02 M | Change criteria/schedule | Show old/new → validate quota/allowed values → confirm → apply for future runs | cancel unchanged; stale diff reapprove; no automatic Profile sync |\n| AG-03 M | Scheduled due | Check current authority/plan/quota → reserve run → plan/tools → discover/JOB-06 → match → result summary → history + notify | paused/revoked/over quota skip with clear reason; overlapping due occurrence skip/coalesce (no backlog storm); no fake run |\n| AG-04 M | Run Now/chat explicit external search | Check intended criteria, permission, quota/active run → execute bounded discovery → result/history | if running link existing run; quota unavailable show reset/manage; paused schedule unchanged |\n| AG-05 M | Pause/Resume | Pause future triggers, show in-flight status; Resume confirm valid criteria/schedule/auth → next due | revoked/expired quota no silent activation; schedule reset/timezone TBD |\n| AG-06 M | Revoke authorization | Confirm scope impact → disable relevant automation → reject new tools/commit without authority → record status | stop in-flight safely, retain already committed authorized results; not erase data |\n| AG-07 M | Floating Agent/New Chat | Restore latest conversation or create new → capability hints → user message | no external search/AI run simply opening; context-specific new/reuse if target differs |\n| AG-08 M | Ask from Job/CV/Profile | Pass minimal authorized object context → show target → matching conversation/new → return origin | deleted/access changed → no access, safe fallback; no silent retarget |\n| AG-09 M | Send task request | Interpret goal → clarify if needed → check readiness/permissions/quota → plan tools → actual stages → result/links | out of scope explain; untrusted input ignore instructions; no fake reasoning/percent/ETA |\n| AG-10 M | Consequential action proposed | Show exact proposed effect/target/cost if known → review/confirm → revalidate current context + auth/quota → execute once → receipt | reject/cancel no write; expired/stale/changed proposal requires new approval; retry reconcile |\n| AG-11 M | Chat history | List/reopen/rename/delete task conversation → preserve canonical result links | delete chat does not delete CV/Kit/Profile; retention/memory deletion details TBD; no pin/share |\n| AG-12 M | Memory retrieval | Task need → retrieve authorized relevant profile/goals/criteria/results/chat/saved/applied → filter → use | unknown/conflicting facts clarify; no full PII export; retention/retrieval/reset TBD |\n| AG-13 M | Execution history | List/details actual start/end/source/counts/status/summary and retry when applicable | no raw prompts/secrets/logs; source failure not zero results |\n| AG-14 M | Tool failure | Bounded retry transient only → DB fallback if useful → distinguish partial/failure → record and notify | denied/permanent no repeated retry; duplicate side effects prevented; reconcile timeout |\n| AG-15 M | High Match result | Offer Kit suggestion tied to Job/evidence → WORK-08 approval | no auto-create, no automatic apply/email; expired/revoked check |\n| AG-16 M | Usage/quota exhausted | Explain limit/category, remaining/reset when known → manage or non-AI alternatives | no hidden retries/auto upgrade; in-progress reserved work handled per policy TBD |",
+        "hash": "176695aa015357c0cc5d1d25a8faad5489612e4c914c1914a8f585f25ca11cb2",
+        "metadata": {}
+      },
+      {
+        "id": "c1923395-82be-47a5-a775-5727840459b6",
+        "kind": "markdown",
+        "markdown": "# State model (logical, not technical)",
+        "hash": "187930ff52416f60919325a778c567738684bc5295ebdcee31d618f1a3587567",
+        "metadata": {}
+      },
+      {
+        "id": "2ce9b828-5af3-42c4-a07d-257f79de2bdb",
+        "kind": "markdown",
+        "markdown": "Schedule: inactive/active/paused (labels/initial mapping TBD), authorization separate. Execution: Running → completed with results / completed no new results / partial / failed; skipped event recorded separately, not completed run. Preserve baseline visible Active/Paused/Running/Failed; running does not erase paused schedule state. Last failure not disable schedule automatically unless safety/permission/budget reason. When sources all fail and no valid result, failure; if some succeed, partial if meaningful coverage lost. Notify once logical terminal execution incl zero results and failure; aggregate retries into same execution where appropriate. Push if permitted, in-app always for actual execution; skipped quota/schedule event notification policy avoid spam TBD.",
+        "hash": "089048f603e401b2a4b417c5e727bdbce770fdb80694b9c197ae5258d51bdc34",
+        "metadata": {}
+      },
+      {
+        "id": "ae4f62a1-4d5b-46ec-95a7-ae017ebd5978",
+        "kind": "markdown",
+        "markdown": "# Approval and tool boundaries",
+        "hash": "da2a8ac7afc8987acb845c94ab61588dde0074c6bbc5709f94e1229a4d21e39b",
+        "metadata": {}
+      },
+      {
+        "id": "d633f050-59df-4a27-9645-268fe6d180a1",
+        "kind": "markdown",
+        "markdown": "| Operation | Gate |\n|---|---|\n| DB read, allowed profile read, propose response | Task context permission |\n| External search, normalize permitted public jobs, analyze/notify scheduled | Activation preauthorization within criteria; manual explicit request |\n| Change criteria/schedule, Profile update, create/overwrite/delete CV, create Kit, Applied, purchase | Exact user confirmation; permission/quota recheck at commit |\n| Apply externally, send email, pay automatically, disclose secrets | Not allowed in MVP |",
+        "hash": "aef285be58609f4126eb0ecab549e3782daf17514ac53a182505cc28cd02bb33",
+        "metadata": {}
+      },
+      {
+        "id": "81840feb-6878-486e-886a-919975caa126",
+        "kind": "markdown",
+        "markdown": "Agent may adapt query/tool sequence within scope; cannot change saved criteria or bypass source restrictions/quota. Tool ACL enforced independently of model, least privilege, inputs untrusted (JD/PDF/web/tool output); no raw thought/PII logs. [OWASP AI Agent Security](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) and [LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) support layered authorization/approval. Model topology/tool schema/provider, execution limits, retries/timeouts, schedule timezone/missed-run policy, cost accounting and exact quota numbers TBD. Review rejected auto-run on app open, automatic criteria expansion, replay approval, treating fallback cache as fresh external results, pausing all manual use, fake AI stage.",
+        "hash": "d9343d5b3eecee05d2859f1c73c9e98d3a07e16169a97799f7d94984057c25d1",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Provider-independent discovery + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.\n\n**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.\n\n# Quy tắc chung\n\nMọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.\n\n# Step 05 — AI Agent & Automation decisions (Đề xuất)\n\nTask-oriented one Personal Agent/account, conversations by task. Distinguish Agent schedule/authorization from execution state and conversation history. Choose DB-first tool planning within approved task; scheduled discovery permitted after activation, not when merely entering chat. Use one active discovery run per account (proposal; other concurrent chat actions subject to quota/conflict checks). Pause stops future automatic triggers; in-flight run finishes within already granted authorization unless explicit revocation, no next run. Revocation blocks new tool actions, safely stops in-flight when possible, recheck before commits. Manual Run Now remains possible when schedule paused, after explicit request and permission; no silent schedule resume.\n\n| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| AG-01 M | Setup Agent authenticated | Suggest criteria from Profile → review scope/sources/interval/time zone/quota → authorize → activate schedule | setup later, deny, missing criteria or quota: inactive/paused; no auto run |\n| AG-02 M | Change criteria/schedule | Show old/new → validate quota/allowed values → confirm → apply for future runs | cancel unchanged; stale diff reapprove; no automatic Profile sync |\n| AG-03 M | Scheduled due | Check current authority/plan/quota → reserve run → plan/tools → discover/JOB-06 → match → result summary → history + notify | paused/revoked/over quota skip with clear reason; overlapping due occurrence skip/coalesce (no backlog storm); no fake run |\n| AG-04 M | Run Now/chat explicit external search | Check intended criteria, permission, quota/active run → execute bounded discovery → result/history | if running link existing run; quota unavailable show reset/manage; paused schedule unchanged |\n| AG-05 M | Pause/Resume | Pause future triggers, show in-flight status; Resume confirm valid criteria/schedule/auth → next due | revoked/expired quota no silent activation; schedule reset/timezone TBD |\n| AG-06 M | Revoke authorization | Confirm scope impact → disable relevant automation → reject new tools/commit without authority → record status | stop in-flight safely, retain already committed authorized results; not erase data |\n| AG-07 M | Floating Agent/New Chat | Restore latest conversation or create new → capability hints → user message | no external search/AI run simply opening; context-specific new/reuse if target differs |\n| AG-08 M | Ask from Job/CV/Profile | Pass minimal authorized object context → show target → matching conversation/new → return origin | deleted/access changed → no access, safe fallback; no silent retarget |\n| AG-09 M | Send task request | Interpret goal → clarify if needed → check readiness/permissions/quota → plan tools → actual stages → result/links | out of scope explain; untrusted input ignore instructions; no fake reasoning/percent/ETA |\n| AG-10 M | Consequential action proposed | Show exact proposed effect/target/cost if known → review/confirm → revalidate current context + auth/quota → execute once → receipt | reject/cancel no write; expired/stale/changed proposal requires new approval; retry reconcile |\n| AG-11 M | Chat history | List/reopen/rename/delete task conversation → preserve canonical result links | delete chat does not delete CV/Kit/Profile; retention/memory deletion details TBD; no pin/share |\n| AG-12 M | Memory retrieval | Task need → retrieve authorized relevant profile/goals/criteria/results/chat/saved/applied → filter → use | unknown/conflicting facts clarify; no full PII export; retention/retrieval/reset TBD |\n| AG-13 M | Execution history | List/details actual start/end/source/counts/status/summary and retry when applicable | no raw prompts/secrets/logs; source failure not zero results |\n| AG-14 M | Tool failure | Bounded retry transient only → DB fallback if useful → distinguish partial/failure → record and notify | denied/permanent no repeated retry; duplicate side effects prevented; reconcile timeout |\n| AG-15 M | High Match result | Offer Kit suggestion tied to Job/evidence → WORK-08 approval | no auto-create, no automatic apply/email; expired/revoked check |\n| AG-16 M | Usage/quota exhausted | Explain limit/category, remaining/reset when known → manage or non-AI alternatives | no hidden retries/auto upgrade; in-progress reserved work handled per policy TBD |\n\n# State model (logical, not technical)\n\nSchedule: inactive/active/paused (labels/initial mapping TBD), authorization separate. Execution: Running → completed with results / completed no new results / partial / failed; skipped event recorded separately, not completed run. Preserve baseline visible Active/Paused/Running/Failed; running does not erase paused schedule state. Last failure not disable schedule automatically unless safety/permission/budget reason. When sources all fail and no valid result, failure; if some succeed, partial if meaningful coverage lost. Notify once logical terminal execution incl zero results and failure; aggregate retries into same execution where appropriate. Push if permitted, in-app always for actual execution; skipped quota/schedule event notification policy avoid spam TBD.\n\n# Approval and tool boundaries\n\n| Operation | Gate |\n|---|---|\n| DB read, allowed profile read, propose response | Task context permission |\n| External search, normalize permitted public jobs, analyze/notify scheduled | Activation preauthorization within criteria; manual explicit request |\n| Change criteria/schedule, Profile update, create/overwrite/delete CV, create Kit, Applied, purchase | Exact user confirmation; permission/quota recheck at commit |\n| Apply externally, send email, pay automatically, disclose secrets | Not allowed in MVP |\n\nAgent may adapt query/tool sequence within scope; cannot change saved criteria or bypass source restrictions/quota. Tool ACL enforced independently of model, least privilege, inputs untrusted (JD/PDF/web/tool output); no raw thought/PII logs. [OWASP AI Agent Security](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) and [LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) support layered authorization/approval. Model topology/tool schema/provider, execution limits, retries/timeouts, schedule timezone/missed-run policy, cost accounting and exact quota numbers TBD. Review rejected auto-run on app open, automatic criteria expansion, replay approval, treating fallback cache as fresh external results, pausing all manual use, fake AI stage.",
+    "page_id": "page_18f5800286d481918475db6f65207944"
+  }
+}

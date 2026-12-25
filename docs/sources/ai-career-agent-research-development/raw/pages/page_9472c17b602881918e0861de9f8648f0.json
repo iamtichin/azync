@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "page_id": "page_9472c17b602881918e0861de9f8648f0",
+    "layout": "document",
+    "symbol": null,
+    "title": "29 Azync CV and Application Kit Flows",
+    "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV85NDcyYzE3YjYwMjg4MTkxOGUwODYxZGU5Zjg2NDhmMA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_9472c17b602881918e0861de9f8648f0",
+    "position": 1392677468642304,
+    "created_at": "2026-11-26T20:03:30.037043Z",
+    "updated_at": "2026-11-27T13:21:32.340774Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_9472c17b602881918e0861de9f8648f0"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "29 Azync CV and Application Kit Flows",
+    "title_hash": "6f5049644a1edf1d8c59917a3bced2765f167552df3d752f2c9c28b165722f94",
+    "blocks": [
+      {
+        "id": "418c157f-ce54-4a16-b832-1becab264c94",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Google Search + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.",
+        "hash": "583659f09ced2d6648ea72f348b9b8c86a2bbcf1aa850cdaff3f7b0083d882c7",
+        "metadata": {}
+      },
+      {
+        "id": "a3d86d88-fa6a-4b04-b422-08a5b941e6a8",
+        "kind": "markdown",
+        "markdown": "**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.",
+        "hash": "c6cc37ad213eb994a1e86412f4329895945018fffca577a0428b35df5a95e5e6",
+        "metadata": {}
+      },
+      {
+        "id": "95fa34b4-02a6-42f9-9472-da56b1a9c9dd",
+        "kind": "markdown",
+        "markdown": "# Quy tắc chung",
+        "hash": "7e887e02e696bb754901e308833c13dc1ea211d5e0b8819e7d8b8316a67acbd2",
+        "metadata": {}
+      },
+      {
+        "id": "131f16a9-2719-48ef-87b3-fa7301961b1f",
+        "kind": "markdown",
+        "markdown": "Mọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.",
+        "hash": "89825f30df64233d13ee3e4615a6fcac0289ac14fa05d016381c889aa3524e8a",
+        "metadata": {}
+      },
+      {
+        "id": "223f79d1-98ce-4e8d-8251-2ca71915627c",
+        "kind": "markdown",
+        "markdown": "# Step 06 — CV & Application Kit decisions (Đề xuất)",
+        "hash": "97859d2f8561da4a2dfd70ece4c7f7d0b99f0d99f096dbcda63dd991b8e42ff1",
+        "metadata": {}
+      },
+      {
+        "id": "37ac1089-8b29-43c6-b335-7a3b765380c0",
+        "kind": "markdown",
+        "markdown": "Fixed-template form editor, ATS template M; other templates S. CV created manually/from Profile/AI and approved save, standalone document; no Profile auto update or reverse sync. Free 5 CV; Basic/Premium TBD. Creation/duplicate requires free capacity, overwrite explicit separate operation with warning. Existing over-limit documents view/export; no new/duplicate; no auto deletion. Kit tailored CV stored in CV Library and counted like other CVs (proposal after review to prevent quota bypass); Kit generation requiring a new CV must pass capacity before AI work, user may free slot first; overwrite of an existing CV only if explicitly chosen/approved (eligibility and over-limit editing policy TBD). No silent draft-to-library commit. No new version history feature.",
+        "hash": "42ade74b0ffab8b94c6fed34907cce333a0f735577d81348acff779416b4d1db",
+        "metadata": {}
+      },
+      {
+        "id": "f58ce71d-3b3c-4552-85f0-bca292ebddbe",
+        "kind": "markdown",
+        "markdown": "| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| WORK-01 M | Open Workspace/CV Library | Default CV Library first visit or last group → list/count/limit → detail | empty create CTA; cache read-only S; expired entitlement still view/export |\n| WORK-02 M | Manual CV create | Capacity/entitlement check → select ATS template → enter sections → validate/preview → save → CV slot used | insufficient info edit; draft cancel; full limit manage; no AI required |\n| WORK-03 M | Create from Profile | Capacity check → choose goal and relevant confirmed fields → preview/edit → save | missing fields prompt, manual fill; no invented data |\n| WORK-04 M | AI CV request | Check context, quota/capacity/consent → generate candidate from evidence → review/edit → confirm create → commit | incomplete data clarify; failure retry within quota; stale proposal recheck; no save on cancel |\n| WORK-05 M | Edit existing CV | Fixed template form → preview changes → overwrite warning/confirm → commit | cancel original unchanged; concurrent edit re-review; source Profile unchanged |\n| WORK-06 S | Duplicate CV | Check capacity/entitlement → choose/name duplicate → confirm → save independent item | full block; original unchanged |\n| WORK-07 M | Delete CV / export PDF | Delete: impact preview/confirm → remove selected CV, slot released only after success. Export: authorized saved/current approved preview → render PDF → share/download | render error retry; cancel share does not imply export destination; no tracker auto change; historical doc handling below |\n| WORK-08 M | High Match proposal or manual Kit request | Job context + evidence readiness + quota/capacity → preview requested generation and effect → confirm → generate tailored CV/cover letter/email/checklist/gap → review/approve save → linked canonical Kit/CV | stale JD/expired job warn; unclear facts clarify; failure no partial hidden committed Kit; safe retry/reconcile |\n| WORK-09 M | Open saved Kit | View target job/company + documents → edit approved CV per WORK-05 / copy/export/open source | source stale show status; no automatic send/apply; kit modification/version policy TBD |\n| WORK-10 M/S | Select template | ATS M always available for eligible creation; additional Modern/Developer/Intern-Fresher/Professional S by entitlement | expired premium preserve existing export; no automatic conversion; exact paid editing policy TBD |",
+        "hash": "292bbb8092ba686a308ba7148705986eb9443c9c29247d89225224f0fb7d08f2",
+        "metadata": {}
+      },
+      {
+        "id": "23a5c27f-4314-4aa2-a5e8-f2c741e977d8",
+        "kind": "markdown",
+        "markdown": "# CV and Kit business rules",
+        "hash": "c280d83eff04d9758ec3939b664bf22be41e412fb00c5a6659aaa84e05652a67",
+        "metadata": {}
+      },
+      {
+        "id": "79c17dcd-5d13-4f9b-a852-d28ae5d4f5ba",
+        "kind": "markdown",
+        "markdown": "CV required contents depend on chosen template and user intent; avoid filling missing employer/date/metric; editable generated content before save. ATS-friendly means readable text/order and stable PDF export with actual test (not guarantee every ATS parses or ranks). Fixed template not drag-drop designer. Preview vs persisted document explicit. Each approved CV has name/goal/template/content, linked job if relevant; actual data model TBD. Profile evidence links explain provenance; contact inserted only under authorized task scope and no unnecessary AI exposure.",
+        "hash": "6ed86e627daa96380b0534716ef431dfa1ce4b694eb80090bef344417f23433b",
+        "metadata": {}
+      },
+      {
+        "id": "1a7012e8-e49b-4445-ae9e-122ced437148",
+        "kind": "markdown",
+        "markdown": "One canonical Kit collection; default one current Kit per Job per user (proposal for solo scope), explicit regenerate/replacement confirmation and review of existing materials; exact cardinality/storage for older kits and document edit behavior TBD pending business/implementation review. Do not automatically overwrite any used CV or previously sent artifact. If user wants a new CV slot but full, manually delete eligible item before generation, not after. Commit result coherently; if generation/storage fails, retain recoverable preview if safe and avoid hidden duplicate documents. No guarantee quota refunds after provider costs; quota charging/refund rules TBD before implementation.",
+        "hash": "353df87493f9504a1f16d9d33035f48b0fca32c88ef921161129e3bc24bedb4e",
+        "metadata": {}
+      },
+      {
+        "id": "46a42ce1-5334-4132-8cc0-b11a8ae10c65",
+        "kind": "markdown",
+        "markdown": "Tracker history preservation: recommend immutable record of explicitly confirmed submitted documents/metadata at Applied rather than live pointers only. This is minimal application record snapshot, not general CV version history; user should know what is retained. Do not implement duplicate storage policy until retention/storage budget/deletion and applied CV snapshot are decided in feasibility (baseline TBD). Account erasure supersedes ordinary preserve-history behavior. If snapshot not feasible seek decision before implementing deletion/overwrite. CV attached to Kit deletion shows impact; historical references show unavailable if retained content not authorized; no broken silent link.",
+        "hash": "817df6e8befb3d847849217987982fb7b08ad93ef6d7e88b821c550d27f93f2a",
+        "metadata": {}
+      },
+      {
+        "id": "a88f8480-0191-4602-9c27-edb3f63ecc4f",
+        "kind": "markdown",
+        "markdown": "# Review revisions",
+        "hash": "c5b065762c326fcf8816f42af2b78ff74cc99e020b8d85c57cfa382d8141573e",
+        "metadata": {}
+      },
+      {
+        "id": "25992b3b-7cf9-4808-a38d-2d07607497a6",
+        "kind": "markdown",
+        "markdown": "Reject free Kit-CV loophole, generating before capacity check, auto overwriting CV on profile update, auto create High Match kit, auto submit email. Chosen proposed quota accounting and Kit default intentionally flagged for review; no new MoSCoW items. PDF typography/fonts/renderer, required fields/template entitlement, atomicity, export path, quota metrics and exact retention TBD.",
+        "hash": "7a23215141ae4cccfc177e9ecb8365082e3498b82b0acd81edfb7557245db330",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Google Search + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.\n\n**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.\n\n# Quy tắc chung\n\nMọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.\n\n# Step 06 — CV & Application Kit decisions (Đề xuất)\n\nFixed-template form editor, ATS template M; other templates S. CV created manually/from Profile/AI and approved save, standalone document; no Profile auto update or reverse sync. Free 5 CV; Basic/Premium TBD. Creation/duplicate requires free capacity, overwrite explicit separate operation with warning. Existing over-limit documents view/export; no new/duplicate; no auto deletion. Kit tailored CV stored in CV Library and counted like other CVs (proposal after review to prevent quota bypass); Kit generation requiring a new CV must pass capacity before AI work, user may free slot first; overwrite of an existing CV only if explicitly chosen/approved (eligibility and over-limit editing policy TBD). No silent draft-to-library commit. No new version history feature.\n\n| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| WORK-01 M | Open Workspace/CV Library | Default CV Library first visit or last group → list/count/limit → detail | empty create CTA; cache read-only S; expired entitlement still view/export |\n| WORK-02 M | Manual CV create | Capacity/entitlement check → select ATS template → enter sections → validate/preview → save → CV slot used | insufficient info edit; draft cancel; full limit manage; no AI required |\n| WORK-03 M | Create from Profile | Capacity check → choose goal and relevant confirmed fields → preview/edit → save | missing fields prompt, manual fill; no invented data |\n| WORK-04 M | AI CV request | Check context, quota/capacity/consent → generate candidate from evidence → review/edit → confirm create → commit | incomplete data clarify; failure retry within quota; stale proposal recheck; no save on cancel |\n| WORK-05 M | Edit existing CV | Fixed template form → preview changes → overwrite warning/confirm → commit | cancel original unchanged; concurrent edit re-review; source Profile unchanged |\n| WORK-06 S | Duplicate CV | Check capacity/entitlement → choose/name duplicate → confirm → save independent item | full block; original unchanged |\n| WORK-07 M | Delete CV / export PDF | Delete: impact preview/confirm → remove selected CV, slot released only after success. Export: authorized saved/current approved preview → render PDF → share/download | render error retry; cancel share does not imply export destination; no tracker auto change; historical doc handling below |\n| WORK-08 M | High Match proposal or manual Kit request | Job context + evidence readiness + quota/capacity → preview requested generation and effect → confirm → generate tailored CV/cover letter/email/checklist/gap → review/approve save → linked canonical Kit/CV | stale JD/expired job warn; unclear facts clarify; failure no partial hidden committed Kit; safe retry/reconcile |\n| WORK-09 M | Open saved Kit | View target job/company + documents → edit approved CV per WORK-05 / copy/export/open source | source stale show status; no automatic send/apply; kit modification/version policy TBD |\n| WORK-10 M/S | Select template | ATS M always available for eligible creation; additional Modern/Developer/Intern-Fresher/Professional S by entitlement | expired premium preserve existing export; no automatic conversion; exact paid editing policy TBD |\n\n# CV and Kit business rules\n\nCV required contents depend on chosen template and user intent; avoid filling missing employer/date/metric; editable generated content before save. ATS-friendly means readable text/order and stable PDF export with actual test (not guarantee every ATS parses or ranks). Fixed template not drag-drop designer. Preview vs persisted document explicit. Each approved CV has name/goal/template/content, linked job if relevant; actual data model TBD. Profile evidence links explain provenance; contact inserted only under authorized task scope and no unnecessary AI exposure.\n\nOne canonical Kit collection; default one current Kit per Job per user (proposal for solo scope), explicit regenerate/replacement confirmation and review of existing materials; exact cardinality/storage for older kits and document edit behavior TBD pending business/implementation review. Do not automatically overwrite any used CV or previously sent artifact. If user wants a new CV slot but full, manually delete eligible item before generation, not after. Commit result coherently; if generation/storage fails, retain recoverable preview if safe and avoid hidden duplicate documents. No guarantee quota refunds after provider costs; quota charging/refund rules TBD before implementation.\n\nTracker history preservation: recommend immutable record of explicitly confirmed submitted documents/metadata at Applied rather than live pointers only. This is minimal application record snapshot, not general CV version history; user should know what is retained. Do not implement duplicate storage policy until retention/storage budget/deletion and applied CV snapshot are decided in feasibility (baseline TBD). Account erasure supersedes ordinary preserve-history behavior. If snapshot not feasible seek decision before implementing deletion/overwrite. CV attached to Kit deletion shows impact; historical references show unavailable if retained content not authorized; no broken silent link.\n\n# Review revisions\n\nReject free Kit-CV loophole, generating before capacity check, auto overwriting CV on profile update, auto create High Match kit, auto submit email. Chosen proposed quota accounting and Kit default intentionally flagged for review; no new MoSCoW items. PDF typography/fonts/renderer, required fields/template entitlement, atomicity, export path, quota metrics and exact retention TBD.",
+    "page_id": "page_9472c17b602881918e0861de9f8648f0"
+  }
+}

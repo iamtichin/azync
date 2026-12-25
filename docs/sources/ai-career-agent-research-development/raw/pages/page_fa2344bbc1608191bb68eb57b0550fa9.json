@@ -1,0 +1,361 @@
+{
+  "metadata": {
+    "page_id": "page_fa2344bbc1608191bb68eb57b0550fa9",
+    "layout": "document",
+    "symbol": null,
+    "title": "11 Decision Register and Open Questions",
+    "preview": "**CURRENT — Lean Decision Register v2.0.** D01–15 and older UX decisions retained as historical; current scope is [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579)\n\n**CURRENT — Tec",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV9mYTIzNDRiYmMxNjA4MTkxYmI2OGViNTdiMDU1MGZhOQ_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_fa2344bbc1608191bb68eb57b0550fa9",
+    "position": 1392804636149760,
+    "created_at": "2026-11-25T09:33:43.176696Z",
+    "updated_at": "2026-11-28T21:54:04.162741Z",
+    "deleted_at": null,
+    "current_sequence": 25,
+    "projection_through_sequence": 25,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "11 Decision Register and Open Questions",
+    "title_hash": "5247a369a1aa8a24f8c5b39910a02c18b22adee321f7ddf49e8967dd6390d6fc",
+    "blocks": [
+      {
+        "id": "1a55249e-b0ac-42f1-b379-23e0660f6d0e",
+        "kind": "markdown",
+        "markdown": "**CURRENT — Lean Decision Register v2.0.** D01–15 and older UX decisions retained as historical; current scope is [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579)",
+        "hash": "9dc1dfe685a7dbd156b68064413b819caef0f525f58c0792ba1e268fe19a614e",
+        "metadata": {}
+      },
+      {
+        "id": "47400e78-64a9-4963-8c8e-db04f29a16a3",
+        "kind": "markdown",
+        "markdown": "**CURRENT — Technology Stack v0.13 (29/11/2026):** NestJS/TypeScript confirmed; independent AI SDK package + Azync orchestration; local file context PoC. Nghimmo third-party gateway for development/synthetic data only, user reports 10M tokens (accounting unverified). Anthropic-compatible /v1/messages with @ai-sdk/anthropic candidate; OpenAI-compatible alternative. Model aliases from user screenshots: nghi/claude-sonnet-5.5 primary candidate, nghi/claude-haiku-5.5 lightweight candidate, nghi/claude-sonnet-5 fallback candidate, nghi/claude-haiku-4.5 alternative. No automatic Opus/Fable or CLI runtime. Gateway root currently advertises endpoints, not proof of model identity, tool support, privacy or quota. GW01–14 compatibility and rights gates required before real data; no calls executed. [Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8). Step 04 CONFIRMED by user: PostgreSQL + Drizzle ORM. Proposed pg driver, drizzle-kit migrations, shared database package, same engine local/VPS. Exact versions and runtime PoCs pending. Step 05 CONFIRMED by user: TypeScript-first Tavily Search + permitted ATS read APIs + guarded HTTP/Cheerio/JobPosting JSON-LD + isolated Playwright only for permitted JS-rendered pages. Crawl4AI remains optional comparator, not default; Firecrawl managed alternative, Exa/Brave search alternatives. No production rights, coverage or benchmark verified; existing discovery product decision unchanged. Step 06 CONFIRMED by user: pg-boss + PostgreSQL + NestJS worker, domain-owned daily schedule and transactional enqueue via fromDrizzle; no Redis by default. Graphile Worker and BullMQ Redis alternatives; BullMQ PostgreSQL backend documented but stable package/Nest integration parity unverified. P04 runtime validation pending. Step 07 candidate pending user: feature-first MVVM + selective domain, Riverpod Notifier/AsyncNotifier and DI, GoRouter StatefulShellRoute, Dio, Freezed/json_serializable, native registered form renderer, REST durable task polling + optional SSE chat view, secure storage and non-sensitive preferences. No offline database or second DI framework. Mobile PoC pending. Step 08 USER ACCEPTED CONDITIONALLY: Option A Better Auth + database-backed sessions; PoC NestJS integration, PostgreSQL/Drizzle sessions, Flutter Bearer plugin, secure token storage/expiry/revocation, password reset/email verification, integration and security tests. Not production-approved. Step 09 USER ACCEPTED CONDITIONALLY: Option A server-side Playwright Chromium + trusted HTML/CSS fixed templates; P05 not executed, React PDF fallback candidate. Renderer isolated from untrusted Job Discovery browser (no shared process/context/profile/credentials). Typed CV content independent of Profile, explicit save, immutable internal revision snapshots proposed, PDF generated through existing NestJS/pg-boss worker; preview/export same snapshot. Private storage port, local filesystem for dev/CI, S3-compatible production candidate (R2 not selected); authenticated API streaming, pdfrx preview and printing/share candidates. Provider, fonts/layouts, retention, revision limits, resource budget and exact versions TBD. No production approval or scope expansion. Step 10 USER ACCEPTED CONDITIONALLY (Option A1, 29/11/2026): FCM via Firebase Admin + FlutterFire, provider-neutral device registration, FID-first subject to SDK/runtime compatibility; PostgreSQL canonical in-app records, NestJS/pg-boss transactional enqueue first (P04), outbox dispatcher fallback only, binding-version fence and generic notification+data payload, authorized deep links, best-effort push. REST-first durable task/transcript recovery and lifecycle-aware polling; SSE optional enhancement after P06.7, batched PostgreSQL checkpoints + optional LISTEN/NOTIFY wake-up signal, no shared process memory, no Redis/WebSocket default. P06.1–8 unrun; exact SDK/runtime, TTL, binding lifetime, retention, data rights, polling intervals and VPS budget TBD. No production approval. Step 11 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native-first observability; Pino/nestjs-pino structured allowlisted logs, OpenTelemetry trace/context instrumentation, prom-client low-cardinality metrics, NestJS Terminus health, PostgreSQL canonical execution/usage/audit records and protected masked operator CLI/query. Prometheus/Grafana staged after resource PoC; synthetic fixtures and deterministic policy checks plus human-reviewed evaluations; Promptfoo, Langfuse/Phoenix and Sentry optional after compatibility/privacy/resource checks. No default Redis/ClickHouse/Loki/Tempo or dedicated Admin UI. Instrumentation begins before/alongside Sprint 00 PoCs. P07.1–10 unexecuted; retention, SDK versions, trace backend, operator access, budget, external uptime check and thresholds TBD. No production approval. Step 12 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native defense-in-depth; Better Auth, Helmet, NestJS Throttler, Zod, server RBAC/ownership/capability policies, durable budget and consent/approval fences; least-privilege PostgreSQL roles, selective RLS and standard AEAD/envelope encryption candidates subject to PoC; scoped secret-provider abstraction, Flutter secure storage, isolated discovery/PDF runtimes and enforced restricted egress. Gitleaks, OSV-Scanner, Trivy, ZAP plus native security regression; protected GitHub branches/workflows and human review, no production secrets/data to coding agents. Data classification, provider rights, consent, retention/deletion and backup reconciliation required; no default Vault/WAF/OPA/Redis/SIEM. P08.1–16 unexecuted; field list, key provider, runtime/network topology, limits, legal review, repository plan and exact versions TBD. No production approval. Step 13 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Compose-first VPS infrastructure; hybrid native Flutter/Android plus Docker Compose V2 services, pnpm workspaces/monorepo, pinned toolchain (Node 24 LTS and Ubuntu LTS candidates); single Linux VPS-first, Caddy (Nginx fallback), self-hosted PostgreSQL, S3-compatible private storage candidate, isolated discovery/renderer runtimes and scoped worker processes. GitHub Issues/Projects, short-lived branches, Git worktrees with separate test environments, GitHub Actions, GHCR immutable digest promotion and human-controlled production release. Encrypted off-host pg_dump backup and verified restore; PITR/managed DB/Coolify optional if evidence. P09.1–14 unexecuted; VPS/provider/region, exact versions, GitHub plan, resource/cost budget, backup retention/RPO/RTO TBD. No infrastructure provisioned or production approval; Step 07 mobile architecture candidate still unresolved. Step 14 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native-first quality engineering; one TypeScript runner Vitest subject to NestJS DI/decorator/ESM/compiler compatibility (Jest fallback), @nestjs/testing/Supertest, Testcontainers real PostgreSQL and Compose full-system integration; flutter_test/integration_test and reviewed goldens, optional Patrol for native gaps; OpenAPI/Zod/oasdiff contract checks, real orchestrator + AI SDK mocks, versioned synthetic/held-out eval fixtures, Playwright/Poppler PDF validation, k6 mixed workload testing. Promptfoo/fast-check/Alchemist optional. GitHub required checks, evidence-driven agent tasks, reviewed changes to expectations and baselines, no live LLM or production data in default CI. P10.1–14 unexecuted; testing harnesses precede dependent PoCs, no duplicate business experiment suite. Coverage, device matrix, versions, performance thresholds and CI budgets TBD. No production approval. Step 07 mobile candidate unresolved; next proposed stage Final Technology Stack Review before consolidation/handoff.",
+        "hash": "c71e5815a5377db27b5e744683944d1e17be05da7a1c7a0de22119019381fadd",
+        "metadata": {}
+      },
+      {
+        "id": "1406ece5-5d6a-4edb-b92e-da8a11ecc32d",
+        "kind": "markdown",
+        "markdown": "**DC v0.1 current reconciliation (29/11/2026):** [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d) · [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48) · [42 Master PoC and Acceptance Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e). TS-01–14 are current inventory aliases, O-01–14 current open decisions, D/Q rows below historical where superseded by Lean or later technology decisions. No new user acceptance or production lock.",
+        "hash": "0e48b3be7be208b571995967624083ad190e9fd77e8bdb3fb9701597f5d4eebe",
+        "metadata": {}
+      },
+      {
+        "id": "611dee11-5771-4b48-97e3-7fb0dda9f41c",
+        "kind": "markdown",
+        "markdown": "**CURRENT — Quyết định 28/11/2026:** Bỏ qua High-fidelity UI/Interactive High-fidelity Prototype theo user; Wireframe v2.1 (35 artboards, 27 families) làm baseline, Onboarding 6 bước đã duyệt; UI refinement và kiểm thử trên Flutter. [17 Final Product Design Handoff v2.1](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388) là handoff hiện hành. [38 Specification](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) và [39 Visual Wireframe](https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585). Technical feasibility/PoC tiếp theo; production assets, accessibility và device testing vẫn là gates, không tự coi đã pass. Những kế hoạch cũ yêu cầu high-fidelity không còn áp dụng.",
+        "hash": "be9a3794476be8f7e2e6b2d4d4d4fc7400f6309b222b58f213b230d85a6f93dd",
+        "metadata": {}
+      },
+      {
+        "id": "ec2e80f4-1ca2-492f-afde-2debf974d47c",
+        "kind": "markdown",
+        "markdown": "**Architecture checkpoint — 28/11/2026:** [08 Feasibility execution specification](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8) and [09 Logical Architecture v0.1](https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4) saved. Delegated conditional baseline: modular monolith + durable background worker/scheduler, controlled single logical Agent, relational transactional model, provider adapters, isolated source reading, server-side policy. No runtime PoC or final stack selected. Next joint decision: Technology Stack candidates and experiment budget; architecture finalization after evidence. Older Q01 Google-required framing and Full MVP decisions historical.",
+        "hash": "33fe252829f47eee13ca026e22bcc1fd14acb25ac8bcda8a65fa70d0bd5c2c60",
+        "metadata": {}
+      },
+      {
+        "id": "8c0db5d0-1aaf-4f7d-b13f-6d40ae5fbe15",
+        "kind": "markdown",
+        "markdown": "# Active decisions",
+        "hash": "e06ef89464a3e1626dfa8eb5f3a8cd065e728efb486d2a9eae1693a0eb5562ee",
+        "metadata": {}
+      },
+      {
+        "id": "d1e965c2-878f-4fe0-934f-e55a052c8aee",
+        "kind": "markdown",
+        "markdown": "Lean MVP v2.0: [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); UX/flow/screen: [37 Lean IA User Flows and Screen Inventory](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Provider-independent discovery + permitted web reading + extract actual JD; Adaptive AI CV Builder with user-selected fixed templates, dynamic optional input; Agent prepares Kit, human alone applies and confirms Applied. 12 delivery packages, 17 grouped flow families (1 conditional), 27 mobile logical screen families including gates; 5 destinations, Design Foundation v1.0, Brand Guidelines v1.1. Android first; iOS release, paid tiers/payment and dedicated Admin UI deferred. 84 trace entries (58 M/1 S/20 D/5 W; trace entries not independent features). Protected observability/quota/security retained.",
+        "hash": "31f567d0199b8de407a358059ad4e4fe20b25c1563570ce8b6146f9e36ff00a7",
+        "metadata": {}
+      },
+      {
+        "id": "6f762088-2e03-4ce3-8121-8afa953a2db8",
+        "kind": "markdown",
+        "markdown": "User-confirmed: provider-independent discovery plus web reading; direct CV creation with templates and adaptive optional questions; human alone applies. Delegated refinements unchanged. **Historical discovery decision (27/11/2026; reader choice superseded by Step 05 on 28/11/2026):** Provider-independent autonomous job discovery + permitted web reading; Google optional, not required. PoC first: Tavily Search + Crawl4AI (Playwright only for permitted dynamic pages), API/JSON-LD first; compare Exa/Firecrawl if needed; official ATS APIs/career pages as direct discovery. Production provider not selected; source rights, Vietnam coverage, cost and actual accuracy pending. No unauthorized scraping, CAPTCHA bypass, auto apply or sending. Human applies. See [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8).",
+        "hash": "3e598fa44823578a4affda514a327ef9634256ed5a85ea70e62b179ca5b4140c",
+        "metadata": {}
+      },
+      {
+        "id": "efbd494c-303d-4938-a1b4-96620346bd23",
+        "kind": "markdown",
+        "markdown": "Current open decisions are O-01–O-14 in [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d); historical Q01–12 below retain context. Step07 candidate still pending explicit acceptance, production providers/rights, budget, versions, retention, corpus and thresholds TBD. Payment/paid plans/Guest/offline/iOS questions deferred under Lean MVP. No runtime test.",
+        "hash": "bb0c536e13c8807082691ce7a28eba396683e0cb22cb1108d603f4b71370596a",
+        "metadata": {}
+      },
+      {
+        "id": "591683ff-7af2-472a-b135-e2a95dd9d23c",
+        "kind": "markdown",
+        "markdown": "# Historical Product Discovery Decision Register",
+        "hash": "b519850ebce1d07dd1e37cc155611d078d5c5a794bfbed810baf057686722592",
+        "metadata": {}
+      },
+      {
+        "id": "8db4782b-9a2a-49d1-be1f-68d9125e6fdd",
+        "kind": "markdown",
+        "markdown": "| ID | Step | Quyết định |\n|---|---|---|\n| D01 | 1–2 | Portfolio; IT Intern/Fresher Việt Nam; một Agent cá nhân; mở rộng ngành sau MVP |\n| D02 | 3–5 | AI Job Aggregator trong Job Hunting Workspace; signature tìm tự động + hồ sơ theo JD; học hỏi TopCV/ITviec |\n| D03 | 3 | Tiết kiệm thời gian, giảm bỏ lỡ, trùng/hết hạn, quản lý ứng tuyển; tạm dừng Agent khi tìm được việc |\n| D04 | 5–6A | Một Career Profile, nhiều mục tiêu; evidence-based Skills liên kết Projects/Experiences; CV độc lập, không tự đồng bộ |\n| D05 | 6B | Database-first, kho dùng chung + dữ liệu riêng; Google Search, TopCV, ITviec, VietnamWorks, URL thủ công tùy khả thi; một bản ghi mỗi job; giữ tin hết hạn/chưa xác minh |\n| D06 | 6B | Tìm theo vị trí, ngày đăng, địa điểm; High/Medium/Low; Stretch Opportunities riêng |\n| D07 | 6C | CV thủ công, từ Profile, chat, nhân bản; template cố định; ghi đè có cảnh báo; Free 5 CV; không tự xóa |\n| D08 | 6C | Kit gồm CV, Cover Letter, email, checklist, Skill Gap; đề xuất High Match, tạo sau xác nhận; tự ứng tuyển tại nguồn; Saved/Applied; List/Kanban |\n| D09 | 6D | Lịch theo giờ/ngày/tuần; thông báo sau lần chạy kể cả không có kết quả; Push/In-app; Pause vẫn Run Now; quota và tái sử dụng phân tích |\n| D10 | 7,10 | Agent lập kế hoạch/chọn tool/điều chỉnh trong quyền; cấp quyền tìm ngoài, phân tích, thông báo theo lịch lúc kích hoạt; thay đổi hồ sơ/CV/lịch/tiêu chí/trạng thái/gói cần xác nhận |\n| D11 | 7–8 | Log Center trên Web Admin riêng; đánh giá relevance, accuracy, quality, completion, latency, cost, unsupported claims |\n| D12 | 8 | Home/Jobs/Agent/Workspace/Profile; chat-first; email/password, Google, Guest; Modern AI; Android trước iOS; Việt/Anh; light/dark; offline xem |\n| D13 | 8 | Mã hóa PII; Agent-safe Profile, access control, masking, secure offline, prompt injection protection |\n| D14 | 9–10 | Free/Basic/Premium; mua kỳ hạn không auto-renew; Sandbox should-have; VNPay nghiên cứu; giữ CV khi hết hạn, xem/xuất, không tạo thêm nếu vượt quota |\n| D15 | 10 | 3–4 tháng, solo + coding agents; bộ CV/Profile/JD và expected results; Web Admin đầy đủ theo giai đoạn; UI/UX Research tiếp theo |",
+        "hash": "90fff986fc71d167d62b53f94b9a811d28dd4369e07fca8f74f404c5c8bfd2b5",
+        "metadata": {}
+      },
+      {
+        "id": "3c27f453-938d-4682-833f-5d264e38784b",
+        "kind": "markdown",
+        "markdown": "# Historical Open Questions and Current Disposition",
+        "hash": "b056e48373961d99d1a3b5e7d2ec8f947455f93c1dcc719a4946d67d03f80584",
+        "metadata": {}
+      },
+      {
+        "id": "0f2ab555-0f47-44f2-ad4f-9998aff33f73",
+        "kind": "markdown",
+        "markdown": "| ID | TBD | Điều kiện chốt |\n|---|---|---|\n| Q01 | Quyền truy cập và cách tìm Google/TopCV/ITviec/VietnamWorks; giới hạn lưu JD/logo | Custom Search JSON API đóng khách mới, transition 01/01/2027; kiểm tra giải pháp hợp lệ, điều khoản, PoC; nếu không khả thi cần duyệt lại Must-have |\n| Q02 | Freshness, ngưỡng đủ dữ liệu, dedup key, trạng thái hết hạn/chưa xác minh | Định nghĩa nghiệp vụ và test |\n| Q03 | Matching rubric, Stretch threshold, evidence quality, xử lý yêu cầu thiếu dữ liệu | Bộ kiểm thử có nhãn |\n| Q04 | Quota tự động/thủ công, số job/run, AI CV/Kit, reset, retry, ngân sách | Đo chi phí và tải |\n| Q05 | Basic/Premium CV limit, giá, kỳ hạn, template entitlements, upgrade/cancel/refund | Business + payment research |\n| Q06 | Cổng sandbox, xác minh giao dịch, chính sách store khi phát hành | Technical research; không thu tiền thật |\n| Q07 | Guest scope đã chốt IA (Explore read-only, không AI); trường onboarding bắt buộc/skippable cụ thể và CV lịch sử ứng tuyển khi bị xóa/ghi đè | UX và quy tắc lưu dữ liệu |\n| Q08 | PII field list, redaction chat/PDF, key management, retention, offline security, admin access | Threat model và kiểm thử |\n| Q09 | Agent topology, LLM, backend, database, scheduler, notification, observability tooling | Technical research; chưa chọn |\n| Q10 | Ngưỡng đánh giá Agent, kích thước dataset, test users, tiêu chí hiệu năng | Baseline thực nghiệm |\n| Q11 | Phân bổ 3–4 tháng, khả năng hoàn thành toàn bộ Must-have và iOS | Ước lượng sau feasibility; không tự hạ ưu tiên |\n| Q12 | Sitemap, UI/UX cụ thể, flow xác nhận trong chat, điều hướng tới Kit | Design Foundation, IA, Branding và User Flows đã chốt cấp tài liệu; Screen Inventory tiếp theo |",
+        "hash": "c935ed0c0afd630f29082ddaeef9ad56a74479e9ee078f3da44304d283c6d878",
+        "metadata": {}
+      },
+      {
+        "id": "f1dba891-ba63-4375-a4d8-75e1c39787a2",
+        "kind": "markdown",
+        "markdown": "# Design Foundation decision register",
+        "hash": "fa486eb3e6d1f8e7543388e0934b8cbbc7af228d367ebe33586e5d72d2234384",
+        "metadata": {}
+      },
+      {
+        "id": "8705882a-9197-4a25-bd68-4e09f2d84477",
+        "kind": "markdown",
+        "markdown": "| ID | Quyết định |\n|---|---|\n| UI-D01 | Tên Azync — AI Career Agent; availability chưa xác minh |\n| UI-D02 | Modern Intelligence; Brand-first Adaptive; native-first motion; không gradient/cyberpunk |\n| UI-D03 | Soft Graphite/Muted Violet, Pure White/AMOLED Black, Be Vietnam Pro, radius 16, spacing 4/8, centralized config |\n| UI-D04 | Tonal elevation, no shadow Card/Button; shared tinted glass chỉ nav/floating, solid fallback |\n| UI-D05 | Shared/Adaptive/System components; 5 destinations, floating Agent primary; Component Catalog |\n| UI-D06 | WCAG 2.2 AA tham chiếu, OS scaling/contrast/motion, VoiceOver/TalkBack; device appearance, centralized localization |\n| UI-D07 | Spec v1.0; Tokens v0.1 baseline; version/changelog; agent reuse/approval; full quality gates |\n| UI-D08 | IA/Sitemap tiếp theo; Branding Research riêng trước screen; Page 12 research, 13–17 specs |",
+        "hash": "1148f0fa991498f5bfd4dc5ddc653572ec797eaac3e9033738f6a5ea94e44e78",
+        "metadata": {}
+      },
+      {
+        "id": "9192b433-e33f-4ea8-b640-43b021abcbc9",
+        "kind": "markdown",
+        "markdown": "**UI TBD:** name availability, final logo/icon vectors, Agent production vector (visual reference approved) (tagline đã chốt); numeric tokens sau test; CV PDF fonts; material thresholds/platform APIs; navigation sizing/keyboard/large text fallback; spring constants; icon mapping; device matrix; config format/tooling; flows/screens (sitemap đã chốt); stack/architecture chưa chọn. Không sửa MoSCoW.",
+        "hash": "32c0a7f1612ec3c62c8abd2684964fe7d6a0f1dce7b52863725abee02bcad017",
+        "metadata": {}
+      },
+      {
+        "id": "5ae06da0-57ef-4356-9dfe-a168d70b739e",
+        "kind": "markdown",
+        "markdown": "- [13 Azync Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9)",
+        "hash": "7f23b0f32943250f0b0b60ac1d4da91f02151a05baf78a8c9294a84abd57157e",
+        "metadata": {}
+      },
+      {
+        "id": "8fff9e3d-7562-4cdd-8e07-b6ef8b5164a3",
+        "kind": "markdown",
+        "markdown": "- [14 Azync Design Tokens](https://chatgpt.com/space/page_bcf20becfb30819187bd30f06ed461ab)",
+        "hash": "3bdcc310bd02bae405f0b8a178379658b36c4b83872fe55461961ad59ceccb64",
+        "metadata": {}
+      },
+      {
+        "id": "79a55ec7-7c1d-4610-86ca-d096e265fa63",
+        "kind": "markdown",
+        "markdown": "- [15 Azync Adaptive Component Specification](https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4)",
+        "hash": "e659127fe3f838ebd1e17fff5690e49a7fc96d0f85ecaab5d4e10dffc519256a",
+        "metadata": {}
+      },
+      {
+        "id": "0a03d94e-fe79-409c-b3f4-213bb7114f36",
+        "kind": "markdown",
+        "markdown": "- [16 Azync Accessibility and Localization Guidelines](https://chatgpt.com/space/page_2e97a82ca4e481919bdbd3dcbe828c6a)",
+        "hash": "1d6700b5afbdcb495b97ed248fa7b46f03167e82325a85bed840d5f3935b7d55",
+        "metadata": {}
+      },
+      {
+        "id": "07f8778c-d9a6-4fb3-87bd-4d31d4b81718",
+        "kind": "markdown",
+        "markdown": "- [17 Azync Design Handoff for Coding Agents](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388)",
+        "hash": "14c226029882641b13a564e6c7ae9ced26828f6c73bb03985326355544c03a5d",
+        "metadata": {}
+      },
+      {
+        "id": "75f8ab10-275e-486b-a7d1-89917b46d64f",
+        "kind": "markdown",
+        "markdown": "# IA decision register",
+        "hash": "26db6e5cb292ba2cf3457ea07489e312a9a31cd94837d546b3227764ef15023b",
+        "metadata": {}
+      },
+      {
+        "id": "b3d6b184-9ba1-447b-9e31-96d019085a08",
+        "kind": "markdown",
+        "markdown": "| ID | Quyết định |\n|---|---|\n| IA-D01 | Hybrid Workspace, 5 destinations, canonical ownership; Saved dùng chung Jobs/Tracker |\n| IA-D02 | Intent-based progressive disclosure; context-aware Home, evidence-oriented Profile, 3-level match, data sensitivity |\n| IA-D03 | Task-oriented multiple conversations, create/save/reopen/rename/delete, riêng Memory/Execution, canonical links |\n| IA-D04 | Independent tab stacks, contextual Agent, preserve origin, visible nav browsing, focus/keyboard exceptions; last Agent state |\n| IA-D05 | Guest Explore Should, contextual auth, progressive onboarding skip nonessential, separate permissions |\n| IA-D06 | Per-run push/in-app even zero results; timeline read/unread; settings ownership, per-device locale, contextual quota, read-only offline Should |\n| IA-D07 | Master Sitemap v1.0 approved, CV Library first/last group, contextual conversation reuse/new, login/onboard/access check then deep link |\n| IA-D08 | Page 18–21, preserve MoSCoW; Branding Research next before screens |",
+        "hash": "5b374b6dbc1d12daac87578a847494cd0fd9638c3931f8311202b48f700b8618",
+        "metadata": {}
+      },
+      {
+        "id": "3db47866-345b-45c4-89b1-054e563092c9",
+        "kind": "markdown",
+        "markdown": "**IA TBD:** required fields, recovery, paging, freshness/matching rubric, retention/deletion/export, memory retrieval, Kit storage/cardinality, applied snapshot, completeness, quota/prices, restart restoration, exact navigation visibility/fallback, feasibility/stack. No automatic scope expansion.",
+        "hash": "4d15849ffa559db913f0874cf9f4ab993ce5ad73c3ac2ff1a6b1b8acb9c652a7",
+        "metadata": {}
+      },
+      {
+        "id": "1fc6e93c-e5c5-4d31-8159-720fbf1984e5",
+        "kind": "markdown",
+        "markdown": "- [18 Azync Information Architecture & Content Hierarchy](https://chatgpt.com/space/page_06a61e1d9f8c8191a322eb626273a5af)",
+        "hash": "a3d8e82b805e1c13299472da1acc1e2e12f271cd9f0971e8a1d67df90f88ebd9",
+        "metadata": {}
+      },
+      {
+        "id": "a653e6a5-7bf4-4cde-b8d5-fb9208de28bd",
+        "kind": "markdown",
+        "markdown": "- [19 Azync Agent Experience & Navigation Architecture](https://chatgpt.com/space/page_a85056c0f23c8191bbc4879fbe34dd15)",
+        "hash": "b9ce63e2340becdde9eea50362facc51562317682235d50eb6cc7cc466aa374a",
+        "metadata": {}
+      },
+      {
+        "id": "d79b0a00-aa08-4b77-b919-1ad2600b8f59",
+        "kind": "markdown",
+        "markdown": "- [20 Azync Global Experience Guidelines](https://chatgpt.com/space/page_55a69f2de21c8191b683faeb6fdc9c80)",
+        "hash": "4cc814076b849638f1e568c5feb55d16692fdfd906b0b7de02d54b068cf6f826",
+        "metadata": {}
+      },
+      {
+        "id": "9b62fa34-53ba-4a51-9c03-c64b6764e8fc",
+        "kind": "markdown",
+        "markdown": "- [21 Azync Master Sitemap & MVP Traceability](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a)",
+        "hash": "076ba5cc48d13ac72c770c014c50fa5dd73cbb45d06d36c4fbdfec3d3e2c4460",
+        "metadata": {}
+      },
+      {
+        "id": "88b13842-c242-4d62-9575-99093b5ee198",
+        "kind": "markdown",
+        "markdown": "# Quy tắc xử lý mâu thuẫn",
+        "hash": "db03b0bb3a4bd1f31ea7b273f0e6f44fd8d19a417df895e4a2664bd741231596",
+        "metadata": {}
+      },
+      {
+        "id": "6d1eaf8c-2e83-476a-b03f-d80b5d56d8fb",
+        "kind": "markdown",
+        "markdown": "Quyết định Step 10 ưu tiên hơn đề xuất trước: Android trước iOS nhưng cả hai Must-have; Light/Dark Must-have; Free 5 CV thay cho giới hạn chung 5; Web Admin đầy đủ là đích, chức năng mở rộng theo MoSCoW; lịch thông báo ngay sau run thay cho lịch digest độc lập. Các Page kỹ thuật chỉ giữ backlog nghiên cứu, chưa thiết kế kiến trúc.",
+        "hash": "959af2fd2104888896d4b41c18195f22ffb149f75069c01c7cd3b0f4af9dc897",
+        "metadata": {}
+      },
+      {
+        "id": "54314293-b921-4e3d-9775-9ff09addbb40",
+        "kind": "markdown",
+        "markdown": "Nguồn: câu trả lời workshop Step 1–10; [nghiên cứu nền tảng](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) chỉ là lịch sử.",
+        "hash": "9ef75321d46476075267bda73c8d4113bbb7bbc7783c883078adb1d7ea508b61",
+        "metadata": {}
+      },
+      {
+        "id": "e3a702b9-367a-44b5-99e4-2aee7c56d149",
+        "kind": "markdown",
+        "markdown": "# Branding Decision Register",
+        "hash": "a09ddc2640cf6718dfd2567e38b7d43bdf784adce56d0921ef4bf91a8cc12e50",
+        "metadata": {}
+      },
+      {
+        "id": "04604b98-62b6-4c35-bf81-df8f42ccfafd",
+        "kind": "markdown",
+        "markdown": "| ID | Quyết định |\n|---|---|\n| BR-D01 | Async + Sync; Career Workspace with AI; Professional/Intelligent/Proactive/Minimal; Your career, in sync. |\n| BR-D02 | AZ Fusion, soft angular, solid+cutout, asymmetry, refined minimal, monochrome + violet |\n| BR-D03 | Azync title case, semi-custom Be Vietnam Pro, A/z, weight 600/tracking -0.02em baseline, optical kerning/lockup |\n| BR-D04 | Violet/white default, graphite/lavender dark launcher, iOS layers and Android adaptive+monochrome |\n| BR-D05 | Independent robot Agent for Floating Agent + Chat/AI; approved minimal robot symbol with prominent AZ monogram; reference PNG in Page 22. Supersedes all prior Agent concepts; production vector/validation TBD |\n| BR-D06 | Static logo, separate state indicators, responsive glyphs, native feedback |\n| BR-D07 | Usage rules, centralized asset manifest/version, BRAND-01–12; Pages 22–24; complete assets before high-fidelity; User Journey next |",
+        "hash": "7ab2e2f340c78051d784ae24e2ccfa4b33bffd200baef38bcfe3ab9e56949a16",
+        "metadata": {}
+      },
+      {
+        "id": "89bb54ca-3664-438e-8212-25f67464974c",
+        "kind": "markdown",
+        "markdown": "**Brand TBD:** final master geometry, wordmark outlines/kerning/clear space, Agent production vector, color normalization, micro glyphs, actual export/platform validation, trademark/name/domain/store clearance. No new features or stack.",
+        "hash": "790238f50a2e3a903101eead416c1b0ea2779143ccb223c9dc3d63d246b4b14f",
+        "metadata": {}
+      },
+      {
+        "id": "1623948d-8b31-4065-9867-c45bd6062a70",
+        "kind": "markdown",
+        "markdown": "- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)",
+        "hash": "0fb9fa18815992e5dca1b268929bb6c8687c1f3e1912ed539b0fa58acfebfde1",
+        "metadata": {}
+      },
+      {
+        "id": "9b41fa89-3a03-4c82-9e59-3dfd7eb2089e",
+        "kind": "markdown",
+        "markdown": "- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)",
+        "hash": "22f350198207326f9d1d105db37d05a65f071e663908b1b26ee57b441ad7bafa",
+        "metadata": {}
+      },
+      {
+        "id": "88c91388-3066-4047-b82d-4f4b6ddbb817",
+        "kind": "markdown",
+        "markdown": "- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+        "hash": "c06f9f63625eb8fb6df9c7d658f1fac0b000a32e279e73b47ff0ebe2dce67d0a",
+        "metadata": {}
+      },
+      {
+        "id": "3aba45d7-a994-475e-b601-9ed5f698db2d",
+        "kind": "markdown",
+        "markdown": "**BR-D05 revision v1.1:** Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval.",
+        "hash": "3352844664b6396ffb8fe5266a8dfe6be47422b6ea66afc20b2132c2782a4f3c",
+        "metadata": {}
+      },
+      {
+        "id": "6a1954c9-6a05-4a58-9ef6-060c316d5d39",
+        "kind": "markdown",
+        "markdown": "# User Flow Decision Register",
+        "hash": "39f31798cb50342e69c9f31142020248c65aa187a2cdee544239355e9e6d9d0b",
+        "metadata": {}
+      },
+      {
+        "id": "123b165b-1466-481c-964c-6860edf17f08",
+        "kind": "markdown",
+        "markdown": "User Journey & User Flows v1.0 đã hoàn tất workshop Step 01–08, 88 flow IDs, 34 validation scenarios đề xuất, 83 hạng mục MoSCoW được ánh xạ (57 M/20 S/1 C/5 W loại trừ). Step 01–02 user xác nhận; Step 03–08 là phương án trợ lý chọn và tự review theo ủy quyền, không phải lựa chọn riêng do user trực tiếp xác nhận. Chưa triển khai hoặc chạy test runtime. Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1 và MoSCoW giữ nguyên. Tiếp theo Screen Inventory; brand asset production trước high-fidelity. [31 Azync Master User Flows and Validation](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326).",
+        "hash": "56d49e1bd87f3c44c19caa46c9a369f94bcd659b7aba60e8ff5daff955a39c3a",
+        "metadata": {}
+      },
+      {
+        "id": "e2387c87-ffd3-4571-9332-82abf3f32902",
+        "kind": "markdown",
+        "markdown": "UF-D01–17 và review log chi tiết tại [31 Azync Master User Flows and Validation](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326). Các đề xuất cần chú ý: Kit CV tính slot, one current Kit/Job baseline, lịch sử snapshot pending feasibility, one active discovery run/account, applicable completeness, stale matching, separate pause/revoke, verified sandbox payment. Exact thresholds/quotas/storage/retention vẫn TBD.",
+        "hash": "e14700c35fabf346ce81de1d696de0db153ec86189c94ee13afe58ee5c921c7d",
+        "metadata": {}
+      },
+      {
+        "id": "967471a1-d6f8-42a5-8624-2e5cb0aa47cb",
+        "kind": "markdown",
+        "markdown": "Historical Google API constraints: Google [Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) không mở cho khách hàng mới; khách hàng hiện có cần chuyển giải pháp trước 01/01/2027. Google no longer mandatory; provider-independent discovery is current. Release gates: [Apple App Review](https://developer.apple.com/app-store/review/guidelines/) account deletion, explicit permission trước khi chia sẻ personal data với third-party AI, equivalent login nếu Google S áp dụng điều 4.8; [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311) deletion initiation trong/ngoài app; [Payments policy](https://support.google.com/googleplay/android-developer/answer/10281818) cho digital goods. Cần nghiên cứu và reconcile trước release, không tự thêm vào MoSCoW hay production payment.",
+        "hash": "068dcfe0b4280352bbfc18ba957bee54ba24d13c9f6220cdd6f35dc2d538bb53",
+        "metadata": {}
+      },
+      {
+        "id": "4f123c14-7044-4d63-a960-ccb9d52d1406",
+        "kind": "markdown",
+        "markdown": "# Screen Inventory decision register",
+        "hash": "c5ff3d79245778876e279ab524cda75a6f762b67ac5ca0fe22156f5bfad0389c",
+        "metadata": {}
+      },
+      {
+        "id": "5f59ca08-048f-40a1-baa4-ea9c2e053da3",
+        "kind": "markdown",
+        "markdown": "Screen Inventory v1.0 — hoàn tất ở cấp tài liệu theo ủy quyền user (Đề xuất): 44 mobile logical screen families (37 core-related/4 S/3 G-TBD), 8 Web Admin families (4 core/3 S/1 C), 13 overlay patterns, 10 system/external surfaces, 9 background responsibilities và 12 shared states. 84 unique surface IDs; 88/88 User Flows, 83/83 MoSCoW items (W excluded), 34 existing VAL scenarios mapped. Không đồng nghĩa số route/artboard/implementation hoặc test passed. 5 destinations, User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 và MoSCoW không đổi. Wireframe Design tiếp theo, theo 6 batches tại [35 Azync Master Screen Inventory and Traceability](https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33). Brand production trước high-fidelity, source feasibility vẫn gate sớm; không chọn tech stack.",
+        "hash": "1f99bc15f329881a74a0b331bc2384a59845d20c86c5d1d592c9ff7d7a638a33",
+        "metadata": {}
+      },
+      {
+        "id": "3b6f7f73-9e14-4e59-8251-b1c03a85e871",
+        "kind": "markdown",
+        "markdown": "SI-D01 Lean Screen Architecture; SI-D02 one family onboarding and shared Guest browsing; SI-D03 Jobs feed/search modes, match evidence detail; SI-D04 Agent Chat root, separate management/history; SI-D05 Workspace one destination, shared CV editor and Kit review/detail, Kanban variant; SI-D06 Profile coherent sections/shared import-agent review; SI-D07 shared overlays/state/system/external/background separation, Web Admin distinct. Exact layouts, modal vs full-screen presentation under constraints, route names and stack TBD. No feature priority changes.",
+        "hash": "9648fb6d1d405a46462841194de97eb96f03082cbca2cd641ce0173f90c9edd9",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**CURRENT — Lean Decision Register v2.0.** D01–15 and older UX decisions retained as historical; current scope is [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579)\n\n**CURRENT — Technology Stack v0.13 (29/11/2026):** NestJS/TypeScript confirmed; independent AI SDK package + Azync orchestration; local file context PoC. Nghimmo third-party gateway for development/synthetic data only, user reports 10M tokens (accounting unverified). Anthropic-compatible /v1/messages with @ai-sdk/anthropic candidate; OpenAI-compatible alternative. Model aliases from user screenshots: nghi/claude-sonnet-5.5 primary candidate, nghi/claude-haiku-5.5 lightweight candidate, nghi/claude-sonnet-5 fallback candidate, nghi/claude-haiku-4.5 alternative. No automatic Opus/Fable or CLI runtime. Gateway root currently advertises endpoints, not proof of model identity, tool support, privacy or quota. GW01–14 compatibility and rights gates required before real data; no calls executed. [Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8). Step 04 CONFIRMED by user: PostgreSQL + Drizzle ORM. Proposed pg driver, drizzle-kit migrations, shared database package, same engine local/VPS. Exact versions and runtime PoCs pending. Step 05 CONFIRMED by user: TypeScript-first Tavily Search + permitted ATS read APIs + guarded HTTP/Cheerio/JobPosting JSON-LD + isolated Playwright only for permitted JS-rendered pages. Crawl4AI remains optional comparator, not default; Firecrawl managed alternative, Exa/Brave search alternatives. No production rights, coverage or benchmark verified; existing discovery product decision unchanged. Step 06 CONFIRMED by user: pg-boss + PostgreSQL + NestJS worker, domain-owned daily schedule and transactional enqueue via fromDrizzle; no Redis by default. Graphile Worker and BullMQ Redis alternatives; BullMQ PostgreSQL backend documented but stable package/Nest integration parity unverified. P04 runtime validation pending. Step 07 candidate pending user: feature-first MVVM + selective domain, Riverpod Notifier/AsyncNotifier and DI, GoRouter StatefulShellRoute, Dio, Freezed/json_serializable, native registered form renderer, REST durable task polling + optional SSE chat view, secure storage and non-sensitive preferences. No offline database or second DI framework. Mobile PoC pending. Step 08 USER ACCEPTED CONDITIONALLY: Option A Better Auth + database-backed sessions; PoC NestJS integration, PostgreSQL/Drizzle sessions, Flutter Bearer plugin, secure token storage/expiry/revocation, password reset/email verification, integration and security tests. Not production-approved. Step 09 USER ACCEPTED CONDITIONALLY: Option A server-side Playwright Chromium + trusted HTML/CSS fixed templates; P05 not executed, React PDF fallback candidate. Renderer isolated from untrusted Job Discovery browser (no shared process/context/profile/credentials). Typed CV content independent of Profile, explicit save, immutable internal revision snapshots proposed, PDF generated through existing NestJS/pg-boss worker; preview/export same snapshot. Private storage port, local filesystem for dev/CI, S3-compatible production candidate (R2 not selected); authenticated API streaming, pdfrx preview and printing/share candidates. Provider, fonts/layouts, retention, revision limits, resource budget and exact versions TBD. No production approval or scope expansion. Step 10 USER ACCEPTED CONDITIONALLY (Option A1, 29/11/2026): FCM via Firebase Admin + FlutterFire, provider-neutral device registration, FID-first subject to SDK/runtime compatibility; PostgreSQL canonical in-app records, NestJS/pg-boss transactional enqueue first (P04), outbox dispatcher fallback only, binding-version fence and generic notification+data payload, authorized deep links, best-effort push. REST-first durable task/transcript recovery and lifecycle-aware polling; SSE optional enhancement after P06.7, batched PostgreSQL checkpoints + optional LISTEN/NOTIFY wake-up signal, no shared process memory, no Redis/WebSocket default. P06.1–8 unrun; exact SDK/runtime, TTL, binding lifetime, retention, data rights, polling intervals and VPS budget TBD. No production approval. Step 11 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native-first observability; Pino/nestjs-pino structured allowlisted logs, OpenTelemetry trace/context instrumentation, prom-client low-cardinality metrics, NestJS Terminus health, PostgreSQL canonical execution/usage/audit records and protected masked operator CLI/query. Prometheus/Grafana staged after resource PoC; synthetic fixtures and deterministic policy checks plus human-reviewed evaluations; Promptfoo, Langfuse/Phoenix and Sentry optional after compatibility/privacy/resource checks. No default Redis/ClickHouse/Loki/Tempo or dedicated Admin UI. Instrumentation begins before/alongside Sprint 00 PoCs. P07.1–10 unexecuted; retention, SDK versions, trace backend, operator access, budget, external uptime check and thresholds TBD. No production approval. Step 12 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native defense-in-depth; Better Auth, Helmet, NestJS Throttler, Zod, server RBAC/ownership/capability policies, durable budget and consent/approval fences; least-privilege PostgreSQL roles, selective RLS and standard AEAD/envelope encryption candidates subject to PoC; scoped secret-provider abstraction, Flutter secure storage, isolated discovery/PDF runtimes and enforced restricted egress. Gitleaks, OSV-Scanner, Trivy, ZAP plus native security regression; protected GitHub branches/workflows and human review, no production secrets/data to coding agents. Data classification, provider rights, consent, retention/deletion and backup reconciliation required; no default Vault/WAF/OPA/Redis/SIEM. P08.1–16 unexecuted; field list, key provider, runtime/network topology, limits, legal review, repository plan and exact versions TBD. No production approval. Step 13 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Compose-first VPS infrastructure; hybrid native Flutter/Android plus Docker Compose V2 services, pnpm workspaces/monorepo, pinned toolchain (Node 24 LTS and Ubuntu LTS candidates); single Linux VPS-first, Caddy (Nginx fallback), self-hosted PostgreSQL, S3-compatible private storage candidate, isolated discovery/renderer runtimes and scoped worker processes. GitHub Issues/Projects, short-lived branches, Git worktrees with separate test environments, GitHub Actions, GHCR immutable digest promotion and human-controlled production release. Encrypted off-host pg_dump backup and verified restore; PITR/managed DB/Coolify optional if evidence. P09.1–14 unexecuted; VPS/provider/region, exact versions, GitHub plan, resource/cost budget, backup retention/RPO/RTO TBD. No infrastructure provisioned or production approval; Step 07 mobile architecture candidate still unresolved. Step 14 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native-first quality engineering; one TypeScript runner Vitest subject to NestJS DI/decorator/ESM/compiler compatibility (Jest fallback), @nestjs/testing/Supertest, Testcontainers real PostgreSQL and Compose full-system integration; flutter_test/integration_test and reviewed goldens, optional Patrol for native gaps; OpenAPI/Zod/oasdiff contract checks, real orchestrator + AI SDK mocks, versioned synthetic/held-out eval fixtures, Playwright/Poppler PDF validation, k6 mixed workload testing. Promptfoo/fast-check/Alchemist optional. GitHub required checks, evidence-driven agent tasks, reviewed changes to expectations and baselines, no live LLM or production data in default CI. P10.1–14 unexecuted; testing harnesses precede dependent PoCs, no duplicate business experiment suite. Coverage, device matrix, versions, performance thresholds and CI budgets TBD. No production approval. Step 07 mobile candidate unresolved; next proposed stage Final Technology Stack Review before consolidation/handoff.\n\n**DC v0.1 current reconciliation (29/11/2026):** [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d) · [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48) · [42 Master PoC and Acceptance Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e). TS-01–14 are current inventory aliases, O-01–14 current open decisions, D/Q rows below historical where superseded by Lean or later technology decisions. No new user acceptance or production lock.\n\n**CURRENT — Quyết định 28/11/2026:** Bỏ qua High-fidelity UI/Interactive High-fidelity Prototype theo user; Wireframe v2.1 (35 artboards, 27 families) làm baseline, Onboarding 6 bước đã duyệt; UI refinement và kiểm thử trên Flutter. [17 Final Product Design Handoff v2.1](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388) là handoff hiện hành. [38 Specification](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) và [39 Visual Wireframe](https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585). Technical feasibility/PoC tiếp theo; production assets, accessibility và device testing vẫn là gates, không tự coi đã pass. Những kế hoạch cũ yêu cầu high-fidelity không còn áp dụng.\n\n**Architecture checkpoint — 28/11/2026:** [08 Feasibility execution specification](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8) and [09 Logical Architecture v0.1](https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4) saved. Delegated conditional baseline: modular monolith + durable background worker/scheduler, controlled single logical Agent, relational transactional model, provider adapters, isolated source reading, server-side policy. No runtime PoC or final stack selected. Next joint decision: Technology Stack candidates and experiment budget; architecture finalization after evidence. Older Q01 Google-required framing and Full MVP decisions historical.\n\n# Active decisions\n\nLean MVP v2.0: [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); UX/flow/screen: [37 Lean IA User Flows and Screen Inventory](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Provider-independent discovery + permitted web reading + extract actual JD; Adaptive AI CV Builder with user-selected fixed templates, dynamic optional input; Agent prepares Kit, human alone applies and confirms Applied. 12 delivery packages, 17 grouped flow families (1 conditional), 27 mobile logical screen families including gates; 5 destinations, Design Foundation v1.0, Brand Guidelines v1.1. Android first; iOS release, paid tiers/payment and dedicated Admin UI deferred. 84 trace entries (58 M/1 S/20 D/5 W; trace entries not independent features). Protected observability/quota/security retained.\n\nUser-confirmed: provider-independent discovery plus web reading; direct CV creation with templates and adaptive optional questions; human alone applies. Delegated refinements unchanged. **Historical discovery decision (27/11/2026; reader choice superseded by Step 05 on 28/11/2026):** Provider-independent autonomous job discovery + permitted web reading; Google optional, not required. PoC first: Tavily Search + Crawl4AI (Playwright only for permitted dynamic pages), API/JSON-LD first; compare Exa/Firecrawl if needed; official ATS APIs/career pages as direct discovery. Production provider not selected; source rights, Vietnam coverage, cost and actual accuracy pending. No unauthorized scraping, CAPTCHA bypass, auto apply or sending. Human applies. See [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8).\n\nCurrent open decisions are O-01–O-14 in [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d); historical Q01–12 below retain context. Step07 candidate still pending explicit acceptance, production providers/rights, budget, versions, retention, corpus and thresholds TBD. Payment/paid plans/Guest/offline/iOS questions deferred under Lean MVP. No runtime test.\n\n# Historical Product Discovery Decision Register\n\n| ID | Step | Quyết định |\n|---|---|---|\n| D01 | 1–2 | Portfolio; IT Intern/Fresher Việt Nam; một Agent cá nhân; mở rộng ngành sau MVP |\n| D02 | 3–5 | AI Job Aggregator trong Job Hunting Workspace; signature tìm tự động + hồ sơ theo JD; học hỏi TopCV/ITviec |\n| D03 | 3 | Tiết kiệm thời gian, giảm bỏ lỡ, trùng/hết hạn, quản lý ứng tuyển; tạm dừng Agent khi tìm được việc |\n| D04 | 5–6A | Một Career Profile, nhiều mục tiêu; evidence-based Skills liên kết Projects/Experiences; CV độc lập, không tự đồng bộ |\n| D05 | 6B | Database-first, kho dùng chung + dữ liệu riêng; Google Search, TopCV, ITviec, VietnamWorks, URL thủ công tùy khả thi; một bản ghi mỗi job; giữ tin hết hạn/chưa xác minh |\n| D06 | 6B | Tìm theo vị trí, ngày đăng, địa điểm; High/Medium/Low; Stretch Opportunities riêng |\n| D07 | 6C | CV thủ công, từ Profile, chat, nhân bản; template cố định; ghi đè có cảnh báo; Free 5 CV; không tự xóa |\n| D08 | 6C | Kit gồm CV, Cover Letter, email, checklist, Skill Gap; đề xuất High Match, tạo sau xác nhận; tự ứng tuyển tại nguồn; Saved/Applied; List/Kanban |\n| D09 | 6D | Lịch theo giờ/ngày/tuần; thông báo sau lần chạy kể cả không có kết quả; Push/In-app; Pause vẫn Run Now; quota và tái sử dụng phân tích |\n| D10 | 7,10 | Agent lập kế hoạch/chọn tool/điều chỉnh trong quyền; cấp quyền tìm ngoài, phân tích, thông báo theo lịch lúc kích hoạt; thay đổi hồ sơ/CV/lịch/tiêu chí/trạng thái/gói cần xác nhận |\n| D11 | 7–8 | Log Center trên Web Admin riêng; đánh giá relevance, accuracy, quality, completion, latency, cost, unsupported claims |\n| D12 | 8 | Home/Jobs/Agent/Workspace/Profile; chat-first; email/password, Google, Guest; Modern AI; Android trước iOS; Việt/Anh; light/dark; offline xem |\n| D13 | 8 | Mã hóa PII; Agent-safe Profile, access control, masking, secure offline, prompt injection protection |\n| D14 | 9–10 | Free/Basic/Premium; mua kỳ hạn không auto-renew; Sandbox should-have; VNPay nghiên cứu; giữ CV khi hết hạn, xem/xuất, không tạo thêm nếu vượt quota |\n| D15 | 10 | 3–4 tháng, solo + coding agents; bộ CV/Profile/JD và expected results; Web Admin đầy đủ theo giai đoạn; UI/UX Research tiếp theo |\n\n# Historical Open Questions and Current Disposition\n\n| ID | TBD | Điều kiện chốt |\n|---|---|---|\n| Q01 | Quyền truy cập và cách tìm Google/TopCV/ITviec/VietnamWorks; giới hạn lưu JD/logo | Custom Search JSON API đóng khách mới, transition 01/01/2027; kiểm tra giải pháp hợp lệ, điều khoản, PoC; nếu không khả thi cần duyệt lại Must-have |\n| Q02 | Freshness, ngưỡng đủ dữ liệu, dedup key, trạng thái hết hạn/chưa xác minh | Định nghĩa nghiệp vụ và test |\n| Q03 | Matching rubric, Stretch threshold, evidence quality, xử lý yêu cầu thiếu dữ liệu | Bộ kiểm thử có nhãn |\n| Q04 | Quota tự động/thủ công, số job/run, AI CV/Kit, reset, retry, ngân sách | Đo chi phí và tải |\n| Q05 | Basic/Premium CV limit, giá, kỳ hạn, template entitlements, upgrade/cancel/refund | Business + payment research |\n| Q06 | Cổng sandbox, xác minh giao dịch, chính sách store khi phát hành | Technical research; không thu tiền thật |\n| Q07 | Guest scope đã chốt IA (Explore read-only, không AI); trường onboarding bắt buộc/skippable cụ thể và CV lịch sử ứng tuyển khi bị xóa/ghi đè | UX và quy tắc lưu dữ liệu |\n| Q08 | PII field list, redaction chat/PDF, key management, retention, offline security, admin access | Threat model và kiểm thử |\n| Q09 | Agent topology, LLM, backend, database, scheduler, notification, observability tooling | Technical research; chưa chọn |\n| Q10 | Ngưỡng đánh giá Agent, kích thước dataset, test users, tiêu chí hiệu năng | Baseline thực nghiệm |\n| Q11 | Phân bổ 3–4 tháng, khả năng hoàn thành toàn bộ Must-have và iOS | Ước lượng sau feasibility; không tự hạ ưu tiên |\n| Q12 | Sitemap, UI/UX cụ thể, flow xác nhận trong chat, điều hướng tới Kit | Design Foundation, IA, Branding và User Flows đã chốt cấp tài liệu; Screen Inventory tiếp theo |\n\n# Design Foundation decision register\n\n| ID | Quyết định |\n|---|---|\n| UI-D01 | Tên Azync — AI Career Agent; availability chưa xác minh |\n| UI-D02 | Modern Intelligence; Brand-first Adaptive; native-first motion; không gradient/cyberpunk |\n| UI-D03 | Soft Graphite/Muted Violet, Pure White/AMOLED Black, Be Vietnam Pro, radius 16, spacing 4/8, centralized config |\n| UI-D04 | Tonal elevation, no shadow Card/Button; shared tinted glass chỉ nav/floating, solid fallback |\n| UI-D05 | Shared/Adaptive/System components; 5 destinations, floating Agent primary; Component Catalog |\n| UI-D06 | WCAG 2.2 AA tham chiếu, OS scaling/contrast/motion, VoiceOver/TalkBack; device appearance, centralized localization |\n| UI-D07 | Spec v1.0; Tokens v0.1 baseline; version/changelog; agent reuse/approval; full quality gates |\n| UI-D08 | IA/Sitemap tiếp theo; Branding Research riêng trước screen; Page 12 research, 13–17 specs |\n\n**UI TBD:** name availability, final logo/icon vectors, Agent production vector (visual reference approved) (tagline đã chốt); numeric tokens sau test; CV PDF fonts; material thresholds/platform APIs; navigation sizing/keyboard/large text fallback; spring constants; icon mapping; device matrix; config format/tooling; flows/screens (sitemap đã chốt); stack/architecture chưa chọn. Không sửa MoSCoW.\n\n- [13 Azync Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9)\n\n- [14 Azync Design Tokens](https://chatgpt.com/space/page_bcf20becfb30819187bd30f06ed461ab)\n\n- [15 Azync Adaptive Component Specification](https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4)\n\n- [16 Azync Accessibility and Localization Guidelines](https://chatgpt.com/space/page_2e97a82ca4e481919bdbd3dcbe828c6a)\n\n- [17 Azync Design Handoff for Coding Agents](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388)\n\n# IA decision register\n\n| ID | Quyết định |\n|---|---|\n| IA-D01 | Hybrid Workspace, 5 destinations, canonical ownership; Saved dùng chung Jobs/Tracker |\n| IA-D02 | Intent-based progressive disclosure; context-aware Home, evidence-oriented Profile, 3-level match, data sensitivity |\n| IA-D03 | Task-oriented multiple conversations, create/save/reopen/rename/delete, riêng Memory/Execution, canonical links |\n| IA-D04 | Independent tab stacks, contextual Agent, preserve origin, visible nav browsing, focus/keyboard exceptions; last Agent state |\n| IA-D05 | Guest Explore Should, contextual auth, progressive onboarding skip nonessential, separate permissions |\n| IA-D06 | Per-run push/in-app even zero results; timeline read/unread; settings ownership, per-device locale, contextual quota, read-only offline Should |\n| IA-D07 | Master Sitemap v1.0 approved, CV Library first/last group, contextual conversation reuse/new, login/onboard/access check then deep link |\n| IA-D08 | Page 18–21, preserve MoSCoW; Branding Research next before screens |\n\n**IA TBD:** required fields, recovery, paging, freshness/matching rubric, retention/deletion/export, memory retrieval, Kit storage/cardinality, applied snapshot, completeness, quota/prices, restart restoration, exact navigation visibility/fallback, feasibility/stack. No automatic scope expansion.\n\n- [18 Azync Information Architecture & Content Hierarchy](https://chatgpt.com/space/page_06a61e1d9f8c8191a322eb626273a5af)\n\n- [19 Azync Agent Experience & Navigation Architecture](https://chatgpt.com/space/page_a85056c0f23c8191bbc4879fbe34dd15)\n\n- [20 Azync Global Experience Guidelines](https://chatgpt.com/space/page_55a69f2de21c8191b683faeb6fdc9c80)\n\n- [21 Azync Master Sitemap & MVP Traceability](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a)\n\n# Quy tắc xử lý mâu thuẫn\n\nQuyết định Step 10 ưu tiên hơn đề xuất trước: Android trước iOS nhưng cả hai Must-have; Light/Dark Must-have; Free 5 CV thay cho giới hạn chung 5; Web Admin đầy đủ là đích, chức năng mở rộng theo MoSCoW; lịch thông báo ngay sau run thay cho lịch digest độc lập. Các Page kỹ thuật chỉ giữ backlog nghiên cứu, chưa thiết kế kiến trúc.\n\nNguồn: câu trả lời workshop Step 1–10; [nghiên cứu nền tảng](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) chỉ là lịch sử.\n\n# Branding Decision Register\n\n| ID | Quyết định |\n|---|---|\n| BR-D01 | Async + Sync; Career Workspace with AI; Professional/Intelligent/Proactive/Minimal; Your career, in sync. |\n| BR-D02 | AZ Fusion, soft angular, solid+cutout, asymmetry, refined minimal, monochrome + violet |\n| BR-D03 | Azync title case, semi-custom Be Vietnam Pro, A/z, weight 600/tracking -0.02em baseline, optical kerning/lockup |\n| BR-D04 | Violet/white default, graphite/lavender dark launcher, iOS layers and Android adaptive+monochrome |\n| BR-D05 | Independent robot Agent for Floating Agent + Chat/AI; approved minimal robot symbol with prominent AZ monogram; reference PNG in Page 22. Supersedes all prior Agent concepts; production vector/validation TBD |\n| BR-D06 | Static logo, separate state indicators, responsive glyphs, native feedback |\n| BR-D07 | Usage rules, centralized asset manifest/version, BRAND-01–12; Pages 22–24; complete assets before high-fidelity; User Journey next |\n\n**Brand TBD:** final master geometry, wordmark outlines/kerning/clear space, Agent production vector, color normalization, micro glyphs, actual export/platform validation, trademark/name/domain/store clearance. No new features or stack.\n\n- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)\n\n- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)\n\n- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)\n\n**BR-D05 revision v1.1:** Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval.\n\n# User Flow Decision Register\n\nUser Journey & User Flows v1.0 đã hoàn tất workshop Step 01–08, 88 flow IDs, 34 validation scenarios đề xuất, 83 hạng mục MoSCoW được ánh xạ (57 M/20 S/1 C/5 W loại trừ). Step 01–02 user xác nhận; Step 03–08 là phương án trợ lý chọn và tự review theo ủy quyền, không phải lựa chọn riêng do user trực tiếp xác nhận. Chưa triển khai hoặc chạy test runtime. Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1 và MoSCoW giữ nguyên. Tiếp theo Screen Inventory; brand asset production trước high-fidelity. [31 Azync Master User Flows and Validation](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326).\n\nUF-D01–17 và review log chi tiết tại [31 Azync Master User Flows and Validation](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326). Các đề xuất cần chú ý: Kit CV tính slot, one current Kit/Job baseline, lịch sử snapshot pending feasibility, one active discovery run/account, applicable completeness, stale matching, separate pause/revoke, verified sandbox payment. Exact thresholds/quotas/storage/retention vẫn TBD.\n\nHistorical Google API constraints: Google [Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) không mở cho khách hàng mới; khách hàng hiện có cần chuyển giải pháp trước 01/01/2027. Google no longer mandatory; provider-independent discovery is current. Release gates: [Apple App Review](https://developer.apple.com/app-store/review/guidelines/) account deletion, explicit permission trước khi chia sẻ personal data với third-party AI, equivalent login nếu Google S áp dụng điều 4.8; [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311) deletion initiation trong/ngoài app; [Payments policy](https://support.google.com/googleplay/android-developer/answer/10281818) cho digital goods. Cần nghiên cứu và reconcile trước release, không tự thêm vào MoSCoW hay production payment.\n\n# Screen Inventory decision register\n\nScreen Inventory v1.0 — hoàn tất ở cấp tài liệu theo ủy quyền user (Đề xuất): 44 mobile logical screen families (37 core-related/4 S/3 G-TBD), 8 Web Admin families (4 core/3 S/1 C), 13 overlay patterns, 10 system/external surfaces, 9 background responsibilities và 12 shared states. 84 unique surface IDs; 88/88 User Flows, 83/83 MoSCoW items (W excluded), 34 existing VAL scenarios mapped. Không đồng nghĩa số route/artboard/implementation hoặc test passed. 5 destinations, User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 và MoSCoW không đổi. Wireframe Design tiếp theo, theo 6 batches tại [35 Azync Master Screen Inventory and Traceability](https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33). Brand production trước high-fidelity, source feasibility vẫn gate sớm; không chọn tech stack.\n\nSI-D01 Lean Screen Architecture; SI-D02 one family onboarding and shared Guest browsing; SI-D03 Jobs feed/search modes, match evidence detail; SI-D04 Agent Chat root, separate management/history; SI-D05 Workspace one destination, shared CV editor and Kit review/detail, Kanban variant; SI-D06 Profile coherent sections/shared import-agent review; SI-D07 shared overlays/state/system/external/background separation, Web Admin distinct. Exact layouts, modal vs full-screen presentation under constraints, route names and stack TBD. No feature priority changes.",
+    "page_id": "page_fa2344bbc1608191bb68eb57b0550fa9"
+  }
+}

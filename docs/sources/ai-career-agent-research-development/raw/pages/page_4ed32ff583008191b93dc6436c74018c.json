@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "page_id": "page_4ed32ff583008191b93dc6436c74018c",
+    "layout": "document",
+    "symbol": null,
+    "title": "03 Target Users and Pain Points",
+    "preview": "# Phân khúc đã chốt\n\nSinh viên IT Việt Nam tìm internship và Fresher chưa có kinh nghiệm; mở rộng ngành sau MVP. Người dùng muốn chủ động tìm việc để ứng tuyển ngay, theo dõi cơ hội thường xuyên và tìm công việc phù hợp kỹ năng. Một Agent c",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV80ZWQzMmZmNTgzMDA4MTkxYjkzZGM2NDM2Yzc0MDE4Yw_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_4ed32ff583008191b93dc6436c74018c",
+    "position": 2048,
+    "created_at": "2026-11-24T10:12:57.181796Z",
+    "updated_at": "2026-11-25T09:34:44.456262Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_4ed32ff583008191b93dc6436c74018c"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "03 Target Users and Pain Points",
+    "title_hash": "b64a48778e8c0f45fc283d88cc2fb3c952aca5ec43d161b75d8dec17d99a2996",
+    "blocks": [
+      {
+        "id": "05cafa1c-d17a-436d-8f77-25e5d027068c",
+        "kind": "markdown",
+        "markdown": "# Phân khúc đã chốt",
+        "hash": "6686230d084a44cd54c2379ddc5631cd6e985e5abfa032688cd667adc34cbe9e",
+        "metadata": {}
+      },
+      {
+        "id": "cd737617-92f0-43d7-9ca8-c1f527d1ef20",
+        "kind": "markdown",
+        "markdown": "Sinh viên IT Việt Nam tìm internship và Fresher chưa có kinh nghiệm; mở rộng ngành sau MVP. Người dùng muốn chủ động tìm việc để ứng tuyển ngay, theo dõi cơ hội thường xuyên và tìm công việc phù hợp kỹ năng. Một Agent cá nhân cho mỗi người.",
+        "hash": "81b8b92665417fb49b2bac719ef281558264617156ea687ba957d23d9f7b609e",
+        "metadata": {}
+      },
+      {
+        "id": "cdaa3a9c-0481-4ec6-be41-dbb6e7e9fbe4",
+        "kind": "markdown",
+        "markdown": "# Pain points đã chọn",
+        "hash": "d01e3a7b602cc002049e326284f88d629389ed886ebdeae60e4e591889dc86af",
+        "metadata": {}
+      },
+      {
+        "id": "0cb0fa7b-f885-41ca-8b94-ce0a0bd653bc",
+        "kind": "markdown",
+        "markdown": "- Mất thời gian tìm kiếm thủ công và phải truy cập nhiều website.",
+        "hash": "a66edd4b94098073ef1053406853c27f39cdba92a269d4f6109728af58106ec5",
+        "metadata": {}
+      },
+      {
+        "id": "50567494-6765-4065-a765-aa4b3ac656c7",
+        "kind": "markdown",
+        "markdown": "- Bỏ lỡ tin mới; tin trùng, hết hạn, không liên quan.",
+        "hash": "7ade7ed69db053afd600406881ede375c61a6c5c9c0286471fd1f7c8aa5755c8",
+        "metadata": {}
+      },
+      {
+        "id": "da9d111b-b2cf-4a8d-8270-29f124e7ea87",
+        "kind": "markdown",
+        "markdown": "- Khó quản lý việc đã ứng tuyển.",
+        "hash": "32a28efa13c4a00450263bc5cb571c501e6ad27bc6e2a8e2eb1e6e4808972dfd",
+        "metadata": {}
+      },
+      {
+        "id": "c09581da-e659-4183-9599-55e220db54e1",
+        "kind": "markdown",
+        "markdown": "# Jobs to be done",
+        "hash": "01b74ea799033960879cfd0f964de7ef98bc724de8f9bae5ce63fefbc50b08c1",
+        "metadata": {}
+      },
+      {
+        "id": "e8647c99-248b-496e-873d-57aaa7f5ff7f",
+        "kind": "markdown",
+        "markdown": "Khi cần tìm việc, tôi muốn nhận danh sách phù hợp theo lịch, xem lý do dựa trên Skills/Projects/Experiences, nhận gợi ý kỹ năng thiếu và chuẩn bị CV/cover letter/email, sau đó tự ứng tuyển ở nguồn gốc và ghi nhận Saved/Applied.",
+        "hash": "e120702b209a272b300c04d7b7f9b3a386543ad508604b92666759bab90fad1b",
+        "metadata": {}
+      },
+      {
+        "id": "3c690b42-6e36-40e0-a41f-b1d85f32a6c5",
+        "kind": "markdown",
+        "markdown": "# Giả thuyết cần kiểm chứng",
+        "hash": "3232f229529f2fd0a291bd6846b3823ea49c41f2c752d91f73acc041b7690e86",
+        "metadata": {}
+      },
+      {
+        "id": "9c8ea814-58c5-4584-ae2f-716c48c34d56",
+        "kind": "markdown",
+        "markdown": "Persona chi tiết, quy mô nhu cầu, willingness-to-pay, tần suất sử dụng và số người pilot TBD. Đề xuất phỏng vấn về lần tìm việc gần nhất, thời gian, công cụ hiện có, dữ liệu CV/JD đã ẩn danh có đồng ý. Không coi đây là kết quả khảo sát.",
+        "hash": "f9c9e7b9010bb7859b50e0fe99ffb6bfab99ad37cc1e6999ba67d2b1e2b8314c",
+        "metadata": {}
+      },
+      {
+        "id": "62ebf297-0390-40e0-9e51-b8df2ec85330",
+        "kind": "markdown",
+        "markdown": "# Nguồn và quyết định",
+        "hash": "1fe13e6c0db549527909beff36813af36fbc5cd2e7f5d46b11b286c1f6b2c15f",
+        "metadata": {}
+      },
+      {
+        "id": "f8442f0a-e98d-4fdb-a01f-eb17e2c600dd",
+        "kind": "markdown",
+        "markdown": "Baseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+        "hash": "5b37f908e09e5fdb97cf1d1493e561f0ca6202cb87ad2c4f86eeae76ee7e04cc",
+        "metadata": {}
+      }
+    ],
+    "markdown": "# Phân khúc đã chốt\n\nSinh viên IT Việt Nam tìm internship và Fresher chưa có kinh nghiệm; mở rộng ngành sau MVP. Người dùng muốn chủ động tìm việc để ứng tuyển ngay, theo dõi cơ hội thường xuyên và tìm công việc phù hợp kỹ năng. Một Agent cá nhân cho mỗi người.\n\n# Pain points đã chọn\n\n- Mất thời gian tìm kiếm thủ công và phải truy cập nhiều website.\n\n- Bỏ lỡ tin mới; tin trùng, hết hạn, không liên quan.\n\n- Khó quản lý việc đã ứng tuyển.\n\n# Jobs to be done\n\nKhi cần tìm việc, tôi muốn nhận danh sách phù hợp theo lịch, xem lý do dựa trên Skills/Projects/Experiences, nhận gợi ý kỹ năng thiếu và chuẩn bị CV/cover letter/email, sau đó tự ứng tuyển ở nguồn gốc và ghi nhận Saved/Applied.\n\n# Giả thuyết cần kiểm chứng\n\nPersona chi tiết, quy mô nhu cầu, willingness-to-pay, tần suất sử dụng và số người pilot TBD. Đề xuất phỏng vấn về lần tìm việc gần nhất, thời gian, công cụ hiện có, dữ liệu CV/JD đã ẩn danh có đồng ý. Không coi đây là kết quả khảo sát.\n\n# Nguồn và quyết định\n\nBaseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+    "page_id": "page_4ed32ff583008191b93dc6436c74018c"
+  }
+}

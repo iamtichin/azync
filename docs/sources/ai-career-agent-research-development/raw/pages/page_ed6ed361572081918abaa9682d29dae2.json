@@ -1,0 +1,181 @@
+{
+  "metadata": {
+    "page_id": "page_ed6ed361572081918abaa9682d29dae2",
+    "layout": "document",
+    "symbol": null,
+    "title": "22 Azync Brand Strategy & Visual Identity",
+    "preview": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và ",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV9lZDZlZDM2MTU3MjA4MTkxOGFiYWE5NjgyZDI5ZGFlMg_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_ed6ed361572081918abaa9682d29dae2",
+    "position": 1392681034437632,
+    "created_at": "2026-11-26T19:05:27.855640Z",
+    "updated_at": "2026-11-26T19:40:09.687355Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "22 Azync Brand Strategy & Visual Identity",
+    "title_hash": "45924f8a7ea2dcfa6cd53b1ebf332477ce57f6728d91af48df532ffbc228181d",
+    "blocks": [
+      {
+        "id": "6e3d7d4e-a310-4a22-8295-88d8bbfffdcb",
+        "kind": "markdown",
+        "markdown": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và MoSCoW giữ nguyên; revision này thay thế các concept Agent trước đó. TBD không được tự giả định.",
+        "hash": "764dedbfe1951c0d0d091dce6f377887b0aebf63361ac26e1d8b3b9086009156",
+        "metadata": {}
+      },
+      {
+        "id": "26a57881-ece0-4916-bd4c-f40527984f74",
+        "kind": "markdown",
+        "markdown": "# Brand strategy",
+        "hash": "c4f61ec7f9a0ac1685e905d820f10427a8b19838d1e3bcff55574fbfdddf89a0",
+        "metadata": {}
+      },
+      {
+        "id": "dbf0f31a-eff9-4278-94eb-0771240f6cac",
+        "kind": "markdown",
+        "markdown": "| Attribute | Quyết định |\n|---|---|\n| Name | Azync |\n| Descriptor | AI Career Agent |\n| Tagline | Your career, in sync. |\n| Meaning | Async + Sync: chủ động tìm việc theo quyền/lịch, kết nối hồ sơ và cơ hội |\n| Positioning | AI-powered Career Workspace cho IT Intern/Fresher Việt Nam |\n| Art Direction | Productivity Intelligence + Forward Movement |\n| Personality | Professional, Intelligent, Proactive, Minimal |\n| Color foundation | Monochrome, Muted Violet variant |",
+        "hash": "7dc9fe33c5e90ae806e4afc9e950134cf360aa14688db9680ac12da52d2bdae9",
+        "metadata": {}
+      },
+      {
+        "id": "af6029be-b506-4350-99d0-842e02d17f8f",
+        "kind": "markdown",
+        "markdown": "Không định vị là chatbot tổng quát; Career Workspace là giá trị chính. Không hứa tìm được việc hoặc tự ứng tuyển. Brand name đã chọn cho dự án; trademark, domain, app store availability và pronunciation VI/EN chưa xác minh.",
+        "hash": "e653d793a34d803cc1f32fa1911218750db461a64c7be4b5c5bbce2c3b2cf06d",
+        "metadata": {}
+      },
+      {
+        "id": "6996c6d4-5352-455c-a121-8b4974f912bc",
+        "kind": "markdown",
+        "markdown": "# Master logo",
+        "hash": "2e0c14d955302e6a04fa45ae9c609dbfdd365409226d63a2498065501b89f887",
+        "metadata": {}
+      },
+      {
+        "id": "f47e4856-3050-46a7-a2d4-895d63815894",
+        "kind": "markdown",
+        "markdown": "AZ Fusion Monogram: kết hợp A/Z với Connected Intelligence, soft angular, solid + selective cutout, optical asymmetry, refined minimal, trừu tượng vừa phải. Ưu tiên silhouette riêng, không phụ thuộc màu, gradient, shadow, glow; tránh generic robot/sparkle/briefcase cho MASTER LOGO. Benchmark Linear/Raycast/Figma/Vercel về hình học và typography, không sao chép. Những mẫu A/Z/AZ/Connected Path/Sync Interlock/Negative Space trong workshop chỉ là specimens. AZ Fusion direction đã chốt, geometry chính xác TBD.",
+        "hash": "f1834c41e9df4ac9db35c523f2ff1ae3e3bbcc18bcc6a683f82d647dc0d3d182",
+        "metadata": {}
+      },
+      {
+        "id": "80aaf7ee-1b0a-4340-b1f2-c8e44fe2e8b4",
+        "kind": "markdown",
+        "markdown": "# Wordmark",
+        "hash": "4c773e572ad2484e0bf849df5bd8a8abaf7334a54395e422586cf9137ba531c7",
+        "metadata": {}
+      },
+      {
+        "id": "24a6d0ad-0a52-4985-b6be-2b8c60c5fa02",
+        "kind": "markdown",
+        "markdown": "Title Case Azync, semi-custom vector từ Be Vietnam Pro; tinh chỉnh A và z, giữ y/n/c trung tính. SemiBold 600 và tracking -0.02 em là baseline, optical kerning theo từng cặp sau khi có outlines. Không sửa font UI. Be Vietnam Pro cho brand communication/app UI; system controls native font, UI weight 400/500/600, Body 15 giữ nguyên. Không tự thêm dấu chấm. Wordmark fixed asset, không dựng bằng text widget. Kiểm tra license font khi phân phối, lưu attribution nếu áp dụng.",
+        "hash": "cfd812f1299c6ca55dd4d748c7135339268f50d263c44b0c05170a03de8b9374",
+        "metadata": {}
+      },
+      {
+        "id": "e8b2a752-02a4-4b41-944c-6feeaf679a81",
+        "kind": "markdown",
+        "markdown": "# Responsive logo system",
+        "hash": "ebdd25bce8a9e05c5af401a49f47274a738f9bb48785a3b6fd87da861c6e8a63",
+        "metadata": {}
+      },
+      {
+        "id": "63acf2c1-e602-42c0-8dfa-afdac050a9b2",
+        "kind": "markdown",
+        "markdown": "Primary horizontal lockup symbol trái/wordmark phải, vertical/standalone symbol/wordmark-only, descriptor và marketing lockup khi thích hợp. Tagline và descriptor tách primary lockup. Optical balance, relative ratios; exact clear space/proportion/min size TBD. Master Symbol, Agent Glyph và Micro Mark chỉ tinh giản sau validation. Với Agent riêng, duy trì hai dòng asset độc lập, không nhầm micro mark thương hiệu với micro glyph robot.",
+        "hash": "f66a1730b1206fd3e873e0a9d06e72323cab934bc95ef8571596bda8f665051a",
+        "metadata": {}
+      },
+      {
+        "id": "63479412-9158-4a36-a1aa-5cccaabec9f3",
+        "kind": "markdown",
+        "markdown": "# Agent Symbol — Approved visual reference",
+        "hash": "e85cb579cdfcd96999ff08a54150bf1de8ffc8dd7493f50436dff0c53b5f2515",
+        "metadata": {}
+      },
+      {
+        "id": "cadee767-166d-40c6-bf1d-0f898b9b48d6",
+        "kind": "markdown",
+        "markdown": "Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval. Floating Agent, Chat Avatar và các ngữ cảnh tương tác AI dùng Agent Symbol riêng. Master Logo, wordmark và launcher vẫn là AZ Fusion. Không thêm mascot gameplay, full character hay animation nhân vật.",
+        "hash": "95fe51af3cb660d27bcccac42a9398a0720d86e155288efa2ec64d7e2e5f182d",
+        "metadata": {}
+      },
+      {
+        "id": "5aeb8305-21e6-4c6a-a0bd-7d6a19d8a06f",
+        "kind": "markdown",
+        "markdown": "Ảnh bên dưới là mẫu symbol cuối đã được user chọn, không phải vector production. Giữ silhouette và tương quan logo/visor/mắt khi chuyển vector; không tự thêm chi tiết, gradient, glow hoặc shadow. Các biến thể đơn sắc, tương phản và kích thước nhỏ cần kiểm thử và duyệt.",
+        "hash": "6e84a487cdc93fadcbf3d2bc33030ac354bdf2381c620fb2108e3031a7ebbdd9",
+        "metadata": {}
+      },
+      {
+        "id": "c2948506-98ca-47e8-9e7a-3742264a14d4",
+        "kind": "markdown",
+        "markdown": "![Azync Agent Symbol — Approved visual reference](library-file:fde1_bGliZmlsZV9rUl91Y29CMEVHUUNMTjhtR3pkWDJR_FileDrive_0c7b06eac47081918e9f8375773d568e)",
+        "hash": "9350f87de1a3c96fb1eda2418a141c64678de0c8dab6977df5a47493e7b16490",
+        "metadata": {}
+      },
+      {
+        "id": "6c4747a7-66bd-40a1-afe7-f41a65eb0632",
+        "kind": "markdown",
+        "markdown": "**Trạng thái:** Visual reference approved. Production assets pending.",
+        "hash": "38eb4256028c2bd043297208c909b341007c788973e433f58a0da47a02bcc6f0",
+        "metadata": {}
+      },
+      {
+        "id": "5c85997c-f110-4fcf-9a06-36d505fa063c",
+        "kind": "markdown",
+        "markdown": "**Changelog v1.1:** Bỏ các concept Agent trước, bao gồm Hero Crest và cảm hứng Bomberman; duyệt mẫu robot symbol mới. Không đổi phạm vi MVP hoặc navigation.",
+        "hash": "49d2b58be7d9218fa80dc57e5329e78e9b43c3bbb21f413f21aa4c589538602d",
+        "metadata": {}
+      },
+      {
+        "id": "d80af286-ebaa-4ccf-af4c-acf3ea386cf5",
+        "kind": "markdown",
+        "markdown": "# Sources và ranh giới",
+        "hash": "38e63e3ff270b94d3d4b483b9506cec25381105872cbbc5ac40e5875e64eecb0",
+        "metadata": {}
+      },
+      {
+        "id": "733c1bb5-ff53-4e00-b87e-a74551247cd1",
+        "kind": "markdown",
+        "markdown": "Workshop Branding Step 01–05, lựa chọn cuối của user ưu tiên. [Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9), [Adaptive Components](https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4), [IA Agent Experience](https://chatgpt.com/space/page_a85056c0f23c8191bbc4879fbe34dd15). Không thay đổi nghiệp vụ, chưa screen/stack.",
+        "hash": "7d10847a4f1baf60cb7f47732f35c0606e30bac8fd5b22e22b2fdd7d271c80b7",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và MoSCoW giữ nguyên; revision này thay thế các concept Agent trước đó. TBD không được tự giả định.\n\n# Brand strategy\n\n| Attribute | Quyết định |\n|---|---|\n| Name | Azync |\n| Descriptor | AI Career Agent |\n| Tagline | Your career, in sync. |\n| Meaning | Async + Sync: chủ động tìm việc theo quyền/lịch, kết nối hồ sơ và cơ hội |\n| Positioning | AI-powered Career Workspace cho IT Intern/Fresher Việt Nam |\n| Art Direction | Productivity Intelligence + Forward Movement |\n| Personality | Professional, Intelligent, Proactive, Minimal |\n| Color foundation | Monochrome, Muted Violet variant |\n\nKhông định vị là chatbot tổng quát; Career Workspace là giá trị chính. Không hứa tìm được việc hoặc tự ứng tuyển. Brand name đã chọn cho dự án; trademark, domain, app store availability và pronunciation VI/EN chưa xác minh.\n\n# Master logo\n\nAZ Fusion Monogram: kết hợp A/Z với Connected Intelligence, soft angular, solid + selective cutout, optical asymmetry, refined minimal, trừu tượng vừa phải. Ưu tiên silhouette riêng, không phụ thuộc màu, gradient, shadow, glow; tránh generic robot/sparkle/briefcase cho MASTER LOGO. Benchmark Linear/Raycast/Figma/Vercel về hình học và typography, không sao chép. Những mẫu A/Z/AZ/Connected Path/Sync Interlock/Negative Space trong workshop chỉ là specimens. AZ Fusion direction đã chốt, geometry chính xác TBD.\n\n# Wordmark\n\nTitle Case Azync, semi-custom vector từ Be Vietnam Pro; tinh chỉnh A và z, giữ y/n/c trung tính. SemiBold 600 và tracking -0.02 em là baseline, optical kerning theo từng cặp sau khi có outlines. Không sửa font UI. Be Vietnam Pro cho brand communication/app UI; system controls native font, UI weight 400/500/600, Body 15 giữ nguyên. Không tự thêm dấu chấm. Wordmark fixed asset, không dựng bằng text widget. Kiểm tra license font khi phân phối, lưu attribution nếu áp dụng.\n\n# Responsive logo system\n\nPrimary horizontal lockup symbol trái/wordmark phải, vertical/standalone symbol/wordmark-only, descriptor và marketing lockup khi thích hợp. Tagline và descriptor tách primary lockup. Optical balance, relative ratios; exact clear space/proportion/min size TBD. Master Symbol, Agent Glyph và Micro Mark chỉ tinh giản sau validation. Với Agent riêng, duy trì hai dòng asset độc lập, không nhầm micro mark thương hiệu với micro glyph robot.\n\n# Agent Symbol — Approved visual reference\n\nAgent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval. Floating Agent, Chat Avatar và các ngữ cảnh tương tác AI dùng Agent Symbol riêng. Master Logo, wordmark và launcher vẫn là AZ Fusion. Không thêm mascot gameplay, full character hay animation nhân vật.\n\nẢnh bên dưới là mẫu symbol cuối đã được user chọn, không phải vector production. Giữ silhouette và tương quan logo/visor/mắt khi chuyển vector; không tự thêm chi tiết, gradient, glow hoặc shadow. Các biến thể đơn sắc, tương phản và kích thước nhỏ cần kiểm thử và duyệt.\n\n![Azync Agent Symbol — Approved visual reference](library-file:fde1_bGliZmlsZV9rUl91Y29CMEVHUUNMTjhtR3pkWDJR_FileDrive_0c7b06eac47081918e9f8375773d568e)\n\n**Trạng thái:** Visual reference approved. Production assets pending.\n\n**Changelog v1.1:** Bỏ các concept Agent trước, bao gồm Hero Crest và cảm hứng Bomberman; duyệt mẫu robot symbol mới. Không đổi phạm vi MVP hoặc navigation.\n\n# Sources và ranh giới\n\nWorkshop Branding Step 01–05, lựa chọn cuối của user ưu tiên. [Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9), [Adaptive Components](https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4), [IA Agent Experience](https://chatgpt.com/space/page_a85056c0f23c8191bbc4879fbe34dd15). Không thay đổi nghiệp vụ, chưa screen/stack.",
+    "page_id": "page_ed6ed361572081918abaa9682d29dae2"
+  },
+  "references": [
+    {
+      "reference": "library-file:fde1_bGliZmlsZV9rUl91Y29CMEVHUUNMTjhtR3pkWDJR_FileDrive_0c7b06eac47081918e9f8375773d568e",
+      "metadata_available": true,
+      "mime_type": "image/png",
+      "byte_size": 668534
+    }
+  ],
+  "references_truncated": false
+}

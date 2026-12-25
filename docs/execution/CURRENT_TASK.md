@@ -1,5 +1,59 @@
 # Current Task
 
+## SPACE-SYNC-AUDIT — Space doc synchronization & code compliance audit — 2026-12-25T14:26+07:00 (Asia/Saigon)
+
+- Task: Synchronize repository documentation (`docs/**`) with the recovered 44-page Space archive (`docs/sources/ai-career-agent-research-development/`) while preserving newer owner-approved decisions (`Option C Logo System v1.2`, `S00-21` `OPEN_DECISIONS.md`, `S00-01` Windows/BlueStacks + Linux CI target matrix), pause Sprint 01 (`S01-01` @ `ef101da` and `S01-02` @ `5b429ae` preserved locally), and audit implemented Sprint 00 + Sprint 01 code against Space requirements.
+- Branch/worktree: `chore/space-rd-import` atop `5b429ae` in `D:\azync` (uncommitted dirty-tree checkpoint; no commit, push, or merge performed).
+- Delegation: `/swarm` with all 6 members on `Gemini Hydrogen (Medium)` (`space-design`, `space-product`, `space-arch`, `space-qa`, cold-context `verifier-5`, `monitor-5`), all cleanly killed after completion.
+- Scope delivered:
+  - `docs/design/`: `UI_FOUNDATION_AND_GUIDELINES.md`, `DESIGN_TOKENS.md`, `ADAPTIVE_COMPONENTS.md`, `ACCESSIBILITY_AND_LOCALIZATION.md`, `BRAND_GUIDELINES.md`, `DESIGN_HANDOFF.md`.
+  - `docs/product/` & `docs/sprints/`: `LEAN_MVP.md`, `FLOWS_AND_SCREENS.md`, `PRODUCT_SEQUENCE.md`.
+  - `docs/architecture/`, `docs/contracts/`, `docs/security/`, `docs/operations/`, `docs/engineering/`: `BASELINE.md`, `DOMAIN_API.md`, `SECURITY.md`, `INFRA.md`, `CONVENTIONS.md`.
+  - `docs/testing/`, `docs/poc/`, `docs/SOURCE_MAP.md`: `ACCEPTANCE.md` (`22` `LV-XX` rows), `QUALITY.md`, `GATES.md` (`92` gates), `SOURCE_MAP.md` (`0` private Space URLs).
+  - `poc-results/SPACE-SYNC-AUDIT/`: `audit-01-design-mobile.md`, `audit-02-product-flows.md`, `audit-03-arch-contracts-security.md`, `audit-04-poc-testing-gates.md`, `agent-review.md`.
+
+### Phase checklist
+- [x] **1. Context recovery:** verified `chore/space-rd-import` @ `5b429ae`, `verify_archive.py`, and preserved `S01-01`/`S01-02` branches.
+- [x] **2. Planning and `/swarm` setup:** disjoint file ownership across 4 sync/audit lanes + cold-context `verifier-5` (`Gemini Hydrogen (Medium)`).
+- [x] **3. Implementation:** synchronized 18 canonical docs across design/product/architecture/QA + produced 4 domain audit reports.
+- [x] **4. Testing & validators:** `verify_archive.py`, `verify_archive.py --self-test`, `validate_handoff.py`, `pnpm poc:validate`, targeted Vitest specs, and `git diff --check` passed.
+- [x] **5. Self-review:** `SELF_REVIEW` recorded inside each of `audit-01..04-*.md`.
+- [x] **6. Independent review/remediation:** `verifier-5` closed `IR-SYNC-01` & `IR-SYNC-02` and passed with 0 unresolved findings ([agent-review.md](../../poc-results/SPACE-SYNC-AUDIT/agent-review.md)).
+- [x] **7. Evidence validation:** `verify_archive.py`, `validate_handoff.py`, `pnpm poc:validate`, and link hygiene verified post-final edits.
+- [x] **8. Git checkpoint:** dirty-tree local checkpoint in `D:\azync` (`chore/space-rd-import`); Sprint 01 remains **PAUSED**; no commit/push/merge.
+- [ ] **9. Owner acceptance:** pending owner review of synced docs & code gap findings before resuming Sprint 01 (`S01-05` / `S01-03`).
+
+---
+
+## SPACE-RD-IMPORT — Owner-requested Space archive intake — 2026-12-25T14:07:27+07:00 (Asia/Saigon)
+
+- Task: archive all accessible content of AI Career Agent Research & Development, including real image/file bytes and an offline reading copy; no visible remote links in the reading copy.
+- Branch/worktree: chore/space-rd-import at 5b429ae, D:\azync; pre-existing untracked poc-results/S00-01/bluestacks-check.png preserved; ignored Azync_Final_Handoff/ untouched.
+- Context: related S01-05 card read; this task delivers its source intake only. No product reconciliation, runtime changes, dependency additions, acceptance changes or pushes authorized by this import.
+- Source intake: authenticated connector returned 44 Pages, terminal next_cursor null, full bodies saved in docs/sources/ai-career-agent-research-development/raw/pages/. 44 comment reads returned no threads. Three directly attached files downloaded and SHA-256 matched (`raw/assets.json`). After owner browser login, receiving agent inspected `Page actions > Files` across all 44 Pages (`raw/browser-file-inventory.json`: page 22 = 1 PNG, page 38 = 1 HTML, page 39 = 2 HTMLs, other 41 Pages = 0) and saved the 4th historical HTML (`assets/wireframe-visual-review-previous.html`, 13,030 bytes, SHA-256 `cb629f89b372a939e28cd6614eec37e49d3edef0bdd3cccf0ff4c3258a1a4a17`).
+- Plan/affected paths: only docs/sources/ai-career-agent-research-development/, docs/SOURCE_MAP.md, docs/execution/* and poc-results/SPACE-RD-IMPORT/. agy organizes readable Markdown with local image embeds, attachment copies, provenance/coverage manifest and a small offline validation script. Preserve raw source snapshots; do not execute imported scripts or follow outside research links.
+- Negative checks: missing assets/duplicate IDs/truncated reads/unresolved remote image refs/hash mismatch/extra uninventoried asset must fail verification (`verify_archive.py --self-test` verifies 4 failure cases in temporary copies). Do not imply source versions override newer owner-approved repository decisions.
+- Coverage boundary: current accessible Space and Page file inventory is complete (`44` Pages, `4` files). Deleted files, version history, account-wide Library, and conversation-only files are outside this snapshot. *(Historical note: the initial connector pass saw a browser sign-in redirect before owner login unlocked the 44-page `Files` inspection.)*
+- Delegation: agy models confirmed gemini-4-hydrogen-medium. agy owns archive organization and review/evidence edits after connector/browser intake.
+- Budget: no live provider calls, credentials, paid operations or network push.
+
+### Phase checklist
+- [x] **1. Context recovery:** task card, prerequisites, branch, Git state, existing evidence and blockers checked.
+- [x] **2. Planning and delegation:** scope, negative cases, gates and budget recorded; agy and requested model verified.
+- [x] **3. Implementation:** offline `pages/*.md` (`44` files), `README.md`, `inventory.json`, `verify_archive.py`, `docs/SOURCE_MAP.md`, and `docs/execution/*` updated on `chore/space-rd-import` (`raw/` and `assets/` preserved unchanged; `0` product/mobile/dependency changes).
+- [x] **4. Testing:** `python docs/sources/ai-career-agent-research-development/verify_archive.py` (`EXIT 0`), `python docs/sources/ai-career-agent-research-development/verify_archive.py --self-test` (`EXIT 0`), `python tools/validate_handoff.py` (`EXIT 0`), and `git diff --check` (`EXIT 0`) run post-final edit.
+- [x] **5. Self-review:** `poc-results/SPACE-RD-IMPORT/agy-review.md` (`SELF_REVIEW`, `Gemini Hydrogen (Medium)`), `report.md`, and `pr-summary.md` updated with `IR-SPACE-01` & `IR-SPACE-02` remediation.
+- [x] **6. Independent review/remediation:** `IR-SPACE-01` & `IR-SPACE-02` remediated by `agy`; pending receiving agent recheck of `poc-results/SPACE-RD-IMPORT/agent-review.md`.
+- [x] **7. Evidence validation:** records reconciled; `verify_archive.py`, `verify_archive.py --self-test`, and `python tools/validate_handoff.py` pass.
+- [x] **8. Git checkpoint:** explicit dirty-tree handoff completed (permitted; no commit/push/merge).
+- [ ] **9. Owner acceptance:** pending.
+
+Exact next action: Owner reviews local archive and independent review; S01-05 product reconciliation remains NOT_RUN. No push authorized.
+
+Receiving-agent final checkpoint 2026-12-25T14:07:27+07:00 (Asia/Saigon): INDEPENDENT_REVIEW complete; IR-SPACE-01/02 RESOLVED; pristine-copy baseline + 4 intended failure cases verified; original archive hashes unchanged. See poc-results/SPACE-RD-IMPORT/{agent-review.md,source-integrity-review.json,independent-checks.txt}.
+
+---
+
 ## Sprint 01 Wave `01.1` (`S01-01` & `S01-02`) Phases 1–8 Complete (`REVIEW`) + `S01-05` Space Intake Staged — 2026-12-23T11:52+07:00
 
 - **Active branch / worktree state:** `D:\azync` on `feat/s01-02-design-system-shell` (branched from `main` @ `4b215c7`, after PR [`#59`](https://github.com/iamtichin/azync/pull/59) merged) + landed parallel backend branch `feat/s01-01-entry-onboarding-api` @ `ef101da` (reviewed commit `dcfd116` + Round 2 `agent-review.md` commit `ef101da`, `0` file overlap with `S01-02`).

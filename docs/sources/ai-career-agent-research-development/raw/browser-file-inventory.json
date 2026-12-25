@@ -1,0 +1,250 @@
+{
+  "observed_at": "2026-12-25T07:02:26.833Z",
+  "method": "Signed-in browser: Space All overview matched 44 Pages; Page actions > Files inspected on root and Pages 01–43. No Files item on 41 Pages; brand page 22 had 1 entry, page 38 had 1 entry, page 39 had 2 entries. Browser timeouts and aborted navigations were recovered; no external research links followed.",
+  "page_count": 44,
+  "total_file_entries": 4,
+  "pages": [
+    {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_6efa16bf0ae081919242ae3323c5359d",
+      "title": "40 Azync Consolidated Engineering Baseline",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_3a99cdd5ec248191afe03e14cb25190d",
+      "title": "10 Development Roadmap",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_27baf2b31324819198793d7a15fd4a43",
+      "title": "43 Azync Sprint Planning and Agent Handoff",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_0e1903f1232881919f53208f9313495e",
+      "title": "42 Azync Master PoC and Acceptance Register",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_5f1167df25ec81919f27cc765f66fd48",
+      "title": "41 Azync Domain Data and API Contracts",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_ee19adea48c08191b3bb0a4b83ec75bd",
+      "title": "37 Azync Lean IA User Flows and Screen Inventory",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_5f553076aef881919c8a8fb0e6b2a579",
+      "title": "36 Azync Lean MVP Scope and Product Requirements",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_1183a3d30e488191b60d5918bb4babb4",
+      "title": "09 System Architecture",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_0523783a9b608191beec9cab9ff0f4e8",
+      "title": "08 Technical Research",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_fa2344bbc1608191bb68eb57b0550fa9",
+      "title": "11 Decision Register and Open Questions",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_43f642ca78e0819187689c0e314b0585",
+      "title": "39 Azync Master Wireframe Visual Review",
+      "file_count": 2
+    },
+    {
+      "page_id": "page_eafe7d9215a88191933e04fd6ccb1388",
+      "title": "17 Azync Design Handoff for Coding Agents",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_843fac2f6b2481919770567d9d847659",
+      "title": "38 Azync Master Wireframe Specification and Review",
+      "file_count": 1
+    },
+    {
+      "page_id": "page_18f5800286d481918475db6f65207944",
+      "title": "28 Azync AI Agent and Automation Flows",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_377ef027a4948191a37e26d6a04b4875",
+      "title": "27 Azync Job Discovery and Matching Flows",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_92d3f53f6b248191b7b8b521fe975fb0",
+      "title": "06 MVP Scope",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_f1ff75bf0af481918f671e4756a1bff3",
+      "title": "05 AI Agent Capabilities",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_a0ddda599b84819191d8671e98170bc2",
+      "title": "01 Product Vision",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_a309687fdea08191965eb265c5158c33",
+      "title": "35 Azync Master Screen Inventory and Traceability",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_5afd147d78cc819190a906d82cd0cb76",
+      "title": "34 Azync Shared Surfaces States and Admin Inventory",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_d1459a930c9c8191a67d9b15b0a1a9ad",
+      "title": "33 Azync Screen Inventory Workspace Profile and Global",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_9cc8209449808191af3bd7db333328b2",
+      "title": "32 Azync Screen Inventory Entry Jobs and Agent",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_94f269e7cd688191b119dbde13c4c326",
+      "title": "31 Azync Master User Flows and Validation",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_15d52b0f32bc8191940c7dde8a5ad07e",
+      "title": "30 Azync Application Tracking and Global Flows",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_9472c17b602881918e0861de9f8648f0",
+      "title": "29 Azync CV and Application Kit Flows",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_88b590f194208191ba410db0088029a4",
+      "title": "26 Azync Career Profile Flows",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_42abfa4774a08191a6157d881c0edf07",
+      "title": "25 Azync User Journey and Authentication Flows",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_e38cb049f53081919d8445fa6b45557a",
+      "title": "21 Azync Master Sitemap & MVP Traceability",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_55a69f2de21c8191b683faeb6fdc9c80",
+      "title": "20 Azync Global Experience Guidelines",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_a85056c0f23c8191bbc4879fbe34dd15",
+      "title": "19 Azync Agent Experience & Navigation Architecture",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_06a61e1d9f8c8191a322eb626273a5af",
+      "title": "18 Azync Information Architecture & Content Hierarchy",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_e098a2f494dc8191a5588d57c3f6c5aa",
+      "title": "07 Business Model",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_72da7e3732608191b5950c6f6e343412",
+      "title": "04 Business Requirements",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_1bf26eebc97c81918f58c611cf751cd4",
+      "title": "15 Azync Adaptive Component Specification",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_7c62b1a47cc48191a29fde77893e77b9",
+      "title": "13 Azync Design Guidelines",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_19683d52c8fc81919565251de0f2bbcf",
+      "title": "24 Azync Brand Production & Agent Handoff",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_b85415ceb35c819188c303c46f79096d",
+      "title": "23 Azync Brand Guidelines & Asset Specification",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_ed6ed361572081918abaa9682d29dae2",
+      "title": "22 Azync Brand Strategy & Visual Identity",
+      "file_count": 1
+    },
+    {
+      "page_id": "page_da387d9045b4819183bc33c8097b67ee",
+      "title": "12 UI Design Foundation and Native Experience",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_2e97a82ca4e481919bdbd3dcbe828c6a",
+      "title": "16 Azync Accessibility and Localization Guidelines",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_bcf20becfb30819187bd30f06ed461ab",
+      "title": "14 Azync Design Tokens",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_44a04c94aae88191a90360abb5c56f22",
+      "title": "02 Market and Competitor Research",
+      "file_count": 0
+    },
+    {
+      "page_id": "page_4ed32ff583008191b93dc6436c74018c",
+      "title": "03 Target Users and Pain Points",
+      "file_count": 0
+    }
+  ],
+  "browser_downloads": [
+    {
+      "page_id": "page_43f642ca78e0819187689c0e314b0585",
+      "original_name": ".visualization-fd4cc2d359b4412c88133a9b21c2dece.html",
+      "path": "assets/wireframe-v2.1.html",
+      "byte_size": 14176,
+      "sha256": "318b9310945a5bc8c5e4ad942d62f04bfabfc8917e993b0fe43b6b90a66686a3",
+      "status": "Matches previously downloaded connector asset; no duplicate stored"
+    },
+    {
+      "page_id": "page_43f642ca78e0819187689c0e314b0585",
+      "original_name": ".visualization-c1b526eaf3d84fb382907107189dfad3.html",
+      "path": "assets/wireframe-visual-review-previous.html",
+      "mime_type": "text/html",
+      "byte_size": 13030,
+      "sha256": "cb629f89b372a939e28cd6614eec37e49d3edef0bdd3cccf0ff4c3258a1a4a17",
+      "status": "Additional historical file present in Files menu but absent from current Page body"
+    }
+  ],
+  "limitations": [
+    "Current accessible Space and Page file listings only; deleted files, account-wide Library, conversation-only files, and version history are outside this snapshot."
+  ]
+}

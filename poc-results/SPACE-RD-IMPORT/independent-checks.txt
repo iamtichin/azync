@@ -1,0 +1,6 @@
+PASS: original archive and pristine temp copy; 4/4 intended failure diagnostics; all original archive file hashes unchanged.
+NEGATIVE PASS [missing_asset]: failed as expected (Missing local target assets/wireframe-visual-review-previous.html in README.md)
+NEGATIVE PASS [altered_png_byte]: failed as expected (SHA-256 mismatch for assets/agent-symbol-approved.png)
+NEGATIVE PASS [missing_readable_page]: failed as expected (Missing local target 39-azync-master-wireframe-visual-review.md in pages\00-ai-career-agent-research-development.md)
+NEGATIVE PASS [extra_uninventoried_asset]: failed as expected (On-disk assets ['assets/agent-symbol-approved.png', 'assets/extra-uninventoried.txt', 'assets/wireframe-v1.html', 'assets/wireframe-v2.1.html', 'assets/wireframe-visual-review-previous.html'] != receipt assets ['assets/agent-symbol-approved.png', 'assets/wireframe-v1.html', 'assets/wireframe-v2.1.html', 'assets/wireframe-visual-review-previous.html'])
+PASS: self-test verified 4/4 failure cases in temporary copy; original archive untouched.

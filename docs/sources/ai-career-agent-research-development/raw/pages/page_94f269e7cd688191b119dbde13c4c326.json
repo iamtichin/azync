@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "page_id": "page_94f269e7cd688191b119dbde13c4c326",
+    "layout": "document",
+    "symbol": null,
+    "title": "31 Azync Master User Flows and Validation",
+    "preview": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV85NGYyNjllN2NkNjg4MTkxYjExOWRiZGUxM2M0YzMyNg_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_94f269e7cd688191b119dbde13c4c326",
+    "position": 1392677392990208,
+    "created_at": "2026-11-26T20:04:43.912086Z",
+    "updated_at": "2026-11-27T13:22:01.926872Z",
+    "deleted_at": null,
+    "current_sequence": 2,
+    "projection_through_sequence": 2,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "31 Azync Master User Flows and Validation",
+    "title_hash": "76cdd65c5123256791f94548acc00b64077bc66b0d1bd669c83688df388a3bec",
+    "blocks": [
+      {
+        "id": "3508d599-2cb3-46e8-8a59-d74d296c3134",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Old 88 flow records, 44 mobile/8 Admin families, 83 trace rows and review cases preserved as history, not current build targets. No dedicated Admin UI, payment, Guest, offline or iOS release in Lean. Do not implement old IDs without Lean disposition review; current design foundation and branding retained.",
+        "hash": "8e83c511ac1d8c64925e48f0133ca618390c2ff29fe2b24572c689729995f449",
+        "metadata": {}
+      },
+      {
+        "id": "25a096e2-a986-46d4-9d03-55ee4c81e311",
+        "kind": "markdown",
+        "markdown": "**Azync User Journey & User Flows v1.0 — 27/11/2026.** Step 01–02 user xác nhận; Step 03–08 là quyết định (Đề xuất) được trợ lý tự lựa chọn, phản biện và rà soát theo ủy quyền hoàn thành workshop. Không tự coi chúng là các câu trả lời riêng của user. Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1 và Agent Symbol đã duyệt, MoSCoW 57/20/1/5 không thay đổi. Bộ flow là logical requirements, không phải screen/route/schema/tech stack hoặc kiểm thử runtime.",
+        "hash": "5718fbb4a8fbc26b71119b053290e48a33675302e2e9ed382f0fbc82c248df53",
+        "metadata": {}
+      },
+      {
+        "id": "8c25b3a6-7d17-4276-9170-ae6c651a5e01",
+        "kind": "markdown",
+        "markdown": "# Bộ tài liệu",
+        "hash": "ead8cb915f7007a099552e6568a8eeb3336a61774bcfda2928df4caaf862977c",
+        "metadata": {}
+      },
+      {
+        "id": "8d6acc25-c319-456d-b8d4-f6ced811096f",
+        "kind": "markdown",
+        "markdown": "- [25 Azync User Journey and Authentication Flows](https://chatgpt.com/space/page_42abfa4774a08191a6157d881c0edf07)",
+        "hash": "b9eb24cb4f93169915040ba5ddd637549ed8f77bcd1dcd8eea663abfc90f43cb",
+        "metadata": {}
+      },
+      {
+        "id": "e7d9ec59-12bf-40be-bdd0-be7afa31ff64",
+        "kind": "markdown",
+        "markdown": "- [26 Azync Career Profile Flows](https://chatgpt.com/space/page_88b590f194208191ba410db0088029a4)",
+        "hash": "06bdace19575fe2909f3c033bea5a1f1bcc5a0c6541d08cf7e50317ced3dace6",
+        "metadata": {}
+      },
+      {
+        "id": "e2388bf4-663c-45c9-bb06-1be5c2f85339",
+        "kind": "markdown",
+        "markdown": "- [27 Azync Job Discovery and Matching Flows](https://chatgpt.com/space/page_377ef027a4948191a37e26d6a04b4875)",
+        "hash": "d669eb372a66500bb0c01728e7be95bd62ac14d143439017bee205d6b184ef0d",
+        "metadata": {}
+      },
+      {
+        "id": "8d32231e-37e8-4302-851b-ba0acaa2bee2",
+        "kind": "markdown",
+        "markdown": "- [28 Azync AI Agent and Automation Flows](https://chatgpt.com/space/page_18f5800286d481918475db6f65207944)",
+        "hash": "4b4375e956e933b7cd98ad837380c8e55bd10b4aa43cf874ad52c2a02e23cc01",
+        "metadata": {}
+      },
+      {
+        "id": "d9727b8a-25bc-42b4-a411-b9c3cc1e7fb9",
+        "kind": "markdown",
+        "markdown": "- [29 Azync CV and Application Kit Flows](https://chatgpt.com/space/page_9472c17b602881918e0861de9f8648f0)",
+        "hash": "6c6963ceb261318dd3df1a500a33786b77ed7a399ee2b6eaabcabf16d1cdb3ed",
+        "metadata": {}
+      },
+      {
+        "id": "be163b40-7d34-4774-8fd8-66bdfbc3debe",
+        "kind": "markdown",
+        "markdown": "- [30 Azync Application Tracking and Global Flows](https://chatgpt.com/space/page_15d52b0f32bc8191940c7dde8a5ad07e)",
+        "hash": "a6a66d9be520dce6a3e3b30ce70b81c2b931afa6a100ecb8b56805669d0e6ea3",
+        "metadata": {}
+      },
+      {
+        "id": "1e79b3d1-a7a4-49f7-a92c-48c6884035f0",
+        "kind": "markdown",
+        "markdown": "# Master Journey",
+        "hash": "c544c6201dc36f92bacccde73d22a9ab0b85168ad24b12024a553399ca01a9f7",
+        "metadata": {}
+      },
+      {
+        "id": "3b5bfc47-3cfd-4e0e-b6e0-bc764a12d4f3",
+        "kind": "markdown",
+        "markdown": "```mermaid\nflowchart TD\n  A[Entry and authentication] --> B[Progressive onboarding]\n  A --> G[Guest exploration S]\n  G --> J[Job discovery from DB]\n  G --> A\n  B --> H[Home and career workspace]\n  H --> P[Career Profile]\n  H --> J\n  H --> W[CV Library]\n  H --> S[Agent setup and authorization]\n  P --> W\n  P --> J\n  S --> R[Scheduled or explicit run]\n  R --> N[Result history and notification]\n  N --> J\n  J --> D[Job detail and evidence matching]\n  D --> V[Save job]\n  D --> K[Propose application kit]\n  K --> Q{User confirms}\n  Q -->|Yes| W\n  Q -->|No| D\n  W --> E[Review and export]\n  D --> X[Original source]\n  E --> X\n  X --> Y{User confirms applied}\n  Y -->|Yes| T[Application record]\n  Y -->|No| V\n  T --> H\n```",
+        "hash": "17869a0720cd1653a28f9014e7f998489280c0ee38fd97a3f914a6c78be58edd",
+        "metadata": {}
+      },
+      {
+        "id": "9447b1e5-c77f-475c-99ce-f5ec5167c3b9",
+        "kind": "markdown",
+        "markdown": "Không bắt buộc đi tuần tự, Guest không truy cập AI/Save/Workspace private trước auth. Nhánh guest→J chỉ đọc dữ liệu công khai; nhánh D/K/V yêu cầu auth tương ứng. Không tự execute intent sau sign-in. CV-first/manual discovery/proactive Agent hội tụ ở Job Detail, Workspace và Tracker. Agent chạy khi app đóng sau authorization, không mặc định chạy khi mở feed. High Match chỉ đề xuất Kit.",
+        "hash": "ed6faadc234b08095781910d207a2484d72e46138972ff61f2ba8ad1f6cd2221",
+        "metadata": {}
+      },
+      {
+        "id": "66fa1d67-3e07-4553-b143-d50924f3140f",
+        "kind": "markdown",
+        "markdown": "# Decision register sau autonomous review",
+        "hash": "89e6307e67d4e82d07ee980891860557654a83013f8ff52080d2d108ad4ccf63",
+        "metadata": {}
+      },
+      {
+        "id": "cb08a66f-83b2-48ef-b02f-a19204e822a3",
+        "kind": "markdown",
+        "markdown": "| ID | Quyết định (Đề xuất, trừ baseline ghi rõ) | Lý do |\n|---|---|---|\n| UF-D01 | Step 01 personas/3 journeys/First Value & Step 02 persistent session, progressive onboarding, restore intent đã được user xác nhận | Bảo toàn quyết định gốc |\n| UF-D02 | Explicit save, contact riêng; taxonomy hybrid, 4 proficiency + unknown, duration tự khai | Tránh ghi nhầm; giảm nhập liệu bắt buộc |\n| UF-D03 | Many-to-many evidence; project tech chỉ đề xuất skill; xóa đối tượng không cascade CV/Kit | Không suy ra năng lực từ công nghệ nhóm |\n| UF-D04 | Primary + additional goal; completeness rule-based context-aware; không phạt Intern/Fresher thiếu kinh nghiệm; feature readiness riêng | Giảm friction, không đánh đồng điểm hồ sơ và fit |\n| UF-D05 | Review-before-import/update, diff chọn lọc, không tự replace; file gốc không lưu lâu dài mặc định, retention TBD | Giữ dữ liệu và giảm exposure PII |\n| UF-D06 | DB-first, bounded pagination baseline, filters explicit, unknown field handling; default exclude confirmed expired | Chi phí và độ tin cậy |\n| UF-D07 | Provenance/dedup cẩn trọng; manual URL privacy/allowed-source gate; availability độc lập history | Không gộp nhầm hoặc lộ dữ liệu riêng |\n| UF-D08 | Evidence match High/Medium/Low chỉ khi đủ dữ liệu; unknown != gap, no fake percent, Stretch S riêng | Honest feedback; không trừng phạt thiếu dữ liệu |\n| UF-D09 | Invalidate affected match after Profile/JD change; không chạy AI hàng loạt | Chi phí và freshness |\n| UF-D10 | Schedule authorization độc lập push/session; one active discovery/account (baseline); pause future only, revoke check before tool/commit | Không trùng run hoặc hành động ngoài quyền |\n| UF-D11 | Real stages, task-oriented chat, exact approval diff/revalidate; bounded retry/partial/failure; no raw logs | An toàn/khả năng phục hồi |\n| UF-D12 | CV capacity precheck; Kit CV tính slot; fixed template; no auto overwrite; coherent save | Tránh bypass Free 5 CV |\n| UF-D13 | One current kit/job baseline, explicit regeneration; history snapshot đề xuất nhưng retention/budget/correction TBD | Giảm độ phức tạp, bảo toàn tài liệu đã dùng |\n| UF-D14 | Saved/Applied only; applied record giữ khi unsave; explicit confirmation, không suy ra từ link | Không tạo lịch sử giả |\n| UF-D15 | Notification aggregate per terminal run including zero results; push denied vẫn in-app | Không spam/không mất kết quả |\n| UF-D16 | Sandbox verified result/idempotent entitlement; prepaid no auto-renew; expiry retains documents | Bảo toàn baseline |\n| UF-D17 | Release gates account deletion, third-party AI consent, iOS equivalent login nếu Google S, billing policy; Google search feasibility | Không giả định public release khả thi |",
+        "hash": "a6623510446e69dc81e1eb2abc0821789941071240cfea5ecfff447753f1e59d",
+        "metadata": {}
+      },
+      {
+        "id": "79e3e874-35f3-43ec-825b-268ae7f32dea",
+        "kind": "markdown",
+        "markdown": "# Review log — ba vòng",
+        "hash": "3077ec92219b89b96aed7090c2fd06472334adf202f508aa494126f3ad18a1ab",
+        "metadata": {}
+      },
+      {
+        "id": "bd3a47f4-1da4-4666-921d-a06fd1624974",
+        "kind": "markdown",
+        "markdown": "Vòng 1: đối chiếu Page 04/05/06/07/18–21, giữ những lựa chọn Step 01–02 và chọn các option Step 03. Nghiên cứu external constraints; ghi rõ các nguồn không phải quyết định sản phẩm. Vòng 2: rà soát flow liên module và edge cases. Vòng 3: kiểm tra ID, priority, đối tượng sở hữu, postconditions và traceability; đọc lại các Page đã tạo. Những điều chỉnh sau là kết quả rà soát tài liệu, không phải kết quả test app.",
+        "hash": "fc58572f0782544feb78046cebe25231b0b09712cccfa75df640cca74ac7ee28",
+        "metadata": {}
+      },
+      {
+        "id": "729e21db-69fa-4d57-9b50-06c82979249a",
+        "kind": "markdown",
+        "markdown": "| Ban đầu có thể chọn | Sau review | Lý do |\n|---|---|---|\n| Trọng số completeness cố định theo persona | Applicable fields; không phạt Fresher không work exp | Persona không chứng minh nhu cầu thực |\n| Tự thêm tech stack vào skills | Suggest + confirm personal contribution | Tránh tự khai năng lực |\n| Low Match khi thiếu Profile | Unavailable/pending analysis, không thêm rank thứ tư | Thiếu thông tin không đồng nghĩa yếu |\n| Tự chạy lại matching mọi job | Invalidate affected, reuse valid analysis | Chi phí/quota |\n| Pause đồng nghĩa stop toàn bộ | Pause future schedule; explicit revocation kiểm tra in-flight | Run Now vẫn khả dụng |\n| Agent fallback cache coi là kết quả mới | Phân biệt source/partial/no new/failure | Không báo thành công giả |\n| Approval có thể áp dụng đề xuất cũ | Revalidate, reapprove diff nếu đổi | Tránh stale context/duplicate writes |\n| Kit CV nằm ngoài library limit | Count like CV, precheck slot; no hidden save | Bảo toàn Free 5 CV |\n| Tracker chỉ giữ live link CV | Snapshot đề xuất, policy feasibility TBD | Tránh mất lịch sử khi overwrite/delete |\n| Mở nguồn = Applied | Explicit confirm; không bắt buộc tạo Kit | Người dùng có thể apply bên ngoài |\n| Google Custom Search mặc định khả dụng | Closed to new customers; 2027-01-01 transition gate | Tài liệu Google chính thức |\n| Account deletion hoàn toàn để sau release | Gate trước public release; scope decision vẫn TBD | Apple/Google Play requirements |",
+        "hash": "a9247ab118cf13bf52689035239df259d3b726b8ab366396413bed19445a58e1",
+        "metadata": {}
+      },
+      {
+        "id": "209b003d-2f38-4010-a489-bf4943005404",
+        "kind": "markdown",
+        "markdown": "# Acceptance scenarios — logical test catalog",
+        "hash": "0b9d37156edf38936bcdb9d510bc8def29263ad14094000539b4094e01ff9df1",
+        "metadata": {}
+      },
+      {
+        "id": "605608df-8a7d-4cd8-aeb4-eea4cc893636",
+        "kind": "markdown",
+        "markdown": "| ID | Given / When | Expected result | Flow refs |\n|---|---|---|---|\n| VAL-01 | New user skip optional setup | Workspace available; no AI or schedule auto activated | AUTH-02; ONB-01–06 |\n| VAL-02 | Guest tries Save, auth canceled | Return originating Job context; no save | AUTH-06/07 |\n| VAL-03 | Deep link valid after auth/onboard | Permission/existence checked; destination restored; no write replay | AUTH-01; GL-04 |\n| VAL-04 | Account switch or expired session | Previous private cache/drafts unavailable | AUTH-08; GL-07 |\n| VAL-05 | Intern no work history | Profile usable; completeness uses applicable fields | CP-06/12 |\n| VAL-06 | Project includes team tech not personally used | Only confirmed skill added/linked | CP-03/05 |\n| VAL-07 | PDF import missing old experience, conflict, injection | Existing data kept unless explicit change; injection ignored | CP-10 |\n| VAL-08 | User edits Profile before AI approval | Recheck conflict; no stale overwrite | CP-11; AG-10 |\n| VAL-09 | Delete project linked to skills/CV | Evidence links update; CV/Kit unchanged; account erasure separate | CP-13 |\n| VAL-10 | Profile/JD changes after High Match | Old result marked stale; not presented as current | JOB-07/08 |\n| VAL-11 | Browse/filter/refresh DB | No external search by default; empty != error | JOB-01/02 |\n| VAL-12 | Duplicate postings, same title different requisition | Confident duplicates unified, distinct records retained | JOB-06 |\n| VAL-13 | Job expired or source temporarily fails | Status correct; Saved/Applied history preserved | JOB-10; TRK-04 |\n| VAL-14 | Missing salary/deadline or evidence | Unknown explicit, no fabricated data/fit | JOB-03/07 |\n| VAL-15 | Manual URL private/internal redirect | Reject unsafe fetch; no bypass | JOB-05 |\n| VAL-16 | Scheduled run due while app closed | Authorized execution only; result recorded, notification | AG-03; GL-02 |\n| VAL-17 | Pause then Run Now | No future auto triggers; manual authorized run allowed | AG-04/05 |\n| VAL-18 | Revocation during run | Reject new unauthorized tool/commit; preserve already allowed results | AG-06 |\n| VAL-19 | Concurrent schedule/manual run | No duplicate active discovery; quota consistent | AG-03/04 |\n| VAL-20 | All external sources fail | Failure or explicit degraded fallback, not false zero results | AG-14 |\n| VAL-21 | Run valid but no new jobs, push denied | In-app notification with no new results | GL-02/03 |\n| VAL-22 | Agent proposes High Match kit | No create or overwrite until explicit confirmation | AG-15; WORK-08 |\n| VAL-23 | Free 5 CV or expired over limit | New/duplicate/kit requiring new blocked, old view/export allowed | WORK-01/06/08; PAY-03 |\n| VAL-24 | Cancel overwrite or stale approval | Original unchanged; changed proposal re-review | WORK-05; AG-10 |\n| VAL-25 | AI generates unsupported achievements | No fabricated claims; review/edit required | WORK-04/08 |\n| VAL-26 | Open source/export but user hasn't applied | No Applied record | JOB-11; TRK-02 |\n| VAL-27 | User applied with external CV | Explicit Applied; unknown docs not invented | TRK-03 |\n| VAL-28 | Unsaving applied job / expired job | Applied history retained | TRK-01/04 |\n| VAL-29 | Duplicate/invalid payment callback | No double or false grant, sandbox only | PAY-02 |\n| VAL-30 | Offline private data or denied permission | Authorized read-only when applicable; no AI writes | GL-07 |\n| VAL-31 | Large text, reduce motion, screen reader | All five destinations reachable; Agent static, status text, native controls | GL-04/05; Design Foundation |\n| VAL-32 | Unauthorized Admin accesses logs | Denied, sensitive data masked, audit | ADM-01/02 |\n| VAL-33 | Delete account request | Reauth, revoke future runs, deletion workflow gate | GL-08 |\n| VAL-34 | Network timeout after write | Reconcile before retry; no duplicate application/CV/payment | AG-10; WORK-08; PAY-02; TRK-03 |",
+        "hash": "c6ab5613ce448710c6412aacf66060dc6ee2337f7a84ff516e310853610c9753",
+        "metadata": {}
+      },
+      {
+        "id": "ca75675b-725a-4cee-9121-d127ae8afd59",
+        "kind": "markdown",
+        "markdown": "# MoSCoW traceability — 83 entries",
+        "hash": "370348e35b48b98eaf3f5fc5bfdbe56b8d80664f362c4aaebd2ead851ad5d9bb",
+        "metadata": {}
+      },
+      {
+        "id": "c5eccff3-c8e7-4d95-ad8c-edbbc092ccd4",
+        "kind": "markdown",
+        "markdown": "Source [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0) and exact Trace IDs [21 Master Sitemap & MVP Traceability](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a). Mapping indicates responsibility, not implementation or feasibility. Security/platform requirements apply cross-cutting rather than forcing separate UI flows.",
+        "hash": "f8ec2b913eb54b6ca4b011eab5feae1e20242ad48f9666e312a92f732898f6db",
+        "metadata": {}
+      },
+      {
+        "id": "0f02c82d-daf0-4d70-b740-1abd94d069d3",
+        "kind": "markdown",
+        "markdown": "| Trace ID | Baseline item | Flow or gate |\n|---|---|---|\n| M-01 | Email/Password Authentication | AUTH-02/03 |\n| M-02 | Onboarding | ONB-01–06 |\n| S-01 | Google Sign-in | AUTH-04 |\n| S-02 | Guest Mode | AUTH-06/07 |\n| M-03 | Personal Information | CP-02 |\n| M-04 | Evidence-based Skills | CP-03/04 |\n| M-05 | Project Management | CP-05 |\n| M-06 | Work Experience Management | CP-06 |\n| M-07 | Education, Certifications, Languages | CP-07 |\n| M-08 | Professional Links | CP-08 |\n| M-09 | Career Preferences | CP-09 |\n| S-03 | Import CV PDF bằng AI | CP-10 |\n| S-04 | Cập nhật Profile qua Agent Chat | CP-11 |\n| M-10 | Shared Job Repository | JOB-06 |\n| M-11 | Database-first Job Feed | JOB-01 |\n| M-12 | Google Search Discovery | JOB-06; AG-03/04 (feasibility gate) |\n| M-13 | Job Normalization & Deduplication | JOB-06 |\n| M-14 | Job Expiration Management | JOB-10 |\n| M-15 | Advanced Search & Filter | JOB-02 |\n| M-16 | High / Medium / Low Matching | JOB-07 |\n| S-05 | TopCV, ITviec, VietnamWorks nếu khả thi | JOB-06; AG-03/04 (conditional sources) |\n| S-06 | Manual Job URL | JOB-05 |\n| S-07 | Stretch Opportunities | JOB-09 |\n| M-17 | Personal AI Agent | AG-01/07 |\n| M-18 | Agent Planning & Tool Calling | AG-09 |\n| M-19 | Scheduled Job Hunting | AG-03 |\n| M-20 | Manual Agent Execution | AG-04 |\n| M-21 | Agent Chat | AG-07/08/09/11 |\n| M-22 | Career Profile Matching | JOB-07; AG-09 |\n| M-23 | JD Analysis & Skill Gap | JOB-08 |\n| M-24 | Agent Memory & Chat History | AG-11/12 |\n| M-25 | Approval Management | AG-10 |\n| M-26 | Retry & Fallback | AG-14 |\n| M-27 | Agent History | AG-13 |\n| M-28 | CV Library & Storage Limit | WORK-01 |\n| M-29 | CV Builder từ Career Profile | WORK-03 |\n| M-30 | CV Builder thủ công | WORK-02 |\n| M-31 | AI CV Generation | WORK-04 |\n| M-32 | CV Editor với template cố định | WORK-05 |\n| M-33 | ATS-friendly CV Template | WORK-10 |\n| M-34 | Overwrite Confirmation | WORK-05 |\n| M-35 | PDF Export | WORK-07 |\n| M-36 | Application Kit Generator | WORK-08/09 |\n| M-37 | Saved / Applied Tracking | TRK-01–04 |\n| M-38 | Tracker List View | TRK-04 |\n| S-08 | Các nhóm template còn lại | WORK-10 |\n| S-09 | Duplicate CV | WORK-06 |\n| S-10 | Tracker Kanban View | TRK-05 |\n| M-39 | Career Dashboard | GL-01 |\n| M-40 | Bottom Navigation 5 tabs | GL-04/05; IA 19/21 |\n| M-41 | Push Notification | GL-02 |\n| M-42 | In-app Notification Center | GL-03 |\n| M-43 | Agent Settings & Usage | AG-01/02/05/16 |\n| M-44 | Vietnamese Localization | GL-05; cross-cutting |\n| M-45 | Light & Dark Mode | GL-05 |\n| M-46 | Android & iOS | All mobile flows; platform QA gate |\n| S-11 | English Localization | GL-05 |\n| S-12 | Offline Viewing | GL-07 |\n| M-47 | Usage & Quota Management | AG-16; GL-06 |\n| M-48 | Web Admin Dashboard cơ bản | ADM-01 |\n| M-49 | Agent Log Center | ADM-02 |\n| M-50 | AI Cost & Token Monitoring | ADM-01/02 |\n| M-51 | Security & Audit Logs | ADM-01–04; audit |\n| S-13 | Job Repository Administration | ADM-03 |\n| S-14 | User Management | ADM-03 |\n| C-01 | CV Template Administration | ADM-05 |\n| M-52 | Personal Data Encryption | CP-02/10; GL-07/08; cross-cutting encryption |\n| M-53 | Agent-safe Career Profile | AG-09/12; CP-11 |\n| M-54 | Access Control | AUTH-01/03; AG-10; GL-04; all private flows |\n| M-55 | Sensitive Data Masking | ADM-01/02; GL-02; AG-13 |\n| M-56 | Secure Offline Data | GL-07; AUTH-08 |\n| M-57 | Prompt Injection Protection | JOB-06/05; CP-10; AG-09/10 |\n| S-15 | Free / Basic / Premium Entitlements | PAY-01/02/03; GL-06 |\n| S-16 | Payment Sandbox | PAY-01 |\n| S-17 | Transaction History | PAY-04 |\n| S-18 | Webhook Verification & Idempotency | PAY-02 |\n| S-19 | Plan Expiration Management | PAY-03 |\n| S-20 | Admin Payment Dashboard | ADM-04 |\n| W-01 | Production Payment | Excluded — no flow |\n| W-02 | Market Intelligence | Excluded — no flow |\n| W-03 | Automatic Job Application | Excluded — no flow |\n| W-04 | Advanced Career Coaching | Excluded — no flow |\n| W-05 | Mở rộng ngoài ngành IT | Excluded — no flow |",
+        "hash": "833019c475d8ebb51e743a05cf6c3bdc42c2c370d6488da71be3d5ce8ef83b09",
+        "metadata": {}
+      },
+      {
+        "id": "af488671-dfbc-46db-8ce8-17b72d69a5da",
+        "kind": "markdown",
+        "markdown": "Count 57 M, 20 S, 1 C, 5 W excluded. 88 flow records in Pages 25–30, 88 distinct IDs. 34 proposed validation scenarios, not executed tests.",
+        "hash": "69fa207f3048d6af7822fdea5d552e8641e55ca2a607d66c9a9e1f8232f44e2b",
+        "metadata": {}
+      },
+      {
+        "id": "1527a563-0d7a-4b71-a13e-1f211b64c724",
+        "kind": "markdown",
+        "markdown": "# Open questions and gates",
+        "hash": "dd3cee02779d108986c5efbcd43fa3e701e353beb038c29d6b9474ce9f54f0a8",
+        "metadata": {}
+      },
+      {
+        "id": "c4e52e34-0d45-438f-a33f-36f9bfde86fe",
+        "kind": "markdown",
+        "markdown": "| Topic | Remaining TBD / action |\n|---|---|\n| Source feasibility | Google Custom Search JSON API closed new customers, transition by Jan 1 2027. Research permitted alternatives, ToS/storage rights, quota and PoC; scope change requires approval |\n| Auth | Email verification implementation/feasibility, recovery priority, session lifetime, iOS Google-login conditions |\n| Profile | Taxonomy aliases, exact weights/required fields, completeness, PDF/OCR/retention |\n| Jobs/matching | Source permission, dedup confidence, freshness TTL, pagination limits, hard requirement/rubric/threshold/evaluation |\n| Agent | Provider/model/tool topology, quotas/cost, concurrency/missed run/timezone, notification skipped policy, retention/reset, auth enforcement |\n| Workspace | Kit cardinality and regeneration policy, CV slot counting proposal validation, applied snapshot retention/budget, template/PDF specs, quota failure/refund |\n| Tracking | Correction/deletion semantics, applied date fields/history behavior |\n| Privacy | Data retention/export/erasure/legal review, AI third-party consent, storage encryption, app store release requirements |\n| Billing | Plan quotas/prices/periods, sandbox provider, store policy, refund/proration |\n| UI | Screen Inventory, User Flow to screen mapping, wireframes, accessibility/device testing; production brand assets before high-fidelity |\n| Technical | Feasibility then architecture/stack; no provider selected |",
+        "hash": "eee3f9816add85ec2778abff68b72782023d49f8502d1f1e1352a6fe35f729b8",
+        "metadata": {}
+      },
+      {
+        "id": "b5e0fd81-0dba-454e-ba36-9150610048ec",
+        "kind": "markdown",
+        "markdown": "# Research references",
+        "hash": "e34ba3c7d38aa0e163306486427dffe6b298288174a341864155f195e682d7b6",
+        "metadata": {}
+      },
+      {
+        "id": "c8db7602-5ae4-4c9f-9896-c6aa19883466",
+        "kind": "markdown",
+        "markdown": "- [Google Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) — new customer restriction and transition date.",
+        "hash": "4865bb1a4436da51d28c98aa3c38427b6a20ba5f41bc4e9cd9b035bd9d86c55c",
+        "metadata": {}
+      },
+      {
+        "id": "49c8963d-bbf5-4c84-9740-e43d427c2abb",
+        "kind": "markdown",
+        "markdown": "- [Google JobPosting](https://developers.google.com/search/docs/appearance/structured-data/job-posting) — expiration and source field guidance, not collection permission.",
+        "hash": "8a1f5a1ece40a101d045f33e96a07d0854657a3b6020d677935897fca49b4e69",
+        "metadata": {}
+      },
+      {
+        "id": "c14024a6-1c17-4c3f-b1da-9479acc0981f",
+        "kind": "markdown",
+        "markdown": "- [OWASP AI Agent Security](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), [Prompt Injection](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html), [File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), [SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) — security principles.",
+        "hash": "5852e06faf395528ba0975e05db991d2fe65f0e5d6a7b9e716e9f98fea353cf6",
+        "metadata": {}
+      },
+      {
+        "id": "711c01d8-7f41-455e-a5f8-bb0d009780ab",
+        "kind": "markdown",
+        "markdown": "- [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) — login, privacy, deletion, payment. [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311), [Payments](https://support.google.com/googleplay/android-developer/answer/10281818) — release constraints. Recheck before actual release.",
+        "hash": "43fcaf3de794eee2391fb22674a556180ea3bc28ba0e70be462366431fe18ed9",
+        "metadata": {}
+      },
+      {
+        "id": "6db53c65-c54e-4478-8928-cca7765ad5e5",
+        "kind": "markdown",
+        "markdown": "# Handoff",
+        "hash": "74ddcdc0eea13ea7074ad20c967dec03a1c9aec4b1104850cb5aade57069c7a9",
+        "metadata": {}
+      },
+      {
+        "id": "37e02127-4a47-43d5-9316-6bc81e035086",
+        "kind": "markdown",
+        "markdown": "Next UX stage: Screen Inventory (no screen designs in this workshop). Map each route/screen candidate to flow IDs and IA; consolidate related interactions and global states, no new modules. Must not turn every flow into one screen. Keep Should/Could conditional, no Won't. Before high-fidelity finish production Brand Assets per Page 24. Technical feasibility of Google source should be an early parallel risk check before committing architecture. Coding Agents read Page 04–06, 13–24 and 25–31; unresolved gates explicitly TBD. Review changes that affect MoSCoW, architecture, release or core behavior with owner before implementation.",
+        "hash": "5f9b4fb922eed64f6a180e09580eb3741aa1cd12f560775838b2169ffd8d5c19",
+        "metadata": {}
+      },
+      {
+        "id": "43926df9-133a-4c60-9b28-d8d2e32e5b2e",
+        "kind": "markdown",
+        "markdown": "# Screen Inventory reference",
+        "hash": "708be41c043cdbd9d15380940d5b03d8e849f6f7315fb05e939065265b90a60d",
+        "metadata": {}
+      },
+      {
+        "id": "e103691f-03d5-46cc-b4b9-49e62d2c809c",
+        "kind": "markdown",
+        "markdown": "Screen Inventory v1.0 — hoàn tất ở cấp tài liệu theo ủy quyền user (Đề xuất): 44 mobile logical screen families (37 core-related/4 S/3 G-TBD), 8 Web Admin families (4 core/3 S/1 C), 13 overlay patterns, 10 system/external surfaces, 9 background responsibilities và 12 shared states. 84 unique surface IDs; 88/88 User Flows, 83/83 MoSCoW items (W excluded), 34 existing VAL scenarios mapped. Không đồng nghĩa số route/artboard/implementation hoặc test passed. 5 destinations, User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 và MoSCoW không đổi. Wireframe Design tiếp theo, theo 6 batches tại [35 Azync Master Screen Inventory and Traceability](https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33). Brand production trước high-fidelity, source feasibility vẫn gate sớm; không chọn tech stack.",
+        "hash": "1f99bc15f329881a74a0b331bc2384a59845d20c86c5d1d592c9ff7d7a638a33",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Old 88 flow records, 44 mobile/8 Admin families, 83 trace rows and review cases preserved as history, not current build targets. No dedicated Admin UI, payment, Guest, offline or iOS release in Lean. Do not implement old IDs without Lean disposition review; current design foundation and branding retained.\n\n**Azync User Journey & User Flows v1.0 — 27/11/2026.** Step 01–02 user xác nhận; Step 03–08 là quyết định (Đề xuất) được trợ lý tự lựa chọn, phản biện và rà soát theo ủy quyền hoàn thành workshop. Không tự coi chúng là các câu trả lời riêng của user. Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1 và Agent Symbol đã duyệt, MoSCoW 57/20/1/5 không thay đổi. Bộ flow là logical requirements, không phải screen/route/schema/tech stack hoặc kiểm thử runtime.\n\n# Bộ tài liệu\n\n- [25 Azync User Journey and Authentication Flows](https://chatgpt.com/space/page_42abfa4774a08191a6157d881c0edf07)\n\n- [26 Azync Career Profile Flows](https://chatgpt.com/space/page_88b590f194208191ba410db0088029a4)\n\n- [27 Azync Job Discovery and Matching Flows](https://chatgpt.com/space/page_377ef027a4948191a37e26d6a04b4875)\n\n- [28 Azync AI Agent and Automation Flows](https://chatgpt.com/space/page_18f5800286d481918475db6f65207944)\n\n- [29 Azync CV and Application Kit Flows](https://chatgpt.com/space/page_9472c17b602881918e0861de9f8648f0)\n\n- [30 Azync Application Tracking and Global Flows](https://chatgpt.com/space/page_15d52b0f32bc8191940c7dde8a5ad07e)\n\n# Master Journey\n\n```mermaid\nflowchart TD\n  A[Entry and authentication] --> B[Progressive onboarding]\n  A --> G[Guest exploration S]\n  G --> J[Job discovery from DB]\n  G --> A\n  B --> H[Home and career workspace]\n  H --> P[Career Profile]\n  H --> J\n  H --> W[CV Library]\n  H --> S[Agent setup and authorization]\n  P --> W\n  P --> J\n  S --> R[Scheduled or explicit run]\n  R --> N[Result history and notification]\n  N --> J\n  J --> D[Job detail and evidence matching]\n  D --> V[Save job]\n  D --> K[Propose application kit]\n  K --> Q{User confirms}\n  Q -->|Yes| W\n  Q -->|No| D\n  W --> E[Review and export]\n  D --> X[Original source]\n  E --> X\n  X --> Y{User confirms applied}\n  Y -->|Yes| T[Application record]\n  Y -->|No| V\n  T --> H\n```\n\nKhông bắt buộc đi tuần tự, Guest không truy cập AI/Save/Workspace private trước auth. Nhánh guest→J chỉ đọc dữ liệu công khai; nhánh D/K/V yêu cầu auth tương ứng. Không tự execute intent sau sign-in. CV-first/manual discovery/proactive Agent hội tụ ở Job Detail, Workspace và Tracker. Agent chạy khi app đóng sau authorization, không mặc định chạy khi mở feed. High Match chỉ đề xuất Kit.\n\n# Decision register sau autonomous review\n\n| ID | Quyết định (Đề xuất, trừ baseline ghi rõ) | Lý do |\n|---|---|---|\n| UF-D01 | Step 01 personas/3 journeys/First Value & Step 02 persistent session, progressive onboarding, restore intent đã được user xác nhận | Bảo toàn quyết định gốc |\n| UF-D02 | Explicit save, contact riêng; taxonomy hybrid, 4 proficiency + unknown, duration tự khai | Tránh ghi nhầm; giảm nhập liệu bắt buộc |\n| UF-D03 | Many-to-many evidence; project tech chỉ đề xuất skill; xóa đối tượng không cascade CV/Kit | Không suy ra năng lực từ công nghệ nhóm |\n| UF-D04 | Primary + additional goal; completeness rule-based context-aware; không phạt Intern/Fresher thiếu kinh nghiệm; feature readiness riêng | Giảm friction, không đánh đồng điểm hồ sơ và fit |\n| UF-D05 | Review-before-import/update, diff chọn lọc, không tự replace; file gốc không lưu lâu dài mặc định, retention TBD | Giữ dữ liệu và giảm exposure PII |\n| UF-D06 | DB-first, bounded pagination baseline, filters explicit, unknown field handling; default exclude confirmed expired | Chi phí và độ tin cậy |\n| UF-D07 | Provenance/dedup cẩn trọng; manual URL privacy/allowed-source gate; availability độc lập history | Không gộp nhầm hoặc lộ dữ liệu riêng |\n| UF-D08 | Evidence match High/Medium/Low chỉ khi đủ dữ liệu; unknown != gap, no fake percent, Stretch S riêng | Honest feedback; không trừng phạt thiếu dữ liệu |\n| UF-D09 | Invalidate affected match after Profile/JD change; không chạy AI hàng loạt | Chi phí và freshness |\n| UF-D10 | Schedule authorization độc lập push/session; one active discovery/account (baseline); pause future only, revoke check before tool/commit | Không trùng run hoặc hành động ngoài quyền |\n| UF-D11 | Real stages, task-oriented chat, exact approval diff/revalidate; bounded retry/partial/failure; no raw logs | An toàn/khả năng phục hồi |\n| UF-D12 | CV capacity precheck; Kit CV tính slot; fixed template; no auto overwrite; coherent save | Tránh bypass Free 5 CV |\n| UF-D13 | One current kit/job baseline, explicit regeneration; history snapshot đề xuất nhưng retention/budget/correction TBD | Giảm độ phức tạp, bảo toàn tài liệu đã dùng |\n| UF-D14 | Saved/Applied only; applied record giữ khi unsave; explicit confirmation, không suy ra từ link | Không tạo lịch sử giả |\n| UF-D15 | Notification aggregate per terminal run including zero results; push denied vẫn in-app | Không spam/không mất kết quả |\n| UF-D16 | Sandbox verified result/idempotent entitlement; prepaid no auto-renew; expiry retains documents | Bảo toàn baseline |\n| UF-D17 | Release gates account deletion, third-party AI consent, iOS equivalent login nếu Google S, billing policy; Google search feasibility | Không giả định public release khả thi |\n\n# Review log — ba vòng\n\nVòng 1: đối chiếu Page 04/05/06/07/18–21, giữ những lựa chọn Step 01–02 và chọn các option Step 03. Nghiên cứu external constraints; ghi rõ các nguồn không phải quyết định sản phẩm. Vòng 2: rà soát flow liên module và edge cases. Vòng 3: kiểm tra ID, priority, đối tượng sở hữu, postconditions và traceability; đọc lại các Page đã tạo. Những điều chỉnh sau là kết quả rà soát tài liệu, không phải kết quả test app.\n\n| Ban đầu có thể chọn | Sau review | Lý do |\n|---|---|---|\n| Trọng số completeness cố định theo persona | Applicable fields; không phạt Fresher không work exp | Persona không chứng minh nhu cầu thực |\n| Tự thêm tech stack vào skills | Suggest + confirm personal contribution | Tránh tự khai năng lực |\n| Low Match khi thiếu Profile | Unavailable/pending analysis, không thêm rank thứ tư | Thiếu thông tin không đồng nghĩa yếu |\n| Tự chạy lại matching mọi job | Invalidate affected, reuse valid analysis | Chi phí/quota |\n| Pause đồng nghĩa stop toàn bộ | Pause future schedule; explicit revocation kiểm tra in-flight | Run Now vẫn khả dụng |\n| Agent fallback cache coi là kết quả mới | Phân biệt source/partial/no new/failure | Không báo thành công giả |\n| Approval có thể áp dụng đề xuất cũ | Revalidate, reapprove diff nếu đổi | Tránh stale context/duplicate writes |\n| Kit CV nằm ngoài library limit | Count like CV, precheck slot; no hidden save | Bảo toàn Free 5 CV |\n| Tracker chỉ giữ live link CV | Snapshot đề xuất, policy feasibility TBD | Tránh mất lịch sử khi overwrite/delete |\n| Mở nguồn = Applied | Explicit confirm; không bắt buộc tạo Kit | Người dùng có thể apply bên ngoài |\n| Google Custom Search mặc định khả dụng | Closed to new customers; 2027-01-01 transition gate | Tài liệu Google chính thức |\n| Account deletion hoàn toàn để sau release | Gate trước public release; scope decision vẫn TBD | Apple/Google Play requirements |\n\n# Acceptance scenarios — logical test catalog\n\n| ID | Given / When | Expected result | Flow refs |\n|---|---|---|---|\n| VAL-01 | New user skip optional setup | Workspace available; no AI or schedule auto activated | AUTH-02; ONB-01–06 |\n| VAL-02 | Guest tries Save, auth canceled | Return originating Job context; no save | AUTH-06/07 |\n| VAL-03 | Deep link valid after auth/onboard | Permission/existence checked; destination restored; no write replay | AUTH-01; GL-04 |\n| VAL-04 | Account switch or expired session | Previous private cache/drafts unavailable | AUTH-08; GL-07 |\n| VAL-05 | Intern no work history | Profile usable; completeness uses applicable fields | CP-06/12 |\n| VAL-06 | Project includes team tech not personally used | Only confirmed skill added/linked | CP-03/05 |\n| VAL-07 | PDF import missing old experience, conflict, injection | Existing data kept unless explicit change; injection ignored | CP-10 |\n| VAL-08 | User edits Profile before AI approval | Recheck conflict; no stale overwrite | CP-11; AG-10 |\n| VAL-09 | Delete project linked to skills/CV | Evidence links update; CV/Kit unchanged; account erasure separate | CP-13 |\n| VAL-10 | Profile/JD changes after High Match | Old result marked stale; not presented as current | JOB-07/08 |\n| VAL-11 | Browse/filter/refresh DB | No external search by default; empty != error | JOB-01/02 |\n| VAL-12 | Duplicate postings, same title different requisition | Confident duplicates unified, distinct records retained | JOB-06 |\n| VAL-13 | Job expired or source temporarily fails | Status correct; Saved/Applied history preserved | JOB-10; TRK-04 |\n| VAL-14 | Missing salary/deadline or evidence | Unknown explicit, no fabricated data/fit | JOB-03/07 |\n| VAL-15 | Manual URL private/internal redirect | Reject unsafe fetch; no bypass | JOB-05 |\n| VAL-16 | Scheduled run due while app closed | Authorized execution only; result recorded, notification | AG-03; GL-02 |\n| VAL-17 | Pause then Run Now | No future auto triggers; manual authorized run allowed | AG-04/05 |\n| VAL-18 | Revocation during run | Reject new unauthorized tool/commit; preserve already allowed results | AG-06 |\n| VAL-19 | Concurrent schedule/manual run | No duplicate active discovery; quota consistent | AG-03/04 |\n| VAL-20 | All external sources fail | Failure or explicit degraded fallback, not false zero results | AG-14 |\n| VAL-21 | Run valid but no new jobs, push denied | In-app notification with no new results | GL-02/03 |\n| VAL-22 | Agent proposes High Match kit | No create or overwrite until explicit confirmation | AG-15; WORK-08 |\n| VAL-23 | Free 5 CV or expired over limit | New/duplicate/kit requiring new blocked, old view/export allowed | WORK-01/06/08; PAY-03 |\n| VAL-24 | Cancel overwrite or stale approval | Original unchanged; changed proposal re-review | WORK-05; AG-10 |\n| VAL-25 | AI generates unsupported achievements | No fabricated claims; review/edit required | WORK-04/08 |\n| VAL-26 | Open source/export but user hasn't applied | No Applied record | JOB-11; TRK-02 |\n| VAL-27 | User applied with external CV | Explicit Applied; unknown docs not invented | TRK-03 |\n| VAL-28 | Unsaving applied job / expired job | Applied history retained | TRK-01/04 |\n| VAL-29 | Duplicate/invalid payment callback | No double or false grant, sandbox only | PAY-02 |\n| VAL-30 | Offline private data or denied permission | Authorized read-only when applicable; no AI writes | GL-07 |\n| VAL-31 | Large text, reduce motion, screen reader | All five destinations reachable; Agent static, status text, native controls | GL-04/05; Design Foundation |\n| VAL-32 | Unauthorized Admin accesses logs | Denied, sensitive data masked, audit | ADM-01/02 |\n| VAL-33 | Delete account request | Reauth, revoke future runs, deletion workflow gate | GL-08 |\n| VAL-34 | Network timeout after write | Reconcile before retry; no duplicate application/CV/payment | AG-10; WORK-08; PAY-02; TRK-03 |\n\n# MoSCoW traceability — 83 entries\n\nSource [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0) and exact Trace IDs [21 Master Sitemap & MVP Traceability](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a). Mapping indicates responsibility, not implementation or feasibility. Security/platform requirements apply cross-cutting rather than forcing separate UI flows.\n\n| Trace ID | Baseline item | Flow or gate |\n|---|---|---|\n| M-01 | Email/Password Authentication | AUTH-02/03 |\n| M-02 | Onboarding | ONB-01–06 |\n| S-01 | Google Sign-in | AUTH-04 |\n| S-02 | Guest Mode | AUTH-06/07 |\n| M-03 | Personal Information | CP-02 |\n| M-04 | Evidence-based Skills | CP-03/04 |\n| M-05 | Project Management | CP-05 |\n| M-06 | Work Experience Management | CP-06 |\n| M-07 | Education, Certifications, Languages | CP-07 |\n| M-08 | Professional Links | CP-08 |\n| M-09 | Career Preferences | CP-09 |\n| S-03 | Import CV PDF bằng AI | CP-10 |\n| S-04 | Cập nhật Profile qua Agent Chat | CP-11 |\n| M-10 | Shared Job Repository | JOB-06 |\n| M-11 | Database-first Job Feed | JOB-01 |\n| M-12 | Google Search Discovery | JOB-06; AG-03/04 (feasibility gate) |\n| M-13 | Job Normalization & Deduplication | JOB-06 |\n| M-14 | Job Expiration Management | JOB-10 |\n| M-15 | Advanced Search & Filter | JOB-02 |\n| M-16 | High / Medium / Low Matching | JOB-07 |\n| S-05 | TopCV, ITviec, VietnamWorks nếu khả thi | JOB-06; AG-03/04 (conditional sources) |\n| S-06 | Manual Job URL | JOB-05 |\n| S-07 | Stretch Opportunities | JOB-09 |\n| M-17 | Personal AI Agent | AG-01/07 |\n| M-18 | Agent Planning & Tool Calling | AG-09 |\n| M-19 | Scheduled Job Hunting | AG-03 |\n| M-20 | Manual Agent Execution | AG-04 |\n| M-21 | Agent Chat | AG-07/08/09/11 |\n| M-22 | Career Profile Matching | JOB-07; AG-09 |\n| M-23 | JD Analysis & Skill Gap | JOB-08 |\n| M-24 | Agent Memory & Chat History | AG-11/12 |\n| M-25 | Approval Management | AG-10 |\n| M-26 | Retry & Fallback | AG-14 |\n| M-27 | Agent History | AG-13 |\n| M-28 | CV Library & Storage Limit | WORK-01 |\n| M-29 | CV Builder từ Career Profile | WORK-03 |\n| M-30 | CV Builder thủ công | WORK-02 |\n| M-31 | AI CV Generation | WORK-04 |\n| M-32 | CV Editor với template cố định | WORK-05 |\n| M-33 | ATS-friendly CV Template | WORK-10 |\n| M-34 | Overwrite Confirmation | WORK-05 |\n| M-35 | PDF Export | WORK-07 |\n| M-36 | Application Kit Generator | WORK-08/09 |\n| M-37 | Saved / Applied Tracking | TRK-01–04 |\n| M-38 | Tracker List View | TRK-04 |\n| S-08 | Các nhóm template còn lại | WORK-10 |\n| S-09 | Duplicate CV | WORK-06 |\n| S-10 | Tracker Kanban View | TRK-05 |\n| M-39 | Career Dashboard | GL-01 |\n| M-40 | Bottom Navigation 5 tabs | GL-04/05; IA 19/21 |\n| M-41 | Push Notification | GL-02 |\n| M-42 | In-app Notification Center | GL-03 |\n| M-43 | Agent Settings & Usage | AG-01/02/05/16 |\n| M-44 | Vietnamese Localization | GL-05; cross-cutting |\n| M-45 | Light & Dark Mode | GL-05 |\n| M-46 | Android & iOS | All mobile flows; platform QA gate |\n| S-11 | English Localization | GL-05 |\n| S-12 | Offline Viewing | GL-07 |\n| M-47 | Usage & Quota Management | AG-16; GL-06 |\n| M-48 | Web Admin Dashboard cơ bản | ADM-01 |\n| M-49 | Agent Log Center | ADM-02 |\n| M-50 | AI Cost & Token Monitoring | ADM-01/02 |\n| M-51 | Security & Audit Logs | ADM-01–04; audit |\n| S-13 | Job Repository Administration | ADM-03 |\n| S-14 | User Management | ADM-03 |\n| C-01 | CV Template Administration | ADM-05 |\n| M-52 | Personal Data Encryption | CP-02/10; GL-07/08; cross-cutting encryption |\n| M-53 | Agent-safe Career Profile | AG-09/12; CP-11 |\n| M-54 | Access Control | AUTH-01/03; AG-10; GL-04; all private flows |\n| M-55 | Sensitive Data Masking | ADM-01/02; GL-02; AG-13 |\n| M-56 | Secure Offline Data | GL-07; AUTH-08 |\n| M-57 | Prompt Injection Protection | JOB-06/05; CP-10; AG-09/10 |\n| S-15 | Free / Basic / Premium Entitlements | PAY-01/02/03; GL-06 |\n| S-16 | Payment Sandbox | PAY-01 |\n| S-17 | Transaction History | PAY-04 |\n| S-18 | Webhook Verification & Idempotency | PAY-02 |\n| S-19 | Plan Expiration Management | PAY-03 |\n| S-20 | Admin Payment Dashboard | ADM-04 |\n| W-01 | Production Payment | Excluded — no flow |\n| W-02 | Market Intelligence | Excluded — no flow |\n| W-03 | Automatic Job Application | Excluded — no flow |\n| W-04 | Advanced Career Coaching | Excluded — no flow |\n| W-05 | Mở rộng ngoài ngành IT | Excluded — no flow |\n\nCount 57 M, 20 S, 1 C, 5 W excluded. 88 flow records in Pages 25–30, 88 distinct IDs. 34 proposed validation scenarios, not executed tests.\n\n# Open questions and gates\n\n| Topic | Remaining TBD / action |\n|---|---|\n| Source feasibility | Google Custom Search JSON API closed new customers, transition by Jan 1 2027. Research permitted alternatives, ToS/storage rights, quota and PoC; scope change requires approval |\n| Auth | Email verification implementation/feasibility, recovery priority, session lifetime, iOS Google-login conditions |\n| Profile | Taxonomy aliases, exact weights/required fields, completeness, PDF/OCR/retention |\n| Jobs/matching | Source permission, dedup confidence, freshness TTL, pagination limits, hard requirement/rubric/threshold/evaluation |\n| Agent | Provider/model/tool topology, quotas/cost, concurrency/missed run/timezone, notification skipped policy, retention/reset, auth enforcement |\n| Workspace | Kit cardinality and regeneration policy, CV slot counting proposal validation, applied snapshot retention/budget, template/PDF specs, quota failure/refund |\n| Tracking | Correction/deletion semantics, applied date fields/history behavior |\n| Privacy | Data retention/export/erasure/legal review, AI third-party consent, storage encryption, app store release requirements |\n| Billing | Plan quotas/prices/periods, sandbox provider, store policy, refund/proration |\n| UI | Screen Inventory, User Flow to screen mapping, wireframes, accessibility/device testing; production brand assets before high-fidelity |\n| Technical | Feasibility then architecture/stack; no provider selected |\n\n# Research references\n\n- [Google Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) — new customer restriction and transition date.\n\n- [Google JobPosting](https://developers.google.com/search/docs/appearance/structured-data/job-posting) — expiration and source field guidance, not collection permission.\n\n- [OWASP AI Agent Security](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), [Prompt Injection](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html), [File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), [SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) — security principles.\n\n- [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) — login, privacy, deletion, payment. [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311), [Payments](https://support.google.com/googleplay/android-developer/answer/10281818) — release constraints. Recheck before actual release.\n\n# Handoff\n\nNext UX stage: Screen Inventory (no screen designs in this workshop). Map each route/screen candidate to flow IDs and IA; consolidate related interactions and global states, no new modules. Must not turn every flow into one screen. Keep Should/Could conditional, no Won't. Before high-fidelity finish production Brand Assets per Page 24. Technical feasibility of Google source should be an early parallel risk check before committing architecture. Coding Agents read Page 04–06, 13–24 and 25–31; unresolved gates explicitly TBD. Review changes that affect MoSCoW, architecture, release or core behavior with owner before implementation.\n\n# Screen Inventory reference\n\nScreen Inventory v1.0 — hoàn tất ở cấp tài liệu theo ủy quyền user (Đề xuất): 44 mobile logical screen families (37 core-related/4 S/3 G-TBD), 8 Web Admin families (4 core/3 S/1 C), 13 overlay patterns, 10 system/external surfaces, 9 background responsibilities và 12 shared states. 84 unique surface IDs; 88/88 User Flows, 83/83 MoSCoW items (W excluded), 34 existing VAL scenarios mapped. Không đồng nghĩa số route/artboard/implementation hoặc test passed. 5 destinations, User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 và MoSCoW không đổi. Wireframe Design tiếp theo, theo 6 batches tại [35 Azync Master Screen Inventory and Traceability](https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33). Brand production trước high-fidelity, source feasibility vẫn gate sớm; không chọn tech stack.",
+    "page_id": "page_94f269e7cd688191b119dbde13c4c326"
+  }
+}

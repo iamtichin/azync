@@ -1,0 +1,928 @@
+{
+  "metadata": {
+    "page_id": "page_92d3f53f6b248191b7b8b521fe975fb0",
+    "layout": "document",
+    "symbol": null,
+    "title": "06 MVP Scope",
+    "preview": "**HISTORICAL — Full MVP v1.0.** 57 M/20 S/1 C/5 W là baseline lịch sử, không phải implementation scope. Lean MVP v2.0: [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); UX/flow/sc",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV85MmQzZjUzZjZiMjQ4MTkxYjdiOGI1MjFmZTk3NWZiMA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_92d3f53f6b248191b7b8b521fe975fb0",
+    "position": 5120,
+    "created_at": "2026-11-24T10:13:10.891645Z",
+    "updated_at": "2026-11-27T14:32:26.992647Z",
+    "deleted_at": null,
+    "current_sequence": 5,
+    "projection_through_sequence": 5,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "06 MVP Scope",
+    "title_hash": "13382e4fa58c08210d9fc0ccbd904e58d10c56ef93aa38570e6ef9655f656327",
+    "blocks": [
+      {
+        "id": "f0132179-93a1-403d-9db8-cd714b39583c",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL — Full MVP v1.0.** 57 M/20 S/1 C/5 W là baseline lịch sử, không phải implementation scope. Lean MVP v2.0: [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); UX/flow/screen: [37 Lean IA User Flows and Screen Inventory](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Provider-independent discovery + permitted web reading + extract actual JD; Adaptive AI CV Builder with user-selected fixed templates, dynamic optional input; Agent prepares Kit, human alone applies and confirms Applied. 12 delivery packages, 17 grouped flow families (1 conditional), 27 mobile logical screen families including gates; 5 destinations, Design Foundation v1.0, Brand Guidelines v1.1. Android first; iOS release, paid tiers/payment and dedicated Admin UI deferred. 84 trace entries (58 M/1 S/20 D/5 W; trace entries not independent features). Protected observability/quota/security retained.",
+        "hash": "a475a2fd7e4dd7b1802a82d66fc1e08f2c9d1499984cb832413e1392c2167d86",
+        "metadata": {}
+      },
+      {
+        "id": "321f9a1f-ff10-4210-be9c-0602caa6c706",
+        "kind": "markdown",
+        "markdown": "# MoSCoW — lịch sử v1.0",
+        "hash": "172a8061f367a5dc29cf8db583a6160a398618b81267537bcba451ba703ca385",
+        "metadata": {}
+      },
+      {
+        "id": "a9653538-18e2-48a1-a771-0186193383ea",
+        "kind": "markdown",
+        "markdown": "## Authentication & Onboarding",
+        "hash": "7131729cf51b6cee0b3cac23dc038aee49179a94f5dcd668b6a33819ee6e4599",
+        "metadata": {}
+      },
+      {
+        "id": "2abe5f12-1c5c-441c-aa7c-6f05d50acfe8",
+        "kind": "markdown",
+        "markdown": "**Must-have**",
+        "hash": "aa8aeaba6b121225aa6162d8b402f2f3d5262f6b36aebc7baeccf4b4f35e400e",
+        "metadata": {}
+      },
+      {
+        "id": "9133f1c2-bf6f-4284-8326-0ead694f6e8e",
+        "kind": "markdown",
+        "markdown": "- Email/Password Authentication",
+        "hash": "4261694ede772512d1e6644c38726d5bb9da7cae0b511582c6ae7988af28472b",
+        "metadata": {}
+      },
+      {
+        "id": "7ed62a29-e7eb-4a75-8713-a366278e1acd",
+        "kind": "markdown",
+        "markdown": "- Onboarding",
+        "hash": "1a97d0c70a871062acafd2b550e3b73326b263005bee3ce497a4941b7294b3d2",
+        "metadata": {}
+      },
+      {
+        "id": "96e1a74c-75b6-4c4f-a64d-f6648b343bf2",
+        "kind": "markdown",
+        "markdown": "**Should-have**",
+        "hash": "516be97a33598fb227a4727d6e280be92f67968b4a80c81fdd5616d171a281a9",
+        "metadata": {}
+      },
+      {
+        "id": "b48d319d-4262-493e-9c3c-8790df3d47e3",
+        "kind": "markdown",
+        "markdown": "- Google Sign-in",
+        "hash": "421eff55ceecb5bf51ecaaee2c37794fec306d86d0f1f08d36a4219d5115e39b",
+        "metadata": {}
+      },
+      {
+        "id": "b799eeb1-dd51-4cb5-b10b-f51e132370ec",
+        "kind": "markdown",
+        "markdown": "- Guest Mode",
+        "hash": "60e8fd479389b2a340ce841ad54448b5a1a5d4bb99505c15e2cf842cadcff175",
+        "metadata": {}
+      },
+      {
+        "id": "26fd65e0-4673-494a-a026-db451264de0b",
+        "kind": "markdown",
+        "markdown": "## Career Profile",
+        "hash": "dc31735e83298ba692070495e7ce066c2786a4ef2ca66c2dcec06cbe4c10363b",
+        "metadata": {}
+      },
+      {
+        "id": "1c31c2c4-9e26-4044-9d80-1bc6d60894c2",
+        "kind": "markdown",
+        "markdown": "**Must-have**",
+        "hash": "aa8aeaba6b121225aa6162d8b402f2f3d5262f6b36aebc7baeccf4b4f35e400e",
+        "metadata": {}
+      },
+      {
+        "id": "07e8bad5-9e56-44b6-be06-693cf1eaa490",
+        "kind": "markdown",
+        "markdown": "- Personal Information",
+        "hash": "01cb234c605899a318602a7685aee8c2cceda550732cb7cd127ee1a61e43f371",
+        "metadata": {}
+      },
+      {
+        "id": "0e72411e-0b87-4062-868b-60004f579826",
+        "kind": "markdown",
+        "markdown": "- Evidence-based Skills",
+        "hash": "4883714b34510ad2681f585f1ce902433e1ec36a92994cbc06d1d6e1796d7bc7",
+        "metadata": {}
+      },
+      {
+        "id": "0e600b28-dfcb-45d1-9e3c-233c51de3887",
+        "kind": "markdown",
+        "markdown": "- Project Management",
+        "hash": "0b2f614dd50d0da5784e3c2e4c005b6cd232191e29937c64bef835faf7b7483b",
+        "metadata": {}
+      },
+      {
+        "id": "784b171a-bc9c-4da1-bf8e-bae0bbe0bc3c",
+        "kind": "markdown",
+        "markdown": "- Work Experience Management",
+        "hash": "798e37ea6fe3859287fb1024ac992430de74009ac1ccc9275566c0ad74132664",
+        "metadata": {}
+      },
+      {
+        "id": "5ac58d7e-2b88-4b78-aa55-9b1f8df70eb0",
+        "kind": "markdown",
+        "markdown": "- Education, Certifications, Languages",
+        "hash": "886aabcfcb8c1ce5dcaa20f68275917d367cff05cd625f0d3f7753f3e10a40ba",
+        "metadata": {}
+      },
+      {
+        "id": "c03f9b33-ce01-4b4a-8e17-00897c1763fd",
+        "kind": "markdown",
+        "markdown": "- Professional Links",
+        "hash": "d84f0e3b68755958d8055553b7710b780c016674e6c048ef642c886a3946c5f0",
+        "metadata": {}
+      },
+      {
+        "id": "c0a8d6ac-dc25-42b7-bf52-2d081456d7ef",
+        "kind": "markdown",
+        "markdown": "- Career Preferences",
+        "hash": "2063b67403ac55e6bca91b9fba586c47365ae702b1b61f5d54498ec440025035",
+        "metadata": {}
+      },
+      {
+        "id": "4dd78c74-358c-4662-973e-15e4fbc247c6",
+        "kind": "markdown",
+        "markdown": "**Should-have**",
+        "hash": "516be97a33598fb227a4727d6e280be92f67968b4a80c81fdd5616d171a281a9",
+        "metadata": {}
+      },
+      {
+        "id": "53010027-3adb-4f39-9ccf-637850fdcdf7",
+        "kind": "markdown",
+        "markdown": "- Import CV PDF bằng AI",
+        "hash": "e4577db59c2ed8e69e336086b75fe28cc03abba04d70203a87f6d0a25d348965",
+        "metadata": {}
+      },
+      {
+        "id": "8a319593-4179-4dfe-8ff4-1d6012c2cfc3",
+        "kind": "markdown",
+        "markdown": "- Cập nhật Profile qua Agent Chat",
+        "hash": "32e6c5a24403c264472327a8399d9b5aeebe90947fa03fc1bc38c448594bf138",
+        "metadata": {}
+      },
+      {
+        "id": "830a768e-9c2c-42b8-bfac-22b097252622",
+        "kind": "markdown",
+        "markdown": "## Job Aggregation",
+        "hash": "bda7be9f7abc3c98b7b72eb38cba8640f3dd10164a480bd1f5ce60a0dfe79ce0",
+        "metadata": {}
+      },
+      {
+        "id": "b32e67bf-921c-4411-a475-3ce957a9143c",
+        "kind": "markdown",
+        "markdown": "**Must-have**",
+        "hash": "aa8aeaba6b121225aa6162d8b402f2f3d5262f6b36aebc7baeccf4b4f35e400e",
+        "metadata": {}
+      },
+      {
+        "id": "3e741606-7e67-4313-8a39-887f73ef4975",
+        "kind": "markdown",
+        "markdown": "- Shared Job Repository",
+        "hash": "9dc24582a9792ff02f1649ce1fce14160ee8f541985d2d7794ff777151d5a897",
+        "metadata": {}
+      },
+      {
+        "id": "f5a343d6-7f4d-48c6-b70a-3e4a16ce546e",
+        "kind": "markdown",
+        "markdown": "- Database-first Job Feed",
+        "hash": "f61ec12495c50978c8466f343795f86472bf181ee9deb240dae58e7f098b0cd6",
+        "metadata": {}
+      },
+      {
+        "id": "d1ec4c7e-64f3-4ca7-978e-7d03fae4047e",
+        "kind": "markdown",
+        "markdown": "- Google Search Discovery",
+        "hash": "7f3ba4ca0c8f74b91a528bdd6eba1c45d9c6e26cee2bcbde85de0fff1d48914e",
+        "metadata": {}
+      },
+      {
+        "id": "e447e16f-7305-4546-a2fb-aa11a161b79c",
+        "kind": "markdown",
+        "markdown": "- Job Normalization & Deduplication",
+        "hash": "f67630e316e09c90d190a473352f8384fc83b123a57974649c389db95a042ae4",
+        "metadata": {}
+      },
+      {
+        "id": "2ee91cce-d3f3-415a-9de7-800f1d56b564",
+        "kind": "markdown",
+        "markdown": "- Job Expiration Management",
+        "hash": "15c6a647ce775615b618f24cc71b1fdbbd405df44956f9397930b06a98617f27",
+        "metadata": {}
+      },
+      {
+        "id": "6eaae6c5-24d8-4df3-98b6-8f89e0d0fa37",
+        "kind": "markdown",
+        "markdown": "- Advanced Search & Filter",
+        "hash": "e4f05485c8e8ab14677a7cc813aa68f22725348e531fdd7155babb4b338fd6e3",
+        "metadata": {}
+      },
+      {
+        "id": "29b19d40-c770-4b8d-9bbd-7a5731f37197",
+        "kind": "markdown",
+        "markdown": "- High / Medium / Low Matching",
+        "hash": "91ca9941542c36f9c028f7aa5438b8bc69f70b82c46021adfba5ef27b317dff9",
+        "metadata": {}
+      },
+      {
+        "id": "70eb6bd5-fe06-4c7a-90bf-6462c9204625",
+        "kind": "markdown",
+        "markdown": "**Should-have**",
+        "hash": "516be97a33598fb227a4727d6e280be92f67968b4a80c81fdd5616d171a281a9",
+        "metadata": {}
+      },
+      {
+        "id": "f93fb893-6594-4c78-b7d0-8d7612e8fa74",
+        "kind": "markdown",
+        "markdown": "- TopCV, ITviec, VietnamWorks nếu khả thi",
+        "hash": "146e1f51392c9ef662c48719846621ac166423715f5f06d277fc27559fa2256f",
+        "metadata": {}
+      },
+      {
+        "id": "820688eb-4266-4daf-81ad-8e42f303b248",
+        "kind": "markdown",
+        "markdown": "- Manual Job URL",
+        "hash": "c2b8638df29d6a8d259ce171395e806217ae66470672afe0d8fe2aaa4d247795",
+        "metadata": {}
+      },
+      {
+        "id": "80a8e2d8-d0bb-458b-a579-e258e25227ff",
+        "kind": "markdown",
+        "markdown": "- Stretch Opportunities",
+        "hash": "1a5efda910eb1ac488c8a3bfa2f3a82f424d46dff240d73a5c1b486e1627a64c",
+        "metadata": {}
+      },
+      {
+        "id": "dd579d0d-15c7-4c18-8f52-82fcc36294c5",
+        "kind": "markdown",
+        "markdown": "## AI Agent",
+        "hash": "9926327aa59985843ee20c982439ee6f691e1a2cf103fac873d5340da1e64de8",
+        "metadata": {}
+      },
+      {
+        "id": "b08281b7-8b76-4567-a7ef-e351b39f8771",
+        "kind": "markdown",
+        "markdown": "**Must-have**",
+        "hash": "aa8aeaba6b121225aa6162d8b402f2f3d5262f6b36aebc7baeccf4b4f35e400e",
+        "metadata": {}
+      },
+      {
+        "id": "8103a36b-f3cf-4468-b913-f88ba93cee5c",
+        "kind": "markdown",
+        "markdown": "- Personal AI Agent",
+        "hash": "5e8cc378de9d1e5c2c05b2cdde24bd83025c4bcaf1f6ae9009e30eaeff9f0816",
+        "metadata": {}
+      },
+      {
+        "id": "1b33a238-767d-4c54-957c-4ed21e43d544",
+        "kind": "markdown",
+        "markdown": "- Agent Planning & Tool Calling",
+        "hash": "b6a43c8299668ad8c43b8c1fb7b935c19de50dde939d34c1ea774b1e675df3ff",
+        "metadata": {}
+      },
+      {
+        "id": "54b04299-fa8a-4cc5-b4ee-d8665196e167",
+        "kind": "markdown",
+        "markdown": "- Scheduled Job Hunting",
+        "hash": "bb14ad930589a5e889c9a51cd6931e3c6da6a3657373db63f745c74823eac8ff",
+        "metadata": {}
+      },
+      {
+        "id": "90e951fb-c2b8-4d7b-bc46-6ae8a0030982",
+        "kind": "markdown",
+        "markdown": "- Manual Agent Execution",
+        "hash": "a91691c715a6219db8e9341f56d31c9d8366b19f345bdfcc07a49102c8409cba",
+        "metadata": {}
+      },
+      {
+        "id": "1bc8c2ae-1178-46f0-8065-ead5fc95f8ab",
+        "kind": "markdown",
+        "markdown": "- Agent Chat",
+        "hash": "7cddb96fa9ca3e324b45ca25a3aa5397c2a993e96b35117a8f081cca1a218217",
+        "metadata": {}
+      },
+      {
+        "id": "08a214cc-f973-47b5-bcc9-5dd8549e200c",
+        "kind": "markdown",
+        "markdown": "- Career Profile Matching",
+        "hash": "46a1ad1df306d27ba122884fbccbb34653ff75b2fe7a5b450336c039bd9c0539",
+        "metadata": {}
+      },
+      {
+        "id": "862704bb-e24e-421b-b3bc-87560e68c0d9",
+        "kind": "markdown",
+        "markdown": "- JD Analysis & Skill Gap",
+        "hash": "6882c90b0727a4834421a7ec39d419915257e49443d0b72dbe4e3c30dcd2e598",
+        "metadata": {}
+      },
+      {
+        "id": "529ed513-0bb9-4735-8588-ee23d63100c0",
+        "kind": "markdown",
+        "markdown": "- Agent Memory & Chat History",
+        "hash": "b3c3448d944a4ef7584e4c3a59086f79e0a23519fddcd1e12fca32ac7b3d1db8",
+        "metadata": {}
+      },
+      {
+        "id": "0e1b75df-7807-4c88-b739-9f711fe748ba",
+        "kind": "markdown",
+        "markdown": "- Approval Management",
+        "hash": "b3b115e4ad62ce20fc758fa8271eee1fcc44023d796e272024ce3185d12612d9",
+        "metadata": {}
+      },
+      {
+        "id": "760d6571-c2be-4970-ae9c-2b4c4abf2084",
+        "kind": "markdown",
+        "markdown": "- Retry & Fallback",
+        "hash": "fb19f46c4c04bec62a5bef62aac78637a1c4395c04bf140867a2164dfd220d7f",
+        "metadata": {}
+      },
+      {
+        "id": "7a3c2bb0-5fcd-4020-b8e6-bd3f6e7fe970",
+        "kind": "markdown",
+        "markdown": "- Agent History",
+        "hash": "67558501f6e73ab4c811c2eb2425af0199d052d434db57daf8d69717cd978af3",
+        "metadata": {}
+      },
+      {
+        "id": "87144d5d-befc-474a-b705-cb4826206cc0",
+        "kind": "markdown",
+        "markdown": "## CV & Application Workspace",
+        "hash": "0ded9b36b33542480eaad0a47d725058c381cb06ea3659beb75738de7aa98ac5",
+        "metadata": {}
+      },
+      {
+        "id": "a44afd90-3d31-47bb-b63f-c19310f73946",
+        "kind": "markdown",
+        "markdown": "**Must-have**",
+        "hash": "aa8aeaba6b121225aa6162d8b402f2f3d5262f6b36aebc7baeccf4b4f35e400e",
+        "metadata": {}
+      },
+      {
+        "id": "81a5aee9-556c-4755-a542-d370d2b930c8",
+        "kind": "markdown",
+        "markdown": "- CV Library & Storage Limit",
+        "hash": "657d62dd5a65f6f63b8891b2fe83d1617e9fb006f980f31479338bf0144b7997",
+        "metadata": {}
+      },
+      {
+        "id": "94db5e17-8a3f-4165-961a-a3e1f5614c1b",
+        "kind": "markdown",
+        "markdown": "- CV Builder từ Career Profile",
+        "hash": "862e357510a72249cd7de9c84768d47ff57be3dba549339bcdd3c094efef4d56",
+        "metadata": {}
+      },
+      {
+        "id": "a2a46079-ae3e-47f3-be2d-71efc08a6e29",
+        "kind": "markdown",
+        "markdown": "- CV Builder thủ công",
+        "hash": "177361d0aafab53e3a411b0dc4d5c70a1f9aad65764cc992de295f7e67a5e68f",
+        "metadata": {}
+      },
+      {
+        "id": "97e461d0-4ad0-4aa3-aeba-116f90429ef6",
+        "kind": "markdown",
+        "markdown": "- AI CV Generation",
+        "hash": "42370d5024e23cc6597faef527bb459aec883722fb74ad279b2844cc73bb91af",
+        "metadata": {}
+      },
+      {
+        "id": "dbc8ac3a-45a4-4a2d-a666-2774293d22d1",
+        "kind": "markdown",
+        "markdown": "- CV Editor với template cố định",
+        "hash": "66a913b14b788b96b27a42175dac419d3bcc3ccfd4cd63f4c8814b61d59ac786",
+        "metadata": {}
+      },
+      {
+        "id": "afac44fd-5d65-4c62-b752-5def3531a3c3",
+        "kind": "markdown",
+        "markdown": "- ATS-friendly CV Template",
+        "hash": "025fcf97346be2ed26a3e9d2bbb39506715eeefbfd8df9b437135d5409e97f66",
+        "metadata": {}
+      },
+      {
+        "id": "327c9bf2-6e71-4c27-89f4-e79987bb0625",
+        "kind": "markdown",
+        "markdown": "- Overwrite Confirmation",
+        "hash": "90369236a2618650385ecd5351a3802bb241ecdf8585a1fdd5566486e5e936ac",
+        "metadata": {}
+      },
+      {
+        "id": "37e5226f-56fe-4643-96ec-c5e02ff8b8a7",
+        "kind": "markdown",
+        "markdown": "- PDF Export",
+        "hash": "5a33e6b9b4623e90a3334e7175a88cde172bafd697af77a0d225fd5c21d01958",
+        "metadata": {}
+      },
+      {
+        "id": "4c187689-9c1a-40d2-a534-fb3a67227ad4",
+        "kind": "markdown",
+        "markdown": "- Application Kit Generator",
+        "hash": "da11578eb0c9b02a66b034453a029acbd2d75975f2f85abbbcaa4b8d0c6d0bc3",
+        "metadata": {}
+      },
+      {
+        "id": "336536b9-c681-49ba-9f7a-49c5ed2e3335",
+        "kind": "markdown",
+        "markdown": "- Saved / Applied Tracking",
+        "hash": "6246f962fd07a07cb3ee7afdc84ef9f76d6a34c93b66b655edde1830f9138f2d",
+        "metadata": {}
+      },
+      {
+        "id": "2eaca312-8e4a-42d5-9004-81df1c2e496f",
+        "kind": "markdown",
+        "markdown": "- Tracker List View",
+        "hash": "95964fb3bdacf08c54e09b13aaf0bef3713cc53c1a661551a29922cf19ebc0bb",
+        "metadata": {}
+      },
+      {
+        "id": "062a8c63-766a-4077-bce9-66ccba14a38f",
+        "kind": "markdown",
+        "markdown": "**Should-have**",
+        "hash": "516be97a33598fb227a4727d6e280be92f67968b4a80c81fdd5616d171a281a9",
+        "metadata": {}
+      },
+      {
+        "id": "980c1eb7-d9ad-4e0b-bc00-2ac5c945ae41",
+        "kind": "markdown",
+        "markdown": "- Các nhóm template còn lại",
+        "hash": "c6699279e302d48202fc79d05095ae4a5e93dda12825d76220f819f62f6bab62",
+        "metadata": {}
+      },
+      {
+        "id": "3ff4bbb7-89e9-419e-9a90-b8e870958bd7",
+        "kind": "markdown",
+        "markdown": "- Duplicate CV",
+        "hash": "c96df6ba469fcb3fbf9aa8f6d055b5a867a0eab70ac283a8527f555330047cd7",
+        "metadata": {}
+      },
+      {
+        "id": "0f707ff3-ed02-41e8-b8e2-3b5cb0e06318",
+        "kind": "markdown",
+        "markdown": "- Tracker Kanban View",
+        "hash": "196e16dbac7889ff47eb52144ce43245b21783afffb1751f882113736c88cedd",
+        "metadata": {}
+      },
+      {
+        "id": "118fc939-566e-4629-b12b-00040575cd03",
+        "kind": "markdown",
+        "markdown": "## Mobile Experience",
+        "hash": "60abb925c47c02f0d8e92d1d752f268b24b3fbe1a54a6937a691734bc52a8634",
+        "metadata": {}
+      },
+      {
+        "id": "9eb9cb8f-4d10-4f32-9e8f-786c720c7ecf",
+        "kind": "markdown",
+        "markdown": "**Must-have**",
+        "hash": "aa8aeaba6b121225aa6162d8b402f2f3d5262f6b36aebc7baeccf4b4f35e400e",
+        "metadata": {}
+      },
+      {
+        "id": "c8b4b7fb-c02e-476d-bed9-2235a174f8b6",
+        "kind": "markdown",
+        "markdown": "- Career Dashboard",
+        "hash": "63d4b9539cefbbd737f87126c0f91e2a8e114771394e8577f5d68534df47124a",
+        "metadata": {}
+      },
+      {
+        "id": "e66a5f16-5d27-40af-b403-4329373a876b",
+        "kind": "markdown",
+        "markdown": "- Bottom Navigation 5 tabs",
+        "hash": "f0190419ef234853c0c6fc1e17207a2d23039aa15ecb45b2fb4e6d4c646a4be7",
+        "metadata": {}
+      },
+      {
+        "id": "d45f72d9-3b16-41dd-bdcf-d2f2a96c322e",
+        "kind": "markdown",
+        "markdown": "- Push Notification",
+        "hash": "11f0140fdba8d1ad302971e8f7a8d46bf2116f7dc6bce687cf13f33fbb571c7e",
+        "metadata": {}
+      },
+      {
+        "id": "2b564057-50b6-44c4-a923-f0e79b2bbeef",
+        "kind": "markdown",
+        "markdown": "- In-app Notification Center",
+        "hash": "0b333464d0d6c7eaf6f65c62505d09e240ddc7b950e41428042abbc928ae86bb",
+        "metadata": {}
+      },
+      {
+        "id": "aceb6e6f-d78a-4c1c-9c23-5fdbc05caf53",
+        "kind": "markdown",
+        "markdown": "- Agent Settings & Usage",
+        "hash": "540c70ef54e21b5b7c108fde0f85f3f3b324be48e4eddce3e5406c0b5f60ac5f",
+        "metadata": {}
+      },
+      {
+        "id": "92725447-e378-4cd9-be3f-1dbfb2a6db30",
+        "kind": "markdown",
+        "markdown": "- Vietnamese Localization",
+        "hash": "8c33faed31b25a076ead3a43db1693f772b7c37d8f5ee49e77352a5e7dc806fa",
+        "metadata": {}
+      },
+      {
+        "id": "a67fee6d-8c0e-408b-99e3-a5b6a1037622",
+        "kind": "markdown",
+        "markdown": "- Light & Dark Mode",
+        "hash": "ef9b50ef3e7ee3ab3271ed2dc9b2a0863303795ebefb3aa0d171da37e54f9bb0",
+        "metadata": {}
+      },
+      {
+        "id": "6a01a0b3-2c87-450a-890d-1923c6a22237",
+        "kind": "markdown",
+        "markdown": "- Android & iOS",
+        "hash": "e8ca8fcb48f2e2ae4e557be673b8295d01da395a5284a052284a97833da98cce",
+        "metadata": {}
+      },
+      {
+        "id": "dd9a5685-eb17-4f30-8b38-ec453379e72f",
+        "kind": "markdown",
+        "markdown": "**Should-have**",
+        "hash": "516be97a33598fb227a4727d6e280be92f67968b4a80c81fdd5616d171a281a9",
+        "metadata": {}
+      },
+      {
+        "id": "f04e6ca7-9677-41a0-9033-86452ab89b62",
+        "kind": "markdown",
+        "markdown": "- English Localization",
+        "hash": "7cde2dd004191d632cf699551406b89d14d4e9f69cc47fd043a2e2a1b9aa6a83",
+        "metadata": {}
+      },
+      {
+        "id": "a4e84630-fb21-494c-b66c-556ac0a6addb",
+        "kind": "markdown",
+        "markdown": "- Offline Viewing",
+        "hash": "12cc27940002133ff34a6416ab28f36333a86174f30a42fbcbe4ceb445c9670d",
+        "metadata": {}
+      },
+      {
+        "id": "e467c26d-e7f4-4ff8-9f8f-6386a05430c1",
+        "kind": "markdown",
+        "markdown": "## Backend & Administration",
+        "hash": "4fd5db84036ea4cdcc308cb4b0fb5bfcb2918a49b1c4601dfc4e3ff9e9543c17",
+        "metadata": {}
+      },
+      {
+        "id": "e2c3fce6-4c4d-41db-908a-98430faf3a0b",
+        "kind": "markdown",
+        "markdown": "**Must-have**",
+        "hash": "aa8aeaba6b121225aa6162d8b402f2f3d5262f6b36aebc7baeccf4b4f35e400e",
+        "metadata": {}
+      },
+      {
+        "id": "33ecb602-fcc5-4196-8b3d-30287efe8ad9",
+        "kind": "markdown",
+        "markdown": "- Usage & Quota Management",
+        "hash": "4b50364b25ef08a763f259afc3dd524716fb3fec867a4e019380ee15ce98637f",
+        "metadata": {}
+      },
+      {
+        "id": "7cc944af-09fe-45ae-9306-3a8115b47f0e",
+        "kind": "markdown",
+        "markdown": "- Web Admin Dashboard cơ bản",
+        "hash": "37d03742010018f55bd131c547e782070f9dd83bf51f48aa28dc24bcf69ab8ee",
+        "metadata": {}
+      },
+      {
+        "id": "0c9e4767-6876-4b06-9fe8-be579ae518e1",
+        "kind": "markdown",
+        "markdown": "- Agent Log Center",
+        "hash": "b4b106e554801061d6678199660ce360eee50dd648a2d84d160736a366023c36",
+        "metadata": {}
+      },
+      {
+        "id": "2ee9717b-7711-49d3-9e1d-6b7c3191595b",
+        "kind": "markdown",
+        "markdown": "- AI Cost & Token Monitoring",
+        "hash": "94482d4c351c5d7e01b2d325d1992f0942b219b8071d1415c6d483c14a73b21d",
+        "metadata": {}
+      },
+      {
+        "id": "a8f8c29e-3eac-4c48-9c0b-d53269aba7ff",
+        "kind": "markdown",
+        "markdown": "- Security & Audit Logs",
+        "hash": "79545b045dbf294e44a68d531fb64227df3ec0321ea8d8b6aa2bd71cb2a1d0d1",
+        "metadata": {}
+      },
+      {
+        "id": "3f532719-f658-48f1-97f8-ba04dc56b653",
+        "kind": "markdown",
+        "markdown": "**Should-have**",
+        "hash": "516be97a33598fb227a4727d6e280be92f67968b4a80c81fdd5616d171a281a9",
+        "metadata": {}
+      },
+      {
+        "id": "105910e3-b5fb-429b-a6de-dab2d2b0e041",
+        "kind": "markdown",
+        "markdown": "- Job Repository Administration",
+        "hash": "c78638cd14af613c2bda959a9b760f6f8c083adb86cb248ee6698e4919977593",
+        "metadata": {}
+      },
+      {
+        "id": "bf6ea923-d9b4-4bb9-9759-681fa01e5f3c",
+        "kind": "markdown",
+        "markdown": "- User Management",
+        "hash": "24f351edfe012a4f78d92fba7a057c4ffa80bb15d0bb24909231d0aef2b6d9cc",
+        "metadata": {}
+      },
+      {
+        "id": "397667e5-0d60-4727-87fa-cf1862c9108c",
+        "kind": "markdown",
+        "markdown": "**Could-have**",
+        "hash": "80adb83434ac90bc2e260990564c756a78ef448ad3d3ad6d2b1f47198b70529c",
+        "metadata": {}
+      },
+      {
+        "id": "25c6467f-acf5-444e-b377-151917cd834e",
+        "kind": "markdown",
+        "markdown": "- CV Template Administration",
+        "hash": "71732926d3e73a06093055d4a1efebd2addde65172f986a101aedb4af6de21a0",
+        "metadata": {}
+      },
+      {
+        "id": "c8e64fa8-4876-4a3a-922e-eff973a95607",
+        "kind": "markdown",
+        "markdown": "## Privacy & Security",
+        "hash": "f6bd79f6fe305c4ec422d0cab0c9f0ad5d0d020bb1dccfe9d354d6d94dd8d097",
+        "metadata": {}
+      },
+      {
+        "id": "9f0ff3f4-04b3-4dbd-8a70-206245dee500",
+        "kind": "markdown",
+        "markdown": "**Must-have**",
+        "hash": "aa8aeaba6b121225aa6162d8b402f2f3d5262f6b36aebc7baeccf4b4f35e400e",
+        "metadata": {}
+      },
+      {
+        "id": "37892c06-c785-481b-b324-ce55bc3bf32d",
+        "kind": "markdown",
+        "markdown": "- Personal Data Encryption",
+        "hash": "3218de4c056b0801189706a862ac1b41e6fbd153ec0af2862af9e4c9ba6dce50",
+        "metadata": {}
+      },
+      {
+        "id": "5243285d-dcc1-4bdc-aca5-2cff8d394d9c",
+        "kind": "markdown",
+        "markdown": "- Agent-safe Career Profile",
+        "hash": "a0335ffe32e90f4a41127238fed292b10a0b25a39668403e4131ee73e5a91b68",
+        "metadata": {}
+      },
+      {
+        "id": "32f78ad5-4a09-4a32-880e-04494a3d3d86",
+        "kind": "markdown",
+        "markdown": "- Access Control",
+        "hash": "45b87b555b2d6853254399441a4e319a68769a0dbb3bad4c9810dd1a2dd4a92e",
+        "metadata": {}
+      },
+      {
+        "id": "2f8bbbfc-4355-456b-9f55-9a93fdd4dc0c",
+        "kind": "markdown",
+        "markdown": "- Sensitive Data Masking",
+        "hash": "0f6c6ffe238567fd62d756b72f047bda92dc68e62518bdbf314f48dfd427f257",
+        "metadata": {}
+      },
+      {
+        "id": "4ef801a3-8753-46aa-a392-71dd119d03f9",
+        "kind": "markdown",
+        "markdown": "- Secure Offline Data",
+        "hash": "7adb9fdd12b9fb5825aaf76cb6501c38bb3c7d209dd41c3ee4dbad6bde083a20",
+        "metadata": {}
+      },
+      {
+        "id": "d73c6288-2a47-4426-84a9-a0512db7d7d4",
+        "kind": "markdown",
+        "markdown": "- Prompt Injection Protection",
+        "hash": "bd58af86857daa654720aaf8a9749f611b97fd8829c31e34ee35b054cae64153",
+        "metadata": {}
+      },
+      {
+        "id": "38a15426-ea0e-4f10-887d-70c27a733732",
+        "kind": "markdown",
+        "markdown": "## Business Model & Payment",
+        "hash": "a604e3953a6c66991f409d6cd03da62ddfa1a2003f40d23a26e854470b82ff5a",
+        "metadata": {}
+      },
+      {
+        "id": "5bfffafd-5c79-476e-8350-68c28354c7eb",
+        "kind": "markdown",
+        "markdown": "**Should-have**",
+        "hash": "516be97a33598fb227a4727d6e280be92f67968b4a80c81fdd5616d171a281a9",
+        "metadata": {}
+      },
+      {
+        "id": "75228f74-d859-4e93-b1e8-75102c193dc0",
+        "kind": "markdown",
+        "markdown": "- Free / Basic / Premium Entitlements",
+        "hash": "fef19e9bbe78272803d13a2cf41b6e59773bb13c11c737bc9f2d33b7c3bb2e8a",
+        "metadata": {}
+      },
+      {
+        "id": "b14a6288-a88a-40d2-b8f9-57af7c2e9ca4",
+        "kind": "markdown",
+        "markdown": "- Payment Sandbox",
+        "hash": "991bedba09a208a0bdb4029a299ad202f6ed388e542ffcc330f5f3577c5107fb",
+        "metadata": {}
+      },
+      {
+        "id": "5757f21b-372f-4528-8df3-753e2cdcf3ff",
+        "kind": "markdown",
+        "markdown": "- Transaction History",
+        "hash": "b231fcded96f8dc7733ff674885047670fb20f26b89f54d49a673425769affd7",
+        "metadata": {}
+      },
+      {
+        "id": "8c26bf80-b2c4-4d23-8b8a-c25e08d2889a",
+        "kind": "markdown",
+        "markdown": "- Webhook Verification & Idempotency",
+        "hash": "c6b62797d4e6878f1a561c864bb6dfc72be3e8cb1ef53d73ec31002e630055b7",
+        "metadata": {}
+      },
+      {
+        "id": "d55de185-81b1-45ad-a618-a410bd6da083",
+        "kind": "markdown",
+        "markdown": "- Plan Expiration Management",
+        "hash": "eddd1aa0e76969b84d9a230f76c94ce3dd4ecc0074aa5270f2b04e5bcc44e620",
+        "metadata": {}
+      },
+      {
+        "id": "e44955fa-d290-4898-9f64-da970e80aa5a",
+        "kind": "markdown",
+        "markdown": "- Admin Payment Dashboard",
+        "hash": "38017a55cfe286fc717f3e2f7255b4e481345e09464ea89bd68e50079186371d",
+        "metadata": {}
+      },
+      {
+        "id": "2ec5f7ee-3974-454b-9ff8-2397e28edef1",
+        "kind": "markdown",
+        "markdown": "**Won't-have**",
+        "hash": "80103fb2dac279d04ef42a444469b29d2b69b4e53e6efa0ec31312985439f1ab",
+        "metadata": {}
+      },
+      {
+        "id": "4ae85993-f9ba-42eb-af55-6c208f5c5fa0",
+        "kind": "markdown",
+        "markdown": "- Production Payment",
+        "hash": "cf8a233f0088ba01f81c3882551bc8d4a66c283596871c3b58b1b31741561b9c",
+        "metadata": {}
+      },
+      {
+        "id": "98b52c37-9beb-408e-aaa4-a4ee587c146d",
+        "kind": "markdown",
+        "markdown": "## Future Development",
+        "hash": "20ac451a42bcca5eb01de3b4208dc4a78001e1412b7cfe15c8e7b31d3955fece",
+        "metadata": {}
+      },
+      {
+        "id": "1508d19c-72fe-4942-ab7c-d1d87eaa07e4",
+        "kind": "markdown",
+        "markdown": "**Won't-have**",
+        "hash": "80103fb2dac279d04ef42a444469b29d2b69b4e53e6efa0ec31312985439f1ab",
+        "metadata": {}
+      },
+      {
+        "id": "d1d4a24a-b6ff-44d3-89a5-11109ff1a2fb",
+        "kind": "markdown",
+        "markdown": "- Market Intelligence",
+        "hash": "808d4265bc6128d0cd2762a10599393ae01846552b1e63264fd58bc28f40946f",
+        "metadata": {}
+      },
+      {
+        "id": "abccd55f-f47b-485f-89d3-af8e644f777b",
+        "kind": "markdown",
+        "markdown": "- Automatic Job Application",
+        "hash": "534f1b775bf7316a9183169ad044d8b365ab5c6523ff349b98fd5feeff4bd9b5",
+        "metadata": {}
+      },
+      {
+        "id": "a41b6f5e-ab8e-4332-b240-b91d4602d3ab",
+        "kind": "markdown",
+        "markdown": "- Advanced Career Coaching",
+        "hash": "eb64ef53311b766a9c2bd996e780313055cdadebe001f7a7ee138ffe2e26cf27",
+        "metadata": {}
+      },
+      {
+        "id": "bbaa05c1-c96b-4f61-b094-848912c06487",
+        "kind": "markdown",
+        "markdown": "- Mở rộng ngoài ngành IT",
+        "hash": "dec0b774990ea3fbecff4f7c82e8e7211b8f85f0811b1534677694ef4a69cf3d",
+        "metadata": {}
+      },
+      {
+        "id": "97fe00df-67e9-4093-8347-73a840405b03",
+        "kind": "markdown",
+        "markdown": "# Điều kiện nghiệm thu đề xuất",
+        "hash": "d716b41caf170c2acf61123410c03fc9e8669cf3374a4b3de07c8bf1ebb22ca5",
+        "metadata": {}
+      },
+      {
+        "id": "d43f452a-d90d-442c-82ec-1230433c0034",
+        "kind": "markdown",
+        "markdown": "- Luồng end-to-end: onboarding → evidence-based Profile → feed từ DB → Agent theo lịch tìm thêm từ nguồn được phép → phân tích High/Medium/Low có bằng chứng → thông báo → duyệt Kit → PDF → nguồn gốc → xác nhận Applied.",
+        "hash": "a789d740bb2e5a83efddd47d01a40bcabffabf37d81588093d2638e763e3ebda",
+        "metadata": {}
+      },
+      {
+        "id": "ab41b25e-e6a9-4341-81f1-095f77561359",
+        "kind": "markdown",
+        "markdown": "- Free tối đa 5 CV; không tự ghi đè/xóa; giữ CV cũ khi Profile đổi; người hết hạn gói giữ CV cũ và xem/xuất, không tạo thêm nếu đầy/vượt.",
+        "hash": "d877288c6382dc5aff732ce86f27a44b8e4bb10f1c800924d647d58702da641a",
+        "metadata": {}
+      },
+      {
+        "id": "fee2b710-8d9a-464d-8ae8-5208eb639bed",
+        "kind": "markdown",
+        "markdown": "- Pause dừng lịch, Run Now vẫn hoạt động trong quota; lỗi được ghi history/log, retry giới hạn, fallback nếu phù hợp; phân biệt lỗi và không có tin mới.",
+        "hash": "394a49b1ee0feee9cda38fe469ca1d93c64774955cd099d13267c40c88a65829",
+        "metadata": {}
+      },
+      {
+        "id": "6cf3d7cd-4f92-40be-b6e6-222f9c2739ed",
+        "kind": "markdown",
+        "markdown": "- Agent không nhận PII không cần thiết; kiểm thử quyền, injection, log masking và offline protection.",
+        "hash": "53ae68f0422d6f7d0386880f515ebfa5748a35e5c759d2e3f2437fddfcfa5615",
+        "metadata": {}
+      },
+      {
+        "id": "8ec6934d-388b-4922-af75-5ee6547e313f",
+        "kind": "markdown",
+        "markdown": "- Bộ CV/Profile/JD/expected results dùng để đo accuracy, relevance, quality, completion, latency, cost và unsupported claims; ngưỡng và số lượng TBD.",
+        "hash": "2d905e89ba44669eb514c437c3aaf1f2f5c6443eb9428f66264e59f3df10d139",
+        "metadata": {}
+      },
+      {
+        "id": "f2cdf560-dafb-47dd-8d87-6d0b40a9170f",
+        "kind": "markdown",
+        "markdown": "- Sandbox (Should): giao dịch xác minh thành công mới cấp quyền; callback trùng không cấp hai lần; không thu tiền thật.",
+        "hash": "9a99fe2c5c768560080a5491e61d113b7e3581e2e19f57281ed3029d7ecc7405",
+        "metadata": {}
+      },
+      {
+        "id": "0d8d3214-053e-45aa-b536-5d97e17559af",
+        "kind": "markdown",
+        "markdown": "# Dependencies và rủi ro",
+        "hash": "92bf5ceb8f293f8a4ecb2cdcee944d5f29dccb8e025c715cd507b63b11b22d42",
+        "metadata": {}
+      },
+      {
+        "id": "0fb31d7f-8ace-4e78-8faf-569f8318a804",
+        "kind": "markdown",
+        "markdown": "Google Search là Must-have nhưng quyền truy cập chưa kiểm chứng; cần PoC và duyệt thay đổi nếu bất khả thi. Full Web Admin là đích, core Must-have và phần mở rộng theo đúng ưu tiên. Secure Offline Data Must-have áp dụng cho mọi dữ liệu local, Offline Viewing Should-have. Thời hạn 3–4 tháng là mục tiêu, chưa cam kết hoàn thành toàn bộ danh sách. ",
+        "hash": "9f03b69be9b9e46e0b04bbf83d02d7a6b919b3712642102f7133562199823176",
+        "metadata": {}
+      },
+      {
+        "id": "e39f63d7-9814-4744-8b32-65d0b63742ae",
+        "kind": "markdown",
+        "markdown": "[Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). Nguồn: Step 10 và workshop Step 1–9.",
+        "hash": "def0d13dbd5881b4f417e64e76fbcbcb5fe53a7036ec38a41b812285565e0939",
+        "metadata": {}
+      },
+      {
+        "id": "a28f9cc9-d734-47dc-bb67-ebd80d67e22c",
+        "kind": "markdown",
+        "markdown": "IA v1.0 ánh xạ từng hạng mục MoSCoW; không đổi ưu tiên: [21 Azync Master Sitemap & MVP Traceability](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a).",
+        "hash": "337204d488c1fda9af65633a6ec14926c39bbc17ebc4d168deefe2b704f82f30",
+        "metadata": {}
+      },
+      {
+        "id": "19d5a42e-64b7-43bd-974a-083a39cae9ee",
+        "kind": "markdown",
+        "markdown": "User Journey & User Flows v1.0 đã hoàn tất workshop Step 01–08, 88 flow IDs, 34 validation scenarios đề xuất, 83 hạng mục MoSCoW được ánh xạ (57 M/20 S/1 C/5 W loại trừ). Step 01–02 user xác nhận; Step 03–08 là phương án trợ lý chọn và tự review theo ủy quyền, không phải lựa chọn riêng do user trực tiếp xác nhận. Chưa triển khai hoặc chạy test runtime. Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1 và MoSCoW giữ nguyên. Tiếp theo Screen Inventory; brand asset production trước high-fidelity. [31 Azync Master User Flows and Validation](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326).",
+        "hash": "56d49e1bd87f3c44c19caa46c9a369f94bcd659b7aba60e8ff5daff955a39c3a",
+        "metadata": {}
+      },
+      {
+        "id": "357d5d8b-e6ec-4f95-ada6-fb71ad6fa204",
+        "kind": "markdown",
+        "markdown": "Google [Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) không mở cho khách hàng mới; khách hàng hiện có cần chuyển giải pháp trước 01/01/2027. Google Search Discovery vẫn Must-have nhưng phải xác minh phương án hợp lệ thay thế, ToS, chi phí, dữ liệu và PoC. Không tự chọn provider hoặc đổi scope. Release gates: [Apple App Review](https://developer.apple.com/app-store/review/guidelines/) account deletion, explicit permission trước khi chia sẻ personal data với third-party AI, equivalent login nếu Google S áp dụng điều 4.8; [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311) deletion initiation trong/ngoài app; [Payments policy](https://support.google.com/googleplay/android-developer/answer/10281818) cho digital goods. Cần nghiên cứu và reconcile trước release, không tự thêm vào MoSCoW hay production payment.",
+        "hash": "17ba58e22bfb9007ad5634ea22a952b74356e8ab206e801a1c15ee311e3038d2",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL — Full MVP v1.0.** 57 M/20 S/1 C/5 W là baseline lịch sử, không phải implementation scope. Lean MVP v2.0: [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); UX/flow/screen: [37 Lean IA User Flows and Screen Inventory](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Provider-independent discovery + permitted web reading + extract actual JD; Adaptive AI CV Builder with user-selected fixed templates, dynamic optional input; Agent prepares Kit, human alone applies and confirms Applied. 12 delivery packages, 17 grouped flow families (1 conditional), 27 mobile logical screen families including gates; 5 destinations, Design Foundation v1.0, Brand Guidelines v1.1. Android first; iOS release, paid tiers/payment and dedicated Admin UI deferred. 84 trace entries (58 M/1 S/20 D/5 W; trace entries not independent features). Protected observability/quota/security retained.\n\n# MoSCoW — lịch sử v1.0\n\n## Authentication & Onboarding\n\n**Must-have**\n\n- Email/Password Authentication\n\n- Onboarding\n\n**Should-have**\n\n- Google Sign-in\n\n- Guest Mode\n\n## Career Profile\n\n**Must-have**\n\n- Personal Information\n\n- Evidence-based Skills\n\n- Project Management\n\n- Work Experience Management\n\n- Education, Certifications, Languages\n\n- Professional Links\n\n- Career Preferences\n\n**Should-have**\n\n- Import CV PDF bằng AI\n\n- Cập nhật Profile qua Agent Chat\n\n## Job Aggregation\n\n**Must-have**\n\n- Shared Job Repository\n\n- Database-first Job Feed\n\n- Google Search Discovery\n\n- Job Normalization & Deduplication\n\n- Job Expiration Management\n\n- Advanced Search & Filter\n\n- High / Medium / Low Matching\n\n**Should-have**\n\n- TopCV, ITviec, VietnamWorks nếu khả thi\n\n- Manual Job URL\n\n- Stretch Opportunities\n\n## AI Agent\n\n**Must-have**\n\n- Personal AI Agent\n\n- Agent Planning & Tool Calling\n\n- Scheduled Job Hunting\n\n- Manual Agent Execution\n\n- Agent Chat\n\n- Career Profile Matching\n\n- JD Analysis & Skill Gap\n\n- Agent Memory & Chat History\n\n- Approval Management\n\n- Retry & Fallback\n\n- Agent History\n\n## CV & Application Workspace\n\n**Must-have**\n\n- CV Library & Storage Limit\n\n- CV Builder từ Career Profile\n\n- CV Builder thủ công\n\n- AI CV Generation\n\n- CV Editor với template cố định\n\n- ATS-friendly CV Template\n\n- Overwrite Confirmation\n\n- PDF Export\n\n- Application Kit Generator\n\n- Saved / Applied Tracking\n\n- Tracker List View\n\n**Should-have**\n\n- Các nhóm template còn lại\n\n- Duplicate CV\n\n- Tracker Kanban View\n\n## Mobile Experience\n\n**Must-have**\n\n- Career Dashboard\n\n- Bottom Navigation 5 tabs\n\n- Push Notification\n\n- In-app Notification Center\n\n- Agent Settings & Usage\n\n- Vietnamese Localization\n\n- Light & Dark Mode\n\n- Android & iOS\n\n**Should-have**\n\n- English Localization\n\n- Offline Viewing\n\n## Backend & Administration\n\n**Must-have**\n\n- Usage & Quota Management\n\n- Web Admin Dashboard cơ bản\n\n- Agent Log Center\n\n- AI Cost & Token Monitoring\n\n- Security & Audit Logs\n\n**Should-have**\n\n- Job Repository Administration\n\n- User Management\n\n**Could-have**\n\n- CV Template Administration\n\n## Privacy & Security\n\n**Must-have**\n\n- Personal Data Encryption\n\n- Agent-safe Career Profile\n\n- Access Control\n\n- Sensitive Data Masking\n\n- Secure Offline Data\n\n- Prompt Injection Protection\n\n## Business Model & Payment\n\n**Should-have**\n\n- Free / Basic / Premium Entitlements\n\n- Payment Sandbox\n\n- Transaction History\n\n- Webhook Verification & Idempotency\n\n- Plan Expiration Management\n\n- Admin Payment Dashboard\n\n**Won't-have**\n\n- Production Payment\n\n## Future Development\n\n**Won't-have**\n\n- Market Intelligence\n\n- Automatic Job Application\n\n- Advanced Career Coaching\n\n- Mở rộng ngoài ngành IT\n\n# Điều kiện nghiệm thu đề xuất\n\n- Luồng end-to-end: onboarding → evidence-based Profile → feed từ DB → Agent theo lịch tìm thêm từ nguồn được phép → phân tích High/Medium/Low có bằng chứng → thông báo → duyệt Kit → PDF → nguồn gốc → xác nhận Applied.\n\n- Free tối đa 5 CV; không tự ghi đè/xóa; giữ CV cũ khi Profile đổi; người hết hạn gói giữ CV cũ và xem/xuất, không tạo thêm nếu đầy/vượt.\n\n- Pause dừng lịch, Run Now vẫn hoạt động trong quota; lỗi được ghi history/log, retry giới hạn, fallback nếu phù hợp; phân biệt lỗi và không có tin mới.\n\n- Agent không nhận PII không cần thiết; kiểm thử quyền, injection, log masking và offline protection.\n\n- Bộ CV/Profile/JD/expected results dùng để đo accuracy, relevance, quality, completion, latency, cost và unsupported claims; ngưỡng và số lượng TBD.\n\n- Sandbox (Should): giao dịch xác minh thành công mới cấp quyền; callback trùng không cấp hai lần; không thu tiền thật.\n\n# Dependencies và rủi ro\n\nGoogle Search là Must-have nhưng quyền truy cập chưa kiểm chứng; cần PoC và duyệt thay đổi nếu bất khả thi. Full Web Admin là đích, core Must-have và phần mở rộng theo đúng ưu tiên. Secure Offline Data Must-have áp dụng cho mọi dữ liệu local, Offline Viewing Should-have. Thời hạn 3–4 tháng là mục tiêu, chưa cam kết hoàn thành toàn bộ danh sách. \n\n[Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). Nguồn: Step 10 và workshop Step 1–9.\n\nIA v1.0 ánh xạ từng hạng mục MoSCoW; không đổi ưu tiên: [21 Azync Master Sitemap & MVP Traceability](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a).\n\nUser Journey & User Flows v1.0 đã hoàn tất workshop Step 01–08, 88 flow IDs, 34 validation scenarios đề xuất, 83 hạng mục MoSCoW được ánh xạ (57 M/20 S/1 C/5 W loại trừ). Step 01–02 user xác nhận; Step 03–08 là phương án trợ lý chọn và tự review theo ủy quyền, không phải lựa chọn riêng do user trực tiếp xác nhận. Chưa triển khai hoặc chạy test runtime. Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1 và MoSCoW giữ nguyên. Tiếp theo Screen Inventory; brand asset production trước high-fidelity. [31 Azync Master User Flows and Validation](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326).\n\nGoogle [Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) không mở cho khách hàng mới; khách hàng hiện có cần chuyển giải pháp trước 01/01/2027. Google Search Discovery vẫn Must-have nhưng phải xác minh phương án hợp lệ thay thế, ToS, chi phí, dữ liệu và PoC. Không tự chọn provider hoặc đổi scope. Release gates: [Apple App Review](https://developer.apple.com/app-store/review/guidelines/) account deletion, explicit permission trước khi chia sẻ personal data với third-party AI, equivalent login nếu Google S áp dụng điều 4.8; [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311) deletion initiation trong/ngoài app; [Payments policy](https://support.google.com/googleplay/android-developer/answer/10281818) cho digital goods. Cần nghiên cứu và reconcile trước release, không tự thêm vào MoSCoW hay production payment.",
+    "page_id": "page_92d3f53f6b248191b7b8b521fe975fb0"
+  }
+}

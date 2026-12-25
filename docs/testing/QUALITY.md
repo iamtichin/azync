@@ -1,6 +1,76 @@
-# Testing strategy and Definition of Done
-Vitest-first single TS runner, Jest fallback after Nest DI/decorator/ESM/compiler gate. @nestjs/testing/Supertest. PostgreSQL real via Testcontainers with runtime roles, actual migrations and isolation; Compose for cross-process, network, recovery. Flutter flutter_test/integration_test; golden review, Patrol conditional native dialogs, actual Android tests. OpenAPI/Zod/oasdiff plus runtime/Dart decoding. AI SDK mocks with real orchestrator/policies, synthetic fixtures and held-out human rubric; live provider separate, budgeted synthetic. Playwright actual PDF + Poppler pdfinfo/pdftotext/pdffonts/pdftoppm; reading order/Unicode/fonts/clipping, actual snapshot; no universal ATS claim. k6 OSS mixed workload, Artillery fallback; measure dropped iterations, p95/p99/error, queue, DB/WAL/IO, browser RSS, headroom; load generator outside target where possible. Optional Promptfoo/fast-check/Alchemist. No default live calls in CI.
+# Testing Strategy, Fixture Matrix & Definition of Done
 
-Freeze synthetic fixtures and thresholds before tests. Two accounts, invalid/stale schema, missing evidence, duplicate/expired jobs, role/consent/revocation, clock/lease/crash before/after commit, capacity race, storage and provider timeouts, unknown usage, FCM denied/lifecycle, VI text/font/long/multipage, isolation and secret canaries. Controlled clock/barriers/bounded polling; no arbitrary sleeps. Keep first failures and counterexample seed. Unit tests real business logic; assert persisted state, not only HTTP. Mocks never prove provider compatibility. Human semantic review cannot waive deterministic security failures. Proposed coverage 80% business line / 90% selected critical branches; all mandatory invariants mapped; not final, not quality guarantee.
+Source authority: Space [Page 08 Step 14](../sources/ai-career-agent-research-development/pages/08-technical-research.md), [Page 40 Consolidated Engineering Baseline](../sources/ai-career-agent-research-development/pages/40-azync-consolidated-engineering-baseline.md), and [Page 42 Master PoC & Acceptance Register](../sources/ai-career-agent-research-development/pages/42-azync-master-poc-and-acceptance-register.md), reconciled with the locked Sprint 00 toolchain in [BASELINE.md](../architecture/BASELINE.md) and [S00-21 Report](../../poc-results/S00-21/report.md).
 
-Feature DoD: task scope and source IDs, actual implementation, lint/typecheck/build, affected unit/widget/integration/contract/security tests, required CI, meaningful assertions, approved baseline diffs, redacted evidence, docs/ADR update, limitations, owner review. PoC DoD: hypothesis, prerequisites, fixture/version/threshold, actual commands and outcome per criterion, metrics/limitations, fallback, owner decision. Complete FAIL is not accepted. Release full E2E grows with features; not prerequisite to nonexistent feature code. Native/production release gates separate. See acceptance and evidence docs.
+---
+
+## 1. Testing Strategy & Locked Runners
+
+| Layer | Locked Tooling / Pattern | Rules & Boundaries |
+|---|---|---|
+| TypeScript unit & API | `vitest@5.1.2` (single TS runner; Jest fallback not needed after `S00-01` pass), `@nestjs/testing`, Supertest | Validate real business logic and persisted state, not HTTP status codes alone. Typecheck (`pnpm check:ts`) and build (`pnpm build:ts`) separately. |
+| PostgreSQL integration | Real `postgres:18.7` via `@testcontainers/postgresql@12.2.2` + `drizzle-kit@0.31.11` | Run actual Drizzle, Better Auth, and `pg-boss@12.40.1` migrations with non-owner/non-`BYPASSRLS` runtime roles (`api_runtime`, `worker_runtime`) and `FORCE ROW LEVEL SECURITY`. Never substitute SQLite. |
+| Multi-process / infra | Docker Compose V2 (`infra/scripts/compose-ctl.mjs`) | Isolate Compose project names, ports, and DBs per worktree/suite; verify graceful shutdown, network egress isolation, and backup/restore recovery. |
+| Flutter mobile | `Flutter 3.47.7` / `Dart ^3.13.5`, `flutter_test`, `integration_test`, hand-written fakes | Maintain dual-OS `0%`-tolerance golden PNG baselines (`*_windows.png`, `*_linux.png`) reviewed by humans; never auto-update goldens to hide regressions. |
+| Android native device | BlueStacks 5 `Pie64` (`Android 9 / API 28`) via `tools/bluestacks-dev.mjs` | Verifies `integration_test` APK install, cold launch, `am force-stop` + relaunch, `logcat -b crash`. `API 33+` `POST_NOTIFICATIONS` runtime dialog carried forward to pre-`REL-01`. |
+| Contracts | `@azync/contracts` (`zod@4.6.7`), Dart DTOs (`freezed@4.0.3`), `tests/fixtures/mobile/contracts_fixtures.json` | Assert zero drift between TS schemas, mobile fixtures, and Dart enums (`s00-16-observability-acceptance.spec.ts`); separate versions for REST, forms, tasks, FCM, queue, and CV content. |
+| AI orchestrator & evals | Real `@azync/ai-runtime` orchestrator + policies, scripted fake gateway (`tests/fixtures/provider/`), `pnpm eval:agent` | Default CI uses synthetic scripted models/tools only (`paidProviderCalls: 0`). Held-out semantic eval corpus reviewed independently; model judging cannot waive deterministic policy violations. |
+| PDF & typography | Isolated `pdf-renderer-sandbox` (`playwright-core@1.65.2`) + Poppler (`pdfinfo`, `pdftotext`, `pdffonts`, `pdftoppm`) | Verify selectable UTF-8 Vietnamese text, 100% embedded fonts (`emb=yes`, `uni=yes`), reading order, zero `\uFFFD` glyphs, clipping, and same-revision preview/export checksum. No universal ATS claim. |
+| Performance | `grafana/k6:0.55.0` (`tests/performance/k6-scenarios.js`) | Measure smoke/baseline/burst/mixed/soak/recovery with separate load generator where possible; record dropped iterations, p50/p95/p99/error, queue lag, DB/WAL/IO, browser RSS, and headroom. |
+
+---
+
+## 2. Synthetic Fixture Matrix & Measurement Rules
+
+All 8 corpora from Space Page 42 Section 4 are versioned under `tests/fixtures/` with deterministic seeds (`tests/support/clock.ts`, `tests/support/seed.ts`):
+
+| Corpus | Required Baseline & Negative Cases |
+|---|---|
+| **1. Synthetic accounts** | Two isolated accounts (`acct_alpha`, `acct_beta`), operator role, revoked/expired sessions, deleted account; zero real CVs or PII. |
+| **2. Profiles & JDs** | Vietnamese Intern/Fresher profiles; adequate, missing, and conflicting evidence; long text; unknown requirements. |
+| **3. Permitted sources** | Labeled eligible URLs (`tests/fixtures/jobs/jobs-fixtures.v1.json`); ATS/JSON-LD/HTTP/JS; duplicate/stale/expired; `401`/`403`/`CAPTCHA`/SSRF blocked; frozen rights & reference labels. |
+| **4. Dynamic form & model** | Scripted gateway (`gateway-scenarios.v1.json`); valid/unsupported/stale forms; skip/edit; indirect injection; unknown usage; timeout/retry. |
+| **5. Durable workflow** | Controlled clock (`clock.ts`), duplicate occurrences, lease expiry, crash before/after commit, concurrent quota, pause/revoke fence, restart/restore. |
+| **6. PDF** | Both templates (`classic_placeholder_v1`, `modern_placeholder_v1`), VI Unicode diacritics, long multipage sections, missing optional sections, hostile HTML/CSS escaping, actual preview/export checksums. |
+| **7. Mobile** | Light/Dark/System themes, VI localization, sample widths `320`/`360`/`393`/`430` dp, OS text scale, keyboard/back, permissions, actual Android lifecycle. |
+| **8. Infra & security** | Real PG roles (`migrator`, `api_runtime`, `worker_runtime`), isolated Docker networks, denied egress, secret canaries (`canary-fixtures.v1.json`), encrypted backup/restore, sanitized artifacts. |
+
+### Measurement & Discipline Rules
+1. **Freeze before measuring:** Lock fixture version/seed, rubric, target workload, and explicit pass thresholds before running measured PoCs; record test double vs live provider distinction.
+2. **No arbitrary sleeps:** Use controlled clock injection, synchronization barriers, and bounded polling.
+3. **Retain first failures:** Keep first failure logs and counterexample seeds; never weaken assertions, skip failures, or silently update goldens/fixtures to turn a check green.
+4. **Mocks != live proof:** A test passing with scripted mocks never certifies live LLM compatibility, real device behavior, or production SLA/capacity.
+5. **No default live calls in CI:** Default PR/CI runs must make `0` paid/live provider calls and never touch production credentials or third-party sites without authorization.
+
+---
+
+## 3. Proposed Coverage & Performance Targets
+
+- **Coverage candidates (Page 42 / Page 08 Step 14):** `80%` business line coverage and `90%` selected critical policy branch coverage, with all mandatory safety/authorization invariants mapped. Coverage alone is not a quality guarantee.
+- **S00-21 locked regression thresholds (`O-13`, synthetic/dev/staging scope):**
+  - `mixed` k6 API `p95 < 250 ms` (observed `55.3 ms` in `S00-18`).
+  - Telemetry instrumentation overhead `< 5%` (`P07`).
+  - Warm PDF render `<= 5000 ms` (`<= 8000 ms` multipage), cold isolated session `<= 10000 ms` (`<= 12000 ms` multipage), Poppler `<= 2000 ms`, renderer RSS `<= 512 MB` (`B-17` Option B).
+  - Notification latency target (`P06`): `p95 < 5 s` result-to-record and `< 5 s` record-to-provider-acceptance under normal synthetic conditions (never equates to device delivery).
+  - Backup/restore drill (`P09.9`): `RPO <= 24 h` (`86400 s`), `RTO < 4 h` (`14400 s`) on synthetic dataset.
+  - Zero sensitive leaks, zero cross-account reads, zero duplicate logical commits, zero stale-approval writes, zero unknown-as-zero usage, zero forbidden egress, and zero fabricated facts.
+
+---
+
+## 4. Definition of Done (DoD) & Root Verification Commands
+
+### Feature DoD (Page 08 Step 14)
+1. Task scoped to canonical `LP`/`LF`/`LS`/`LV` IDs with plan, expected behaviors, and negative cases stated before coding.
+2. Actual implementation reusing existing `@azync/*` packages and Flutter design tokens (no duplicated logic or hardcoded tokens/strings).
+3. Clean `pnpm check` (`lint` + `check:ts` + `mobile:check-version` + `mobile:analyze`), `pnpm build:ts`, and affected `unit`/`widget`/`integration`/`contract`/`security` tests.
+4. Meaningful assertions on persisted DB/state and negative boundaries; human-reviewed baseline/golden diffs.
+5. Redacted evidence report (`poc-results/<task-id>/report.md` + `agy-review.md`), docs/ADR updates if contracts changed, explicit limitations (`shortcut:` tags if any), and independent review + owner acceptance.
+
+### PoC DoD (Pages 08 & 42)
+- Hypothesis, prerequisites, frozen fixture version/seed, explicit pass/fail thresholds, actual commands and outcomes per criterion, metrics/denominators/costs, limitations, fallback recommendation, and separate human decision (`PENDING`/`ACCEPTED`/`REJECTED`/`CONDITIONAL`/`DEFERRED`). A `COMPLETE` execution with `FAIL` results is valid research, **not** acceptance.
+
+### Canonical Root Verification Commands (`package.json`)
+- Static & build: `pnpm check`, `pnpm check:ts`, `pnpm build:ts`, `pnpm lint`, `pnpm mobile:check-version`, `pnpm mobile:analyze`
+- Test suites: `pnpm test:unit`, `pnpm test:integration`, `pnpm test:security`, `pnpm test:smoke`, `pnpm mobile:test`, `pnpm eval:agent`
+- Validators: `python tools/validate_handoff.py`, `pnpm poc:validate`, `python docs/sources/ai-career-agent-research-development/verify_archive.py`
+- BlueStacks device harness: `pnpm mobile:bs:ensure`, `pnpm mobile:bs:test`, `pnpm mobile:bs:smoke`

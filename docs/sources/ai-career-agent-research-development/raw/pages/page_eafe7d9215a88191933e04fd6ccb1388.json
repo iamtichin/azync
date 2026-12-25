@@ -1,0 +1,536 @@
+{
+  "metadata": {
+    "page_id": "page_eafe7d9215a88191933e04fd6ccb1388",
+    "layout": "document",
+    "symbol": null,
+    "title": "17 Azync Design Handoff for Coding Agents",
+    "preview": "**CURRENT — Final Product Design Handoff v2.1 (28/11/2026).** User bỏ qua High-fidelity; dùng Wireframe v2.1 + Design Foundation v1.0 + Brand v1.1 + Lean MVP 36/37, kiểm tra UI trên Flutter. Phần v1.0 bên dưới là foundation/lịch sử; mục Fin",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV9lYWZlN2Q5MjE1YTg4MTkxOTMzZTA0ZmQ2Y2NiMTM4OA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_eafe7d9215a88191933e04fd6ccb1388",
+    "position": 1392778967103488,
+    "created_at": "2026-11-25T16:31:30.549578Z",
+    "updated_at": "2026-11-27T17:25:48.370671Z",
+    "deleted_at": null,
+    "current_sequence": 5,
+    "projection_through_sequence": 5,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "17 Azync Design Handoff for Coding Agents",
+    "title_hash": "531a3fc58d97fd2f29e307ffed89b9a94ec30a13b871f481b2689e2ee40af989",
+    "blocks": [
+      {
+        "id": "5494c3b1-afe8-478d-8de0-a97873fa0074",
+        "kind": "markdown",
+        "markdown": "**CURRENT — Final Product Design Handoff v2.1 (28/11/2026).** User bỏ qua High-fidelity; dùng Wireframe v2.1 + Design Foundation v1.0 + Brand v1.1 + Lean MVP 36/37, kiểm tra UI trên Flutter. Phần v1.0 bên dưới là foundation/lịch sử; mục Final Product Design Handoff v2.1 cuối Page kiểm soát mọi xung đột scope, sequencing và readiness.",
+        "hash": "f4ccf0161b70db75b8ae966db38385ec7599421527fd09ba81464e78b9287003",
+        "metadata": {}
+      },
+      {
+        "id": "a39310cf-8c3c-4593-80bb-57046487d2b1",
+        "kind": "markdown",
+        "markdown": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc chọn stack. Nguồn nghiên cứu: [12 UI Design Foundation and Native Experience](https://chatgpt.com/space/page_da387d9045b4819183bc33c8097b67ee).",
+        "hash": "ce997ea01a59124e3f252cc8326e26fb2034796b2d92d2ad3e1bf9606a908327",
+        "metadata": {}
+      },
+      {
+        "id": "3d1f3d53-ba56-4cbc-81b1-139f40c6c5c3",
+        "kind": "markdown",
+        "markdown": "# Workflow và authority",
+        "hash": "8baf1a107cef4febf3d119a9eb2d00dc52f8bf5f471b95639e77d253945b26ef",
+        "metadata": {}
+      },
+      {
+        "id": "a9678ad7-c4b8-43dd-b63c-c5463689967b",
+        "kind": "markdown",
+        "markdown": "Solo developer + Coding Agents; Android trước, iOS sau. Đọc Page 13 trước mọi UI task; Page 14 là nguồn token, 15 là component spec, 16 là quality gates. Đối chiếu Product Vision, Business Requirements, AI Agent Capabilities, MVP Scope, Decision Register trước khi thêm nghiệp vụ. Không chọn stack, không implement từ mockup minh họa, không tự suy đoán TBD.",
+        "hash": "676f13d862bd75015cd0dd218ab0a9b6c1c6e8cfa333036901c15fffe87913b0",
+        "metadata": {}
+      },
+      {
+        "id": "6b9f5cb1-b7c2-4b7c-9a1b-2f32d8c02b63",
+        "kind": "markdown",
+        "markdown": "# Agent Requirements",
+        "hash": "346d89a88d12bee375c7ad61ac88bc55fc1364fb0dfab9e7fa39fea7975c59bf",
+        "metadata": {}
+      },
+      {
+        "id": "910ba4c0-838a-4c45-9c88-f75a3aa25ef1",
+        "kind": "markdown",
+        "markdown": "UI-01 — Đọc Design Guidelines trước khi triển khai UI.",
+        "hash": "ae05ed87cad279edcd067c2aa4abb94f33a36425d5319db650313723827ddc97",
+        "metadata": {}
+      },
+      {
+        "id": "93758180-77eb-44ca-8c00-c3da30af0b66",
+        "kind": "markdown",
+        "markdown": "UI-02 — Kiểm tra Component Catalog trước khi tạo component.",
+        "hash": "9ce3a376867db463402dd01608936d5f78185e13d4c5e79b4edcd88ea5d8c582",
+        "metadata": {}
+      },
+      {
+        "id": "c00d5e9d-1d33-46f5-8270-c575b1ce532d",
+        "kind": "markdown",
+        "markdown": "UI-03 — Không tự đổi brand identity.",
+        "hash": "99661243cd50c3929d8a17d443590f479be0cb8cbfa5065305dd549529859d6d",
+        "metadata": {}
+      },
+      {
+        "id": "e2f6c7c2-877e-4d73-b405-0e7282fe1e71",
+        "kind": "markdown",
+        "markdown": "UI-04 — Không hardcode design tokens.",
+        "hash": "0372a575a6043536bc0bec392c60a285bb313a08f4fa49ef69fb9c87b5b5450d",
+        "metadata": {}
+      },
+      {
+        "id": "b4cca658-ea8b-44fb-8bbf-d065c07ede87",
+        "kind": "markdown",
+        "markdown": "UI-05 — Sử dụng Localization Configuration.",
+        "hash": "68d394f2b2edcfd2aa9edfa3743fdc8bdfa684d2e63b1341758f658e004d611f",
+        "metadata": {}
+      },
+      {
+        "id": "bdb6d53b-03a4-4557-8a66-af49cdf18475",
+        "kind": "markdown",
+        "markdown": "UI-06 — Hỗ trợ Light/Dark cho mọi component.",
+        "hash": "8723cc8dc9e87656e381e7a404bf4e346c4e1d97964ff1e768d81be10e4d22f7",
+        "metadata": {}
+      },
+      {
+        "id": "287f1cc4-142e-4fe1-a02d-faa0b0957623",
+        "kind": "markdown",
+        "markdown": "UI-07 — Kiểm tra Android/iOS variants.",
+        "hash": "cec0365fe9a11cae8afc929c93a08e02120e727386f4caa5c58495dd01c4094e",
+        "metadata": {}
+      },
+      {
+        "id": "a2f72c64-2a40-412c-87d4-674ddd0a9ae5",
+        "kind": "markdown",
+        "markdown": "UI-08 — Tôn trọng OS text scaling.",
+        "hash": "15001a3996b95baba2a2876b81e2bb811a650750156ef029d3c28435eb2c3956",
+        "metadata": {}
+      },
+      {
+        "id": "0425db10-cf2e-4264-9d20-21dae1da0c14",
+        "kind": "markdown",
+        "markdown": "UI-09 — Không tạo hiệu ứng ngoài motion guidelines.",
+        "hash": "8f29a763f9ac51891243e738fdf09afd211a0546ba43c65ab7fd022713a7d2d7",
+        "metadata": {}
+      },
+      {
+        "id": "c81793c6-ad9e-4745-94bb-a564b690cdf5",
+        "kind": "markdown",
+        "markdown": "UI-10 — Không mở rộng Glass Effect.",
+        "hash": "f97aa43d4a32a276a2a6fcbf3c327b9e50058214d1310bb02acae01ba74f6bc2",
+        "metadata": {}
+      },
+      {
+        "id": "60293f57-583f-4152-9eec-f840c75cc377",
+        "kind": "markdown",
+        "markdown": "UI-11 — Kiểm thử states và accessibility.",
+        "hash": "eaac3fdb7a7c004dcb6f6d417ca3d0ea04aa2aa4306bd91e56b279491edf99dc",
+        "metadata": {}
+      },
+      {
+        "id": "6e8c9738-3d0c-4df1-8357-89bbb8d9f2cd",
+        "kind": "markdown",
+        "markdown": "UI-12 — Báo cáo ngoại lệ, xin duyệt thay đổi quy chuẩn.",
+        "hash": "5a3aed7a1076f06ef583dd7ec99e574ce4feab0fcfc4b8d5da48b0d4cb1082f8",
+        "metadata": {}
+      },
+      {
+        "id": "4f6a2aeb-c5f2-42e2-9229-6ee1652dbafa",
+        "kind": "markdown",
+        "markdown": "UI-13 — Không tự mở rộng MVP.",
+        "hash": "0714243b6e025605da6db464118646d97b6f4d1c03ae314367e620b613ba7e3f",
+        "metadata": {}
+      },
+      {
+        "id": "72989f67-0164-4688-bba3-8435097f55ad",
+        "kind": "markdown",
+        "markdown": "# Definition of Done",
+        "hash": "f1aa175550b4d145136c8bb6906d4925385e7715505eb687f5689a569c006fb5",
+        "metadata": {}
+      },
+      {
+        "id": "5ff75480-9ce3-4fd5-a025-d40ad950e8e8",
+        "kind": "markdown",
+        "markdown": "- Tuân thủ Design Tokens và Component Specification",
+        "hash": "e5739ae7a00999ef46651b7e4872b6dd2edc04ac89f794b92ebc9fe6e88e1e30",
+        "metadata": {}
+      },
+      {
+        "id": "70ae7d86-b36a-426c-9048-1135728f54f8",
+        "kind": "markdown",
+        "markdown": "- Không hardcode thông số thiết kế/UI strings",
+        "hash": "7834614feee242a80eeb3e700f517eead80b6675fcdce73f01784cda41af0b84",
+        "metadata": {}
+      },
+      {
+        "id": "1ada1868-cd8c-485a-b80d-700497932487",
+        "kind": "markdown",
+        "markdown": "- Light/Dark đúng",
+        "hash": "180b733876fd3c00640576a84da78b60389523dc3dc79cedf1bd691407253632",
+        "metadata": {}
+      },
+      {
+        "id": "b612e58c-fab1-42d4-96b6-6ec6484617e4",
+        "kind": "markdown",
+        "markdown": "- Đầy đủ states phù hợp",
+        "hash": "9cbb552f14a4b9040946b4bda9c5eb71ebf4a33e7265db67eb8679ed8b2d0fd8",
+        "metadata": {}
+      },
+      {
+        "id": "582288b4-d422-4614-aa96-2203ede27bb5",
+        "kind": "markdown",
+        "markdown": "- Android/iOS đúng chiến lược",
+        "hash": "92e487dc925913b9849b1637793a94a342f785038b938705adaaf289c5d0f2a7",
+        "metadata": {}
+      },
+      {
+        "id": "cd20aaa2-48df-457d-b20d-e1f7586eb525",
+        "kind": "markdown",
+        "markdown": "- Contrast và touch target đạt tiêu chí",
+        "hash": "fa99be71b69bdd1bd115ab78114b0118c5818cfee44ad1dd52d3094ee4365f2f",
+        "metadata": {}
+      },
+      {
+        "id": "ca1bc141-c95b-426a-b3a9-c8edf6b89c74",
+        "kind": "markdown",
+        "markdown": "- Screen reader và text scaling",
+        "hash": "5ad43029db4c95f2e738e4a5de28e6996c6aa5047ec6ba013f84294b7a6c1317",
+        "metadata": {}
+      },
+      {
+        "id": "421ba79f-8b80-42dc-9eee-853a432b3add",
+        "kind": "markdown",
+        "markdown": "- Không overflow với nội dung dài",
+        "hash": "976c33f92cb4f90fc2d590806993db2f680152ed9ae0f6960cf87765fe95e5c8",
+        "metadata": {}
+      },
+      {
+        "id": "88e5c9bb-9844-4efe-957e-074ee1271659",
+        "kind": "markdown",
+        "markdown": "- Reduce Motion theo OS",
+        "hash": "f6a4740802b2de4985b225636894ad62ff13dbc2af852fac2cfb00daaf2b3d1f",
+        "metadata": {}
+      },
+      {
+        "id": "25f2361c-0a8d-4612-8761-fc17d5dfad3d",
+        "kind": "markdown",
+        "markdown": "- Material fallback khi cần",
+        "hash": "a45dc5df979250a0fe59ca2617b3e82f707badfe3fde4245ef90ab3f1e87dc1b",
+        "metadata": {}
+      },
+      {
+        "id": "08a9f60d-b98d-4b04-a14a-0abb050ea76f",
+        "kind": "markdown",
+        "markdown": "- Specimen và kiểm thử trong Component Catalog",
+        "hash": "c8d1392293cd654842debc35db2d4ea5f1d8c23b313a2f2f5387ee059edc9f0a",
+        "metadata": {}
+      },
+      {
+        "id": "e6c5bfa8-5358-44a0-9f7b-b3bc60abf772",
+        "kind": "markdown",
+        "markdown": "- Không gây regression",
+        "hash": "3fe90146206698a62b7c7a09ed92bd7f559aad492174cf8b9b0ec28765b3570e",
+        "metadata": {}
+      },
+      {
+        "id": "73694f83-d88b-4a5e-996c-70226b083bd1",
+        "kind": "markdown",
+        "markdown": "# Config và Catalog",
+        "hash": "f986a4a5a3412b186f4243432807703629e6912525f7fd87a0facb922460aace",
+        "metadata": {}
+      },
+      {
+        "id": "f27457a0-6d18-445f-b8d4-3e9b7f87aa6f",
+        "kind": "markdown",
+        "markdown": "Single Source of Truth: chia file config theo nhóm Colors/Themes, Typography, Spacing, Layout/Breakpoints, Shape, Sizing, Iconography, Elevation/Materials, Motion và Platform Overrides. Component tham chiếu primitive → semantic → component token; không lặp mã HEX, font size, radius, spacing hoặc thông số tương tác trực tiếp trên từng screen/component. Light/Dark và platform override chỉ thay đổi giá trị cần thiết; tránh duplication. Thay đổi token tại nguồn phải được phản ánh nhất quán ở component phụ thuộc. Đề xuất kiểm tra token usage và regression khi handoff. Tên file, format, folder, Flutter integration và công cụ chưa chọn; không mặc định remote config hay Admin theme editor. Các token v0.1 vẫn cần kiểm thử thiết bị thật và accessibility.",
+        "hash": "3ff93da06672dbe39307db52f4aeebb5e3a60917dd124c247757baeeb02bf349",
+        "metadata": {}
+      },
+      {
+        "id": "f0c226a5-49ef-4201-ac3d-69b1c9ed06a9",
+        "kind": "markdown",
+        "markdown": "Catalog kiểm tra từng component độc lập, Light/Dark, Android/iOS, applicable states, text scale/locale, focus/semantics, touch target, reduced motion, glass fallback và nội dung dài. Mỗi component có purpose, token aliases, variants, state rules, platform behavior, accessibility, do/don't và acceptance test. Dùng centralized configs, không hardcode giá trị lặp. Catalog là yêu cầu development, công cụ/package TBD. Không thêm feature mới chỉ vì component xuất hiện trong inventory.",
+        "hash": "e837268bcbf3dc247702e26c67be7c1cb1e3a46c56832d63d98fe0d376ccc6f2",
+        "metadata": {}
+      },
+      {
+        "id": "f6e00661-a107-47fe-9d19-93fbce462022",
+        "kind": "markdown",
+        "markdown": "# Change control",
+        "hash": "e6b78812a4d0c8f4b76d3f68939a4914419297fb99069d130c90a6b6c0020627",
+        "metadata": {}
+      },
+      {
+        "id": "768d79d0-2307-4b90-a34f-1516880daaeb",
+        "kind": "markdown",
+        "markdown": "Mỗi thay đổi có version, changelog, lý do, tác động, kết quả validation và quyết định duyệt. Numeric baseline v0.1 cho phép tinh chỉnh sau test; nếu thay đổi ràng buộc đã chốt phải xin duyệt. Khi tài liệu mâu thuẫn hoặc thiếu thông tin, báo TBD, không tự sửa nghiệp vụ.",
+        "hash": "9f5860525ce1e5e65482f9e9459435fcd63becaaeb9362ef7aca3471e17e8cba",
+        "metadata": {}
+      },
+      {
+        "id": "b6698e10-7c2d-4444-ba2c-91a4aefa5a05",
+        "kind": "markdown",
+        "markdown": "# Handoff export (đề xuất)",
+        "hash": "c5f0c65fe893037498dac55b95267cce8f557e8d10d61d5e7ef5929eb07ab435",
+        "metadata": {}
+      },
+      {
+        "id": "22677912-4207-4790-9e26-c07e9cd37aef",
+        "kind": "markdown",
+        "markdown": "Khi research hoàn tất, xuất Markdown theo từng Page, README/index, source links, decision register, changelog và agent instructions để đưa vào repository. Có thể đóng gói ZIP; chưa xuất bộ đầy đủ tại bước này. Không coi tài liệu là source code hay kiến trúc hoàn chỉnh. Tên file instruction, config format, folder structure và tooling chọn sau.",
+        "hash": "b5e82722b30c377eb580ee43d3e006060b75e7852ba50336e7d21e3a9e05ecdf",
+        "metadata": {}
+      },
+      {
+        "id": "11ce10e6-961a-4cb7-8e65-62df7da2da8f",
+        "kind": "markdown",
+        "markdown": "# Brand Handoff v1.0",
+        "hash": "ccef333e7b7c725a33ae439e951c65f87c2f89ea82c70b1ad54d4a3e46d1d376",
+        "metadata": {}
+      },
+      {
+        "id": "68121128-65b6-4fb2-8e0c-ec775dc0f4c6",
+        "kind": "markdown",
+        "markdown": "Đọc Page 22–24 và tuân thủ BRAND-01–BRAND-12; manifest, approval và versioning bắt buộc. Brand Guidelines v1.1 (27/11/2026) đã chốt; AZ Fusion master/launcher, semi-custom Be Vietnam Pro wordmark, tagline Your career, in sync. Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval. Floating Agent và Chat Avatar dùng approved robot glyph, không dùng AZ Fusion độc lập; primary colors, 64/28/24 baseline, label/selected semantics, native behavior và IA giữ nguyên. Static logo, status riêng. Production assets/validation/legal clearance chưa hoàn thành; hoàn thiện trước High-fidelity UI. User Journey & User Flows tiếp theo.",
+        "hash": "97be51c3e55d26ff6a3f288bcd2b5f5d8d3d61b73cb899dc56f677fe372f167a",
+        "metadata": {}
+      },
+      {
+        "id": "b612e795-fc9e-43aa-8a07-a589edcf424b",
+        "kind": "markdown",
+        "markdown": "- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)",
+        "hash": "0fb9fa18815992e5dca1b268929bb6c8687c1f3e1912ed539b0fa58acfebfde1",
+        "metadata": {}
+      },
+      {
+        "id": "531475b8-9337-474c-81ce-3046479b47f3",
+        "kind": "markdown",
+        "markdown": "- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)",
+        "hash": "22f350198207326f9d1d105db37d05a65f071e663908b1b26ee57b441ad7bafa",
+        "metadata": {}
+      },
+      {
+        "id": "7061e027-0026-42a7-b954-afb65239be02",
+        "kind": "markdown",
+        "markdown": "- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+        "hash": "c06f9f63625eb8fb6df9c7d658f1fac0b000a32e279e73b47ff0ebe2dce67d0a",
+        "metadata": {}
+      },
+      {
+        "id": "b21adbcb-9aaf-45c9-b9d7-3c9470938487",
+        "kind": "markdown",
+        "markdown": "# Screen Inventory reference",
+        "hash": "708be41c043cdbd9d15380940d5b03d8e849f6f7315fb05e939065265b90a60d",
+        "metadata": {}
+      },
+      {
+        "id": "34be8482-ce7e-4ff7-941f-b0482d1dc862",
+        "kind": "markdown",
+        "markdown": "Screen Inventory v1.0 — hoàn tất ở cấp tài liệu theo ủy quyền user (Đề xuất): 44 mobile logical screen families (37 core-related/4 S/3 G-TBD), 8 Web Admin families (4 core/3 S/1 C), 13 overlay patterns, 10 system/external surfaces, 9 background responsibilities và 12 shared states. 84 unique surface IDs; 88/88 User Flows, 83/83 MoSCoW items (W excluded), 34 existing VAL scenarios mapped. Không đồng nghĩa số route/artboard/implementation hoặc test passed. 5 destinations, User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 và MoSCoW không đổi. Wireframe Design tiếp theo, theo 6 batches tại [35 Azync Master Screen Inventory and Traceability](https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33). Brand production trước high-fidelity, source feasibility vẫn gate sớm; không chọn tech stack.",
+        "hash": "1f99bc15f329881a74a0b331bc2384a59845d20c86c5d1d592c9ff7d7a638a33",
+        "metadata": {}
+      },
+      {
+        "id": "a8f42f30-044a-41f0-abf3-f549a7628f0c",
+        "kind": "markdown",
+        "markdown": "# Final Product Design Handoff v2.1",
+        "hash": "5377f3d0f0d8abea457807521f0447b1e15cd92974060577ab5e8544f62500f0",
+        "metadata": {}
+      },
+      {
+        "id": "dc700f7a-ff71-4d83-b84d-6b6d6b16f587",
+        "kind": "markdown",
+        "markdown": "**Decision (28/11/2026):** User bỏ qua High-fidelity UI và Interactive High-fidelity Prototype. Wireframe v2.1 là baseline bố cục; UI refinement thực hiện trên Flutter. Không coi prototype là app đã kiểm thử. Onboarding sáu bước được duyệt riêng; không suy diễn thành visual approval toàn app. Technical feasibility vẫn là gate trước khóa stack/architecture và triển khai nghiệp vụ phụ thuộc.",
+        "hash": "9f9713679d22aba441039638bc128fa7c1f2afa253f222426bf223875b56fcf3",
+        "metadata": {}
+      },
+      {
+        "id": "9af67f89-ec0a-4e25-8718-a722305104fc",
+        "kind": "markdown",
+        "markdown": "## Authority và tài liệu bắt buộc",
+        "hash": "595a1387d843cfb4d1f5460e85fc331f243a68f85ae486727c09125d248cd4ac",
+        "metadata": {}
+      },
+      {
+        "id": "f8a66259-7333-4c84-9e3b-a497d9cd20a4",
+        "kind": "markdown",
+        "markdown": "| Phạm vi | Nguồn chính thức |\n|---|---|\n| Product scope | [36 Lean MVP](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) |\n| Flows, screen IDs, acceptance | [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd) |\n| Layout và onboarding | [38 Wireframe Specification](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) |\n| Visual reference | [39 Wireframe v2.1](https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585) |\n| Visual system | [13 Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9), [14 Tokens](https://chatgpt.com/space/page_bcf20becfb30819187bd30f06ed461ab), [15 Components](https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4), [16 Accessibility](https://chatgpt.com/space/page_2e97a82ca4e481919bdbd3dcbe828c6a) |\n| Brand | [22 Reference](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2), [23 Guidelines](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d), [24 Production](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf) |\n| Feasibility and unresolved decisions | [08 Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8), [11 Register](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9) |",
+        "hash": "19b5925c39eeb9ec755313988d1bee295c6284e2df5c574b55826c7059dbf160",
+        "metadata": {}
+      },
+      {
+        "id": "a9f9afef-00a7-4a45-b7fd-47feba8b48b1",
+        "kind": "markdown",
+        "markdown": "Authority phân theo domain, không lấy Page mới nhất ghi đè mọi thứ. Scope 36/37 và quyết định user mới hơn kiểm soát nghiệp vụ; 13–16 và 22–24 kiểm soát visual; 38 kiểm soát bố cục/hành vi chi tiết nếu không mâu thuẫn scope; 39 chỉ minh họa. Full MVP, 44 mobile/8 Admin, Stretch, English Should cũ là lịch sử; Lean VI only, LF-17 conditional, không mở rộng. Không sao chép HTML prototype. Nếu mâu thuẫn chưa được giải quyết, ghi issue và dừng phần liên quan, tiếp tục phần độc lập.",
+        "hash": "f22aaf789f58ae3bfad10e4936723e12738fa61a1cc42808ebf6c66d19d80aec",
+        "metadata": {}
+      },
+      {
+        "id": "512205f1-ce30-4917-9bd3-097b55075eba",
+        "kind": "markdown",
+        "markdown": "## Screen implementation matrix",
+        "hash": "a07f53c4a4018799c8abab0692da09db989799ea1342d00589986febea01b78d",
+        "metadata": {}
+      },
+      {
+        "id": "eef27202-9e47-4b72-80ba-c68f27ed549c",
+        "kind": "markdown",
+        "markdown": "| Screen family | Flow | Handoff trọng tâm |\n|---|---|---|\n| E01/E02/E04 | LF-01 | Session, login/register/verify/recovery, generic errors, link expiry, no Guest |\n| E03 | LF-02 | 6 bước đã duyệt, optional skip, checkpoint, explicit Agent consent, push riêng |\n| H01/N01 | LF-14 | Real run outcomes, zero/partial/fail, safe deep links, not duplicate feed |\n| J01/J02 | LF-04/06/12/17 | DB search/filter, canonical save, source status + provenance, evidence vs unknown, original source human only |\n| A01/A02 | LF-08/09/11 | Chat composer, context, history/new/delete; forms only scoped CV; no implicit execution |\n| A03/A04 | LF-07/09 | Real authorization, daily schedule, Run Now, pause/resume/revoke, criteria separate from Profile |\n| A05/A06 | LF-05/09 | Actual run stages/errors/results, bounded retry, no fabricated logs |\n| W01/W02/W03 | LF-10/11/12 | Capacity, 2 fixed templates, manual/AI approval, adaptable forms, edit/preview/save/PDF/overwrite |\n| W04/W05 | LF-12/13 | Shared CV flow, five Kit outputs, explicit consent/review, no automatic send |\n| W06/W07 | LF-13 | Saved/Applied canonical state, actual confirmation/date/docs, unknown allowed |\n| P01/P02/P03/P04/P05 | LF-03/15 | One goal, evidence/projects/experience, explicit save, no silent sync |\n| P06 | LF-01/15 | System/Light/Dark per device, VI, push, privacy/delete/signout |\n| Internal only | LF-16 | Protected observability, not a mobile route nor Admin UI |",
+        "hash": "ef3763a03ab1c1382926b46c70bbce2e99db2e09e6c779cd300bc25133f3ff29",
+        "metadata": {}
+      },
+      {
+        "id": "614721c1-3bad-4809-b118-ff6df21cfd34",
+        "kind": "markdown",
+        "markdown": "27 logical families; 35 illustrative artboards including 8 variants. Not route count. Prefix LS- as in Page37. LF-17 optional. Every feature task must reference canonical LS/LF/LV IDs. No separate implementation count implied.",
+        "hash": "ec846fdf6f50003e193147a3a7cfb78a344a5804022ca96a424c0ff7aaceebcb",
+        "metadata": {}
+      },
+      {
+        "id": "9838db49-0e08-4666-a542-55c747f8bbe4",
+        "kind": "markdown",
+        "markdown": "## App shell and state contract",
+        "hash": "0aa409c22bb72a853cac43226ccf93d5b63e675da6ae4bc9b0cfda698bc1315f",
+        "metadata": {}
+      },
+      {
+        "id": "6eeb6821-79a1-4112-860e-a32120ff715d",
+        "kind": "markdown",
+        "markdown": "Five destinations; Agent center 64/28/24 proposed pending constraints validation. Separate tab histories, preserve scroll/form state; focus tasks hide nav; keyboard must not overlap composer or CTA. Back returns origin, unsaved confirm, accessible fallback retains five destinations. Native system surfaces. Deep link must check session/onboarding/access/existence; safe fallback, no implicit writes. Root, Detail, Focused Task, Conversation patterns. Onboarding Welcome → Career Goal → Career Context → Meet Agent → Notifications → Ready; skip nonessential, return from Agent setup, no compulsory push. ",
+        "hash": "d0c4271a6e16d6ce0d101c75ac4fcaf00d238bbfe6e7ea4270b12b1ceaab3d10",
+        "metadata": {}
+      },
+      {
+        "id": "d55d73d6-f857-46a1-ade7-2a78ecfd176c",
+        "kind": "markdown",
+        "markdown": "Every applicable data surface defines initial loading, refresh with content retained, empty vs filtered no results, offline/error/retry, restricted, quota, unavailable/stale/partial, success and unsaved/conflict. Async writes show pending and confirmed outcome; reconcile timeout before retry, avoid duplication. No offline viewing promise. All error labels localized and accessible, safe to expose. Screen contract includes intent, entry/exit, data, components/tokens, actions, states, validation, permissions, back, semantics, test IDs. Use real data fixture variants, not mock success as proof.",
+        "hash": "357e979a6059f4a44a6745ad0f3de40f537a2297ed19870f52ba4efa7dd04ddb",
+        "metadata": {}
+      },
+      {
+        "id": "44d2c7b3-af52-42f7-89da-43fc59933495",
+        "kind": "markdown",
+        "markdown": "## Prototype discrepancy register",
+        "hash": "329734259855d2490c02f9b030880c03f5326b86b987b12dceaf6204f9cbf463",
+        "metadata": {}
+      },
+      {
+        "id": "a7d4fdde-3df7-474c-8e08-cc88f2e53a62",
+        "kind": "markdown",
+        "markdown": "| Gap in visual v2.1 | Implementation authority / disposition |\n|---|---|\n| Login/registration bypass mock verification | LF-01; actual gates required |\n| Navigation global history and static labels | Page38 + Page15; independent stacks, safe back, selected labels |\n| Agent setup and run history static | LF-05/07/09; real status, permission, pause/run/revoke |\n| Search/profile edits mock, no true saves | LF-03/04; DB-only search and explicit durable save |\n| One hardcoded CV question, sample preview | LF-10/11; variable question paths, manual fallback, actual PDF |\n| Kit demo save without CV approval | LF-12; capacity/approval and five deliverables before valid save |\n| No real quota, notification permission, account cleanup | LF-09/14/15; real guards and state |\n| No complete theme/text scale/a11y testing | A11Y-01–12 and actual device tests |",
+        "hash": "599074da805bfce69a19df3488fa3e4f08da791bbebacd271310374f250d0811",
+        "metadata": {}
+      },
+      {
+        "id": "bc7aaf35-5152-4ef0-a7e5-ff1e767fb6f7",
+        "kind": "markdown",
+        "markdown": "These are known visual prototype limitations, not approved product shortcuts. Do not recreate them. Wireframe does not need additional high-fidelity work; behavior gaps are implementation gates.",
+        "hash": "6a82149977f90a974ba099d09486ad9f5c286a6397760eb7eb6114471f015ab7",
+        "metadata": {}
+      },
+      {
+        "id": "e0d621f1-edcc-4536-9188-00191691568e",
+        "kind": "markdown",
+        "markdown": "## Coding Agent task contract and priority",
+        "hash": "cca090c5fb5b407947fec1f8a2c7b3b650fff366df4828086cdb1af0f8283c93",
+        "metadata": {}
+      },
+      {
+        "id": "a509de5a-29ff-4940-b30f-0d95b74e7c7c",
+        "kind": "markdown",
+        "markdown": "Read authoritative sources and relevant prior decisions, map task to LS/LF/LV; identify reusable components. Plan only slice in scope, enumerate applicable states and tests before coding; use primitive→semantic→component token aliases, centralized VI strings, Be Vietnam Pro UI, platform system controls, no arbitrary UI execution. Implement shared/adaptive/system components; no duplicated feature widgets. Preserve all human approval gates and data boundaries. Provide actual test commands/results, screenshot references when available, changed files, limitations, regressions and remaining TBD. No invented passing test. Escalate business/brand changes; numeric baseline adjustments must document rationale and evidence. Never treat placeholder brand assets as final.",
+        "hash": "b84006344ec066758185d584e6c2f8c243a920324bfaf53d4e5a7ee4e3789fad",
+        "metadata": {}
+      },
+      {
+        "id": "675c60bd-564d-42c4-a5f1-156cc54ee291",
+        "kind": "markdown",
+        "markdown": "Proposed package order for UI implementation after applicable feasibility: foundation/catalog + shell → auth/onboarding/profile → jobs/match → Agent/notifications → shared CV builder → Kit/Tracker → hardening. Parallelize only where contracts independent. Exact architecture/framework packages and work estimates remain technical-phase decisions.",
+        "hash": "d792d72b2817805dce819b0834bd89702073f4d55056efb88d2a6567fd1234a4",
+        "metadata": {}
+      },
+      {
+        "id": "856f2d36-805d-4853-8a91-dde9a52a2b84",
+        "kind": "markdown",
+        "markdown": "## Validation and Definition of Done",
+        "hash": "e7e270e08deea9e58ca8b93950fdbe7157257ab9df6a3da1a16422ad369887a7",
+        "metadata": {}
+      },
+      {
+        "id": "f9f11eba-3968-47b9-bbf9-1f26499078bb",
+        "kind": "markdown",
+        "markdown": "Use Page37 LV-01–22 unchanged as end-to-end acceptance; Page16 A11Y-01–12 and Page17 UI-01–13, Page24 BRAND-01–12. Every relevant screen checks theme, width 320/360/393/430 as proposed design samples, long Vietnamese, actual OS text scaling/default/large/max, keyboard/insets, back, focus, semantics, touch 48dp Android/44pt iOS, contrast 4.5 normal/3 qualifying large and essential controls, reduced motion, glass solid fallback. Android release gate; iOS adaptive rules retained, iOS release/testing not claimed. Component catalog specimens, automated widget/state/interaction checks, visual regression baselines from reviewed implementation (not HTML pixels), integration and actual-device usability/accessibility. Test matrix and tooling TBD; no certification or pass claims.",
+        "hash": "000c4e030bf20247bd68e1154483a3b5d89deefc89a5f6845b60ccde16c78d06",
+        "metadata": {}
+      },
+      {
+        "id": "d400ed2b-7fda-4c7a-982c-e3f4c1fb3ecc",
+        "kind": "markdown",
+        "markdown": "Evidence template: task + LS/LF/LV/A11Y IDs; build/version; device/OS/width/theme/locale/text scale; fixture and preconditions; steps; expected; actual; pass/fail/not run; evidence; bug/retest. No acceptance unless applicable criteria pass and no unresolved blocking issue. Test AI-specific permission, unknown evidence, malformed forms, skip/correct, quota races, timeout/retry, injection, no silent Profile update, no automated application. LV-22 protected internal operations not UI.",
+        "hash": "bcd6af0fcbb5e2bcd6f2ce7b737e21e40763199e96e4519f51bd6fa36f53ab43",
+        "metadata": {}
+      },
+      {
+        "id": "54f8c733-4ba1-4e01-97e2-469f8a0b4b6b",
+        "kind": "markdown",
+        "markdown": "## Remaining decisions and release gates",
+        "hash": "deb6b7b6f388d34646748c385084a3d73e14831acd225ee9dee255cebf8528e8",
+        "metadata": {}
+      },
+      {
+        "id": "1c9d622b-b014-49c0-9912-8b4ebdb94a13",
+        "kind": "markdown",
+        "markdown": "Production assets/vector approval and licenses before production use, legal/name availability before public release; dev placeholders explicitly temporary. Exact quota (5 illustrative), correction/retention/account deletion, CV PDF font/VI export, exact form schema/budgets, source rights/discovery accuracy/cost, provider/LLM/stack, device matrix and performance thresholds unresolved. Design tokens v0.1 numeric baseline pending test. English/iOS release/payment/admin/offline deferred. No invented decision to fill TBD. Technical feasibility first; P01/P02 discovery and extraction, P03 adaptive forms, P04 scheduled execution, P05 CV/PDF; see 08 for proposed benchmarks, not measured. ",
+        "hash": "e294fc96f78336937fa2893925d131da9b67796d50656e305f7e31f85be40faf",
+        "metadata": {}
+      },
+      {
+        "id": "285e45b0-d115-44ec-8414-2a702c7574a0",
+        "kind": "markdown",
+        "markdown": "## Research and review",
+        "hash": "d2331b2e39b47327c65f378629a2c7777de01d19d1824551a88630cc64062655",
+        "metadata": {}
+      },
+      {
+        "id": "8dda3451-ab46-4136-92af-96e7c5f0592e",
+        "kind": "markdown",
+        "markdown": "Existing primary references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Flutter accessibility](https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility), [Apple HIG Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Android accessibility](https://developer.android.com/guide/topics/ui/accessibility). Supplemental handoff research: [Practical Design Handoff Workflow](https://superdevresources.com/design-handoff-workflow-developers-designers/amp/) emphasizes inspectable behavior and component states; [UX design process](https://acmasoft.com/ux-design-process/) emphasizes state specifications and post-build review. These are supporting guidance, not additions to MVP. Review pass 1: old counts and high-fidelity gate superseded; pass 2: prototype limitations, scope precedence, English/Stretch and iOS release clarified; pass 3: acceptance evidence and unresolved gates separated from documentation readiness. No browser or device testing performed.",
+        "hash": "db5b7f1e66673e0e9a74bf3b09eec627f98a503ea0a3f73d3289c2d7e4486a2a",
+        "metadata": {}
+      },
+      {
+        "id": "af369b6f-9111-4516-bf6b-2c2b5e812e30",
+        "kind": "markdown",
+        "markdown": "**Handoff status:** documented baseline ready for technical feasibility and planning; UI implementation/release conditional on relevant gates. No high-fidelity deliverable required. Markdown/ZIP export remains separate, not yet produced.",
+        "hash": "2f1f1353c116b557a0092cf6e50db12267b3fc7abdb8238e89d19be44b93832d",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**CURRENT — Final Product Design Handoff v2.1 (28/11/2026).** User bỏ qua High-fidelity; dùng Wireframe v2.1 + Design Foundation v1.0 + Brand v1.1 + Lean MVP 36/37, kiểm tra UI trên Flutter. Phần v1.0 bên dưới là foundation/lịch sử; mục Final Product Design Handoff v2.1 cuối Page kiểm soát mọi xung đột scope, sequencing và readiness.\n\n**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc chọn stack. Nguồn nghiên cứu: [12 UI Design Foundation and Native Experience](https://chatgpt.com/space/page_da387d9045b4819183bc33c8097b67ee).\n\n# Workflow và authority\n\nSolo developer + Coding Agents; Android trước, iOS sau. Đọc Page 13 trước mọi UI task; Page 14 là nguồn token, 15 là component spec, 16 là quality gates. Đối chiếu Product Vision, Business Requirements, AI Agent Capabilities, MVP Scope, Decision Register trước khi thêm nghiệp vụ. Không chọn stack, không implement từ mockup minh họa, không tự suy đoán TBD.\n\n# Agent Requirements\n\nUI-01 — Đọc Design Guidelines trước khi triển khai UI.\n\nUI-02 — Kiểm tra Component Catalog trước khi tạo component.\n\nUI-03 — Không tự đổi brand identity.\n\nUI-04 — Không hardcode design tokens.\n\nUI-05 — Sử dụng Localization Configuration.\n\nUI-06 — Hỗ trợ Light/Dark cho mọi component.\n\nUI-07 — Kiểm tra Android/iOS variants.\n\nUI-08 — Tôn trọng OS text scaling.\n\nUI-09 — Không tạo hiệu ứng ngoài motion guidelines.\n\nUI-10 — Không mở rộng Glass Effect.\n\nUI-11 — Kiểm thử states và accessibility.\n\nUI-12 — Báo cáo ngoại lệ, xin duyệt thay đổi quy chuẩn.\n\nUI-13 — Không tự mở rộng MVP.\n\n# Definition of Done\n\n- Tuân thủ Design Tokens và Component Specification\n\n- Không hardcode thông số thiết kế/UI strings\n\n- Light/Dark đúng\n\n- Đầy đủ states phù hợp\n\n- Android/iOS đúng chiến lược\n\n- Contrast và touch target đạt tiêu chí\n\n- Screen reader và text scaling\n\n- Không overflow với nội dung dài\n\n- Reduce Motion theo OS\n\n- Material fallback khi cần\n\n- Specimen và kiểm thử trong Component Catalog\n\n- Không gây regression\n\n# Config và Catalog\n\nSingle Source of Truth: chia file config theo nhóm Colors/Themes, Typography, Spacing, Layout/Breakpoints, Shape, Sizing, Iconography, Elevation/Materials, Motion và Platform Overrides. Component tham chiếu primitive → semantic → component token; không lặp mã HEX, font size, radius, spacing hoặc thông số tương tác trực tiếp trên từng screen/component. Light/Dark và platform override chỉ thay đổi giá trị cần thiết; tránh duplication. Thay đổi token tại nguồn phải được phản ánh nhất quán ở component phụ thuộc. Đề xuất kiểm tra token usage và regression khi handoff. Tên file, format, folder, Flutter integration và công cụ chưa chọn; không mặc định remote config hay Admin theme editor. Các token v0.1 vẫn cần kiểm thử thiết bị thật và accessibility.\n\nCatalog kiểm tra từng component độc lập, Light/Dark, Android/iOS, applicable states, text scale/locale, focus/semantics, touch target, reduced motion, glass fallback và nội dung dài. Mỗi component có purpose, token aliases, variants, state rules, platform behavior, accessibility, do/don't và acceptance test. Dùng centralized configs, không hardcode giá trị lặp. Catalog là yêu cầu development, công cụ/package TBD. Không thêm feature mới chỉ vì component xuất hiện trong inventory.\n\n# Change control\n\nMỗi thay đổi có version, changelog, lý do, tác động, kết quả validation và quyết định duyệt. Numeric baseline v0.1 cho phép tinh chỉnh sau test; nếu thay đổi ràng buộc đã chốt phải xin duyệt. Khi tài liệu mâu thuẫn hoặc thiếu thông tin, báo TBD, không tự sửa nghiệp vụ.\n\n# Handoff export (đề xuất)\n\nKhi research hoàn tất, xuất Markdown theo từng Page, README/index, source links, decision register, changelog và agent instructions để đưa vào repository. Có thể đóng gói ZIP; chưa xuất bộ đầy đủ tại bước này. Không coi tài liệu là source code hay kiến trúc hoàn chỉnh. Tên file instruction, config format, folder structure và tooling chọn sau.\n\n# Brand Handoff v1.0\n\nĐọc Page 22–24 và tuân thủ BRAND-01–BRAND-12; manifest, approval và versioning bắt buộc. Brand Guidelines v1.1 (27/11/2026) đã chốt; AZ Fusion master/launcher, semi-custom Be Vietnam Pro wordmark, tagline Your career, in sync. Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval. Floating Agent và Chat Avatar dùng approved robot glyph, không dùng AZ Fusion độc lập; primary colors, 64/28/24 baseline, label/selected semantics, native behavior và IA giữ nguyên. Static logo, status riêng. Production assets/validation/legal clearance chưa hoàn thành; hoàn thiện trước High-fidelity UI. User Journey & User Flows tiếp theo.\n\n- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)\n\n- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)\n\n- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)\n\n# Screen Inventory reference\n\nScreen Inventory v1.0 — hoàn tất ở cấp tài liệu theo ủy quyền user (Đề xuất): 44 mobile logical screen families (37 core-related/4 S/3 G-TBD), 8 Web Admin families (4 core/3 S/1 C), 13 overlay patterns, 10 system/external surfaces, 9 background responsibilities và 12 shared states. 84 unique surface IDs; 88/88 User Flows, 83/83 MoSCoW items (W excluded), 34 existing VAL scenarios mapped. Không đồng nghĩa số route/artboard/implementation hoặc test passed. 5 destinations, User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 và MoSCoW không đổi. Wireframe Design tiếp theo, theo 6 batches tại [35 Azync Master Screen Inventory and Traceability](https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33). Brand production trước high-fidelity, source feasibility vẫn gate sớm; không chọn tech stack.\n\n# Final Product Design Handoff v2.1\n\n**Decision (28/11/2026):** User bỏ qua High-fidelity UI và Interactive High-fidelity Prototype. Wireframe v2.1 là baseline bố cục; UI refinement thực hiện trên Flutter. Không coi prototype là app đã kiểm thử. Onboarding sáu bước được duyệt riêng; không suy diễn thành visual approval toàn app. Technical feasibility vẫn là gate trước khóa stack/architecture và triển khai nghiệp vụ phụ thuộc.\n\n## Authority và tài liệu bắt buộc\n\n| Phạm vi | Nguồn chính thức |\n|---|---|\n| Product scope | [36 Lean MVP](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) |\n| Flows, screen IDs, acceptance | [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd) |\n| Layout và onboarding | [38 Wireframe Specification](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) |\n| Visual reference | [39 Wireframe v2.1](https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585) |\n| Visual system | [13 Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9), [14 Tokens](https://chatgpt.com/space/page_bcf20becfb30819187bd30f06ed461ab), [15 Components](https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4), [16 Accessibility](https://chatgpt.com/space/page_2e97a82ca4e481919bdbd3dcbe828c6a) |\n| Brand | [22 Reference](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2), [23 Guidelines](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d), [24 Production](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf) |\n| Feasibility and unresolved decisions | [08 Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8), [11 Register](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9) |\n\nAuthority phân theo domain, không lấy Page mới nhất ghi đè mọi thứ. Scope 36/37 và quyết định user mới hơn kiểm soát nghiệp vụ; 13–16 và 22–24 kiểm soát visual; 38 kiểm soát bố cục/hành vi chi tiết nếu không mâu thuẫn scope; 39 chỉ minh họa. Full MVP, 44 mobile/8 Admin, Stretch, English Should cũ là lịch sử; Lean VI only, LF-17 conditional, không mở rộng. Không sao chép HTML prototype. Nếu mâu thuẫn chưa được giải quyết, ghi issue và dừng phần liên quan, tiếp tục phần độc lập.\n\n## Screen implementation matrix\n\n| Screen family | Flow | Handoff trọng tâm |\n|---|---|---|\n| E01/E02/E04 | LF-01 | Session, login/register/verify/recovery, generic errors, link expiry, no Guest |\n| E03 | LF-02 | 6 bước đã duyệt, optional skip, checkpoint, explicit Agent consent, push riêng |\n| H01/N01 | LF-14 | Real run outcomes, zero/partial/fail, safe deep links, not duplicate feed |\n| J01/J02 | LF-04/06/12/17 | DB search/filter, canonical save, source status + provenance, evidence vs unknown, original source human only |\n| A01/A02 | LF-08/09/11 | Chat composer, context, history/new/delete; forms only scoped CV; no implicit execution |\n| A03/A04 | LF-07/09 | Real authorization, daily schedule, Run Now, pause/resume/revoke, criteria separate from Profile |\n| A05/A06 | LF-05/09 | Actual run stages/errors/results, bounded retry, no fabricated logs |\n| W01/W02/W03 | LF-10/11/12 | Capacity, 2 fixed templates, manual/AI approval, adaptable forms, edit/preview/save/PDF/overwrite |\n| W04/W05 | LF-12/13 | Shared CV flow, five Kit outputs, explicit consent/review, no automatic send |\n| W06/W07 | LF-13 | Saved/Applied canonical state, actual confirmation/date/docs, unknown allowed |\n| P01/P02/P03/P04/P05 | LF-03/15 | One goal, evidence/projects/experience, explicit save, no silent sync |\n| P06 | LF-01/15 | System/Light/Dark per device, VI, push, privacy/delete/signout |\n| Internal only | LF-16 | Protected observability, not a mobile route nor Admin UI |\n\n27 logical families; 35 illustrative artboards including 8 variants. Not route count. Prefix LS- as in Page37. LF-17 optional. Every feature task must reference canonical LS/LF/LV IDs. No separate implementation count implied.\n\n## App shell and state contract\n\nFive destinations; Agent center 64/28/24 proposed pending constraints validation. Separate tab histories, preserve scroll/form state; focus tasks hide nav; keyboard must not overlap composer or CTA. Back returns origin, unsaved confirm, accessible fallback retains five destinations. Native system surfaces. Deep link must check session/onboarding/access/existence; safe fallback, no implicit writes. Root, Detail, Focused Task, Conversation patterns. Onboarding Welcome → Career Goal → Career Context → Meet Agent → Notifications → Ready; skip nonessential, return from Agent setup, no compulsory push. \n\nEvery applicable data surface defines initial loading, refresh with content retained, empty vs filtered no results, offline/error/retry, restricted, quota, unavailable/stale/partial, success and unsaved/conflict. Async writes show pending and confirmed outcome; reconcile timeout before retry, avoid duplication. No offline viewing promise. All error labels localized and accessible, safe to expose. Screen contract includes intent, entry/exit, data, components/tokens, actions, states, validation, permissions, back, semantics, test IDs. Use real data fixture variants, not mock success as proof.\n\n## Prototype discrepancy register\n\n| Gap in visual v2.1 | Implementation authority / disposition |\n|---|---|\n| Login/registration bypass mock verification | LF-01; actual gates required |\n| Navigation global history and static labels | Page38 + Page15; independent stacks, safe back, selected labels |\n| Agent setup and run history static | LF-05/07/09; real status, permission, pause/run/revoke |\n| Search/profile edits mock, no true saves | LF-03/04; DB-only search and explicit durable save |\n| One hardcoded CV question, sample preview | LF-10/11; variable question paths, manual fallback, actual PDF |\n| Kit demo save without CV approval | LF-12; capacity/approval and five deliverables before valid save |\n| No real quota, notification permission, account cleanup | LF-09/14/15; real guards and state |\n| No complete theme/text scale/a11y testing | A11Y-01–12 and actual device tests |\n\nThese are known visual prototype limitations, not approved product shortcuts. Do not recreate them. Wireframe does not need additional high-fidelity work; behavior gaps are implementation gates.\n\n## Coding Agent task contract and priority\n\nRead authoritative sources and relevant prior decisions, map task to LS/LF/LV; identify reusable components. Plan only slice in scope, enumerate applicable states and tests before coding; use primitive→semantic→component token aliases, centralized VI strings, Be Vietnam Pro UI, platform system controls, no arbitrary UI execution. Implement shared/adaptive/system components; no duplicated feature widgets. Preserve all human approval gates and data boundaries. Provide actual test commands/results, screenshot references when available, changed files, limitations, regressions and remaining TBD. No invented passing test. Escalate business/brand changes; numeric baseline adjustments must document rationale and evidence. Never treat placeholder brand assets as final.\n\nProposed package order for UI implementation after applicable feasibility: foundation/catalog + shell → auth/onboarding/profile → jobs/match → Agent/notifications → shared CV builder → Kit/Tracker → hardening. Parallelize only where contracts independent. Exact architecture/framework packages and work estimates remain technical-phase decisions.\n\n## Validation and Definition of Done\n\nUse Page37 LV-01–22 unchanged as end-to-end acceptance; Page16 A11Y-01–12 and Page17 UI-01–13, Page24 BRAND-01–12. Every relevant screen checks theme, width 320/360/393/430 as proposed design samples, long Vietnamese, actual OS text scaling/default/large/max, keyboard/insets, back, focus, semantics, touch 48dp Android/44pt iOS, contrast 4.5 normal/3 qualifying large and essential controls, reduced motion, glass solid fallback. Android release gate; iOS adaptive rules retained, iOS release/testing not claimed. Component catalog specimens, automated widget/state/interaction checks, visual regression baselines from reviewed implementation (not HTML pixels), integration and actual-device usability/accessibility. Test matrix and tooling TBD; no certification or pass claims.\n\nEvidence template: task + LS/LF/LV/A11Y IDs; build/version; device/OS/width/theme/locale/text scale; fixture and preconditions; steps; expected; actual; pass/fail/not run; evidence; bug/retest. No acceptance unless applicable criteria pass and no unresolved blocking issue. Test AI-specific permission, unknown evidence, malformed forms, skip/correct, quota races, timeout/retry, injection, no silent Profile update, no automated application. LV-22 protected internal operations not UI.\n\n## Remaining decisions and release gates\n\nProduction assets/vector approval and licenses before production use, legal/name availability before public release; dev placeholders explicitly temporary. Exact quota (5 illustrative), correction/retention/account deletion, CV PDF font/VI export, exact form schema/budgets, source rights/discovery accuracy/cost, provider/LLM/stack, device matrix and performance thresholds unresolved. Design tokens v0.1 numeric baseline pending test. English/iOS release/payment/admin/offline deferred. No invented decision to fill TBD. Technical feasibility first; P01/P02 discovery and extraction, P03 adaptive forms, P04 scheduled execution, P05 CV/PDF; see 08 for proposed benchmarks, not measured. \n\n## Research and review\n\nExisting primary references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Flutter accessibility](https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility), [Apple HIG Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Android accessibility](https://developer.android.com/guide/topics/ui/accessibility). Supplemental handoff research: [Practical Design Handoff Workflow](https://superdevresources.com/design-handoff-workflow-developers-designers/amp/) emphasizes inspectable behavior and component states; [UX design process](https://acmasoft.com/ux-design-process/) emphasizes state specifications and post-build review. These are supporting guidance, not additions to MVP. Review pass 1: old counts and high-fidelity gate superseded; pass 2: prototype limitations, scope precedence, English/Stretch and iOS release clarified; pass 3: acceptance evidence and unresolved gates separated from documentation readiness. No browser or device testing performed.\n\n**Handoff status:** documented baseline ready for technical feasibility and planning; UI implementation/release conditional on relevant gates. No high-fidelity deliverable required. Markdown/ZIP export remains separate, not yet produced.",
+    "page_id": "page_eafe7d9215a88191933e04fd6ccb1388"
+  }
+}

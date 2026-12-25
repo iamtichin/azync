@@ -1,0 +1,256 @@
+{
+  "metadata": {
+    "page_id": "page_1bf26eebc97c81918f58c611cf751cd4",
+    "layout": "document",
+    "symbol": null,
+    "title": "15 Azync Adaptive Component Specification",
+    "preview": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc ch",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV8xYmYyNmVlYmM5N2M4MTkxOGY1OGM2MTFjZjc1MWNkNA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_1bf26eebc97c81918f58c611cf751cd4",
+    "position": 1392778977361920,
+    "created_at": "2026-11-25T16:31:20.481687Z",
+    "updated_at": "2026-11-26T19:40:57.430175Z",
+    "deleted_at": null,
+    "current_sequence": 2,
+    "projection_through_sequence": 2,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "15 Azync Adaptive Component Specification",
+    "title_hash": "15ae34219e91adce5231dcd41517f37c864346ed10abffad3c8ae76ee348706e",
+    "blocks": [
+      {
+        "id": "467f7a9c-86fa-45e8-b3e0-71a3a6f04538",
+        "kind": "markdown",
+        "markdown": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc chọn stack. Nguồn nghiên cứu: [12 UI Design Foundation and Native Experience](https://chatgpt.com/space/page_da387d9045b4819183bc33c8097b67ee).",
+        "hash": "ce997ea01a59124e3f252cc8326e26fb2034796b2d92d2ad3e1bf9606a908327",
+        "metadata": {}
+      },
+      {
+        "id": "38cc8024-d051-47d1-82ea-c90620b5cffa",
+        "kind": "markdown",
+        "markdown": "# Adaptive Component System — Step 08",
+        "hash": "e611ae1f412f9af2e18a3f7b5ad20464fc952417c18bae02eb2137f022bd85e5",
+        "metadata": {}
+      },
+      {
+        "id": "af61fb2c-3dc5-4549-8b33-870c4ab60e51",
+        "kind": "markdown",
+        "markdown": "**Đã chốt:** Shared + Adaptive + System Components; button Primary/Secondary/Outline/Ghost/Destructive/Icon; label ngoài input; tonal search radius 16; iOS Floating Glass và Android Glass gần mép dưới, iOS selected capsule/Android active indicator cùng Muted Violet; Standard/Large Title app bar; adaptive dialog/sheet/menu; adaptive switch/picker/slider, shared filter chips và selection khi phù hợp; tonal/outlined cards và flat list; user neutral bubble, Agent content-first không bubble; tonal composer radius 16, send accent; Component Catalog khi development. Bổ sung: AI Agent control nổi đè trên navigation, dùng primary color. Step 09 xác nhận tên Azync — AI Career Agent; không đổi tên Space.",
+        "hash": "a61c74b80f4c5adb6e0f351f68fbdc70a96881f8e5143086a997867d0b80d6cd",
+        "metadata": {}
+      },
+      {
+        "id": "11b942ef-43b5-4de6-98d4-9e51650a2550",
+        "kind": "markdown",
+        "markdown": "## Component Guidelines",
+        "hash": "6f7394f5420d55efe7489f4b50a6961ddfd6e574be53d36cbcb953bc6b0a93dd",
+        "metadata": {}
+      },
+      {
+        "id": "5d315d5e-50b2-4e81-b5ef-4b6c04efd773",
+        "kind": "markdown",
+        "markdown": "| Nhóm | Components và quy tắc |\n|---|---|\n| Shared | Button, Input, Search, Card, List, Chip, Job/CV Card, Match Indicator, Chat Message/Composer, Quota/Agent Stage Indicator; cùng Be Vietnam Pro, Lucide, semantic tokens |\n| Adaptive | Bottom Navigation, App Bar, Dialog, Sheet, Menu, Switch, Picker, Slider, Refresh, Activity Indicator; giữ interaction và conventions OS |\n| System | Keyboard, permission dialog, file picker, share sheet khi có nghiệp vụ, system bars, text selection; giữ native behavior/font |",
+        "hash": "d39d0862c3343e2aac15645a1a807944ece136dd930787df8134d1a7adaacedd",
+        "metadata": {}
+      },
+      {
+        "id": "ee9554e1-3aa9-4c0d-ba7e-bd28d753b974",
+        "kind": "markdown",
+        "markdown": "Button không shadow, radius 16, primary solid brand; secondary tonal, outline border.control, ghost neutral, destructive error semantics, icon target 44 iOS/48 Android. State default/pressed/focused/loading/disabled và selected/error khi áp dụng; ngăn duplicate submit, giữ label rõ. Input external persistent label, radius 16, base 56 đề xuất, focus accent, error text + border, native keyboard/selection. Tonal Search radius 16, base 48 đề xuất. Không dùng placeholder thay label.",
+        "hash": "37d4946881b2b2a08b27c0ebeaca77f5d65c6da556aa9cb36f657e783e8d8d8b",
+        "metadata": {}
+      },
+      {
+        "id": "91b21e50-e63e-488e-983f-f1233ec24de5",
+        "kind": "markdown",
+        "markdown": "Tonal card/outlined card/flat list tùy nghiệp vụ, radius 16 cho card, không shadow/gradient/glass; Job Matching monochrome text + icon. Chat user neutral bubble, Agent content-first, recommended job dùng shared component. Composer tonal radius 16, send accent; không tự bổ sung upload/rich approval cards/streaming ngoài scope đã chốt. Xác nhận hành động quan trọng giữ nguyên nghiệp vụ, entry point cụ thể TBD. Loading dùng neutral pulse skeleton hoặc activity theo Step 07.",
+        "hash": "913fd71d8d4846272755c744bb3b10af80eab175004365ffe8d64efa7b0a88a1",
+        "metadata": {}
+      },
+      {
+        "id": "6cf911d0-45ed-46a6-9aa5-36eea8404bf1",
+        "kind": "markdown",
+        "markdown": "## Navigation và Floating Agent Control",
+        "hash": "01393f212b5e321a76b70c12fd7badc28f9f07f679f8d1ea44418db6e3de7165",
+        "metadata": {}
+      },
+      {
+        "id": "513f1040-f404-4b0f-97ec-85d625a27340",
+        "kind": "markdown",
+        "markdown": "Giữ 5 destinations Home, Jobs, Agent, Workspace, Profile. iOS glass floating inset; Android glass gần mép dưới; shared frosted violet tint và automatic solid fallback. 4 tab thường: iOS capsule selected, Android active indicator, accent + label/state. Agent nổi đè thanh navigation dùng solid brand.primary + brand.onPrimary; không gradient, không shadow mặc định (đề xuất). Đề xuất center-docked control thay vị trí Agent giữa, không thêm destination thứ sáu, label Agent và selected semantics riêng dù nền luôn primary. Tap mở Agent Chat, không tự Run Now hoặc thực thi Agent; giữ state/scroll khi đổi tab. Không che nội dung, không chồng touch targets, tôn trọng safe/system/keyboard insets, focus order và back gestures. Visibility khi keyboard/modal, responsive fallback với màn hẹp/text lớn, exact label/icon và shape cuối TBD qua UX testing. Branding v1.1: dùng Agent Symbol đã duyệt tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2); vector production chưa duyệt. Không dùng trực tiếp AZ Fusion thay robot hoặc tự vẽ final.",
+        "hash": "5c70b190a74dfc5daeccb6687d225ee8b242521f4716f64e287ae2d8d640ba71",
+        "metadata": {}
+      },
+      {
+        "id": "1deeb702-034a-40dc-bd85-ffb8cd89baf9",
+        "kind": "markdown",
+        "markdown": "| Token đề xuất | Giá trị |\n|---|---|\n| agentNav.position | Center |\n| agentNav.size | 64 logical units |\n| agentNav.iconSize | 28 |\n| agentNav.radius | radius.full |\n| agentNav.overlap | 24 |\n| agentNav.background | brand.primary |\n| agentNav.foreground | brand.onPrimary |\n| agentNav.feedback | iOS highlight / Android ripple |\n| agentNav.asset | Approved Agent Symbol reference; production glyph TBD |",
+        "hash": "d0cb6e34d22b72ec7d20b07c6e44c3d94364a9293503f9e1b38d1de935260e48",
+        "metadata": {}
+      },
+      {
+        "id": "3a672588-ff8c-4a02-89e3-2603f3bc37fd",
+        "kind": "markdown",
+        "markdown": "App bar Standard/Large Title thích ứng OS, back icon và title alignment theo context, collapsible khi phù hợp. Dialog/sheet/menu giữ nội dung/rules, presentation theo platform; modal thông thường solid, glass chỉ navigation/floating controls. Destructive/CV overwrite phải xác nhận theo business rules; không hạ quyền xác nhận. Switch/picker/slider adaptive, shared filter chips, state accessible, native haptic mặc định. Các thông số size và mapping là đề xuất, không phải screen spec.",
+        "hash": "0ab543283602ca4d95e1e15614f30b83db27199b76a5e2244c404fcf6d30d282",
+        "metadata": {}
+      },
+      {
+        "id": "2cf79c49-609f-4491-a7b9-f40f19e629cc",
+        "kind": "markdown",
+        "markdown": "## Component Catalog — yêu cầu phát triển",
+        "hash": "a538fe997d983f049039c833318261bc472e58eeb01077b9710da15cb53be7f6",
+        "metadata": {}
+      },
+      {
+        "id": "63e3c823-ea43-4279-9f96-833d64c80c9e",
+        "kind": "markdown",
+        "markdown": "| Group | Inventory đề xuất |\n|---|---|\n| Foundations | Typography, Icon, Divider, Surface, Skeleton, Activity Indicator |\n| Actions | Button variants, Icon Button, Menu Action |\n| Inputs | Text/Password/Search Field, Text Area, Checkbox, Radio, Switch, Slider, Picker, Filter Chip |\n| Navigation | Bottom Navigation, Floating Agent, Standard/Large Title App Bar, Segmented Control, Tabs |\n| Overlays | Bottom Sheet, Dialog, Action Menu, Popover, Snackbar |\n| Content | Tonal/Outlined Card, Flat List Item, Avatar, Empty/Error State |\n| Domain | Job Card, CV Card, Match Indicator, Agent Stage Indicator, Chat Message, Composer, Quota Indicator |",
+        "hash": "9d0efd342d172204534b35176d6482e229720e756739a206b100efe495f3470f",
+        "metadata": {}
+      },
+      {
+        "id": "e94adcbc-c84e-42cd-ab29-f993eafb4acc",
+        "kind": "markdown",
+        "markdown": "Catalog kiểm tra từng component độc lập, Light/Dark, Android/iOS, applicable states, text scale/locale, focus/semantics, touch target, reduced motion, glass fallback và nội dung dài. Mỗi component có purpose, token aliases, variants, state rules, platform behavior, accessibility, do/don't và acceptance test. Dùng centralized configs, không hardcode giá trị lặp. Catalog là yêu cầu development, công cụ/package TBD. Không thêm feature mới chỉ vì component xuất hiện trong inventory.",
+        "hash": "e837268bcbf3dc247702e26c67be7c1cb1e3a46c56832d63d98fe0d376ccc6f2",
+        "metadata": {}
+      },
+      {
+        "id": "89f3dd82-9f42-431f-b5e8-6f6bb3279da7",
+        "kind": "markdown",
+        "markdown": "# Component states và acceptance",
+        "hash": "22c0c72c1bb62235736b72ff1379eab531ec5230ce66cddcef41e2a2bb6f9fa0",
+        "metadata": {}
+      },
+      {
+        "id": "8835a918-c58a-4c4a-bd07-bf3800c60b75",
+        "kind": "markdown",
+        "markdown": "Button: default, pressed, focus, loading, disabled; loading chặn duplicate submit. Input: default, focus, filled, error, disabled, read-only khi nghiệp vụ yêu cầu; label ngoài, helper/error text, native keyboard/selection. Cards/list: default, pressed/focus khi tương tác, selected khi phù hợp, loading/error theo dữ liệu. Selection controls: default/selected/disabled/focus; state không chỉ dựa màu. Icon-only cần semantic label. Không thêm nghiệp vụ chỉ vì có component.",
+        "hash": "1cdf780e89557051e8d2fbea871c29da71bd216687dd55bc1c5f6a266bff20c4",
+        "metadata": {}
+      },
+      {
+        "id": "4fe0882b-81b9-46a0-b124-c3f8240c5c73",
+        "kind": "markdown",
+        "markdown": "# Platform interaction",
+        "hash": "ee1cfcfdbba215dd98a49fd7cde876120adf26d1638f806cbaf3be48bbb269ad",
+        "metadata": {}
+      },
+      {
+        "id": "c09333da-fd50-4514-bc40-0f2f5906d1eb",
+        "kind": "markdown",
+        "markdown": "## Gesture và Haptic Guidelines",
+        "hash": "bfca105d0e1f9fab439c0e5c29fad15608c332e4d752c6d6aa8ccfe6670ef01b",
+        "metadata": {}
+      },
+      {
+        "id": "c975ab27-648f-410d-8b2b-e3f8ffd00b65",
+        "kind": "markdown",
+        "markdown": "| Behavior | iOS | Android |\n|---|---|---|\n| Scroll | Native-style bouncing | Clamping/overscroll theo OS |\n| Back | Interactive edge swipe khi route hỗ trợ | System Back/Predictive Back khi hỗ trợ |\n| Transition | Platform default phù hợp | Platform default phù hợp |\n| Press | Highlight | Ripple/state layer |\n| Haptic | Native default only | Native default only |\n| Refresh | Platform-adaptive | Platform-adaptive |",
+        "hash": "18eebc5ee107ad73fd26824535e2bf03534f4393bfa4289c8db29b6060972758",
+        "metadata": {}
+      },
+      {
+        "id": "2f2a1257-c68c-4526-a84f-4b820b31e756",
+        "kind": "markdown",
+        "markdown": "Không thêm haptic thủ công cho save/copy/tab/success nếu control không tự cung cấp; không ép vibration, tôn trọng hệ thống. Gesture gắn với chuyển cảnh phải có khả năng cancel/interrupt, giữ scroll position và state khi back; tránh chiếm cạnh system gesture, xử lý keyboard và unsaved edits; xác nhận destructive/Agent write theo nghiệp vụ, không dùng gesture làm đường duy nhất. Pull-to-refresh chỉ tải lại dữ liệu hiện có, không tự khởi chạy Agent. Batch fade chỉ áp dụng nhóm mới, không animate lại toàn danh sách khi rebuild/scroll; không delay để chờ hiệu ứng.",
+        "hash": "2577eaa8fb6ddfe4df0474251f0ea413c931d7c54542df66c0b6031ebcf44da9",
+        "metadata": {}
+      },
+      {
+        "id": "b11dc458-724b-4a54-9696-c570920b9b93",
+        "kind": "markdown",
+        "markdown": "## Agent state feedback",
+        "hash": "89f5e186a1b32d12bdf7b1a976c76a19f756074e0d3fcfcc5f89264b309aaafc",
+        "metadata": {}
+      },
+      {
+        "id": "da91dffa-ef8e-4a94-8885-0ced4a62dc71",
+        "kind": "markdown",
+        "markdown": "Hiển thị từng giai đoạn xử lý dựa trên sự kiện thực được backend cung cấp (ví dụ truy vấn DB, tìm nguồn được phép, phân tích JD, matching, hoàn tất), không mặc định đây là pipeline cố định. Nếu chưa có dữ liệu stage, dùng status text + indeterminate activity; không tự tạo phần trăm hoặc thời gian còn lại. Phân biệt waiting/running/success/no results/failure/paused theo trạng thái thật; lỗi có hướng dẫn retry nếu phù hợp. Không tiết lộ chain-of-thought, raw prompts, PII, log nội bộ; chỉ trình bày trạng thái nghiệp vụ an toàn. Streaming khi hỗ trợ, tránh animation từng ký tự giả lập; accessibility announcement không lặp quá mức. Không thay đổi quyền Agent đã chốt.",
+        "hash": "a278bd1d07fa1437ea60a10516571716218f898a814d2358a95fb05ba851411f",
+        "metadata": {}
+      },
+      {
+        "id": "e7fe5b19-9971-40e3-aa56-cc871b24a030",
+        "kind": "markdown",
+        "markdown": "# Open decisions",
+        "hash": "88d65cc1e5925d5910d5924691dbbbb122a78cb53eb612a2f39e6e9295d6e741",
+        "metadata": {}
+      },
+      {
+        "id": "f720b246-e654-4dfc-874e-a6e35fa5c3b0",
+        "kind": "markdown",
+        "markdown": "Exact floating control dimensions/placement, selected icon, keyboard visibility, large-text fallback implementation, component package, catalog tooling và naming availability TBD. Step 09 đã chốt nguyên tắc accessibility và theme; tên Azync đã chọn. Không thiết kế screen/wireframe/tech stack tại đây.",
+        "hash": "72bbde8ae1ad5f6ac748fba3b5c926bc4360ff18432d5450d9be21977b971dab",
+        "metadata": {}
+      },
+      {
+        "id": "e5e23623-cc49-4c80-a319-38c1e9479040",
+        "kind": "markdown",
+        "markdown": "Catalog bắt buộc kiểm tra states, theme, OS, accessibility và token reuse. Chưa chọn package, không phải screen inventory.",
+        "hash": "821315100a437c0c162ec8d159b5670dd7c47d6bb902c3d4b454e44912550663",
+        "metadata": {}
+      },
+      {
+        "id": "7308fe95-34df-427d-914a-ca8c0f37cff3",
+        "kind": "markdown",
+        "markdown": "# Branding v1.1 — asset mapping",
+        "hash": "f0662e2cc18039da8a09fd287090b5d4419456ae50bb91ae97593a70a5a8bde9",
+        "metadata": {}
+      },
+      {
+        "id": "8774792e-9706-4d3c-87e3-9e45c498c656",
+        "kind": "markdown",
+        "markdown": "Brand Guidelines v1.1 (27/11/2026) đã chốt; AZ Fusion master/launcher, semi-custom Be Vietnam Pro wordmark, tagline Your career, in sync. Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval. Floating Agent và Chat Avatar dùng approved robot glyph, không dùng AZ Fusion độc lập; primary colors, 64/28/24 baseline, label/selected semantics, native behavior và IA giữ nguyên. Static logo, status riêng. Production assets/validation/legal clearance chưa hoàn thành; hoàn thiện trước High-fidelity UI. User Journey & User Flows tiếp theo.",
+        "hash": "4b3358c5dd72413849d500bbd37ed8b55a363179bf4c4b4f097354ef17addc37",
+        "metadata": {}
+      },
+      {
+        "id": "d147f155-3a29-468b-b4e2-13d136e16d46",
+        "kind": "markdown",
+        "markdown": "- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)",
+        "hash": "0fb9fa18815992e5dca1b268929bb6c8687c1f3e1912ed539b0fa58acfebfde1",
+        "metadata": {}
+      },
+      {
+        "id": "e6c9e3e0-9861-4bcd-a5db-dac0a8856187",
+        "kind": "markdown",
+        "markdown": "- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)",
+        "hash": "22f350198207326f9d1d105db37d05a65f071e663908b1b26ee57b441ad7bafa",
+        "metadata": {}
+      },
+      {
+        "id": "88d88419-b22d-4e8c-8d05-e941563ebbd9",
+        "kind": "markdown",
+        "markdown": "- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+        "hash": "c06f9f63625eb8fb6df9c7d658f1fac0b000a32e279e73b47ff0ebe2dce67d0a",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc chọn stack. Nguồn nghiên cứu: [12 UI Design Foundation and Native Experience](https://chatgpt.com/space/page_da387d9045b4819183bc33c8097b67ee).\n\n# Adaptive Component System — Step 08\n\n**Đã chốt:** Shared + Adaptive + System Components; button Primary/Secondary/Outline/Ghost/Destructive/Icon; label ngoài input; tonal search radius 16; iOS Floating Glass và Android Glass gần mép dưới, iOS selected capsule/Android active indicator cùng Muted Violet; Standard/Large Title app bar; adaptive dialog/sheet/menu; adaptive switch/picker/slider, shared filter chips và selection khi phù hợp; tonal/outlined cards và flat list; user neutral bubble, Agent content-first không bubble; tonal composer radius 16, send accent; Component Catalog khi development. Bổ sung: AI Agent control nổi đè trên navigation, dùng primary color. Step 09 xác nhận tên Azync — AI Career Agent; không đổi tên Space.\n\n## Component Guidelines\n\n| Nhóm | Components và quy tắc |\n|---|---|\n| Shared | Button, Input, Search, Card, List, Chip, Job/CV Card, Match Indicator, Chat Message/Composer, Quota/Agent Stage Indicator; cùng Be Vietnam Pro, Lucide, semantic tokens |\n| Adaptive | Bottom Navigation, App Bar, Dialog, Sheet, Menu, Switch, Picker, Slider, Refresh, Activity Indicator; giữ interaction và conventions OS |\n| System | Keyboard, permission dialog, file picker, share sheet khi có nghiệp vụ, system bars, text selection; giữ native behavior/font |\n\nButton không shadow, radius 16, primary solid brand; secondary tonal, outline border.control, ghost neutral, destructive error semantics, icon target 44 iOS/48 Android. State default/pressed/focused/loading/disabled và selected/error khi áp dụng; ngăn duplicate submit, giữ label rõ. Input external persistent label, radius 16, base 56 đề xuất, focus accent, error text + border, native keyboard/selection. Tonal Search radius 16, base 48 đề xuất. Không dùng placeholder thay label.\n\nTonal card/outlined card/flat list tùy nghiệp vụ, radius 16 cho card, không shadow/gradient/glass; Job Matching monochrome text + icon. Chat user neutral bubble, Agent content-first, recommended job dùng shared component. Composer tonal radius 16, send accent; không tự bổ sung upload/rich approval cards/streaming ngoài scope đã chốt. Xác nhận hành động quan trọng giữ nguyên nghiệp vụ, entry point cụ thể TBD. Loading dùng neutral pulse skeleton hoặc activity theo Step 07.\n\n## Navigation và Floating Agent Control\n\nGiữ 5 destinations Home, Jobs, Agent, Workspace, Profile. iOS glass floating inset; Android glass gần mép dưới; shared frosted violet tint và automatic solid fallback. 4 tab thường: iOS capsule selected, Android active indicator, accent + label/state. Agent nổi đè thanh navigation dùng solid brand.primary + brand.onPrimary; không gradient, không shadow mặc định (đề xuất). Đề xuất center-docked control thay vị trí Agent giữa, không thêm destination thứ sáu, label Agent và selected semantics riêng dù nền luôn primary. Tap mở Agent Chat, không tự Run Now hoặc thực thi Agent; giữ state/scroll khi đổi tab. Không che nội dung, không chồng touch targets, tôn trọng safe/system/keyboard insets, focus order và back gestures. Visibility khi keyboard/modal, responsive fallback với màn hẹp/text lớn, exact label/icon và shape cuối TBD qua UX testing. Branding v1.1: dùng Agent Symbol đã duyệt tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2); vector production chưa duyệt. Không dùng trực tiếp AZ Fusion thay robot hoặc tự vẽ final.\n\n| Token đề xuất | Giá trị |\n|---|---|\n| agentNav.position | Center |\n| agentNav.size | 64 logical units |\n| agentNav.iconSize | 28 |\n| agentNav.radius | radius.full |\n| agentNav.overlap | 24 |\n| agentNav.background | brand.primary |\n| agentNav.foreground | brand.onPrimary |\n| agentNav.feedback | iOS highlight / Android ripple |\n| agentNav.asset | Approved Agent Symbol reference; production glyph TBD |\n\nApp bar Standard/Large Title thích ứng OS, back icon và title alignment theo context, collapsible khi phù hợp. Dialog/sheet/menu giữ nội dung/rules, presentation theo platform; modal thông thường solid, glass chỉ navigation/floating controls. Destructive/CV overwrite phải xác nhận theo business rules; không hạ quyền xác nhận. Switch/picker/slider adaptive, shared filter chips, state accessible, native haptic mặc định. Các thông số size và mapping là đề xuất, không phải screen spec.\n\n## Component Catalog — yêu cầu phát triển\n\n| Group | Inventory đề xuất |\n|---|---|\n| Foundations | Typography, Icon, Divider, Surface, Skeleton, Activity Indicator |\n| Actions | Button variants, Icon Button, Menu Action |\n| Inputs | Text/Password/Search Field, Text Area, Checkbox, Radio, Switch, Slider, Picker, Filter Chip |\n| Navigation | Bottom Navigation, Floating Agent, Standard/Large Title App Bar, Segmented Control, Tabs |\n| Overlays | Bottom Sheet, Dialog, Action Menu, Popover, Snackbar |\n| Content | Tonal/Outlined Card, Flat List Item, Avatar, Empty/Error State |\n| Domain | Job Card, CV Card, Match Indicator, Agent Stage Indicator, Chat Message, Composer, Quota Indicator |\n\nCatalog kiểm tra từng component độc lập, Light/Dark, Android/iOS, applicable states, text scale/locale, focus/semantics, touch target, reduced motion, glass fallback và nội dung dài. Mỗi component có purpose, token aliases, variants, state rules, platform behavior, accessibility, do/don't và acceptance test. Dùng centralized configs, không hardcode giá trị lặp. Catalog là yêu cầu development, công cụ/package TBD. Không thêm feature mới chỉ vì component xuất hiện trong inventory.\n\n# Component states và acceptance\n\nButton: default, pressed, focus, loading, disabled; loading chặn duplicate submit. Input: default, focus, filled, error, disabled, read-only khi nghiệp vụ yêu cầu; label ngoài, helper/error text, native keyboard/selection. Cards/list: default, pressed/focus khi tương tác, selected khi phù hợp, loading/error theo dữ liệu. Selection controls: default/selected/disabled/focus; state không chỉ dựa màu. Icon-only cần semantic label. Không thêm nghiệp vụ chỉ vì có component.\n\n# Platform interaction\n\n## Gesture và Haptic Guidelines\n\n| Behavior | iOS | Android |\n|---|---|---|\n| Scroll | Native-style bouncing | Clamping/overscroll theo OS |\n| Back | Interactive edge swipe khi route hỗ trợ | System Back/Predictive Back khi hỗ trợ |\n| Transition | Platform default phù hợp | Platform default phù hợp |\n| Press | Highlight | Ripple/state layer |\n| Haptic | Native default only | Native default only |\n| Refresh | Platform-adaptive | Platform-adaptive |\n\nKhông thêm haptic thủ công cho save/copy/tab/success nếu control không tự cung cấp; không ép vibration, tôn trọng hệ thống. Gesture gắn với chuyển cảnh phải có khả năng cancel/interrupt, giữ scroll position và state khi back; tránh chiếm cạnh system gesture, xử lý keyboard và unsaved edits; xác nhận destructive/Agent write theo nghiệp vụ, không dùng gesture làm đường duy nhất. Pull-to-refresh chỉ tải lại dữ liệu hiện có, không tự khởi chạy Agent. Batch fade chỉ áp dụng nhóm mới, không animate lại toàn danh sách khi rebuild/scroll; không delay để chờ hiệu ứng.\n\n## Agent state feedback\n\nHiển thị từng giai đoạn xử lý dựa trên sự kiện thực được backend cung cấp (ví dụ truy vấn DB, tìm nguồn được phép, phân tích JD, matching, hoàn tất), không mặc định đây là pipeline cố định. Nếu chưa có dữ liệu stage, dùng status text + indeterminate activity; không tự tạo phần trăm hoặc thời gian còn lại. Phân biệt waiting/running/success/no results/failure/paused theo trạng thái thật; lỗi có hướng dẫn retry nếu phù hợp. Không tiết lộ chain-of-thought, raw prompts, PII, log nội bộ; chỉ trình bày trạng thái nghiệp vụ an toàn. Streaming khi hỗ trợ, tránh animation từng ký tự giả lập; accessibility announcement không lặp quá mức. Không thay đổi quyền Agent đã chốt.\n\n# Open decisions\n\nExact floating control dimensions/placement, selected icon, keyboard visibility, large-text fallback implementation, component package, catalog tooling và naming availability TBD. Step 09 đã chốt nguyên tắc accessibility và theme; tên Azync đã chọn. Không thiết kế screen/wireframe/tech stack tại đây.\n\nCatalog bắt buộc kiểm tra states, theme, OS, accessibility và token reuse. Chưa chọn package, không phải screen inventory.\n\n# Branding v1.1 — asset mapping\n\nBrand Guidelines v1.1 (27/11/2026) đã chốt; AZ Fusion master/launcher, semi-custom Be Vietnam Pro wordmark, tagline Your career, in sync. Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval. Floating Agent và Chat Avatar dùng approved robot glyph, không dùng AZ Fusion độc lập; primary colors, 64/28/24 baseline, label/selected semantics, native behavior và IA giữ nguyên. Static logo, status riêng. Production assets/validation/legal clearance chưa hoàn thành; hoàn thiện trước High-fidelity UI. User Journey & User Flows tiếp theo.\n\n- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)\n\n- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)\n\n- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+    "page_id": "page_1bf26eebc97c81918f58c611cf751cd4"
+  }
+}

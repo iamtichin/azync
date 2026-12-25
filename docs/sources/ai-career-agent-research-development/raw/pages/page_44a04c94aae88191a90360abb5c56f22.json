@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "page_id": "page_44a04c94aae88191a90360abb5c56f22",
+    "layout": "document",
+    "symbol": null,
+    "title": "02 Market and Competitor Research",
+    "preview": "**Trạng thái:** lựa chọn đối tượng benchmark đã chốt; nghiên cứu tính năng và quyền khai thác chưa kiểm chứng đầy đủ.\n\n# Đối thủ và sản phẩm tham khảo\n\n| Sản phẩm | Vai trò nghiên cứu |\n|---|---|\n| [TopCV](https://www.topcv.vn/) | Benchmark",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV80NGEwNGM5NGFhZTg4MTkxYTkwMzYwYWJiNWM1NmYyMg_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_44a04c94aae88191a90360abb5c56f22",
+    "position": 1024,
+    "created_at": "2026-11-24T10:12:52.859651Z",
+    "updated_at": "2026-11-25T09:35:19.799216Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_44a04c94aae88191a90360abb5c56f22"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "02 Market and Competitor Research",
+    "title_hash": "57be69a707536e6dc0e7731d6ecf9515e3bc8c0206a726a0fc1d1dcdbbe9d909",
+    "blocks": [
+      {
+        "id": "c70f2293-bdae-4adf-960f-8ff5b896154d",
+        "kind": "markdown",
+        "markdown": "**Trạng thái:** lựa chọn đối tượng benchmark đã chốt; nghiên cứu tính năng và quyền khai thác chưa kiểm chứng đầy đủ.",
+        "hash": "11a5b2c03394fc47199c1c3d534f27358024ebf3969696a17fcc21dae06df0ca",
+        "metadata": {}
+      },
+      {
+        "id": "bd445395-9285-4448-9d6b-5dc7f1da58a2",
+        "kind": "markdown",
+        "markdown": "# Đối thủ và sản phẩm tham khảo",
+        "hash": "d4bb463a81922d3692c7e173d2c57811fbb61f76325cd5df0d62b11e0e328c90",
+        "metadata": {}
+      },
+      {
+        "id": "58f02653-ad28-4569-bf9f-67e356a10a89",
+        "kind": "markdown",
+        "markdown": "| Sản phẩm | Vai trò nghiên cứu |\n|---|---|\n| [TopCV](https://www.topcv.vn/) | Benchmark chính: CV Builder và nghiệp vụ tuyển dụng |\n| [ITviec](https://itviec.com/) | Benchmark chính: tuyển dụng IT, phân loại công việc |\n| Việc Tới | Tham khảo mô hình tìm việc đa nguồn tự động; cần xác minh |\n| Teal, Huntr | Tham khảo CV tailoring và Application Tracker, không ưu tiên nghiên cứu sâu |",
+        "hash": "7daa45ea2fd46918ed8bd1e501771a802bc6a7e14caecd0fc839ffa5e89f8ace",
+        "metadata": {}
+      },
+      {
+        "id": "427eb43e-8d8d-4856-aeef-2a89d8b9052c",
+        "kind": "markdown",
+        "markdown": "# Định vị đã chốt",
+        "hash": "113cedcd796a696f95ebd09ad05ee500d9e838ac093f5724b5f9baac1c89952e",
+        "metadata": {}
+      },
+      {
+        "id": "e97b9484-7a88-4039-81f8-851355542cec",
+        "kind": "markdown",
+        "markdown": "AI Job Aggregator cho ứng viên, bao bọc trong Job Hunting Workspace; không định hướng marketplace kết nối doanh nghiệp. Điểm đầu tư: lịch Agent cá nhân, chuẩn hóa đa nguồn, mobile-first, tạo/tối ưu CV theo JD và evidence-based Profile. Đây là hướng khác biệt mong muốn, chưa chứng minh độc quyền hoặc nhu cầu thị trường.",
+        "hash": "e48485480c31a4f2ca95a19ca9fcf398155dfe92c1a51c97648438e3c5ec8cc7",
+        "metadata": {}
+      },
+      {
+        "id": "1ce632d5-1eb4-4685-8a00-9492b7b6fafe",
+        "kind": "markdown",
+        "markdown": "# Phương pháp kiểm chứng đề xuất",
+        "hash": "4cc9be2b2d09bbdf96e19bbd48259e9aad1653ccdf95c9ea39b77e0c2148b148",
+        "metadata": {}
+      },
+      {
+        "id": "0592741d-68c3-47a2-a9d8-e8179881f544",
+        "kind": "markdown",
+        "markdown": "So sánh cùng một CV/JD IT Intern; ghi ngày, URL, tính năng thực nghiệm, mobile, giá, quyền riêng tư. Phân biệt công cụ tham khảo với nguồn dữ liệu được phép khai thác. Khảo sát quyền truy cập Google Search, TopCV, ITviec, VietnamWorks riêng; không giả định crawling được phép.",
+        "hash": "aa81295dfd448e35535d2ce1b94882e0ff3187fad84d324114441f2b0888a19e",
+        "metadata": {}
+      },
+      {
+        "id": "24a7a6e0-294a-469f-8435-c68f146b6f5f",
+        "kind": "markdown",
+        "markdown": "# Nguồn và quyết định",
+        "hash": "1fe13e6c0db549527909beff36813af36fbc5cd2e7f5d46b11b286c1f6b2c15f",
+        "metadata": {}
+      },
+      {
+        "id": "ad4d2bfa-481f-4656-a827-ea04e81f1c69",
+        "kind": "markdown",
+        "markdown": "Baseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+        "hash": "5b37f908e09e5fdb97cf1d1493e561f0ca6202cb87ad2c4f86eeae76ee7e04cc",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Trạng thái:** lựa chọn đối tượng benchmark đã chốt; nghiên cứu tính năng và quyền khai thác chưa kiểm chứng đầy đủ.\n\n# Đối thủ và sản phẩm tham khảo\n\n| Sản phẩm | Vai trò nghiên cứu |\n|---|---|\n| [TopCV](https://www.topcv.vn/) | Benchmark chính: CV Builder và nghiệp vụ tuyển dụng |\n| [ITviec](https://itviec.com/) | Benchmark chính: tuyển dụng IT, phân loại công việc |\n| Việc Tới | Tham khảo mô hình tìm việc đa nguồn tự động; cần xác minh |\n| Teal, Huntr | Tham khảo CV tailoring và Application Tracker, không ưu tiên nghiên cứu sâu |\n\n# Định vị đã chốt\n\nAI Job Aggregator cho ứng viên, bao bọc trong Job Hunting Workspace; không định hướng marketplace kết nối doanh nghiệp. Điểm đầu tư: lịch Agent cá nhân, chuẩn hóa đa nguồn, mobile-first, tạo/tối ưu CV theo JD và evidence-based Profile. Đây là hướng khác biệt mong muốn, chưa chứng minh độc quyền hoặc nhu cầu thị trường.\n\n# Phương pháp kiểm chứng đề xuất\n\nSo sánh cùng một CV/JD IT Intern; ghi ngày, URL, tính năng thực nghiệm, mobile, giá, quyền riêng tư. Phân biệt công cụ tham khảo với nguồn dữ liệu được phép khai thác. Khảo sát quyền truy cập Google Search, TopCV, ITviec, VietnamWorks riêng; không giả định crawling được phép.\n\n# Nguồn và quyết định\n\nBaseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+    "page_id": "page_44a04c94aae88191a90360abb5c56f22"
+  }
+}

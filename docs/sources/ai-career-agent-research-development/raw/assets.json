@@ -1,0 +1,38 @@
+[
+  {
+    "page_id": "page_43f642ca78e0819187689c0e314b0585",
+    "reference": "visualize:fde1_bGliZmlsZV9SOW1NSEZWdDBPSnR6aGJCcDhvS0x3_FileDrive_0c7b06eac47081918e9f8375773d568e",
+    "mime_type": "text/html",
+    "byte_size": 14176,
+    "sha256": "318b9310945a5bc8c5e4ad942d62f04bfabfc8917e993b0fe43b6b90a66686a3",
+    "text_representation": "source",
+    "text_byte_size": 14176,
+    "next_cursor": null,
+    "kind": "text",
+    "path": "assets/wireframe-v2.1.html"
+  },
+  {
+    "page_id": "page_843fac2f6b2481919770567d9d847659",
+    "reference": "visualize:fde1_bGliZmlsZV9wcHRqdUJtb25GNFVtT1o4c2RVcmhR_FileDrive_0c7b06eac47081918e9f8375773d568e",
+    "mime_type": "text/html",
+    "byte_size": 9325,
+    "sha256": "de7cdfb7f880bb6dc50449f82bb133c114a51c048abd26b0dee9cfb11056fc65",
+    "text_representation": "source",
+    "text_byte_size": 9325,
+    "next_cursor": null,
+    "kind": "text",
+    "path": "assets/wireframe-v1.html"
+  },
+  {
+    "page_id": "page_ed6ed361572081918abaa9682d29dae2",
+    "reference": "library-file:fde1_bGliZmlsZV9rUl91Y29CMEVHUUNMTjhtR3pkWDJR_FileDrive_0c7b06eac47081918e9f8375773d568e",
+    "mime_type": "image/png",
+    "byte_size": 668534,
+    "sha256": "13def12790028b9f32c56cceeeddf2ce38f18c8fbbb1ff35319bb1af714377d4",
+    "text_representation": null,
+    "text_byte_size": null,
+    "next_cursor": null,
+    "kind": "image",
+    "path": "assets/agent-symbol-approved.png"
+  }
+]

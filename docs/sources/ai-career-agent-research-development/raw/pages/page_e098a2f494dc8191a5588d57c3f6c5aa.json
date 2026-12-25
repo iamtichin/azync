@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "page_id": "page_e098a2f494dc8191a5588d57c3f6c5aa",
+    "layout": "document",
+    "symbol": null,
+    "title": "07 Business Model",
+    "preview": "**DEFERRED — commercialization backlog.** Free/Basic/Premium, sandbox/real payments, transaction, webhook, paid expiry và Admin billing không triển khai Lean MVP. Common quota/5 CV proposal, protected usage/cost remain; [36 Lean MVP Scope](",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV9lMDk4YTJmNDk0ZGM4MTkxYTU1ODhkNTdjM2Y2YzVhYQ_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_e098a2f494dc8191a5588d57c3f6c5aa",
+    "position": 6144,
+    "created_at": "2026-11-24T10:13:15.977570Z",
+    "updated_at": "2026-11-27T13:19:55.745707Z",
+    "deleted_at": null,
+    "current_sequence": 2,
+    "projection_through_sequence": 2,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_e098a2f494dc8191a5588d57c3f6c5aa"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "07 Business Model",
+    "title_hash": "6c8e37a663820a173c1d447912540c006450468e5963d354c4d6bc52606fe0f5",
+    "blocks": [
+      {
+        "id": "e79c791c-8248-403a-a8fe-c54ae4ecbda2",
+        "kind": "markdown",
+        "markdown": "**DEFERRED — commercialization backlog.** Free/Basic/Premium, sandbox/real payments, transaction, webhook, paid expiry và Admin billing không triển khai Lean MVP. Common quota/5 CV proposal, protected usage/cost remain; [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579). Các nội dung dưới là nghiên cứu lịch sử, không phải current scope.",
+        "hash": "04d9c861096d189f1c626aa75af28bbb4b23c48dccf0d2518f1d6e1adc7c72f9",
+        "metadata": {}
+      },
+      {
+        "id": "265b257e-d07c-4524-b3fb-e7d5ba6d3c61",
+        "kind": "markdown",
+        "markdown": "# Business model",
+        "hash": "daa6057c6e906cffb666808d487f487df9673d91aeb0548942e9de6bdc07a777",
+        "metadata": {}
+      },
+      {
+        "id": "4811d936-9156-4fdf-9bca-fd30aa694cfc",
+        "kind": "markdown",
+        "markdown": "Freemium: Free, Basic, Premium. Gói trả phí mua một lần cho kỳ hạn, không auto-renew. Payment Sandbox thật, không thu tiền thật, Should-have sau core. VNPay là ứng viên nghiên cứu, chưa chọn provider.",
+        "hash": "9b52c19d7353e332906c05aae0976b30716e94f21abfecccf66099d990ed9beb",
+        "metadata": {}
+      },
+      {
+        "id": "ac3485a8-d077-430e-b5e6-6668634b819b",
+        "kind": "markdown",
+        "markdown": "# Entitlements",
+        "hash": "f691770ec9b90decfdacf5c7ccf9ae6fc4d4f7496cd5ad1bf6f1c4ca4ee1a318",
+        "metadata": {}
+      },
+      {
+        "id": "c687fb28-3b3e-4ba5-a59f-bcf3cbe67464",
+        "kind": "markdown",
+        "markdown": "Free tối đa 5 CV; Premium nhiều hơn, Basic/Premium limit TBD. Giới hạn theo gói: auto search/day, manual search/day, AI CV, AI Kit, advanced templates. Giới hạn hệ thống số job/run cũng cần thiết; con số và reset TBD. Hết quota: thông báo, thời điểm reset, đề xuất nâng cấp, vẫn dùng chức năng không cần AI. Hết hạn gói khóa quyền lợi trả phí, giữ dữ liệu; CV vượt quota vẫn xem/xuất PDF, không tạo thêm khi còn đầy/vượt.",
+        "hash": "bbba1f39e370431cfc7b07c856e2bf5e66240f39b15a854e3a0439a85a516e75",
+        "metadata": {}
+      },
+      {
+        "id": "c18c962d-6617-4f1e-936f-f4b34922b009",
+        "kind": "markdown",
+        "markdown": "# Payment lifecycle",
+        "hash": "3a50e25e2a02c5f229a31c7a2bc11a50dd10b32294163de1c5e9b831b34b9244",
+        "metadata": {}
+      },
+      {
+        "id": "e641db30-e1e7-4190-966a-c43be01810a0",
+        "kind": "markdown",
+        "markdown": "Chọn gói → xác nhận → Sandbox checkout → xác minh kết quả → kích hoạt quyền lợi → hết hạn hoặc người dùng chủ động mua lại. Không kích hoạt từ kết quả client đơn thuần; callback/webhook trùng không cấp quyền hai lần. Người dùng xem gói, usage, ngày bắt đầu/hết hạn, lịch sử/trạng thái/chi tiết giao dịch, quản lý gia hạn thủ công/hủy. Ý nghĩa hủy, refund, upgrade/proration TBD.",
+        "hash": "61cb3d2b1ba9aeaf6e4d044aaa0b20e9aa3d9d5849cc84f961afc6da888c1405",
+        "metadata": {}
+      },
+      {
+        "id": "19be0723-894a-4421-ae49-1c061bb87f00",
+        "kind": "markdown",
+        "markdown": "# Admin",
+        "hash": "22e5fd2069bd90ed2e524e264c22def83f2a8ba8b7d4576cf6ea285670eca2a4",
+        "metadata": {}
+      },
+      {
+        "id": "6184c237-df18-427c-a061-07f7d3bcdc9a",
+        "kind": "markdown",
+        "markdown": "Tạo/sửa gói, quota, subscription, entitlements, giao dịch/trạng thái, doanh thu thử nghiệm, webhook/lỗi, payment audit. Full Admin là đích; payment module Should-have. Không lưu thông tin thẻ không cần thiết.",
+        "hash": "4525bebbf1b5b2c2071ed6d2da85d54a44dc90c20aaf1303c4b2dede64e1ddce",
+        "metadata": {}
+      },
+      {
+        "id": "5014ff52-d536-4366-92be-d13aa1727dbc",
+        "kind": "markdown",
+        "markdown": "# TBD",
+        "hash": "b8d12f225891a55106d445eff1308f91266c129eae6aff0bfa641413a52dde67",
+        "metadata": {}
+      },
+      {
+        "id": "df8b83d3-abdb-463c-9f98-0feef3150f15",
+        "kind": "markdown",
+        "markdown": "Giá, kỳ hạn, quota, chi phí AI, phương thức thanh toán, chính sách store khi phát hành, kiểm chứng nhu cầu trả tiền. Không sử dụng giá/giới hạn minh họa như quyết định.",
+        "hash": "7730d8761bae1ce8714fa20be4f71612cbdc2492a3c291b0ef32ce5053fe872a",
+        "metadata": {}
+      },
+      {
+        "id": "6f93ab9c-bce1-45bb-b43b-e21378af2a66",
+        "kind": "markdown",
+        "markdown": "# Nguồn và quyết định",
+        "hash": "1fe13e6c0db549527909beff36813af36fbc5cd2e7f5d46b11b286c1f6b2c15f",
+        "metadata": {}
+      },
+      {
+        "id": "0797d89c-beaa-4ebb-8c22-43dbdd922ed0",
+        "kind": "markdown",
+        "markdown": "Baseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+        "hash": "5b37f908e09e5fdb97cf1d1493e561f0ca6202cb87ad2c4f86eeae76ee7e04cc",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**DEFERRED — commercialization backlog.** Free/Basic/Premium, sandbox/real payments, transaction, webhook, paid expiry và Admin billing không triển khai Lean MVP. Common quota/5 CV proposal, protected usage/cost remain; [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579). Các nội dung dưới là nghiên cứu lịch sử, không phải current scope.\n\n# Business model\n\nFreemium: Free, Basic, Premium. Gói trả phí mua một lần cho kỳ hạn, không auto-renew. Payment Sandbox thật, không thu tiền thật, Should-have sau core. VNPay là ứng viên nghiên cứu, chưa chọn provider.\n\n# Entitlements\n\nFree tối đa 5 CV; Premium nhiều hơn, Basic/Premium limit TBD. Giới hạn theo gói: auto search/day, manual search/day, AI CV, AI Kit, advanced templates. Giới hạn hệ thống số job/run cũng cần thiết; con số và reset TBD. Hết quota: thông báo, thời điểm reset, đề xuất nâng cấp, vẫn dùng chức năng không cần AI. Hết hạn gói khóa quyền lợi trả phí, giữ dữ liệu; CV vượt quota vẫn xem/xuất PDF, không tạo thêm khi còn đầy/vượt.\n\n# Payment lifecycle\n\nChọn gói → xác nhận → Sandbox checkout → xác minh kết quả → kích hoạt quyền lợi → hết hạn hoặc người dùng chủ động mua lại. Không kích hoạt từ kết quả client đơn thuần; callback/webhook trùng không cấp quyền hai lần. Người dùng xem gói, usage, ngày bắt đầu/hết hạn, lịch sử/trạng thái/chi tiết giao dịch, quản lý gia hạn thủ công/hủy. Ý nghĩa hủy, refund, upgrade/proration TBD.\n\n# Admin\n\nTạo/sửa gói, quota, subscription, entitlements, giao dịch/trạng thái, doanh thu thử nghiệm, webhook/lỗi, payment audit. Full Admin là đích; payment module Should-have. Không lưu thông tin thẻ không cần thiết.\n\n# TBD\n\nGiá, kỳ hạn, quota, chi phí AI, phương thức thanh toán, chính sách store khi phát hành, kiểm chứng nhu cầu trả tiền. Không sử dụng giá/giới hạn minh họa như quyết định.\n\n# Nguồn và quyết định\n\nBaseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+    "page_id": "page_e098a2f494dc8191a5588d57c3f6c5aa"
+  }
+}

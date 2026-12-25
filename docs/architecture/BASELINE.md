@@ -1,4 +1,7 @@
 # Engineering Baseline — v0.13 / DC v0.1
+
+> **Authority & Reading Order:** Product scope is governed by Lean MVP (`LP-01`–`LP-12`, `LF-01`–`LF-17`, `LV-01`–`LV-22`) in [docs/sources/ai-career-agent-research-development/pages/36-azync-lean-mvp-scope-and-product-requirements.md](../sources/ai-career-agent-research-development/pages/36-azync-lean-mvp-scope-and-product-requirements.md) and [37-azync-lean-ia-user-flows-and-screen-inventory.md](../sources/ai-career-agent-research-development/pages/37-azync-lean-ia-user-flows-and-screen-inventory.md); technology decisions and owner approvals are governed by [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md) and the `S00-21` reconciliation below. Historical research in `pages/01..35` does not override current Lean scope or approved `S00-21` decisions.
+
 | TS | Direction | Status |
 |---|---|---|
 | 01 | NestJS + TypeScript | confirmed |
@@ -10,19 +13,74 @@
 | 07 | Feature-first MVVM/selective domain, Riverpod, GoRouter, Dio, Freezed/json_serializable | ACCEPTED Candidate A (`O-01`, `S00-12`/`S00-21` dev/synthetic scope) |
 | 08 | Better Auth DB sessions + Bearer Flutter | conditional |
 | 09 | Server Playwright fixed trusted templates, private storage | conditional; React PDF fallback |
-| 10 | FCM + REST-first, SSE optional | conditional; FID compatibility |
-| 11 | Native Pino + OTel selective + prom-client + Terminus, PG records | conditional; staged Prom/Grafana |
+| 10 | FCM + REST-first, SSE optional | conditional (`S00-14`/`P06.7` DEFERRED in `S00-21`); FID compatibility |
+| 11 | Native Pino + OTel selective + prom-client + Terminus, PG records | conditional (`S00-20` DEFERRED; `@azync/observability` in-process for Sprint 01–06) |
 | 12 | Helmet/Throttler/Zod, scoped roles/capabilities, RLS/AEAD candidates | conditional |
 | 13 | Compose-first single VPS, hybrid dev, pnpm, Caddy, GHCR/GitHub | conditional; Nginx fallback |
 | 14 | Vitest-first/Jest fallback, Testcontainers, native Flutter tests, OpenAPI/Zod/oasdiff, Poppler/k6 | conditional |
 
-Gates were unrun at this baseline; see `docs/poc/gate-register.json` for current execution. Confirmed direction != exact version or production approval. Node24 LTS, Flutter stable, PG supported major, Ubuntu LTS candidates pin through compatibility. Keep one TS runner, separate Dart lockfile. Alternatives not default: Redis, WebSocket, ClickHouse, Loki, Tempo, full Langfuse, Sentry, Vault, OPA, Kubernetes, Coolify, managed DB, extra DI, offline DB, Pact Broker. Optional tooling only justified by evidence and approved privacy/resource checks.
+Gates were unrun at the initial DC v0.1 baseline; see [gate-register.json](../poc/gate-register.json) and the `S00-21` reconciliation below for current execution status. Confirmed direction != exact version or production approval. Alternatives not default: Redis, WebSocket, ClickHouse, Loki, Tempo, full Langfuse, Sentry, Vault, OPA, Kubernetes, Coolify, managed DB, extra DI, offline DB, Pact Broker. Optional tooling is only justified by measured evidence and approved privacy/resource checks.
 
-## Runtime
-Flutter → HTTPS reverse proxy → NestJS API → PostgreSQL canonical domain state + pg-boss. Shared backend image can run separate API, scheduler, Agent, documents and notification roles with distinct credentials/resource limits. Browser discovery and trusted PDF renderer isolated processes/images; network enforced, no DB/provider keys, PDF outbound denied. Discovery allowed egress only via policy. External LLM/search/FCM/email/storage adapters scoped; private artifact storage (local dev/CI, S3-compatible prod candidate), authenticated streaming. Durable operations records separate from diagnostics. Private metrics and operator query. No dedicated UI admin. Single node not HA; off-host encrypted backup and independent uptime checks. No production provisioning in Handoff.
+## Runtime Architecture & Trust Boundaries
 
-## Compatibility and decision gates
-Node/Nest/DI/ESM + auth/SDK/Firebase/pg-boss: P10.1/GW/Auth/P04/P06.1. PostgreSQL real transactions, runtime roles and RLS pool fail-closed: P04/P08.3–4. Browser ARM64/AMD64 sandbox: P05/P08.11/P09.2–4. Auth bearer/mobile lifecycle: Auth/F/P06. REST canonical independent of optional SSE. Zod/OpenAPI/Dart drift: P10.4. CI approval plan: P09.14/P10.11. Restore deletion and keys: P08.12/P09.9. Production rights before real data. Proposed 4 vCPU/8GiB benchmark, 2/4 comparator and 8/16 scale-up; not sizing conclusion. Exact versions, budgets, providers, retention, SLO pending.
+Azync uses a **modular monolith (`apps/api`) plus durable background worker/scheduler (`apps/worker`)** backed by **PostgreSQL** (`pg-boss` for durable task dispatch, `Drizzle ORM` for canonical domain state).
+
+```
+Flutter (Android)
+  ──HTTPS──▶ Caddy v2 Edge Proxy (TLS, body/timeout limits, /ops & /metrics blocked)
+               ──▶ NestJS API (Better Auth Bearer, Zod validation, ownership/RLS, domain ports)
+                     ├──▶ PostgreSQL 18.7 (FORCE RLS, canonical state, pg-boss queue, usage/audit)
+                     └──▶ Private Artifact Storage (local dev/CI; S3-compatible prod candidate)
+               ▲
+               │ (pg-boss job IDs/versions only; no PII/raw payloads in queue)
+               ▼
+          NestJS Worker / Scheduler
+            ├──▶ @azync/ai-runtime (orchestrator, policy/budget/approval fences, injection firewall)
+            │      └──▶ Scoped LLM Gateway (Nghimmo dev/synthetic only; O-04 prod pending)
+            ├──▶ Discovery Sandbox (isolated container, non-root, seccomp, egress SSRF policy, NO DB/LLM keys)
+            ├──▶ PDF Renderer Sandbox (isolated Chromium + Poppler, NO outbound internet, NO DB/LLM keys)
+            └──▶ Notification Dispatcher (canonical in-app DB record first, generic FCM hint)
+```
+
+### Trust Boundaries
+1. **Mobile / Edge Boundary:** Mobile clients never hold LLM keys, DB credentials, or authoritative quota/permission state. Caddy strips untrusted forwarding headers, enforces request size/timeout limits, and blocks external access to `/ops`, `/internal`, `/metrics`, and deferred SSE routes.
+2. **Account Isolation Boundary:** Server-derived `AuthPrincipal` (`auth_session` + `account_epoch` + `deletion_ledger` check) gates every request. PostgreSQL runtime roles (`api_runtime`, `worker_runtime`) operate with `NOBYPASSRLS` and transaction-scoped `app.account_id` (`FORCE ROW LEVEL SECURITY`).
+3. **Agent / Untrusted Content Boundary:** External job descriptions, web pages, tool outputs, and model proposals are untrusted data. Deterministic server policy checks identity, ownership, consent/approval versions, schema allowlists, and atomic usage reservations before any external call or commit.
+4. **Workload Isolation Boundary:** Untrusted web discovery (`discovery`) and trusted HTML/CSS PDF rendering (`pdf-renderer`) run in separate non-root containers with seccomp profiles and zero DB or LLM credentials. `pdf-renderer` has outbound internet disabled; `discovery` enforces DNS/IPv4/IPv6/redirect/service-worker SSRF rules.
+
+### Component Responsibilities
+| Component / Module | Responsibility & Write Ownership |
+|---|---|
+| `Identity / Consent` (`apps/api/src/auth`, `@azync/security`) | Better Auth DB sessions + Bearer tokens, email verification/reset, onboarding checkpoints, consent grants, account epoch & hard deletion (`deletion_ledger`). |
+| `Career` (Sprint 02+) | One Profile, one active CareerGoal, evidence-based Skills, Projects, Experiences, Education, Links. Explicit user edits only; no silent Agent/CV writes. |
+| `Jobs` (`@azync/job-discovery`) | Shared canonical `job_postings` & `job_sources`, account-scoped `discovery_runs` & `job_observations`, provenance/expiry/dedup, injection directive quarantine. |
+| `Matching` (Sprint 03+) | Private `MatchAnalysis` keyed by account + job revision + profile evidence version; `High/Medium/Low` or explicit `unknown`/`stale` (never fake mismatch `%`). |
+| `Agent` (`@azync/ai-runtime`, `@azync/jobs`) | Bounded single logical Agent identity, durable `job_runs`/`job_checkpoints`/`agent_form_checkpoints`/`agent_tool_executions`, daily + manual `Run Now` schedules. |
+| `Documents` (`@azync/cv-renderer`) | Private `cv_drafts`, immutable `cv_revisions`, `document_kits`, `cv_artifacts` (shared 5-slot CV quota), isolated Playwright PDF rendering & same-snapshot streaming. |
+| `Tracker` (Sprint 05+) | `SavedJob` and `ApplicationRecord` referencing actual submitted CV/Kit revisions; `Applied` only via explicit human confirmation. |
+| `Notifications` (`apps/api/src/notifications`, `apps/worker/src/notification`) | Canonical `notifications`, `device_bindings` + `device_push_claims`, `notification_deliveries` outbox, generic FCM hints, REST recovery delta. |
+| `Controls & Operations` (`@azync/security`, `@azync/observability`) | Atomic `usage_reservations`/`usage_events`, `audit_events`, `rate_limit_buckets`, in-process metrics/tracing/health, `OperatorRoleGuard`-protected masked `/ops/diagnostics`. |
+
+## Scope & Precedence Guardrails
+- **Lean MVP (`LP-01`–`LP-12`) governs:** Email/password auth, minimal progressive onboarding, one active career goal, provider-independent discovery + permitted web reading, evidence-based matching, daily + manual Agent runs, 2 fixed CV templates + adaptive forms, Job Kit preparation with human-only apply/send, Saved/Applied tracker, 5-tab VI Android app, shared 5-CV quota, protected masked ops lookup.
+- **Explicitly deferred / out of Lean:** Google/Guest login, multiple goals, CV import/duplicate, silent Agent profile writes, hourly/weekly schedules, offline viewing, English/iOS release, Kanban, commerce/payments, dedicated Web Admin UI, auto-apply/auto-send.
+- **Precedence rules:** Latest explicit owner decision (`OPEN_DECISIONS.md` / `S00-21`) overrides historical Space drafts (`pages/01..35`). Search result snippets are never treated as full JDs.
+
+## Compatibility and Decision Gates
+| Compatibility Boundary | Required Evidence & Gate |
+|---|---|
+| Node `24.18.0` + NestJS `12.6.3` / ESM / Better Auth / pg-boss | `P10.1`, Auth spike, `GW01–14`, `P04`, `P06.1` (`ACCEPTED` in `S00-21` for dev/CI/staging) |
+| Drizzle transaction + `pg-boss` transactional enqueue / outbox | `P04` rollback/commit & `fromDrizzle` parity (`ACCEPTED` in `S00-05`) |
+| Better Auth Bearer + Flutter `flutter_secure_storage` | Expiry, revocation, verification, reset, account epoch fence (`ACCEPTED` in `S00-11`/`S00-12`) |
+| `FORCE RLS` + pooled `NOBYPASSRLS` runtime roles | `P08.3`–`P08.4` fail-closed tenant context (`ACCEPTED` in `S00-02`/`S00-15`, extended to 22 tables in `S01-01`) |
+| FCM SDK / FID & Android lifecycle | `P06.1`–`P06.3` synthetic `ACCEPTED` (`S00-13`); real `API 33+` `POST_NOTIFICATIONS` & live FCM `PENDING` (`O-10`) |
+| Playwright Chromium + sandbox isolation | `P05`, `P08.11`, `P09.2`–`P09.4` (`ACCEPTED` in `S00-09`/`S00-10`; `P05.android_viewer_share` -> Sprint 05) |
+| REST canonical recovery vs optional SSE | REST `15s` polling canonical; `P06.7` (`S00-14`) formally `DEFERRED` |
+| Zod / OpenAPI / Dart DTO conformance | `P10.4` contract checks (`ACCEPTED` in `S00-08`/`S00-12`/`S00-13`) |
+| Secret isolation vs common backend image | `P08.6`, `P09.4` separate container credentials/networks (`ACCEPTED` in `S00-17`) |
+| CI approvals on Private GitHub Free | `O-12` manual human PR review/merge fallback (`ACCEPTED` in `S00-03`) |
+| Encrypted off-host backup, deletion ledger & key recovery | `P08.12`, `P09.9` (`ACCEPTED` in `S00-15`/`S00-19`; prod `pgBackRest`/PITR `P08.16` -> `REL-01`) |
+| Production rights, legal/KMS, sizing & procurement | `P08.15`, `P09.14`, `O-03`, `O-04`, `O-07`, `O-08`, `O-09`, `O-10`, `O-12` VPS purchase -> `PENDING` at `REL-01` |
 
 ---
 

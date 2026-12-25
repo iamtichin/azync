@@ -1,0 +1,249 @@
+{
+  "metadata": {
+    "page_id": "page_19683d52c8fc81919565251de0f2bbcf",
+    "layout": "document",
+    "symbol": null,
+    "title": "24 Azync Brand Production & Agent Handoff",
+    "preview": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và ",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV8xOTY4M2Q1MmM4ZmM4MTkxOTU2NTI1MWRlMGYyYmJjZg_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_19683d52c8fc81919565251de0f2bbcf",
+    "position": 1392681023714304,
+    "created_at": "2026-11-26T19:05:38.320321Z",
+    "updated_at": "2026-11-26T19:40:24.850677Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "24 Azync Brand Production & Agent Handoff",
+    "title_hash": "6512be5ae3acb202b8b37e92039f362466a8944b827c88536b73cf8340b484c7",
+    "blocks": [
+      {
+        "id": "43aaeb7f-82ce-4584-ac7f-06cb8a44d16a",
+        "kind": "markdown",
+        "markdown": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và MoSCoW giữ nguyên; revision này thay thế các concept Agent trước đó. TBD không được tự giả định.",
+        "hash": "764dedbfe1951c0d0d091dce6f377887b0aebf63361ac26e1d8b3b9086009156",
+        "metadata": {}
+      },
+      {
+        "id": "ae77c8d3-ec35-44cb-94d6-d43ad12b0ca1",
+        "kind": "markdown",
+        "markdown": "# Production sequence",
+        "hash": "98196f5a4582d62083ae9be0fe5f9c8c9d1d5bd3fdcd64c8e31f0d5766a50d37",
+        "metadata": {}
+      },
+      {
+        "id": "55d7a7f7-4f33-4727-bc5f-ebf8b2ee5b2a",
+        "kind": "markdown",
+        "markdown": "1. Agent visual reference đã được user duyệt (PNG tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)); không cần nghiên cứu lại concept cũ.",
+        "hash": "7ba28c7892a2b600ea4cbba11bfcecc1e0e59dafe5c55c89a2bc3cc44cc9bda7",
+        "metadata": {}
+      },
+      {
+        "id": "d3b8556b-e685-418b-a685-5dd922aa60a5",
+        "kind": "markdown",
+        "markdown": "2. Hoàn thiện AZ Fusion vector geometry: soft angular, cutout, optical balance; kiểm tra small size và khác biệt.",
+        "hash": "76b18d3fa1a7ec5de7a733b5b18d951c682089e5c391da2f249c3d42d761697d",
+        "metadata": {}
+      },
+      {
+        "id": "04d6cf6c-3584-45a0-9aad-8f06274051ba",
+        "kind": "markdown",
+        "markdown": "3. Hoàn thiện Be Vietnam Pro-based outlined wordmark (A/z, baseline 600/-0.02em, optical kerning), lockups, clear space.",
+        "hash": "f7a117a15a13dadb9030d74b4afba332926ffae90da682c8e1b0bb701c922787",
+        "metadata": {}
+      },
+      {
+        "id": "a6390fdb-206a-4484-aee9-e4674c585f57",
+        "kind": "markdown",
+        "markdown": "4. Chuyển mẫu robot đã duyệt thành vector, chuẩn hóa palette, optical balance, monochrome và micro glyph; duyệt bản production.",
+        "hash": "ac1bccd74e6c0107aa4aa619750f4175aaa5a5ef9e4b18d060d197f04f1fb07e",
+        "metadata": {}
+      },
+      {
+        "id": "8cbbd1f1-9712-4ac2-9052-7016bad33ddf",
+        "kind": "markdown",
+        "markdown": "5. Xuất platform-specific launcher, store, monochrome, notification assets; kiểm tra current platform guidelines.",
+        "hash": "37be4fbe9e46279b7fcee451e1d2847f11b28416bc89e5fd7745e0c3ad2eb6da",
+        "metadata": {}
+      },
+      {
+        "id": "42041e17-6ef1-4a9b-bb46-67f54484f7ea",
+        "kind": "markdown",
+        "markdown": "6. Validation và approval, manifest/version/changelog, bàn giao Coding Agents.",
+        "hash": "a1ad959d1ea2621151bfbbb8efe13032f994ccea4ad468bbaa3e955a51551c24",
+        "metadata": {}
+      },
+      {
+        "id": "fa645ec3-dc1e-40b5-966d-c8a7e39a3de8",
+        "kind": "markdown",
+        "markdown": "Brand Guidelines v1.1 đã chốt định hướng/rules và Agent visual reference, không đồng nghĩa production assets complete. User Journey & User Flows tiếp theo ngay; Screen Inventory/Wireframes có thể dùng placeholder được ghi rõ. Hoàn thiện và duyệt vector/brand assets trước High-fidelity UI. Không chọn tech stack.",
+        "hash": "8469c539d192b2abcb65447eeb72ece83e8821c5ac675a1b9d44193c0bd8813d",
+        "metadata": {}
+      },
+      {
+        "id": "9bd47f2e-4286-42fd-89ef-e0439d3cecf8",
+        "kind": "markdown",
+        "markdown": "# Asset management",
+        "hash": "e7b1c3821f4b92a33aeb3e97ae7102c9854dd371267e28f4dc371e5f3da5620b",
+        "metadata": {}
+      },
+      {
+        "id": "f2bf48d1-cf7d-4a45-8864-09ed3b94e885",
+        "kind": "markdown",
+        "markdown": "Centralized asset source, manifest, version, changelog; không tạo logo theo module. Cấu trúc bàn giao đề xuất (không phải Flutter folder): 01-guidelines/, 02-master/, 03-variants/, 04-agent/, 05-platform/ios/, 05-platform/android/, 06-store/, 07-validation/, 08-handoff/. Manifest format TBD; đề xuất fields asset ID, role, version, path, variant, viewBox/dimensions, approved status, allowed color, min size/clear space, source/license, validation, supersedes. Không phân phối font files. Chỉ dùng approved assets, placeholder ghi rõ chưa final.",
+        "hash": "1efba20a8e452a2bf1d0f5d35ce1baa386b87a99ea5d24de7abb3b394f34a702",
+        "metadata": {}
+      },
+      {
+        "id": "e5b0c94d-fba0-4873-942f-cd81c308bded",
+        "kind": "markdown",
+        "markdown": "# Coding Agent rules",
+        "hash": "e20d1719f18b99500639265522e109cf2ce0afb434f9e1c9f7093973e104c9cb",
+        "metadata": {}
+      },
+      {
+        "id": "ec0a9922-fab9-4f53-a6be-948e11fd0e83",
+        "kind": "markdown",
+        "markdown": "| ID | Requirement |\n|---|---|\n| BRAND-01 | Chỉ dùng approved brand assets cho production |\n| BRAND-02 | Không tự dựng lại Master Symbol |\n| BRAND-03 | Không dựng wordmark từ text widget |\n| BRAND-04 | Giữ aspect ratio |\n| BRAND-05 | Đúng màu variant/semantic tokens |\n| BRAND-06 | Không thêm gradient/glow/shadow |\n| BRAND-07 | Phân biệt AZ Fusion master và independent robot Agent glyph |\n| BRAND-08 | Không biến logo thành loading indicator |\n| BRAND-09 | Tôn trọng OS mask/theme/layers |\n| BRAND-10 | Semantic labels, selected state, accessible targets |\n| BRAND-11 | Quản lý asset tập trung, manifest |\n| BRAND-12 | Mọi thay đổi brand có version/changelog/approval |",
+        "hash": "7ce109fd8608e83cd61483345a7669337d7a1d751b5b783262d75751907c6366",
+        "metadata": {}
+      },
+      {
+        "id": "e34dc7a7-b740-4c6f-801b-8490a5e38842",
+        "kind": "markdown",
+        "markdown": "Đọc Page 13–17, 18–21 và 22–24 trước task liên quan. Floating Agent sử dụng robot glyph approved, không tự Run Now, không tự đổi navigation/state. Asset chưa tồn tại thì báo TBD; không tự coi specimen SVG là final.",
+        "hash": "8c554207859183525a762f498713283558a741df443dca6e482a1cea95bfe30c",
+        "metadata": {}
+      },
+      {
+        "id": "fb193013-e65b-480f-9a33-bb4821c124d9",
+        "kind": "markdown",
+        "markdown": "# Quality gates (chưa nghiệm thu)",
+        "hash": "ff27a350ad7fbf96381e2c01dc7a560c1180fe84e14a312eaf0cc6ed8662c65d",
+        "metadata": {}
+      },
+      {
+        "id": "ddd0703f-1f50-4560-bbd8-19ad9c2c3f55",
+        "kind": "markdown",
+        "markdown": "- [ ] Master silhouette rõ khi không có chữ; one color, light/dark, no effect dependence.",
+        "hash": "576662fdd4b23eb2eb57c2cf268f581793b0c0a0bfb783e8d15f3c8f765e8f11",
+        "metadata": {}
+      },
+      {
+        "id": "6e05b455-fcc3-403b-afb5-c262464dfb33",
+        "kind": "markdown",
+        "markdown": "- [ ] Vector paths sạch, proportions/clear space chuẩn, wordmark đọc rõ, kerning và lockup cân bằng.",
+        "hash": "9e3ecdfcd2e3c114907621d065b69056789c41b3939c8d751285e5e558b17008",
+        "metadata": {}
+      },
+      {
+        "id": "e4467cc4-6317-46aa-9bc4-be045f72d2b4",
+        "kind": "markdown",
+        "markdown": "- [ ] Robot symbol khớp visual reference đã duyệt; monogram AZ nổi bật; rõ ở micro glyph 16–24 và nav glyph 28; kiểm tra silhouette, palette, contrast và original identity.",
+        "hash": "676905b60069d41177470513ab6a465614421d0e21b791de53247d8ecfe9026a",
+        "metadata": {}
+      },
+      {
+        "id": "47573fd1-2029-4d1c-96c2-ac2a837a7790",
+        "kind": "markdown",
+        "markdown": "- [ ] Android mask/safe zone, monochrome themed, iOS appearance Default/Dark/Clear/Tinted khi hỗ trợ, actual device tests.",
+        "hash": "af2ccc7fd2ac6e0d40f63dd87fdf6968ea34fa08633fd0d093b3f758ab6ce63f",
+        "metadata": {}
+      },
+      {
+        "id": "90c483a8-de42-4013-9a36-5b87b446e2f7",
+        "kind": "markdown",
+        "markdown": "- [ ] Store assets correct specs, notification small icon rõ.",
+        "hash": "005e98a87146b2d06a5d2d3cdf5ee6022e913d0c9520094c74f78daeaf557985",
+        "metadata": {}
+      },
+      {
+        "id": "e9c5d814-fd75-4276-85be-98385da44116",
+        "kind": "markdown",
+        "markdown": "- [ ] UI contrast, selected state không chỉ màu, VoiceOver/TalkBack, 44pt/48dp target, large text fallback, Reduce Motion và native interaction.",
+        "hash": "d246f950c809bf34e53d665c20c0b7a67dcb64499285c18c356fa2780bf2f791",
+        "metadata": {}
+      },
+      {
+        "id": "1904324e-6ee6-4842-b674-050bc821333b",
+        "kind": "markdown",
+        "markdown": "- [ ] Không đổi logo theo Active/Running/Paused/Failed, activity/status riêng, no fake progress.",
+        "hash": "bcc59f7f59c6294ba8d53350c3d45a557fd3451a016d913308ecf553bd688d06",
+        "metadata": {}
+      },
+      {
+        "id": "cb36f423-f92a-4fb3-b778-23432cb3afdf",
+        "kind": "markdown",
+        "markdown": "- [ ] Trademark/name/domain/store availability và visual similarity checks trước public release; WIPO Global Brand Database và cơ sở dữ liệu VN phù hợp; không khẳng định legal clearance.",
+        "hash": "947145d26b37d31bcc02c23b05a04e2bac21d7674881bd96d1a0f27fdc18bdb1",
+        "metadata": {}
+      },
+      {
+        "id": "ae0b59ea-6b30-40da-930a-d3a5ec7690e7",
+        "kind": "markdown",
+        "markdown": "- [ ] Manifest/version/changelog, approval và license documentation đầy đủ.",
+        "hash": "4d043305a1f44150fcf38a8bf1a39ac3d9e674307bd4787f57f7940f3394d166",
+        "metadata": {}
+      },
+      {
+        "id": "40c4b164-c712-4b98-8086-87f7724e4323",
+        "kind": "markdown",
+        "markdown": "# Decision boundary",
+        "hash": "e6f5c4fabce939a1e13a168623a65e2f99a3888c22b0eb22cb84a98822287964",
+        "metadata": {}
+      },
+      {
+        "id": "939d6327-19bd-4bf3-85c9-e209e5a5b049",
+        "kind": "markdown",
+        "markdown": "Confirmed: strategy, AZ Fusion direction, semi-custom title case, approved robot visual reference (nav + chat/AI), launcher colors/directions, layered/adaptive assets, status/motion separation, responsive system, centralized management, BRAND-01–12, docs 22–24, next User Journey. Baselines: numeric color tokens, 600/-0.02em, relative lockup proportions, 64/28/24 Agent, Android 60dp. TBD: final vectors, Agent vector reconstruction, palette and micro glyph validation, min sizes, platform export format, legal/name checks, device validation. Không thêm mascot gameplay/gamification, không đổi MVP 57/20/1/5.",
+        "hash": "66702e5ee83bb566acf9dfa12b71ae5823f555e53c1f31bd06964220687d5a50",
+        "metadata": {}
+      },
+      {
+        "id": "f82d051d-f728-426f-9846-50dcc219de14",
+        "kind": "markdown",
+        "markdown": "# Changelog",
+        "hash": "4bf8b81ff9c0302132a0717589744f30d0127cc1ebe9a32aa08a4c0fa624737a",
+        "metadata": {}
+      },
+      {
+        "id": "e08fb1a5-de64-494b-8888-e99ba0be9e21",
+        "kind": "markdown",
+        "markdown": "v1.0 27/11/2026: Branding workshop confirmed, robot brief replaces previous generic abstract Agent suggestions; production pending; no UI screen/tech stack.",
+        "hash": "b8d71e4f9b0eca6ed6ae3f7e20a687e8aef7e416c85ef51321a9ccf9b0a8b160",
+        "metadata": {}
+      },
+      {
+        "id": "7fc0f131-ef15-4327-bb2d-b4979086d584",
+        "kind": "markdown",
+        "markdown": "v1.1 27/11/2026: Agent Symbol PNG đã duyệt và lưu tại Page 22. Bỏ ràng buộc Hero Crest/Bomberman. Production vectors và validation pending.",
+        "hash": "f8525d3ac6c107405b8b4618b2c164dcf22c0593ba47c14fe1324aa36543f8c0",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và MoSCoW giữ nguyên; revision này thay thế các concept Agent trước đó. TBD không được tự giả định.\n\n# Production sequence\n\n1. Agent visual reference đã được user duyệt (PNG tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)); không cần nghiên cứu lại concept cũ.\n\n2. Hoàn thiện AZ Fusion vector geometry: soft angular, cutout, optical balance; kiểm tra small size và khác biệt.\n\n3. Hoàn thiện Be Vietnam Pro-based outlined wordmark (A/z, baseline 600/-0.02em, optical kerning), lockups, clear space.\n\n4. Chuyển mẫu robot đã duyệt thành vector, chuẩn hóa palette, optical balance, monochrome và micro glyph; duyệt bản production.\n\n5. Xuất platform-specific launcher, store, monochrome, notification assets; kiểm tra current platform guidelines.\n\n6. Validation và approval, manifest/version/changelog, bàn giao Coding Agents.\n\nBrand Guidelines v1.1 đã chốt định hướng/rules và Agent visual reference, không đồng nghĩa production assets complete. User Journey & User Flows tiếp theo ngay; Screen Inventory/Wireframes có thể dùng placeholder được ghi rõ. Hoàn thiện và duyệt vector/brand assets trước High-fidelity UI. Không chọn tech stack.\n\n# Asset management\n\nCentralized asset source, manifest, version, changelog; không tạo logo theo module. Cấu trúc bàn giao đề xuất (không phải Flutter folder): 01-guidelines/, 02-master/, 03-variants/, 04-agent/, 05-platform/ios/, 05-platform/android/, 06-store/, 07-validation/, 08-handoff/. Manifest format TBD; đề xuất fields asset ID, role, version, path, variant, viewBox/dimensions, approved status, allowed color, min size/clear space, source/license, validation, supersedes. Không phân phối font files. Chỉ dùng approved assets, placeholder ghi rõ chưa final.\n\n# Coding Agent rules\n\n| ID | Requirement |\n|---|---|\n| BRAND-01 | Chỉ dùng approved brand assets cho production |\n| BRAND-02 | Không tự dựng lại Master Symbol |\n| BRAND-03 | Không dựng wordmark từ text widget |\n| BRAND-04 | Giữ aspect ratio |\n| BRAND-05 | Đúng màu variant/semantic tokens |\n| BRAND-06 | Không thêm gradient/glow/shadow |\n| BRAND-07 | Phân biệt AZ Fusion master và independent robot Agent glyph |\n| BRAND-08 | Không biến logo thành loading indicator |\n| BRAND-09 | Tôn trọng OS mask/theme/layers |\n| BRAND-10 | Semantic labels, selected state, accessible targets |\n| BRAND-11 | Quản lý asset tập trung, manifest |\n| BRAND-12 | Mọi thay đổi brand có version/changelog/approval |\n\nĐọc Page 13–17, 18–21 và 22–24 trước task liên quan. Floating Agent sử dụng robot glyph approved, không tự Run Now, không tự đổi navigation/state. Asset chưa tồn tại thì báo TBD; không tự coi specimen SVG là final.\n\n# Quality gates (chưa nghiệm thu)\n\n- [ ] Master silhouette rõ khi không có chữ; one color, light/dark, no effect dependence.\n\n- [ ] Vector paths sạch, proportions/clear space chuẩn, wordmark đọc rõ, kerning và lockup cân bằng.\n\n- [ ] Robot symbol khớp visual reference đã duyệt; monogram AZ nổi bật; rõ ở micro glyph 16–24 và nav glyph 28; kiểm tra silhouette, palette, contrast và original identity.\n\n- [ ] Android mask/safe zone, monochrome themed, iOS appearance Default/Dark/Clear/Tinted khi hỗ trợ, actual device tests.\n\n- [ ] Store assets correct specs, notification small icon rõ.\n\n- [ ] UI contrast, selected state không chỉ màu, VoiceOver/TalkBack, 44pt/48dp target, large text fallback, Reduce Motion và native interaction.\n\n- [ ] Không đổi logo theo Active/Running/Paused/Failed, activity/status riêng, no fake progress.\n\n- [ ] Trademark/name/domain/store availability và visual similarity checks trước public release; WIPO Global Brand Database và cơ sở dữ liệu VN phù hợp; không khẳng định legal clearance.\n\n- [ ] Manifest/version/changelog, approval và license documentation đầy đủ.\n\n# Decision boundary\n\nConfirmed: strategy, AZ Fusion direction, semi-custom title case, approved robot visual reference (nav + chat/AI), launcher colors/directions, layered/adaptive assets, status/motion separation, responsive system, centralized management, BRAND-01–12, docs 22–24, next User Journey. Baselines: numeric color tokens, 600/-0.02em, relative lockup proportions, 64/28/24 Agent, Android 60dp. TBD: final vectors, Agent vector reconstruction, palette and micro glyph validation, min sizes, platform export format, legal/name checks, device validation. Không thêm mascot gameplay/gamification, không đổi MVP 57/20/1/5.\n\n# Changelog\n\nv1.0 27/11/2026: Branding workshop confirmed, robot brief replaces previous generic abstract Agent suggestions; production pending; no UI screen/tech stack.\n\nv1.1 27/11/2026: Agent Symbol PNG đã duyệt và lưu tại Page 22. Bỏ ràng buộc Hero Crest/Bomberman. Production vectors và validation pending.",
+    "page_id": "page_19683d52c8fc81919565251de0f2bbcf"
+  }
+}

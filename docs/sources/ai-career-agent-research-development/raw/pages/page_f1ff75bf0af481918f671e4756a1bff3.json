@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "page_id": "page_f1ff75bf0af481918f671e4756a1bff3",
+    "layout": "document",
+    "symbol": null,
+    "title": "05 AI Agent Capabilities",
+    "preview": "**Baseline lịch sử v1.0; Lean tool boundary hiện hành:** [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579). Search adapter phải được phép (Google optional, provider TBD); web read actual JD, extract schema",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV9mMWZmNzViZjBhZjQ4MTkxOGY2NzFlNDc1NmExYmZmMw_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_f1ff75bf0af481918f671e4756a1bff3",
+    "position": 4096,
+    "created_at": "2026-11-24T10:13:05.980950Z",
+    "updated_at": "2026-11-27T14:32:08.356909Z",
+    "deleted_at": null,
+    "current_sequence": 4,
+    "projection_through_sequence": 4,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "05 AI Agent Capabilities",
+    "title_hash": "cf43bb32f0b02320c991806e48a958a6fca7ed265ce10f6c9f220cad2eeb77ce",
+    "blocks": [
+      {
+        "id": "820b80fb-a19f-4b20-902f-0b9c17b5ff81",
+        "kind": "markdown",
+        "markdown": "**Baseline lịch sử v1.0; Lean tool boundary hiện hành:** [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579). Search adapter phải được phép (Google optional, provider TBD); web read actual JD, extract schema, normalize/dedup, match; dynamic CV question generation và draft; no arbitrary generated UI/code; review/approval, no auto Profile write, no apply/send/submit tool; daily + manual, minimal context, masked internal logs. [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8).",
+        "hash": "0098cdd8557f8044502fca51e18dfc71c7fa2d741b87593b93b627ea54a236f6",
+        "metadata": {}
+      },
+      {
+        "id": "57c4c8e8-4ac9-4763-a22b-1247d0858392",
+        "kind": "markdown",
+        "markdown": "# Năng lực đã chốt",
+        "hash": "036cca2efad71fb5c36a45797ec2ae2889a07a9887b29a80ce6a8e2d5987d132",
+        "metadata": {}
+      },
+      {
+        "id": "8fc01543-0a2c-4207-b270-2c5397828597",
+        "kind": "markdown",
+        "markdown": "Một Agent cá nhân mỗi người dùng; tự lập kế hoạch, lựa chọn tool, điều chỉnh chiến lược nếu kết quả thiếu trong phạm vi cấp quyền; không tự thay đổi tiêu chí đã lưu. Database-first. Scheduler/quota/dedup/notification delivery không bắt buộc dùng AI. Kiến trúc Single/Multi-agent và framework TBD.",
+        "hash": "ede1021b9259561e9c3e45fd8599bc1e69b71b5ae8e5e43da0e08aa8ad12f1bd",
+        "metadata": {}
+      },
+      {
+        "id": "94476d20-3704-462d-afa8-aaeceb6a04e3",
+        "kind": "markdown",
+        "markdown": "# Tool catalog",
+        "hash": "46017478089ec1abe8930e569801747f7affae9a46a3ef0e38b109bdc3202471",
+        "metadata": {}
+      },
+      {
+        "id": "7c41c14c-9562-4272-a2a9-fefec5a45f1d",
+        "kind": "markdown",
+        "markdown": "Web Search (nguồn được phép), Job Repository Search, Job Detail Extraction, Career Profile Reader (agent-safe), CV Generator, Job Matching, Application Kit Generator, Profile Editor (chỉ đề xuất). Chat tìm việc tự nhiên, Skill Gap, tạo/sửa CV, cover letter/email, đề xuất Profile, đổi tiêu chí/lịch sau duyệt. Memory: Profile/mục tiêu, tiêu chí, tìm kiếm/kết quả, chat, saved/applied; retention TBD.",
+        "hash": "d251c395ac5a39b375cef25a3c0c744cbf7f1fce74462f6ee9dd6763e1977e19",
+        "metadata": {}
+      },
+      {
+        "id": "13ff2eef-eec1-4f0b-9431-767be821e709",
+        "kind": "markdown",
+        "markdown": "# Quyền và hành động",
+        "hash": "af7dff38b4bc520ca9b1039aab3739e05daf1709283550a7ae827fd7139d4a29",
+        "metadata": {}
+      },
+      {
+        "id": "532d7615-eef9-4b44-9d1c-1da79bd20d09",
+        "kind": "markdown",
+        "markdown": "Đọc Profile đã lọc, tìm DB, lưu job vào kho chung, đề xuất CV/Kit/Profile được tự động. Step 10 xác nhận cấp quyền lúc kích hoạt để tự tìm ngoài, phân tích, xếp hạng, thông báo theo lịch. Tạo/ghi đè/xóa CV, tạo Kit, cập nhật Profile/lịch/tiêu chí đã lưu/Applied, mua/nâng cấp gói cần xác nhận. Không tự nộp đơn, gửi email hoặc thanh toán. Khi không có việc phù hợp, điều chỉnh chiến lược trong giới hạn, đề xuất đổi tiêu chí nếu cần.",
+        "hash": "d7fcab578d904fffdcef22ca83b769f2797bf1317fb4e507d07c02c877801bbf",
+        "metadata": {}
+      },
+      {
+        "id": "645ab9fa-0212-43bf-86d5-8353f66ed1c1",
+        "kind": "markdown",
+        "markdown": "# Explainability, failure & observability",
+        "hash": "231a94a92b24761a6129261d341153f779c4a5a9f7909b4b60708f2a75127aa1",
+        "metadata": {}
+      },
+      {
+        "id": "24420b84-3dea-4228-a48b-189b1a878ecb",
+        "kind": "markdown",
+        "markdown": "Hiển thị lý do chọn job và bằng chứng từ Profile, không bịa. Retry giới hạn, fallback DB nếu phù hợp, ghi Agent History và thông báo khi không hoàn thành; phân biệt không có tin mới với lỗi. Web Admin Log Center: execution ID, tool, thời gian, trạng thái, error/retry, token/chi phí, approval/audit; loại PII, secrets và nội dung CV không cần thiết. Chi tiết log/retention TBD.",
+        "hash": "7229a49791f1d596b536255fa9a4d87fdc51b0abeb99c23c8977cfd08937fe6e",
+        "metadata": {}
+      },
+      {
+        "id": "dec2105c-70a3-472f-acf4-9d3220e7dd8b",
+        "kind": "markdown",
+        "markdown": "# Evaluation",
+        "hash": "e8a1df74a95fdf4353b5ac74c7a089e8463da355fa442e35e8f2ebd909e4b50b",
+        "metadata": {}
+      },
+      {
+        "id": "ccfcaf07-1b2b-4f42-9b05-880b923464a2",
+        "kind": "markdown",
+        "markdown": "Bộ CV, Career Profile, JD và expected results đã chốt. Đo relevance, JD extraction accuracy, profile matching accuracy, CV/Kit quality, task completion, latency, cost per task, unsupported claim rate. Dataset size, rubric, threshold TBD; kiểm thử thiếu bằng chứng, prompt injection, quota, retry/fallback, confirmation, data isolation.",
+        "hash": "2d43e3fcfbd79e7d5c04c9e4506e2b6f31603655c54f25a63cf92bc970347d88",
+        "metadata": {}
+      },
+      {
+        "id": "c572cc0a-6ee0-4bce-aa81-c534f2f246a6",
+        "kind": "markdown",
+        "markdown": "# Nguồn và quyết định",
+        "hash": "1fe13e6c0db549527909beff36813af36fbc5cd2e7f5d46b11b286c1f6b2c15f",
+        "metadata": {}
+      },
+      {
+        "id": "aefdb4c3-3c59-4cbc-bdea-e857f49d3382",
+        "kind": "markdown",
+        "markdown": "Baseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+        "hash": "5b37f908e09e5fdb97cf1d1493e561f0ca6202cb87ad2c4f86eeae76ee7e04cc",
+        "metadata": {}
+      },
+      {
+        "id": "ad3d2579-8f9c-43ce-8af3-55c345f2ce59",
+        "kind": "markdown",
+        "markdown": "IA v1.0: Task-oriented Career Agent; nhiều hội thoại theo tác vụ, quản lý create/save/reopen/rename/delete; Chat History, Agent Memory, Execution History tách biệt; kết quả liên kết đối tượng canonical, context được phép và origin rõ. Retention/retrieval/deletion TBD. - [18 Azync Information Architecture & Content Hierarchy](https://chatgpt.com/space/page_06a61e1d9f8c8191a322eb626273a5af)",
+        "hash": "2ecdc20d403a5eb3a8777af536d3aa8255911a855ba648e3651c6875fcc6a509",
+        "metadata": {}
+      },
+      {
+        "id": "5df91473-ddc0-470a-aade-d3168847a2aa",
+        "kind": "markdown",
+        "markdown": "- [19 Azync Agent Experience & Navigation Architecture](https://chatgpt.com/space/page_a85056c0f23c8191bbc4879fbe34dd15)",
+        "hash": "b9ce63e2340becdde9eea50362facc51562317682235d50eb6cc7cc466aa374a",
+        "metadata": {}
+      },
+      {
+        "id": "9fa0f669-bbaa-46ae-ad2c-d8adf98cc372",
+        "kind": "markdown",
+        "markdown": "- [20 Azync Global Experience Guidelines](https://chatgpt.com/space/page_55a69f2de21c8191b683faeb6fdc9c80)",
+        "hash": "4cc814076b849638f1e568c5feb55d16692fdfd906b0b7de02d54b068cf6f826",
+        "metadata": {}
+      },
+      {
+        "id": "b309434f-8a1a-452c-90dd-fd320105388b",
+        "kind": "markdown",
+        "markdown": "- [21 Azync Master Sitemap & MVP Traceability](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a)",
+        "hash": "076ba5cc48d13ac72c770c014c50fa5dd73cbb45d06d36c4fbdfec3d3e2c4460",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Baseline lịch sử v1.0; Lean tool boundary hiện hành:** [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579). Search adapter phải được phép (Google optional, provider TBD); web read actual JD, extract schema, normalize/dedup, match; dynamic CV question generation và draft; no arbitrary generated UI/code; review/approval, no auto Profile write, no apply/send/submit tool; daily + manual, minimal context, masked internal logs. [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8).\n\n# Năng lực đã chốt\n\nMột Agent cá nhân mỗi người dùng; tự lập kế hoạch, lựa chọn tool, điều chỉnh chiến lược nếu kết quả thiếu trong phạm vi cấp quyền; không tự thay đổi tiêu chí đã lưu. Database-first. Scheduler/quota/dedup/notification delivery không bắt buộc dùng AI. Kiến trúc Single/Multi-agent và framework TBD.\n\n# Tool catalog\n\nWeb Search (nguồn được phép), Job Repository Search, Job Detail Extraction, Career Profile Reader (agent-safe), CV Generator, Job Matching, Application Kit Generator, Profile Editor (chỉ đề xuất). Chat tìm việc tự nhiên, Skill Gap, tạo/sửa CV, cover letter/email, đề xuất Profile, đổi tiêu chí/lịch sau duyệt. Memory: Profile/mục tiêu, tiêu chí, tìm kiếm/kết quả, chat, saved/applied; retention TBD.\n\n# Quyền và hành động\n\nĐọc Profile đã lọc, tìm DB, lưu job vào kho chung, đề xuất CV/Kit/Profile được tự động. Step 10 xác nhận cấp quyền lúc kích hoạt để tự tìm ngoài, phân tích, xếp hạng, thông báo theo lịch. Tạo/ghi đè/xóa CV, tạo Kit, cập nhật Profile/lịch/tiêu chí đã lưu/Applied, mua/nâng cấp gói cần xác nhận. Không tự nộp đơn, gửi email hoặc thanh toán. Khi không có việc phù hợp, điều chỉnh chiến lược trong giới hạn, đề xuất đổi tiêu chí nếu cần.\n\n# Explainability, failure & observability\n\nHiển thị lý do chọn job và bằng chứng từ Profile, không bịa. Retry giới hạn, fallback DB nếu phù hợp, ghi Agent History và thông báo khi không hoàn thành; phân biệt không có tin mới với lỗi. Web Admin Log Center: execution ID, tool, thời gian, trạng thái, error/retry, token/chi phí, approval/audit; loại PII, secrets và nội dung CV không cần thiết. Chi tiết log/retention TBD.\n\n# Evaluation\n\nBộ CV, Career Profile, JD và expected results đã chốt. Đo relevance, JD extraction accuracy, profile matching accuracy, CV/Kit quality, task completion, latency, cost per task, unsupported claim rate. Dataset size, rubric, threshold TBD; kiểm thử thiếu bằng chứng, prompt injection, quota, retry/fallback, confirmation, data isolation.\n\n# Nguồn và quyết định\n\nBaseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.\n\nIA v1.0: Task-oriented Career Agent; nhiều hội thoại theo tác vụ, quản lý create/save/reopen/rename/delete; Chat History, Agent Memory, Execution History tách biệt; kết quả liên kết đối tượng canonical, context được phép và origin rõ. Retention/retrieval/deletion TBD. - [18 Azync Information Architecture & Content Hierarchy](https://chatgpt.com/space/page_06a61e1d9f8c8191a322eb626273a5af)\n\n- [19 Azync Agent Experience & Navigation Architecture](https://chatgpt.com/space/page_a85056c0f23c8191bbc4879fbe34dd15)\n\n- [20 Azync Global Experience Guidelines](https://chatgpt.com/space/page_55a69f2de21c8191b683faeb6fdc9c80)\n\n- [21 Azync Master Sitemap & MVP Traceability](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a)",
+    "page_id": "page_f1ff75bf0af481918f671e4756a1bff3"
+  }
+}

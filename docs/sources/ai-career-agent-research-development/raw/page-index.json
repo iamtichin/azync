@@ -1,0 +1,1543 @@
+{
+  "items": [
+    {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "layout": "document",
+      "symbol": null,
+      "title": "AI Career Agent Research & Development",
+      "preview": "**CURRENT — Azync Lean MVP v2.0.** AI Career Workspace cho IT Intern/Fresher Việt Nam; portfolio solo developer + coding agents. Agent discovers. Agent prepares. Human applies.\n\n**CURRENT — Technology Stack v0.13 (29/11/2026):** NestJS/Type",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": null,
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "is_space_root": true,
+      "library_container_id": "fde3_cGFnZV82YjA1NjJlNzU4NTg4MTkxODAyZDllNmY3YThjNDE5NA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "position": 1392890765953024,
+      "created_at": "2026-11-24T10:11:51.968005Z",
+      "updated_at": "2026-11-28T22:09:15.106541Z",
+      "deleted_at": null,
+      "current_sequence": 36,
+      "projection_through_sequence": 36,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": false,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": true,
+      "url": "https://chatgpt.com/space/page_6b0562e758588191802d9e6f7a8c4194"
+    },
+    {
+      "page_id": "page_6efa16bf0ae081919242ae3323c5359d",
+      "layout": "document",
+      "symbol": null,
+      "title": "40 Azync Consolidated Engineering Baseline",
+      "preview": "**Documentation baseline DC v0.1 · 29/11/2026 · Technology Stack v0.13 · Lean MVP v2.0.** Engineering entry point for pre-Sprint 00. All 14 research topics reviewed; 5 confirmed technology directions, 8 conditional/restricted decisions, 1 u",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV82ZWZhMTZiZjBhZTA4MTkxOTI0MmFlMzMyM2M1MzU5ZA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_6efa16bf0ae081919242ae3323c5359d",
+      "position": 1392493812820992,
+      "created_at": "2026-11-28T21:52:41.476279Z",
+      "updated_at": "2026-11-28T22:09:24.813866Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d"
+    },
+    {
+      "page_id": "page_3a99cdd5ec248191afe03e14cb25190d",
+      "layout": "document",
+      "symbol": null,
+      "title": "10 Development Roadmap",
+      "preview": "**CURRENT — Lean MVP v2.0 Roadmap.** 3–4 tháng target chưa ước lượng; Android first. [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579)\n\n**Current phase (29/11/2026) — DC v0.1:** [4",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8zYTk5Y2RkNWVjMjQ4MTkxYWZlMDNlMTRjYjI1MTkwZA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_3a99cdd5ec248191afe03e14cb25190d",
+      "position": 9216,
+      "created_at": "2026-11-24T10:13:30.862200Z",
+      "updated_at": "2026-11-28T22:09:20.330633Z",
+      "deleted_at": null,
+      "current_sequence": 11,
+      "projection_through_sequence": 11,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_3a99cdd5ec248191afe03e14cb25190d"
+    },
+    {
+      "page_id": "page_27baf2b31324819198793d7a15fd4a43",
+      "layout": "document",
+      "symbol": null,
+      "title": "43 Azync Sprint Planning and Agent Handoff",
+      "preview": "**Handoff AH v0.1 · 29/11/2026.** Input: Technology Stack v0.13, Lean MVP v2.0, DC v0.1. The curated repository documentation package `Azync_Agent_Handoff_AH_v0.1.zip` has 56 files, 21 Sprint 00 task cards plus REL-01, 92 gate register entr",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8yN2JhZjJiMzEzMjQ4MTkxOTg3OTNkN2ExNWZkNGE0Mw_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_27baf2b31324819198793d7a15fd4a43",
+      "position": 1392492823837696,
+      "created_at": "2026-11-28T22:08:47.195036Z",
+      "updated_at": "2026-11-28T22:08:48.233335Z",
+      "deleted_at": null,
+      "current_sequence": 0,
+      "projection_through_sequence": 0,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_27baf2b31324819198793d7a15fd4a43"
+    },
+    {
+      "page_id": "page_0e1903f1232881919f53208f9313495e",
+      "layout": "document",
+      "symbol": null,
+      "title": "42 Azync Master PoC and Acceptance Register",
+      "preview": "**DC v0.1 · Technology v0.13 · 29/11/2026.** Single planning index for feasibility and acceptance evidence. [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8) is the detailed original experiment source;",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8wZTE5MDNmMTIzMjg4MTkxOWY1MzIwOGY5MzEzNDk1ZQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_0e1903f1232881919f53208f9313495e",
+      "position": 1392493802764288,
+      "created_at": "2026-11-28T21:52:51.227056Z",
+      "updated_at": "2026-11-28T21:54:52.339399Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e"
+    },
+    {
+      "page_id": "page_5f1167df25ec81919f27cc765f66fd48",
+      "layout": "document",
+      "symbol": null,
+      "title": "41 Azync Domain Data and API Contracts",
+      "preview": "**Logical contract specification DC v0.1 · Technology v0.13 · 29/11/2026.** Based on [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579), [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b8",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV81ZjExNjdkZjI1ZWM4MTkxOWYyN2NjNzY1ZjY2ZmQ0OA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_5f1167df25ec81919f27cc765f66fd48",
+      "position": 1392493807804416,
+      "created_at": "2026-11-28T21:52:46.367886Z",
+      "updated_at": "2026-11-28T21:54:46.201344Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48"
+    },
+    {
+      "page_id": "page_ee19adea48c08191b3bb0a4b83ec75bd",
+      "layout": "document",
+      "symbol": null,
+      "title": "37 Azync Lean IA User Flows and Screen Inventory",
+      "preview": "**CURRENT — Lean IA, User Flows and Screen Inventory v2.0.** Source of truth [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579). Earlier v1.0 Pages 18–21 and 25–35 retained for desi",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9lZTE5YWRlYTQ4YzA4MTkxYjNiYjBhNGI4M2VjNzViZA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_ee19adea48c08191b3bb0a4b83ec75bd",
+      "position": 1392614083927040,
+      "created_at": "2026-11-27T13:15:09.205434Z",
+      "updated_at": "2026-11-28T21:54:28.098931Z",
+      "deleted_at": null,
+      "current_sequence": 3,
+      "projection_through_sequence": 3,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd"
+    },
+    {
+      "page_id": "page_5f553076aef881919c8a8fb0e6b2a579",
+      "layout": "document",
+      "symbol": null,
+      "title": "36 Azync Lean MVP Scope and Product Requirements",
+      "preview": "**CURRENT — Lean MVP v2.0.** Chủ sản phẩm yêu cầu cập nhật Space và tự review: Provider-independent discovery + đọc web lấy dữ liệu job; người dùng tạo CV trong app, chọn template, Agent sinh input theo ngữ cảnh không hỏi lại dữ liệu đã có;",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV81ZjU1MzA3NmFlZjg4MTkxOWM4YThmYjBlNmIyYTU3OQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_5f553076aef881919c8a8fb0e6b2a579",
+      "position": 1392614148862976,
+      "created_at": "2026-11-27T13:14:05.744364Z",
+      "updated_at": "2026-11-28T21:54:21.867026Z",
+      "deleted_at": null,
+      "current_sequence": 3,
+      "projection_through_sequence": 3,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579"
+    },
+    {
+      "page_id": "page_1183a3d30e488191b60d5918bb4babb4",
+      "layout": "document",
+      "symbol": null,
+      "title": "09 System Architecture",
+      "preview": "**CURRENT — Logical architecture v0.1 (conditional).** Current design is the section below titled Azync logical architecture v0.1. Earlier postponed status and full-MVP inputs are historical. Lean 36/37 and Page17 handoff govern scope; Page",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8xMTgzYTNkMzBlNDg4MTkxYjYwZDU5MThiYjRiYWJiNA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_1183a3d30e488191b60d5918bb4babb4",
+      "position": 8192,
+      "created_at": "2026-11-24T10:13:26.283859Z",
+      "updated_at": "2026-11-28T21:54:15.555892Z",
+      "deleted_at": null,
+      "current_sequence": 19,
+      "projection_through_sequence": 19,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4"
+    },
+    {
+      "page_id": "page_0523783a9b608191beec9cab9ff0f4e8",
+      "layout": "document",
+      "symbol": null,
+      "title": "08 Technical Research",
+      "preview": "**CURRENT — Lean MVP v2.0 Technical Research.** Lean MVP v2.0: [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); UX/flow/screen: [37 Lean IA User Flows and Screen Inventory](https",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8wNTIzNzgzYTliNjA4MTkxYmVlYzljYWI5ZmYwZjRlOA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_0523783a9b608191beec9cab9ff0f4e8",
+      "position": 7168,
+      "created_at": "2026-11-24T10:13:20.984011Z",
+      "updated_at": "2026-11-28T21:54:10.899904Z",
+      "deleted_at": null,
+      "current_sequence": 21,
+      "projection_through_sequence": 21,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8"
+    },
+    {
+      "page_id": "page_fa2344bbc1608191bb68eb57b0550fa9",
+      "layout": "document",
+      "symbol": null,
+      "title": "11 Decision Register and Open Questions",
+      "preview": "**CURRENT — Lean Decision Register v2.0.** D01–15 and older UX decisions retained as historical; current scope is [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579)\n\n**CURRENT — Tec",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9mYTIzNDRiYmMxNjA4MTkxYmI2OGViNTdiMDU1MGZhOQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_fa2344bbc1608191bb68eb57b0550fa9",
+      "position": 1392804636149760,
+      "created_at": "2026-11-25T09:33:43.176696Z",
+      "updated_at": "2026-11-28T21:54:04.162741Z",
+      "deleted_at": null,
+      "current_sequence": 25,
+      "projection_through_sequence": 25,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9"
+    },
+    {
+      "page_id": "page_43f642ca78e0819187689c0e314b0585",
+      "layout": "document",
+      "symbol": null,
+      "title": "39 Azync Master Wireframe Visual Review",
+      "preview": "**Wireframe v2.1 — bản thiết kế lại để review.** Thay thế prototype minh họa v1 về mặt visual; giữ nguyên [đặc tả 38](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) và [Lean Inventory 37](https://chatgpt.com/space/page_ee1",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV80M2Y2NDJjYTc4ZTA4MTkxODc2ODljMGUzMTRiMDU4NQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_43f642ca78e0819187689c0e314b0585",
+      "position": 1392608231132160,
+      "created_at": "2026-11-27T14:50:24.857431Z",
+      "updated_at": "2026-11-27T17:26:27.758805Z",
+      "deleted_at": null,
+      "current_sequence": 5,
+      "projection_through_sequence": 5,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585"
+    },
+    {
+      "page_id": "page_eafe7d9215a88191933e04fd6ccb1388",
+      "layout": "document",
+      "symbol": null,
+      "title": "17 Azync Design Handoff for Coding Agents",
+      "preview": "**CURRENT — Final Product Design Handoff v2.1 (28/11/2026).** User bỏ qua High-fidelity; dùng Wireframe v2.1 + Design Foundation v1.0 + Brand v1.1 + Lean MVP 36/37, kiểm tra UI trên Flutter. Phần v1.0 bên dưới là foundation/lịch sử; mục Fin",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9lYWZlN2Q5MjE1YTg4MTkxOTMzZTA0ZmQ2Y2NiMTM4OA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_eafe7d9215a88191933e04fd6ccb1388",
+      "position": 1392778967103488,
+      "created_at": "2026-11-25T16:31:30.549578Z",
+      "updated_at": "2026-11-27T17:25:48.370671Z",
+      "deleted_at": null,
+      "current_sequence": 5,
+      "projection_through_sequence": 5,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388"
+    },
+    {
+      "page_id": "page_843fac2f6b2481919770567d9d847659",
+      "layout": "document",
+      "symbol": null,
+      "title": "38 Azync Master Wireframe Specification and Review",
+      "preview": "**Wireframe v1.0 — delegated design baseline.** Mid-fidelity, Vietnamese, Android-first; iOS adaptive design retained. Source: [37 Lean IA and Screen Inventory](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd), [36 Lean MVP]",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV84NDNmYWMyZjZiMjQ4MTkxOTc3MDU2N2Q5ZDg0NzY1OQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_843fac2f6b2481919770567d9d847659",
+      "position": 1392608617632768,
+      "created_at": "2026-11-27T14:44:07.353864Z",
+      "updated_at": "2026-11-27T14:56:11.931851Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659"
+    },
+    {
+      "page_id": "page_18f5800286d481918475db6f65207944",
+      "layout": "document",
+      "symbol": null,
+      "title": "28 Azync AI Agent and Automation Flows",
+      "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8xOGY1ODAwMjg2ZDQ4MTkxODQ3NWRiNmY2NTIwNzk0NA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_18f5800286d481918475db6f65207944",
+      "position": 1392677473758208,
+      "created_at": "2026-11-26T20:03:25.220914Z",
+      "updated_at": "2026-11-27T14:32:44.081481Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_18f5800286d481918475db6f65207944"
+    },
+    {
+      "page_id": "page_377ef027a4948191a37e26d6a04b4875",
+      "layout": "document",
+      "symbol": null,
+      "title": "27 Azync Job Discovery and Matching Flows",
+      "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8zNzdlZjAyN2E0OTQ4MTkxYTM3ZTI2ZDZhMDRiNDg3NQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_377ef027a4948191a37e26d6a04b4875",
+      "position": 1392677479225344,
+      "created_at": "2026-11-26T20:03:19.813568Z",
+      "updated_at": "2026-11-27T14:32:35.811441Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_377ef027a4948191a37e26d6a04b4875"
+    },
+    {
+      "page_id": "page_92d3f53f6b248191b7b8b521fe975fb0",
+      "layout": "document",
+      "symbol": null,
+      "title": "06 MVP Scope",
+      "preview": "**HISTORICAL — Full MVP v1.0.** 57 M/20 S/1 C/5 W là baseline lịch sử, không phải implementation scope. Lean MVP v2.0: [36 Lean MVP Scope and Product Requirements](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); UX/flow/sc",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV85MmQzZjUzZjZiMjQ4MTkxYjdiOGI1MjFmZTk3NWZiMA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_92d3f53f6b248191b7b8b521fe975fb0",
+      "position": 5120,
+      "created_at": "2026-11-24T10:13:10.891645Z",
+      "updated_at": "2026-11-27T14:32:26.992647Z",
+      "deleted_at": null,
+      "current_sequence": 5,
+      "projection_through_sequence": 5,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0"
+    },
+    {
+      "page_id": "page_f1ff75bf0af481918f671e4756a1bff3",
+      "layout": "document",
+      "symbol": null,
+      "title": "05 AI Agent Capabilities",
+      "preview": "**Baseline lịch sử v1.0; Lean tool boundary hiện hành:** [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579). Search adapter phải được phép (Google optional, provider TBD); web read actual JD, extract schema",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9mMWZmNzViZjBhZjQ4MTkxOGY2NzFlNDc1NmExYmZmMw_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_f1ff75bf0af481918f671e4756a1bff3",
+      "position": 4096,
+      "created_at": "2026-11-24T10:13:05.980950Z",
+      "updated_at": "2026-11-27T14:32:08.356909Z",
+      "deleted_at": null,
+      "current_sequence": 4,
+      "projection_through_sequence": 4,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3"
+    },
+    {
+      "page_id": "page_a0ddda599b84819191d8671e98170bc2",
+      "layout": "document",
+      "symbol": null,
+      "title": "01 Product Vision",
+      "preview": "**CURRENT direction — Lean v2.0:** AI job discovery qua Provider-independent discovery + đọc trang được phép, Adaptive AI CV Builder (template selection, context-aware dynamic forms), Application Kit theo JD; human applies. [36 Lean MVP Sco",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9hMGRkZGE1OTliODQ4MTkxOTFkODY3MWU5ODE3MGJjMg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_a0ddda599b84819191d8671e98170bc2",
+      "position": 0,
+      "created_at": "2026-11-24T10:12:48.267609Z",
+      "updated_at": "2026-11-27T14:31:54.629332Z",
+      "deleted_at": null,
+      "current_sequence": 6,
+      "projection_through_sequence": 6,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_a0ddda599b84819191d8671e98170bc2"
+    },
+    {
+      "page_id": "page_a309687fdea08191965eb265c5158c33",
+      "layout": "document",
+      "symbol": null,
+      "title": "35 Azync Master Screen Inventory and Traceability",
+      "preview": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9hMzA5Njg3ZmRlYTA4MTkxOTY1ZWIyNjVjNTE1OGMzMw_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_a309687fdea08191965eb265c5158c33",
+      "position": 1392615465569280,
+      "created_at": "2026-11-27T12:52:39.893511Z",
+      "updated_at": "2026-11-27T13:22:30.815190Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33"
+    },
+    {
+      "page_id": "page_5afd147d78cc819190a906d82cd0cb76",
+      "layout": "document",
+      "symbol": null,
+      "title": "34 Azync Shared Surfaces States and Admin Inventory",
+      "preview": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV81YWZkMTQ3ZDc4Y2M4MTkxOTBhOTA2ZDgyY2QwY2I3Ng_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_5afd147d78cc819190a906d82cd0cb76",
+      "position": 1392615539703808,
+      "created_at": "2026-11-27T12:51:27.536190Z",
+      "updated_at": "2026-11-27T13:22:20.407002Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_5afd147d78cc819190a906d82cd0cb76"
+    },
+    {
+      "page_id": "page_d1459a930c9c8191a67d9b15b0a1a9ad",
+      "layout": "document",
+      "symbol": null,
+      "title": "33 Azync Screen Inventory Workspace Profile and Global",
+      "preview": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9kMTQ1OWE5MzBjOWM4MTkxYTY3ZDliMTViMGExYTlhZA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_d1459a930c9c8191a67d9b15b0a1a9ad",
+      "position": 1392615545179136,
+      "created_at": "2026-11-27T12:51:22.209902Z",
+      "updated_at": "2026-11-27T13:22:13.892383Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_d1459a930c9c8191a67d9b15b0a1a9ad"
+    },
+    {
+      "page_id": "page_9cc8209449808191af3bd7db333328b2",
+      "layout": "document",
+      "symbol": null,
+      "title": "32 Azync Screen Inventory Entry Jobs and Agent",
+      "preview": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV85Y2M4MjA5NDQ5ODA4MTkxYWYzYmQ3ZGIzMzMzMjhiMg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_9cc8209449808191af3bd7db333328b2",
+      "position": 1392615550802944,
+      "created_at": "2026-11-27T12:51:16.653803Z",
+      "updated_at": "2026-11-27T13:22:09.338307Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_9cc8209449808191af3bd7db333328b2"
+    },
+    {
+      "page_id": "page_94f269e7cd688191b119dbde13c4c326",
+      "layout": "document",
+      "symbol": null,
+      "title": "31 Azync Master User Flows and Validation",
+      "preview": "**HISTORICAL — Full MVP v1.0 catalog.** Current Lean scope [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); revised IA/17 grouped flows/27 logical mobile screen families [Page 37](https://chatgpt.com/space/page_ee",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV85NGYyNjllN2NkNjg4MTkxYjExOWRiZGUxM2M0YzMyNg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_94f269e7cd688191b119dbde13c4c326",
+      "position": 1392677392990208,
+      "created_at": "2026-11-26T20:04:43.912086Z",
+      "updated_at": "2026-11-27T13:22:01.926872Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326"
+    },
+    {
+      "page_id": "page_15d52b0f32bc8191940c7dde8a5ad07e",
+      "layout": "document",
+      "symbol": null,
+      "title": "30 Azync Application Tracking and Global Flows",
+      "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8xNWQ1MmIwZjMyYmM4MTkxOTQwYzdkZGU4YTVhZDA3ZQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_15d52b0f32bc8191940c7dde8a5ad07e",
+      "position": 1392677463127040,
+      "created_at": "2026-11-26T20:03:35.533650Z",
+      "updated_at": "2026-11-27T13:21:42.895128Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_15d52b0f32bc8191940c7dde8a5ad07e"
+    },
+    {
+      "page_id": "page_9472c17b602881918e0861de9f8648f0",
+      "layout": "document",
+      "symbol": null,
+      "title": "29 Azync CV and Application Kit Flows",
+      "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV85NDcyYzE3YjYwMjg4MTkxOGUwODYxZGU5Zjg2NDhmMA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_9472c17b602881918e0861de9f8648f0",
+      "position": 1392677468642304,
+      "created_at": "2026-11-26T20:03:30.037043Z",
+      "updated_at": "2026-11-27T13:21:32.340774Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_9472c17b602881918e0861de9f8648f0"
+    },
+    {
+      "page_id": "page_88b590f194208191ba410db0088029a4",
+      "layout": "document",
+      "symbol": null,
+      "title": "26 Azync Career Profile Flows",
+      "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV84OGI1OTBmMTk0MjA4MTkxYmE0MTBkYjAwODgwMjlhNA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_88b590f194208191ba410db0088029a4",
+      "position": 1392677485114368,
+      "created_at": "2026-11-26T20:03:14.122327Z",
+      "updated_at": "2026-11-27T13:21:09.655799Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_88b590f194208191ba410db0088029a4"
+    },
+    {
+      "page_id": "page_42abfa4774a08191a6157d881c0edf07",
+      "layout": "document",
+      "symbol": null,
+      "title": "25 Azync User Journey and Authentication Flows",
+      "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV80MmFiZmE0Nzc0YTA4MTkxYTYxNTdkODgxYzBlZGYwNw_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_42abfa4774a08191a6157d881c0edf07",
+      "position": 1392677491970048,
+      "created_at": "2026-11-26T20:03:07.271734Z",
+      "updated_at": "2026-11-27T13:21:00.592350Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_42abfa4774a08191a6157d881c0edf07"
+    },
+    {
+      "page_id": "page_e38cb049f53081919d8445fa6b45557a",
+      "layout": "document",
+      "symbol": null,
+      "title": "21 Azync Master Sitemap & MVP Traceability",
+      "preview": "**HISTORICAL sitemap/83-row traceability v1.0.** Current scope trace 84 entries at [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); 17 flow families, 27 mobile logical screen families at [37 Lean IA and ",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9lMzhjYjA0OWY1MzA4MTkxOWQ4NDQ1ZmE2YjQ1NTU3YQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_e38cb049f53081919d8445fa6b45557a",
+      "position": 1392765868659712,
+      "created_at": "2026-11-25T20:04:41.904508Z",
+      "updated_at": "2026-11-27T13:20:29.726958Z",
+      "deleted_at": null,
+      "current_sequence": 4,
+      "projection_through_sequence": 4,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a"
+    },
+    {
+      "page_id": "page_55a69f2de21c8191b683faeb6fdc9c80",
+      "layout": "document",
+      "symbol": null,
+      "title": "20 Azync Global Experience Guidelines",
+      "preview": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Guest/offline viewing/English/subscription deferred; quota, privacy, permissions, errors, account lifec",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV81NWE2OWYyZGUyMWM4MTkxYjY4M2ZhZWI2ZmRjOWM4MA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_55a69f2de21c8191b683faeb6fdc9c80",
+      "position": 1392765873494016,
+      "created_at": "2026-11-25T20:04:37.189011Z",
+      "updated_at": "2026-11-27T13:20:25.574002Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_55a69f2de21c8191b683faeb6fdc9c80"
+    },
+    {
+      "page_id": "page_a85056c0f23c8191bbc4879fbe34dd15",
+      "layout": "document",
+      "symbol": null,
+      "title": "19 Azync Agent Experience & Navigation Architecture",
+      "preview": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Chat text/recommended jobs, supported declarative dynamic forms for CV tasks, no arbitrary generated ex",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9hODUwNTZjMGYyM2M4MTkxYmJjNDg3OWZiZTM0ZGQxNQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_a85056c0f23c8191bbc4879fbe34dd15",
+      "position": 1392765878638592,
+      "created_at": "2026-11-25T20:04:32.518062Z",
+      "updated_at": "2026-11-27T13:20:18.757050Z",
+      "deleted_at": null,
+      "current_sequence": 3,
+      "projection_through_sequence": 3,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_a85056c0f23c8191bbc4879fbe34dd15"
+    },
+    {
+      "page_id": "page_06a61e1d9f8c8191a322eb626273a5af",
+      "layout": "document",
+      "symbol": null,
+      "title": "18 Azync Information Architecture & Content Hierarchy",
+      "preview": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Giữ ownership, five destinations, native navigation/evidence hierarchy; one goal, no Guest, no paid mod",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8wNmE2MWUxZDlmOGM4MTkxYTMyMmViNjI2MjczYTVhZg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_06a61e1d9f8c8191a322eb626273a5af",
+      "position": 1392765883786240,
+      "created_at": "2026-11-25T20:04:27.110674Z",
+      "updated_at": "2026-11-27T13:20:12.787327Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_06a61e1d9f8c8191a322eb626273a5af"
+    },
+    {
+      "page_id": "page_e098a2f494dc8191a5588d57c3f6c5aa",
+      "layout": "document",
+      "symbol": null,
+      "title": "07 Business Model",
+      "preview": "**DEFERRED — commercialization backlog.** Free/Basic/Premium, sandbox/real payments, transaction, webhook, paid expiry và Admin billing không triển khai Lean MVP. Common quota/5 CV proposal, protected usage/cost remain; [36 Lean MVP Scope](",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9lMDk4YTJmNDk0ZGM4MTkxYTU1ODhkNTdjM2Y2YzVhYQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_e098a2f494dc8191a5588d57c3f6c5aa",
+      "position": 6144,
+      "created_at": "2026-11-24T10:13:15.977570Z",
+      "updated_at": "2026-11-27T13:19:55.745707Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_e098a2f494dc8191a5588d57c3f6c5aa"
+    },
+    {
+      "page_id": "page_72da7e3732608191b5950c6f6e343412",
+      "layout": "document",
+      "symbol": null,
+      "title": "04 Business Requirements",
+      "preview": "**Baseline lịch sử v1.0.** Yêu cầu hiện hành ở [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) và [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Một goal; daily ",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV83MmRhN2UzNzMyNjA4MTkxYjU5NTBjNmY2ZTM0MzQxMg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_72da7e3732608191b5950c6f6e343412",
+      "position": 3072,
+      "created_at": "2026-11-24T10:13:01.478808Z",
+      "updated_at": "2026-11-27T13:19:42.156764Z",
+      "deleted_at": null,
+      "current_sequence": 3,
+      "projection_through_sequence": 3,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412"
+    },
+    {
+      "page_id": "page_1bf26eebc97c81918f58c611cf751cd4",
+      "layout": "document",
+      "symbol": null,
+      "title": "15 Azync Adaptive Component Specification",
+      "preview": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc ch",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8xYmYyNmVlYmM5N2M4MTkxOGY1OGM2MTFjZjc1MWNkNA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_1bf26eebc97c81918f58c611cf751cd4",
+      "position": 1392778977361920,
+      "created_at": "2026-11-25T16:31:20.481687Z",
+      "updated_at": "2026-11-26T19:40:57.430175Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4"
+    },
+    {
+      "page_id": "page_7c62b1a47cc48191a29fde77893e77b9",
+      "layout": "document",
+      "symbol": null,
+      "title": "13 Azync Design Guidelines",
+      "preview": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc ch",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV83YzYyYjFhNDdjYzQ4MTkxYTI5ZmRlNzc4OTNlNzdiOQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_7c62b1a47cc48191a29fde77893e77b9",
+      "position": 1392778988044288,
+      "created_at": "2026-11-25T16:31:09.984364Z",
+      "updated_at": "2026-11-26T19:40:49.243076Z",
+      "deleted_at": null,
+      "current_sequence": 2,
+      "projection_through_sequence": 2,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9"
+    },
+    {
+      "page_id": "page_19683d52c8fc81919565251de0f2bbcf",
+      "layout": "document",
+      "symbol": null,
+      "title": "24 Azync Brand Production & Agent Handoff",
+      "preview": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và ",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8xOTY4M2Q1MmM4ZmM4MTkxOTU2NTI1MWRlMGYyYmJjZg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_19683d52c8fc81919565251de0f2bbcf",
+      "position": 1392681023714304,
+      "created_at": "2026-11-26T19:05:38.320321Z",
+      "updated_at": "2026-11-26T19:40:24.850677Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf"
+    },
+    {
+      "page_id": "page_b85415ceb35c819188c303c46f79096d",
+      "layout": "document",
+      "symbol": null,
+      "title": "23 Azync Brand Guidelines & Asset Specification",
+      "preview": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và ",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9iODU0MTVjZWIzNWM4MTkxODhjMzAzYzQ2Zjc5MDk2ZA_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_b85415ceb35c819188c303c46f79096d",
+      "position": 1392681029772288,
+      "created_at": "2026-11-26T19:05:32.365748Z",
+      "updated_at": "2026-11-26T19:40:16.606307Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d"
+    },
+    {
+      "page_id": "page_ed6ed361572081918abaa9682d29dae2",
+      "layout": "document",
+      "symbol": null,
+      "title": "22 Azync Brand Strategy & Visual Identity",
+      "preview": "**Azync Brand Guidelines v1.1 — 27/11/2026.** Branding Workshop Step 01–05 đã xác nhận định hướng và quy tắc; Agent Symbol đã duyệt về hình ảnh tham chiếu. Vector production và validation chưa hoàn thành. Design Foundation v1.0, IA v1.0 và ",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9lZDZlZDM2MTU3MjA4MTkxOGFiYWE5NjgyZDI5ZGFlMg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_ed6ed361572081918abaa9682d29dae2",
+      "position": 1392681034437632,
+      "created_at": "2026-11-26T19:05:27.855640Z",
+      "updated_at": "2026-11-26T19:40:09.687355Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2"
+    },
+    {
+      "page_id": "page_da387d9045b4819183bc33c8097b67ee",
+      "layout": "document",
+      "symbol": null,
+      "title": "12 UI Design Foundation and Native Experience",
+      "preview": "**Phase 2 · Design Foundation Research · Step 01–10 hoàn tất ngày 25/11/2026.** Azync — AI Career Agent. UI Design Specification v1.0 đã chốt nguyên tắc và ràng buộc; numeric Tokens v0.1 là baseline cần validation. Page 12 giữ lịch sử nghiê",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9kYTM4N2Q5MDQ1YjQ4MTkxODNiYzMzYzgwOTdiNjdlZQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_da387d9045b4819183bc33c8097b67ee",
+      "position": 1392783499553792,
+      "created_at": "2026-11-25T15:17:44.641488Z",
+      "updated_at": "2026-11-25T16:32:16.769475Z",
+      "deleted_at": null,
+      "current_sequence": 9,
+      "projection_through_sequence": 9,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_da387d9045b4819183bc33c8097b67ee"
+    },
+    {
+      "page_id": "page_2e97a82ca4e481919bdbd3dcbe828c6a",
+      "layout": "document",
+      "symbol": null,
+      "title": "16 Azync Accessibility and Localization Guidelines",
+      "preview": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc ch",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV8yZTk3YTgyY2E0ZTQ4MTkxOWJkYmQzZGNiZTgyOGM2YQ_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_2e97a82ca4e481919bdbd3dcbe828c6a",
+      "position": 1392778972367872,
+      "created_at": "2026-11-25T16:31:25.283556Z",
+      "updated_at": "2026-11-25T16:31:26.634928Z",
+      "deleted_at": null,
+      "current_sequence": 0,
+      "projection_through_sequence": 0,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_2e97a82ca4e481919bdbd3dcbe828c6a"
+    },
+    {
+      "page_id": "page_bcf20becfb30819187bd30f06ed461ab",
+      "layout": "document",
+      "symbol": null,
+      "title": "14 Azync Design Tokens",
+      "preview": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc ch",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV9iY2YyMGJlY2ZiMzA4MTkxODdiZDMwZjA2ZWQ0NjFhYg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_bcf20becfb30819187bd30f06ed461ab",
+      "position": 1392778982590464,
+      "created_at": "2026-11-25T16:31:15.306635Z",
+      "updated_at": "2026-11-25T16:31:16.898784Z",
+      "deleted_at": null,
+      "current_sequence": 0,
+      "projection_through_sequence": 0,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_bcf20becfb30819187bd30f06ed461ab"
+    },
+    {
+      "page_id": "page_44a04c94aae88191a90360abb5c56f22",
+      "layout": "document",
+      "symbol": null,
+      "title": "02 Market and Competitor Research",
+      "preview": "**Trạng thái:** lựa chọn đối tượng benchmark đã chốt; nghiên cứu tính năng và quyền khai thác chưa kiểm chứng đầy đủ.\n\n# Đối thủ và sản phẩm tham khảo\n\n| Sản phẩm | Vai trò nghiên cứu |\n|---|---|\n| [TopCV](https://www.topcv.vn/) | Benchmark",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV80NGEwNGM5NGFhZTg4MTkxYTkwMzYwYWJiNWM1NmYyMg_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_44a04c94aae88191a90360abb5c56f22",
+      "position": 1024,
+      "created_at": "2026-11-24T10:12:52.859651Z",
+      "updated_at": "2026-11-25T09:35:19.799216Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_44a04c94aae88191a90360abb5c56f22"
+    },
+    {
+      "page_id": "page_4ed32ff583008191b93dc6436c74018c",
+      "layout": "document",
+      "symbol": null,
+      "title": "03 Target Users and Pain Points",
+      "preview": "# Phân khúc đã chốt\n\nSinh viên IT Việt Nam tìm internship và Fresher chưa có kinh nghiệm; mở rộng ngành sau MVP. Người dùng muốn chủ động tìm việc để ứng tuyển ngay, theo dõi cơ hội thường xuyên và tìm công việc phù hợp kỹ năng. Một Agent c",
+      "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+      "owner_workspace_id": null,
+      "parent": {
+        "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+        "title": "AI Career Agent Research & Development"
+      },
+      "drive_scope": "space",
+      "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+      "library_container_id": "fde3_cGFnZV80ZWQzMmZmNTgzMDA4MTkxYjkzZGM2NDM2Yzc0MDE4Yw_0c7b06eac47081918e9f8375773d568e",
+      "file_upload_page_id": "page_4ed32ff583008191b93dc6436c74018c",
+      "position": 2048,
+      "created_at": "2026-11-24T10:12:57.181796Z",
+      "updated_at": "2026-11-25T09:34:44.456262Z",
+      "deleted_at": null,
+      "current_sequence": 1,
+      "projection_through_sequence": 1,
+      "access": {
+        "can_read": true,
+        "can_comment": true,
+        "can_write": true,
+        "can_share": true,
+        "can_delete": true,
+        "sources": [
+          "library"
+        ]
+      },
+      "has_children": false,
+      "url": "https://chatgpt.com/space/page_4ed32ff583008191b93dc6436c74018c"
+    }
+  ],
+  "next_cursor": null
+}

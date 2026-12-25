@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "page_id": "page_6efa16bf0ae081919242ae3323c5359d",
+    "layout": "document",
+    "symbol": null,
+    "title": "40 Azync Consolidated Engineering Baseline",
+    "preview": "**Documentation baseline DC v0.1 · 29/11/2026 · Technology Stack v0.13 · Lean MVP v2.0.** Engineering entry point for pre-Sprint 00. All 14 research topics reviewed; 5 confirmed technology directions, 8 conditional/restricted decisions, 1 u",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV82ZWZhMTZiZjBhZTA4MTkxOTI0MmFlMzMyM2M1MzU5ZA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_6efa16bf0ae081919242ae3323c5359d",
+    "position": 1392493812820992,
+    "created_at": "2026-11-28T21:52:41.476279Z",
+    "updated_at": "2026-11-28T22:09:24.813866Z",
+    "deleted_at": null,
+    "current_sequence": 2,
+    "projection_through_sequence": 2,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "40 Azync Consolidated Engineering Baseline",
+    "title_hash": "f30e530c5d863176e2f1c0644a849b03870bc3dcfa3b63fc5a01809d6bb3203d",
+    "blocks": [
+      {
+        "id": "7e2ef4d0-c126-4307-9f9c-133f7c7decc4",
+        "kind": "markdown",
+        "markdown": "**Documentation baseline DC v0.1 · 29/11/2026 · Technology Stack v0.13 · Lean MVP v2.0.** Engineering entry point for pre-Sprint 00. All 14 research topics reviewed; 5 confirmed technology directions, 8 conditional/restricted decisions, 1 unresolved Step 07. No runtime PoCs executed; no production stack lock, provider purchase, implementation, or Sprint 00 kickoff. This is the consolidated reading order and reconciliation record, not approval of new decisions. **AH v0.1 (29/11/2026):** [43 Azync Sprint Planning and Agent Handoff](https://chatgpt.com/space/page_27baf2b31324819198793d7a15fd4a43) — 56-file Markdown repository starter delivered in conversation, 21 Sprint00 tasks plus release gate, 92 PoC register records, 22 LV mapped. Documentation validation passed; all experiments NOT_RUN. First owner setup then S00-01 only. O-01 remains pending; no actual repository/CI/deployment/production approval.",
+        "hash": "1baa8cebc22f961877705b3f569caeede4c4690868570d925802814b118b7b51",
+        "metadata": {}
+      },
+      {
+        "id": "335dacf5-5eb8-45ee-9dac-8a8cd20e9fb6",
+        "kind": "markdown",
+        "markdown": "**Consolidated document set:** [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d) · [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48) · [42 Master PoC and Acceptance Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e).",
+        "hash": "9c24c570ee0bcf80323f574714b606df1dd7e2f25a43d6da0e13448559805e3c",
+        "metadata": {}
+      },
+      {
+        "id": "2e579bf3-7cc3-4660-aa7e-3ffa1cd1b398",
+        "kind": "markdown",
+        "markdown": "# 1. Authority and reading order",
+        "hash": "6eef5aa2c13436d46dfba5bbcf6e1d6c0ab03dddbd54eebc48296e637b83d243",
+        "metadata": {}
+      },
+      {
+        "id": "d675fa50-1587-4e7f-a59e-3f0b84d0b84d",
+        "kind": "markdown",
+        "markdown": "| Authority | Source | Rule |\n|---|---|---|\n| Current product scope | [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) | Lean LP-01–12 and MoSCoW supersede older full MVP |\n| Behavior and acceptance | [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd) | LF-01–17, LS families, LV-01–22; LF-17 conditional |\n| Design constraints | [17 Design Handoff](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388), [38 Wireframe Specification](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659), [39 Visual Review](https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585) | Design Foundation v1.0, Brand v1.1; approved constraints vs candidate numeric tokens |\n| Engineering decisions | [11 Decision Register](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9), [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8) CURRENT v0.13 | Latest explicit user acceptance wins; candidate remains candidate |\n| Architecture | [09 System Architecture](https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4) and consolidated logical contracts | Architecture proposal; runtime evidence required |\n| Delivery sequencing | [10 Roadmap](https://chatgpt.com/space/page_3a99cdd5ec248191afe03e14cb25190d) | Sprint plan separate; 3–4 months target not committed |\n| Historical | Pages 01–07, 18–35 and earlier sections | Context only where not contradicted by current sources |",
+        "hash": "a102dd2df6038b1e39eedd1d6377c79746f5dbebf78027d80846ec1bff60c1c3",
+        "metadata": {}
+      },
+      {
+        "id": "4c424e3a-ff95-4510-94d7-40192d5cea5b",
+        "kind": "markdown",
+        "markdown": "Conflict rule: follow current Lean scope for features; latest explicit user decision for technology; source acceptance IDs for test expectations. Preserve safety, privacy and human-only application constraints regardless of model/tool choice. If sources still disagree or a needed value is TBD, open a decision issue, do not invent a feature, silently weaken tests or treat this document as authority to resolve a material product choice. Research snippets, qualitative comparison and example pricing are not runtime evidence.",
+        "hash": "4288b17c6398eaea871a902836602b7c15ac0b63417a9d2a3606ecd79d3c590e",
+        "metadata": {}
+      },
+      {
+        "id": "0bf4f105-7594-4ea1-8985-ed4e63b275c7",
+        "kind": "markdown",
+        "markdown": "# 2. Scope guardrails",
+        "hash": "7ca823206a60d19827a30e1ac4c0c742b85f10454e45bb1321138506966ecbea",
+        "metadata": {}
+      },
+      {
+        "id": "65e253a5-4b34-47c6-a192-3ac34c5df0cf",
+        "kind": "markdown",
+        "markdown": "| LP | Deliverable | Relevant flow |\n|---|---|---|\n| LP-01 | Email/password, minimal onboarding, verification/recovery/session | LF-01/02 |\n| LP-02 | One Profile, one active goal, skills/evidence/projects/experience | LF-03 |\n| LP-03 | Permitted provider-independent search/read, provenance, DB feed, dedup/expiry | LF-04/05; LF-17 optional |\n| LP-04 | Evidence-based High/Medium/Low, unknown and stale explicit | LF-06 |\n| LP-05 | Daily schedule, Run Now, pause/resume, bounded Agent chat/history | LF-05/07/08/09 |\n| LP-06 | Direct CV, 2 fixed templates, adaptive forms, manual editing, preview/save/PDF | LF-10/11 |\n| LP-07 | Job-linked CV, cover letter, email, checklist, skill gap; review and approval | LF-12 |\n| LP-08 | Saved/Applied list, human confirmation, actual document references | LF-13 |\n| LP-09 | Five tabs, VI, light/dark, Android, push + in-app | LF-14/15 and all mobile flows |\n| LP-10 | Common quota, proposed shared 5 CV slots including Kit, explicit approval | LF-09/10/12 |\n| LP-11 | Protected operator lookup, execution/usage/cost/audit | LF-16 |\n| LP-12 | Encryption, authorization, agent-safe context, injection/SSRF, deletion | All flows |",
+        "hash": "bb454ec7371796ba2a17276673e533bedfe494afc42fefb81ce11f9af742b9ba",
+        "metadata": {}
+      },
+      {
+        "id": "7f7a138f-de90-45bb-92b9-0ac3eb107c1b",
+        "kind": "markdown",
+        "markdown": "Out of Lean: Google/Guest login, multiple goals, CV import/duplicate and Agent Profile writes, advanced chat/Stretch, hourly/weekly schedule, offline viewing, English release, iOS release, Kanban, commerce/payment/subscriptions, dedicated admin UI, market intelligence, automatic application or sending, non-IT expansion. LF-17 manual URL remains conditional after core. No mandatory provider-specific Google Search. Two signature workflows: genuine autonomous discovery and adaptive CV/Kit. User alone submits application/email and explicitly marks Applied.",
+        "hash": "52d8ddb72a8415d9a83930fd8d75f84e26c59c3fbbd7e9fc6fdb10cfeb1b6045",
+        "metadata": {}
+      },
+      {
+        "id": "33932f1e-74b5-49bb-bf5c-a4f85db8a54a",
+        "kind": "markdown",
+        "markdown": "# 3. Consolidated ADR and technology inventory",
+        "hash": "e7e1ad0c66fdb0a308870d03e27552a2cb319f32764b25ef40ef58bcd2a97a81",
+        "metadata": {}
+      },
+      {
+        "id": "59b0ab17-6804-45c9-8660-9fb8c6003322",
+        "kind": "markdown",
+        "markdown": "| Decision | Baseline / status | Fallback or gate |\n|---|---|---|\n| TS-01 Backend | CONFIRMED NestJS + TypeScript | Pin compiler/Node/ESM; P10.1 |\n| TS-02 Agent | CONFIRMED independent AI SDK + Azync controlled orchestration; local file context PoC only | Durable PostgreSQL state, no unconstrained memory or CLI runtime; P03/GW |\n| TS-03 LLM | RESTRICTED Nghimmo dev/synthetic only, Anthropic-compatible candidate, OpenAI-compatible alternative | GW01–14; production provider unselected, rights before real data |\n| TS-04 Data | CONFIRMED PostgreSQL + Drizzle; pg/drizzle-kit candidates | Same supported major dev/CI/prod; transaction and migration tests |\n| TS-05 Discovery | CONFIRMED Tavily + permitted ATS API/JSON-LD + guarded HTTP/Cheerio, isolated Playwright permitted dynamic fallback | Crawl4AI comparator, Firecrawl/Exa/Brave alternative; P01/02 and rights |\n| TS-06 Durable work | CONFIRMED pg-boss + NestJS worker, domain scheduler | fromDrizzle atomic if P04; single outbox dispatcher fallback |\n| TS-07 Mobile | PENDING user decision: feature-first MVVM/selective domain, Riverpod, GoRouter, Dio, Freezed/json_serializable | F01–10; BLoC/Cubit alternative; do not lock |\n| TS-08 Auth | CONDITIONAL Better Auth DB sessions + Bearer Flutter | Auth compatibility, session/revoke/recovery/security; email service TBD |\n| TS-09 Documents | CONDITIONAL isolated Chromium Playwright trusted HTML/CSS; private storage port | React PDF fallback, pdfrx/printing candidates; P05 |\n| TS-10 Communication | CONDITIONAL FCM + REST-first, optional SSE | FID-first compatibility, no Redis/WS default; P06 |\n| TS-11 Operations | CONDITIONAL Pino, OTel trace/context, prom-client, Terminus, canonical usage/audit | Staged Prom/Grafana; Langfuse/Phoenix/Sentry optional; P07 |\n| TS-12 Security | CONDITIONAL native defense-in-depth, Helmet/Throttler/Zod, scoped roles/credentials, selective RLS/AEAD candidates | P08, reviewed equivalent if candidate fails; no Vault/OPA default |\n| TS-13 Infra | CONDITIONAL Compose-first single VPS, hybrid dev, pnpm, Caddy, GHCR, GitHub CI | Nginx fallback; managed DB/Coolify optional; P09 |\n| TS-14 Quality | CONDITIONAL Vitest-first (Jest fallback), Testcontainers, Flutter native tests, OpenAPI/Zod/oasdiff, Poppler, k6 | P10, optional Patrol/Promptfoo/fast-check/Alchemist |",
+        "hash": "85689e3863b72d140e3734ba960c6cf1a0e0f17a2d1b9ad293997dada9f7d6e7",
+        "metadata": {}
+      },
+      {
+        "id": "105d8acd-715c-41a3-8550-3406ae9e72db",
+        "kind": "markdown",
+        "markdown": "TS identifiers are consolidation aliases, not replacements for historical D/ADR IDs. User-confirmed direction does not imply exact library versions, paid service commitments or production acceptance. Preserve historical alternatives and sources in Page08. Candidate selection changes require human decision or approved PoC fallback.",
+        "hash": "7d39d440864e0469ef16380a945a7a345452a6d333017915d66b71591a9e54bb",
+        "metadata": {}
+      },
+      {
+        "id": "c40ebdd2-7ff1-4235-8d4e-79c9b255655b",
+        "kind": "markdown",
+        "markdown": "# 4. Architecture and compatibility review",
+        "hash": "fe2b15ff5aeeed565cc7ec9a0c57ec10c8cf6e024bbde99309499f80a050285b",
+        "metadata": {}
+      },
+      {
+        "id": "d78a2844-37e4-4912-8638-7552da00b816",
+        "kind": "markdown",
+        "markdown": "One modular NestJS codebase plus durable background roles and PostgreSQL. API receives authenticated Flutter requests; domain modules own state and policies. Agent orchestrates bounded task-specific tools; pg-boss transports IDs/version, not raw private data. Discovery sandbox is untrusted networked workload; renderer separate trusted workload without internet egress; neither holds database/LLM credentials. Private artifact port, authorized API streaming; generic FCM hints; REST canonical reads. Explicit execution/usage/audit separate from diagnostic logs/traces/metrics. No dedicated Admin, vector DB, Redis, broker cluster or Kubernetes by default.",
+        "hash": "2cb3375fdd0d962e268506f9b2a10040a29e75788ea189048859bc1399bc39a2",
+        "metadata": {}
+      },
+      {
+        "id": "42e049bd-431c-4c72-9755-32932b642321",
+        "kind": "markdown",
+        "markdown": "| Compatibility boundary | Acceptance evidence required |\n|---|---|\n| Node 24 LTS candidate + Nest/AI SDK/Better Auth/pg-boss/Firebase | P10.1, auth spike, GW, P04, P06.1; pin one tested combination |\n| Drizzle transaction + pg-boss fromDrizzle | P04 rollback and commit; outbox fallback only if required |\n| Better Auth bearer + Flutter secure storage | Expiry/revocation/verification/reset, concurrency and switch; no invented refresh system |\n| Selective RLS + pooled worker role | P08.3–4 fail-closed tenant context; app authorization mandatory |\n| FCM SDK/FID and actual Android lifecycle | P06.1–3, P10.13; verify supported identifier and migration; no dual send |\n| Playwright + ARM64/AMD64 + sandbox | P05/P08.11/P09.2–4; not shared browser, no unsafe fallback |\n| REST/SSE across worker/API/proxy | REST first; SSE optional P06.7/P09.8 |\n| Zod/OpenAPI/Dart decoding | P10.4; separate tool/form/queue/event contracts |\n| Vitest Nest compiler + decorators | P10.1; one runner, Jest alternative |\n| Secret isolation vs common image | P08.6/P09.4; process/container separation, not just package boundaries |\n| CI approvals vs GitHub plan | P09.14/P10.11; human promotion outside CI if unavailable |\n| Backup/deletion/keys | P08.12/P09.9; restore-time deletion reconciliation before access |",
+        "hash": "64b1973dc147894cfb7be15ae7b9da09d099fa0a91a0f0d477f63c1c2efd52ce",
+        "metadata": {}
+      },
+      {
+        "id": "fc39dce9-5965-4484-adf5-3b01ea17c6b6",
+        "kind": "markdown",
+        "markdown": "Resource review: baseline candidate 4 vCPU/8 GiB for mixed workload measurement, 2/4 limited dev comparator, 8/16 scale-up comparator. No sizing conclusion or purchase. Local/CI synthetic and ephemeral staging; production single node is not HA. Estimate VPS/storage/backup/CI/domain/email/search/LLM/egress/tax after workload/budget is approved. Proposed RPO 24h/RTO 4h only test targets; evaluate PITR if insufficient. P07/P09/P10 measure mixed workloads once with reused evidence.",
+        "hash": "706e58442729422cc4a039bc747dd19135e595a4310ab38960d69d9ca4f45918",
+        "metadata": {}
+      },
+      {
+        "id": "d2cabd04-17a9-4b6f-a3c4-b001040a8347",
+        "kind": "markdown",
+        "markdown": "# 5. Reconciled contradictions and precedence",
+        "hash": "1da6af7cd51b3431cc160b6f55b121387b7cedf19f3ced2a7b682d7a80078ae5",
+        "metadata": {}
+      },
+      {
+        "id": "b297a06d-ae6b-4af7-8ab1-fef511a1fb9b",
+        "kind": "markdown",
+        "markdown": "| Historical wording | Current interpretation |\n|---|---|\n| D04 multiple goals; D09 hourly/day/week | One active goal; daily + manual |\n| D05 Google required, old Crawl4AI reader | Provider-independent; Step05 TS-first |\n| D07 Free tier / duplicate; D08 Kanban | Common quota, 5 slots proposed; duplicate/Kanban deferred |\n| D11 dedicated Admin | Protected log/usage/audit query; no Admin UI |\n| D12 Guest/Google/English/offline/iOS | Lean email/password, VI, Android first, no offline viewing |\n| D14 payment sandbox and tiers | Deferred; no commerce |\n| Page09 initial no architecture/stack chosen | Historical opening; latest v0.13 and logical architecture authoritative |\n| Page09 outbox default | P04 transactional enqueue first, single outbox fallback |\n| Page10 old phase order | Pre-Sprint 00 documentation/planning → Sprint00 feasibility → Sprint01+ development |\n| Chat streaming mandatory | REST-first; SSE conditional enhancement |\n| AI platform/observability full stack | Native canonical records; specialized tooling optional |",
+        "hash": "db94d83cc1c458fc79f231e5817f9ac520ac83663ec8ec275e0eddef20befeda",
+        "metadata": {}
+      },
+      {
+        "id": "62063c9a-0246-4695-9404-91780e43be76",
+        "kind": "markdown",
+        "markdown": "# 6. Open decision register",
+        "hash": "8ed5d16f03529912226d9fbbaedb02b9be9aa44bd90e026a46e9a0d51a715dad",
+        "metadata": {}
+      },
+      {
+        "id": "f0424923-dd2c-4c53-9e75-e662eac1316b",
+        "kind": "markdown",
+        "markdown": "| ID | Question | When / owner |\n|---|---|---|\n| O-01 | Step07 Option A mobile architecture explicit acceptance | Human before dependent mobile implementation |\n| O-02 | Exact Node/Flutter/PG/TS/package versions and compatible build | Sprint00 compatibility evidence |\n| O-03 | Source access rights, permitted fields, coverage, provider budget | P01/02 before source use |\n| O-04 | Production LLM/processor rights, privacy and model identity/capabilities | Before real data; GW synthetic first |\n| O-05 | Freshness, dedup confidence, matching rubric/thresholds, corpus | Human approve test specification before measured P01/02/03 |\n| O-06 | Exact quota, run/token/tool/time limits, polling, schedule grace | Benchmark and product decision; 5 CV proposed only |\n| O-07 | Auth verification/recovery email provider, session policy | Auth gate before relevant release |\n| O-08 | Fixed template names/layouts/fonts/brand vectors, revision retention | P05 and reviewed design; production assets not approved |\n| O-09 | Privacy/legal obligations, data classification, retention/deletion, KMS/encryption field list | P08 and separate compliance review before real data |\n| O-10 | FCM SDK/identifier, TTL, device binding lifecycle, SSE | P06; SSE optional |\n| O-11 | Operator access, trace backend, optional telemetry, audit retention | P07/08; no external private telemetry without approval |\n| O-12 | VPS/region/provider, storage, network, RPO/RTO, budget, GitHub plan | P09; before procurement/release |\n| O-13 | Coverage thresholds, device matrix, fixture counts, performance SLOs | P10/P07/P09; set before benchmarks |\n| O-14 | Actual effort, Sprint backlog/dependencies and 3–4 month feasibility | Sprint planning after consolidation; no commitments |",
+        "hash": "82579c6825c83d825fc751aff730acfb66026afd829b4cc403ab540104443704",
+        "metadata": {}
+      },
+      {
+        "id": "3737bbc9-32c8-4984-831a-62acfc8a6b76",
+        "kind": "markdown",
+        "markdown": "# 7. Repository and delivery boundaries",
+        "hash": "aa4d03dd8dc2d364b223dc5701f264bf718f26b9b1e0cf21fabf96359bc07ebf",
+        "metadata": {}
+      },
+      {
+        "id": "37fcec2c-27a5-45a4-95fa-5cf30fbd6b5c",
+        "kind": "markdown",
+        "markdown": "Proposed root: apps/mobile, apps/api, apps/worker; packages/database, contracts, ai-runtime, jobs, job-discovery, cv-renderer, observability, security; infra, tests, evals, docs, .github/workflows. Names are proposed, not finalized. Native Flutter SDK plus Compose services; pnpm TS workspace and Dart lockfile separately. Separate worktrees/project names/test DB/ports for Codex and Antigravity; shared contracts/migrations coordinated. Short-lived branches and required CI; human security/requirements/baseline review. No agent production credentials or autonomous deploy. Immutable tested image digest promotion; no production git pull/build.",
+        "hash": "0533b4b836c37e0e98f9356a278589d89bfde9d1abcc884253f116b18931ebf3",
+        "metadata": {}
+      },
+      {
+        "id": "ff9822b4-aee0-4a32-9484-fb2c704ca0d2",
+        "kind": "markdown",
+        "markdown": "Next phase: Sprint Planning and Agent Handoff, not executed here. Prepare AGENTS.md, scoped issue/backlog/dependency graph, bootstrap scripts and actual workflows in approved Sprint00 tasks. Sprint00 foundation/harness before dependent PoCs; integrated validation and documented acceptance; release-only gates not misrepresented as Sprint01 blockers. No full feature E2E required before features exist. Architecture finalization after PoC, exact version lock only from measured evidence.",
+        "hash": "813121b3d7821f0fe85279ec1408e5e372bf2cf2cc3853b438eabedc42c3fc0a",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Documentation baseline DC v0.1 · 29/11/2026 · Technology Stack v0.13 · Lean MVP v2.0.** Engineering entry point for pre-Sprint 00. All 14 research topics reviewed; 5 confirmed technology directions, 8 conditional/restricted decisions, 1 unresolved Step 07. No runtime PoCs executed; no production stack lock, provider purchase, implementation, or Sprint 00 kickoff. This is the consolidated reading order and reconciliation record, not approval of new decisions. **AH v0.1 (29/11/2026):** [43 Azync Sprint Planning and Agent Handoff](https://chatgpt.com/space/page_27baf2b31324819198793d7a15fd4a43) — 56-file Markdown repository starter delivered in conversation, 21 Sprint00 tasks plus release gate, 92 PoC register records, 22 LV mapped. Documentation validation passed; all experiments NOT_RUN. First owner setup then S00-01 only. O-01 remains pending; no actual repository/CI/deployment/production approval.\n\n**Consolidated document set:** [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d) · [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48) · [42 Master PoC and Acceptance Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e).\n\n# 1. Authority and reading order\n\n| Authority | Source | Rule |\n|---|---|---|\n| Current product scope | [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) | Lean LP-01–12 and MoSCoW supersede older full MVP |\n| Behavior and acceptance | [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd) | LF-01–17, LS families, LV-01–22; LF-17 conditional |\n| Design constraints | [17 Design Handoff](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388), [38 Wireframe Specification](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659), [39 Visual Review](https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585) | Design Foundation v1.0, Brand v1.1; approved constraints vs candidate numeric tokens |\n| Engineering decisions | [11 Decision Register](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9), [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8) CURRENT v0.13 | Latest explicit user acceptance wins; candidate remains candidate |\n| Architecture | [09 System Architecture](https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4) and consolidated logical contracts | Architecture proposal; runtime evidence required |\n| Delivery sequencing | [10 Roadmap](https://chatgpt.com/space/page_3a99cdd5ec248191afe03e14cb25190d) | Sprint plan separate; 3–4 months target not committed |\n| Historical | Pages 01–07, 18–35 and earlier sections | Context only where not contradicted by current sources |\n\nConflict rule: follow current Lean scope for features; latest explicit user decision for technology; source acceptance IDs for test expectations. Preserve safety, privacy and human-only application constraints regardless of model/tool choice. If sources still disagree or a needed value is TBD, open a decision issue, do not invent a feature, silently weaken tests or treat this document as authority to resolve a material product choice. Research snippets, qualitative comparison and example pricing are not runtime evidence.\n\n# 2. Scope guardrails\n\n| LP | Deliverable | Relevant flow |\n|---|---|---|\n| LP-01 | Email/password, minimal onboarding, verification/recovery/session | LF-01/02 |\n| LP-02 | One Profile, one active goal, skills/evidence/projects/experience | LF-03 |\n| LP-03 | Permitted provider-independent search/read, provenance, DB feed, dedup/expiry | LF-04/05; LF-17 optional |\n| LP-04 | Evidence-based High/Medium/Low, unknown and stale explicit | LF-06 |\n| LP-05 | Daily schedule, Run Now, pause/resume, bounded Agent chat/history | LF-05/07/08/09 |\n| LP-06 | Direct CV, 2 fixed templates, adaptive forms, manual editing, preview/save/PDF | LF-10/11 |\n| LP-07 | Job-linked CV, cover letter, email, checklist, skill gap; review and approval | LF-12 |\n| LP-08 | Saved/Applied list, human confirmation, actual document references | LF-13 |\n| LP-09 | Five tabs, VI, light/dark, Android, push + in-app | LF-14/15 and all mobile flows |\n| LP-10 | Common quota, proposed shared 5 CV slots including Kit, explicit approval | LF-09/10/12 |\n| LP-11 | Protected operator lookup, execution/usage/cost/audit | LF-16 |\n| LP-12 | Encryption, authorization, agent-safe context, injection/SSRF, deletion | All flows |\n\nOut of Lean: Google/Guest login, multiple goals, CV import/duplicate and Agent Profile writes, advanced chat/Stretch, hourly/weekly schedule, offline viewing, English release, iOS release, Kanban, commerce/payment/subscriptions, dedicated admin UI, market intelligence, automatic application or sending, non-IT expansion. LF-17 manual URL remains conditional after core. No mandatory provider-specific Google Search. Two signature workflows: genuine autonomous discovery and adaptive CV/Kit. User alone submits application/email and explicitly marks Applied.\n\n# 3. Consolidated ADR and technology inventory\n\n| Decision | Baseline / status | Fallback or gate |\n|---|---|---|\n| TS-01 Backend | CONFIRMED NestJS + TypeScript | Pin compiler/Node/ESM; P10.1 |\n| TS-02 Agent | CONFIRMED independent AI SDK + Azync controlled orchestration; local file context PoC only | Durable PostgreSQL state, no unconstrained memory or CLI runtime; P03/GW |\n| TS-03 LLM | RESTRICTED Nghimmo dev/synthetic only, Anthropic-compatible candidate, OpenAI-compatible alternative | GW01–14; production provider unselected, rights before real data |\n| TS-04 Data | CONFIRMED PostgreSQL + Drizzle; pg/drizzle-kit candidates | Same supported major dev/CI/prod; transaction and migration tests |\n| TS-05 Discovery | CONFIRMED Tavily + permitted ATS API/JSON-LD + guarded HTTP/Cheerio, isolated Playwright permitted dynamic fallback | Crawl4AI comparator, Firecrawl/Exa/Brave alternative; P01/02 and rights |\n| TS-06 Durable work | CONFIRMED pg-boss + NestJS worker, domain scheduler | fromDrizzle atomic if P04; single outbox dispatcher fallback |\n| TS-07 Mobile | PENDING user decision: feature-first MVVM/selective domain, Riverpod, GoRouter, Dio, Freezed/json_serializable | F01–10; BLoC/Cubit alternative; do not lock |\n| TS-08 Auth | CONDITIONAL Better Auth DB sessions + Bearer Flutter | Auth compatibility, session/revoke/recovery/security; email service TBD |\n| TS-09 Documents | CONDITIONAL isolated Chromium Playwright trusted HTML/CSS; private storage port | React PDF fallback, pdfrx/printing candidates; P05 |\n| TS-10 Communication | CONDITIONAL FCM + REST-first, optional SSE | FID-first compatibility, no Redis/WS default; P06 |\n| TS-11 Operations | CONDITIONAL Pino, OTel trace/context, prom-client, Terminus, canonical usage/audit | Staged Prom/Grafana; Langfuse/Phoenix/Sentry optional; P07 |\n| TS-12 Security | CONDITIONAL native defense-in-depth, Helmet/Throttler/Zod, scoped roles/credentials, selective RLS/AEAD candidates | P08, reviewed equivalent if candidate fails; no Vault/OPA default |\n| TS-13 Infra | CONDITIONAL Compose-first single VPS, hybrid dev, pnpm, Caddy, GHCR, GitHub CI | Nginx fallback; managed DB/Coolify optional; P09 |\n| TS-14 Quality | CONDITIONAL Vitest-first (Jest fallback), Testcontainers, Flutter native tests, OpenAPI/Zod/oasdiff, Poppler, k6 | P10, optional Patrol/Promptfoo/fast-check/Alchemist |\n\nTS identifiers are consolidation aliases, not replacements for historical D/ADR IDs. User-confirmed direction does not imply exact library versions, paid service commitments or production acceptance. Preserve historical alternatives and sources in Page08. Candidate selection changes require human decision or approved PoC fallback.\n\n# 4. Architecture and compatibility review\n\nOne modular NestJS codebase plus durable background roles and PostgreSQL. API receives authenticated Flutter requests; domain modules own state and policies. Agent orchestrates bounded task-specific tools; pg-boss transports IDs/version, not raw private data. Discovery sandbox is untrusted networked workload; renderer separate trusted workload without internet egress; neither holds database/LLM credentials. Private artifact port, authorized API streaming; generic FCM hints; REST canonical reads. Explicit execution/usage/audit separate from diagnostic logs/traces/metrics. No dedicated Admin, vector DB, Redis, broker cluster or Kubernetes by default.\n\n| Compatibility boundary | Acceptance evidence required |\n|---|---|\n| Node 24 LTS candidate + Nest/AI SDK/Better Auth/pg-boss/Firebase | P10.1, auth spike, GW, P04, P06.1; pin one tested combination |\n| Drizzle transaction + pg-boss fromDrizzle | P04 rollback and commit; outbox fallback only if required |\n| Better Auth bearer + Flutter secure storage | Expiry/revocation/verification/reset, concurrency and switch; no invented refresh system |\n| Selective RLS + pooled worker role | P08.3–4 fail-closed tenant context; app authorization mandatory |\n| FCM SDK/FID and actual Android lifecycle | P06.1–3, P10.13; verify supported identifier and migration; no dual send |\n| Playwright + ARM64/AMD64 + sandbox | P05/P08.11/P09.2–4; not shared browser, no unsafe fallback |\n| REST/SSE across worker/API/proxy | REST first; SSE optional P06.7/P09.8 |\n| Zod/OpenAPI/Dart decoding | P10.4; separate tool/form/queue/event contracts |\n| Vitest Nest compiler + decorators | P10.1; one runner, Jest alternative |\n| Secret isolation vs common image | P08.6/P09.4; process/container separation, not just package boundaries |\n| CI approvals vs GitHub plan | P09.14/P10.11; human promotion outside CI if unavailable |\n| Backup/deletion/keys | P08.12/P09.9; restore-time deletion reconciliation before access |\n\nResource review: baseline candidate 4 vCPU/8 GiB for mixed workload measurement, 2/4 limited dev comparator, 8/16 scale-up comparator. No sizing conclusion or purchase. Local/CI synthetic and ephemeral staging; production single node is not HA. Estimate VPS/storage/backup/CI/domain/email/search/LLM/egress/tax after workload/budget is approved. Proposed RPO 24h/RTO 4h only test targets; evaluate PITR if insufficient. P07/P09/P10 measure mixed workloads once with reused evidence.\n\n# 5. Reconciled contradictions and precedence\n\n| Historical wording | Current interpretation |\n|---|---|\n| D04 multiple goals; D09 hourly/day/week | One active goal; daily + manual |\n| D05 Google required, old Crawl4AI reader | Provider-independent; Step05 TS-first |\n| D07 Free tier / duplicate; D08 Kanban | Common quota, 5 slots proposed; duplicate/Kanban deferred |\n| D11 dedicated Admin | Protected log/usage/audit query; no Admin UI |\n| D12 Guest/Google/English/offline/iOS | Lean email/password, VI, Android first, no offline viewing |\n| D14 payment sandbox and tiers | Deferred; no commerce |\n| Page09 initial no architecture/stack chosen | Historical opening; latest v0.13 and logical architecture authoritative |\n| Page09 outbox default | P04 transactional enqueue first, single outbox fallback |\n| Page10 old phase order | Pre-Sprint 00 documentation/planning → Sprint00 feasibility → Sprint01+ development |\n| Chat streaming mandatory | REST-first; SSE conditional enhancement |\n| AI platform/observability full stack | Native canonical records; specialized tooling optional |\n\n# 6. Open decision register\n\n| ID | Question | When / owner |\n|---|---|---|\n| O-01 | Step07 Option A mobile architecture explicit acceptance | Human before dependent mobile implementation |\n| O-02 | Exact Node/Flutter/PG/TS/package versions and compatible build | Sprint00 compatibility evidence |\n| O-03 | Source access rights, permitted fields, coverage, provider budget | P01/02 before source use |\n| O-04 | Production LLM/processor rights, privacy and model identity/capabilities | Before real data; GW synthetic first |\n| O-05 | Freshness, dedup confidence, matching rubric/thresholds, corpus | Human approve test specification before measured P01/02/03 |\n| O-06 | Exact quota, run/token/tool/time limits, polling, schedule grace | Benchmark and product decision; 5 CV proposed only |\n| O-07 | Auth verification/recovery email provider, session policy | Auth gate before relevant release |\n| O-08 | Fixed template names/layouts/fonts/brand vectors, revision retention | P05 and reviewed design; production assets not approved |\n| O-09 | Privacy/legal obligations, data classification, retention/deletion, KMS/encryption field list | P08 and separate compliance review before real data |\n| O-10 | FCM SDK/identifier, TTL, device binding lifecycle, SSE | P06; SSE optional |\n| O-11 | Operator access, trace backend, optional telemetry, audit retention | P07/08; no external private telemetry without approval |\n| O-12 | VPS/region/provider, storage, network, RPO/RTO, budget, GitHub plan | P09; before procurement/release |\n| O-13 | Coverage thresholds, device matrix, fixture counts, performance SLOs | P10/P07/P09; set before benchmarks |\n| O-14 | Actual effort, Sprint backlog/dependencies and 3–4 month feasibility | Sprint planning after consolidation; no commitments |\n\n# 7. Repository and delivery boundaries\n\nProposed root: apps/mobile, apps/api, apps/worker; packages/database, contracts, ai-runtime, jobs, job-discovery, cv-renderer, observability, security; infra, tests, evals, docs, .github/workflows. Names are proposed, not finalized. Native Flutter SDK plus Compose services; pnpm TS workspace and Dart lockfile separately. Separate worktrees/project names/test DB/ports for Codex and Antigravity; shared contracts/migrations coordinated. Short-lived branches and required CI; human security/requirements/baseline review. No agent production credentials or autonomous deploy. Immutable tested image digest promotion; no production git pull/build.\n\nNext phase: Sprint Planning and Agent Handoff, not executed here. Prepare AGENTS.md, scoped issue/backlog/dependency graph, bootstrap scripts and actual workflows in approved Sprint00 tasks. Sprint00 foundation/harness before dependent PoCs; integrated validation and documented acceptance; release-only gates not misrepresented as Sprint01 blockers. No full feature E2E required before features exist. Architecture finalization after PoC, exact version lock only from measured evidence.",
+    "page_id": "page_6efa16bf0ae081919242ae3323c5359d"
+  }
+}

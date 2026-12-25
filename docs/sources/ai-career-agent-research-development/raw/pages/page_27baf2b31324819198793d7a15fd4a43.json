@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "page_id": "page_27baf2b31324819198793d7a15fd4a43",
+    "layout": "document",
+    "symbol": null,
+    "title": "43 Azync Sprint Planning and Agent Handoff",
+    "preview": "**Handoff AH v0.1 · 29/11/2026.** Input: Technology Stack v0.13, Lean MVP v2.0, DC v0.1. The curated repository documentation package `Azync_Agent_Handoff_AH_v0.1.zip` has 56 files, 21 Sprint 00 task cards plus REL-01, 92 gate register entr",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV8yN2JhZjJiMzEzMjQ4MTkxOTg3OTNkN2ExNWZkNGE0Mw_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_27baf2b31324819198793d7a15fd4a43",
+    "position": 1392492823837696,
+    "created_at": "2026-11-28T22:08:47.195036Z",
+    "updated_at": "2026-11-28T22:08:48.233335Z",
+    "deleted_at": null,
+    "current_sequence": 0,
+    "projection_through_sequence": 0,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_27baf2b31324819198793d7a15fd4a43"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "43 Azync Sprint Planning and Agent Handoff",
+    "title_hash": "714cfa45a2fc19a76fe0306b5895dc535e08ac853035feb7ad627ce8c7387c4c",
+    "blocks": [
+      {
+        "id": "59454aec-2abf-467b-bd6d-40a71cb16167",
+        "kind": "markdown",
+        "markdown": "**Handoff AH v0.1 · 29/11/2026.** Input: Technology Stack v0.13, Lean MVP v2.0, DC v0.1. The curated repository documentation package `Azync_Agent_Handoff_AH_v0.1.zip` has 56 files, 21 Sprint 00 task cards plus REL-01, 92 gate register entries (some are families), and LV-01–22 mapped. Delivered in the handoff conversation; not an attached file on this Page. ZIP and documentation structure/dependencies checked; no runtime tests, repository, CI, cloud or PoCs executed. All tasks NOT_STARTED and gates NOT_RUN.",
+        "hash": "8f2ad61ba3f66915ac8e807ca0b969d7f2d5191b41c57cd0ba371e37287a9ab4",
+        "metadata": {}
+      },
+      {
+        "id": "139f3f85-6870-4d66-bb3e-85f179065ee0",
+        "kind": "markdown",
+        "markdown": "# 1. Authority and scope",
+        "hash": "8b31e3cb01b15ab923df09bff28c0d8e1126004417b484ab2eca5c63a8744a9b",
+        "metadata": {}
+      },
+      {
+        "id": "efc143ae-a3c9-44a4-9c34-79388f146bc5",
+        "kind": "markdown",
+        "markdown": "Use [40 Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d), [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48), [42 Master PoC Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e), [36 Lean MVP](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579), [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd), [17 Design Handoff](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388), [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8). Handoff files are curated derivatives, not full exports. Exact source passages and original design/brand assets must be supplied by owner when needed; no new scope or approvals. O-01 Step07 still pending; do not implement dependent mobile architecture until owner choice. Other O-01–14 remain open until applicable decision/evidence.",
+        "hash": "d04943e42e5ab1781c9fe8f049a6cf37c4ecfb5d219bc047867b25683bdc9bab",
+        "metadata": {}
+      },
+      {
+        "id": "1e22c178-e537-40ff-a2dd-22697d263189",
+        "kind": "markdown",
+        "markdown": "# 2. Sprint 00 backlog",
+        "hash": "7bce68430a8ccafa438e3841181a6cca90327a51b8f4ff82cb2fc9cbedfbc8b0",
+        "metadata": {}
+      },
+      {
+        "id": "07f64cb9-582c-40e3-985f-eec0f42ada1a",
+        "kind": "markdown",
+        "markdown": "| Task | Work package | Prerequisites |\n|---|---|---|\n| S00-01 | Monorepo/toolchain | Owner setup |\n| S00-02 | PG/isolated test harness | 01 |\n| S00-03 | CI/agent/evidence | 01,02 |\n| S00-04 | Safe telemetry/policy harness | 02,03 |\n| S00-05 | Durable jobs/scheduler | 02,03,04 |\n| S00-06 | Gateway synthetic | 03,04; approved live budget |\n| S00-07 | Discovery/source rights | 03,04,09; rights |\n| S00-08 | Agent/forms | 04,05; live only after 06 |\n| S00-09 | Browser isolation | 02,03 |\n| S00-10 | PDF | 05,09; device evidence later |\n| S00-11 | Auth | 02,03,04 |\n| S00-12 | Mobile architecture/device | 01,03,11; O-01 |\n| S00-13 | FCM/REST | 05,11,12 |\n| S00-14 | Optional SSE | 13 |\n| S00-15 | Security/deletion | 05,10,11 |\n| S00-16 | Observability/integrated quality | 04,05,08,10,13,15 |\n| S00-17 | Staging proxy/immutable builds | 03,09,15 |\n| S00-18 | Mixed workload/cost | 07,08,10,13,16,17 |\n| S00-19 | Backup/restore | 15,17 |\n| S00-20 | Optional tooling | 16 |\n| S00-21 | Owner feasibility review | Applicable accepted core evidence |\n| REL-01 | Production rights/release | 21 and release evidence |",
+        "hash": "39cdab420fa245b1fe56f45b68b18a96057099274f2077a8c62ae5a9f57ef6d6",
+        "metadata": {}
+      },
+      {
+        "id": "ac74cbea-9ef2-4f71-9375-13abea004232",
+        "kind": "markdown",
+        "markdown": "Dependency order is not numeric order. Start S00-01 only. Optional SSE/tooling nonblocking if deferred. Owner may approve only dependency-ready Sprint01 slices; release and real-data gates separate. Proposed implementation Codex, Antigravity reviewer initially; independent worktrees only when shared interfaces and prerequisites reviewed. No estimated delivery dates; review actual capacity after foundation.",
+        "hash": "99aa56a871068932594210355ff03c3f37666ee30ecf6fec1a98316fd0de4d30",
+        "metadata": {}
+      },
+      {
+        "id": "ed26d5c2-62f7-4dc8-aab1-da329a0c5afe",
+        "kind": "markdown",
+        "markdown": "# 3. Repository handoff and setup",
+        "hash": "84641540134df08720f5642651a9a373430cdf269ae0b66885ef05efa3f56584",
+        "metadata": {}
+      },
+      {
+        "id": "6cf4ecc4-e1a4-43c3-9dc3-535564fdaaca",
+        "kind": "markdown",
+        "markdown": "Extract package into empty `azync/` folder; root AGENTS.md, README.md, SETUP.md and .github templates. `docs/sprints/sprint-00/BACKLOG.md`, DEPENDENCIES.md, EXIT_GATE.md, backlog.json/csv and tasks contain task specs. `docs/poc/GATES.md`, EVIDENCE.md, report/results templates define experiment records. `docs/engineering/CI_SPEC.md` defines workflow implementation; no active YAML or fake green checks. `tools/validate_handoff.py` checks documentation integrity only. Initialize private GitHub repo, review Git settings and permissions, initial docs commit/push by owner. Install native Flutter/Android, Git, Docker Compose, Node24 candidate, pnpm candidate, verify versions and doctor; pin through S00-01. No VPS/API keys needed now.",
+        "hash": "c02b29b3b9116ee714722e9f427490fd1632e499ae11ae4f0699da5fc4b9fa3e",
+        "metadata": {}
+      },
+      {
+        "id": "171438b4-33ff-4bfe-9068-b297ddbd5417",
+        "kind": "markdown",
+        "markdown": "First prompt: Read AGENTS.md, README.md, SETUP.md, docs/architecture/BASELINE.md, docs/decisions/OPEN_DECISIONS.md and docs/sprints/sprint-00/tasks/S00-01.md. Inspect tool versions and working tree. Propose plan and test criteria, implement only minimal foundation and record actual evidence. No feature development, live providers, unapproved decisions, production credentials, self-merge or deployment. Stop after S00-01 for review.",
+        "hash": "b472fc2e3d16ff85f92e0ead3430e6b4612fcb4224e3b732aeaf99a5024ef5c2",
+        "metadata": {}
+      },
+      {
+        "id": "de9f9fb1-15c5-40d2-973e-5c0bae6ca7e6",
+        "kind": "markdown",
+        "markdown": "# 4. Handoff readiness",
+        "hash": "e21f8fa374a37c9fd4a971ccfe3f482b2d550058c37745c7edb7225efc1a1746",
+        "metadata": {}
+      },
+      {
+        "id": "5fc2cf06-d064-418e-bf46-567f16761b87",
+        "kind": "markdown",
+        "markdown": "AH-01–13 planning/specification and package prepared; owner setup and outstanding decisions still pending. Documentation validation: ZIP integrity, 22 task cards, acyclic dependencies, 92 gate records mapped to tasks, 22 LV rows, local links. No actual GitHub issues or workflows activated, no code generated for app, no PoC PASS, no production approval. User owns GitHub project and permission setup, provider budget, source rights and final approval. Repository package is the working copy after handoff; updates require reviewed ADR/PR and sync relevant Space decisions.",
+        "hash": "a42fa2eeb95484876715f7eabca57d966ab28cec715e4298192e0d76d08a71d3",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Handoff AH v0.1 · 29/11/2026.** Input: Technology Stack v0.13, Lean MVP v2.0, DC v0.1. The curated repository documentation package `Azync_Agent_Handoff_AH_v0.1.zip` has 56 files, 21 Sprint 00 task cards plus REL-01, 92 gate register entries (some are families), and LV-01–22 mapped. Delivered in the handoff conversation; not an attached file on this Page. ZIP and documentation structure/dependencies checked; no runtime tests, repository, CI, cloud or PoCs executed. All tasks NOT_STARTED and gates NOT_RUN.\n\n# 1. Authority and scope\n\nUse [40 Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d), [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48), [42 Master PoC Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e), [36 Lean MVP](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579), [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd), [17 Design Handoff](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388), [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8). Handoff files are curated derivatives, not full exports. Exact source passages and original design/brand assets must be supplied by owner when needed; no new scope or approvals. O-01 Step07 still pending; do not implement dependent mobile architecture until owner choice. Other O-01–14 remain open until applicable decision/evidence.\n\n# 2. Sprint 00 backlog\n\n| Task | Work package | Prerequisites |\n|---|---|---|\n| S00-01 | Monorepo/toolchain | Owner setup |\n| S00-02 | PG/isolated test harness | 01 |\n| S00-03 | CI/agent/evidence | 01,02 |\n| S00-04 | Safe telemetry/policy harness | 02,03 |\n| S00-05 | Durable jobs/scheduler | 02,03,04 |\n| S00-06 | Gateway synthetic | 03,04; approved live budget |\n| S00-07 | Discovery/source rights | 03,04,09; rights |\n| S00-08 | Agent/forms | 04,05; live only after 06 |\n| S00-09 | Browser isolation | 02,03 |\n| S00-10 | PDF | 05,09; device evidence later |\n| S00-11 | Auth | 02,03,04 |\n| S00-12 | Mobile architecture/device | 01,03,11; O-01 |\n| S00-13 | FCM/REST | 05,11,12 |\n| S00-14 | Optional SSE | 13 |\n| S00-15 | Security/deletion | 05,10,11 |\n| S00-16 | Observability/integrated quality | 04,05,08,10,13,15 |\n| S00-17 | Staging proxy/immutable builds | 03,09,15 |\n| S00-18 | Mixed workload/cost | 07,08,10,13,16,17 |\n| S00-19 | Backup/restore | 15,17 |\n| S00-20 | Optional tooling | 16 |\n| S00-21 | Owner feasibility review | Applicable accepted core evidence |\n| REL-01 | Production rights/release | 21 and release evidence |\n\nDependency order is not numeric order. Start S00-01 only. Optional SSE/tooling nonblocking if deferred. Owner may approve only dependency-ready Sprint01 slices; release and real-data gates separate. Proposed implementation Codex, Antigravity reviewer initially; independent worktrees only when shared interfaces and prerequisites reviewed. No estimated delivery dates; review actual capacity after foundation.\n\n# 3. Repository handoff and setup\n\nExtract package into empty `azync/` folder; root AGENTS.md, README.md, SETUP.md and .github templates. `docs/sprints/sprint-00/BACKLOG.md`, DEPENDENCIES.md, EXIT_GATE.md, backlog.json/csv and tasks contain task specs. `docs/poc/GATES.md`, EVIDENCE.md, report/results templates define experiment records. `docs/engineering/CI_SPEC.md` defines workflow implementation; no active YAML or fake green checks. `tools/validate_handoff.py` checks documentation integrity only. Initialize private GitHub repo, review Git settings and permissions, initial docs commit/push by owner. Install native Flutter/Android, Git, Docker Compose, Node24 candidate, pnpm candidate, verify versions and doctor; pin through S00-01. No VPS/API keys needed now.\n\nFirst prompt: Read AGENTS.md, README.md, SETUP.md, docs/architecture/BASELINE.md, docs/decisions/OPEN_DECISIONS.md and docs/sprints/sprint-00/tasks/S00-01.md. Inspect tool versions and working tree. Propose plan and test criteria, implement only minimal foundation and record actual evidence. No feature development, live providers, unapproved decisions, production credentials, self-merge or deployment. Stop after S00-01 for review.\n\n# 4. Handoff readiness\n\nAH-01–13 planning/specification and package prepared; owner setup and outstanding decisions still pending. Documentation validation: ZIP integrity, 22 task cards, acyclic dependencies, 92 gate records mapped to tasks, 22 LV rows, local links. No actual GitHub issues or workflows activated, no code generated for app, no PoC PASS, no production approval. User owns GitHub project and permission setup, provider budget, source rights and final approval. Repository package is the working copy after handoff; updates require reviewed ADR/PR and sync relevant Space decisions.",
+    "page_id": "page_27baf2b31324819198793d7a15fd4a43"
+  }
+}
