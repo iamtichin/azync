@@ -89,6 +89,11 @@ class AzyncLocalizationsVi {
   static String formInvalidDateRangeMessage(String label) =>
       'Khoảng thời gian "$label" không hợp lệ.';
 
+  static const String formSelectPlaceholder = 'Chọn một tùy chọn';
+  static const String formPickerConfirm = 'Xong';
+  static const String formPickerCancel = 'Hủy';
+  static const String formDatePickerTooltip = 'Chọn ngày';
+
   // Account epoch demo labels
   static const String accountSignedOut = 'Chưa đăng nhập';
   static const String accountSignInDemo = 'Đăng nhập tài khoản mẫu';

@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## `S01-05.2` Native & Adaptive Hardening Complete (`REVIEW` / Device Runs Paused) — 2026-12-26T14:15+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:** **`S01-05.2`** (Pre-`S01-03` native/adaptive polish pass on `feat/s01-space-remediation`): **Phases 1–8 complete (`Status: REVIEW`, `verifier-7` Round 2 `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings after closing `IR-1-1`..`IR-1-5`)**. Device execution (BlueStacks 5 `Pie64`, TalkBack, physical iOS/macOS) remains explicitly paused by owner instruction (`2026-12-25`).
+2. **Scoped changes & invariants:** `apps/mobile/` (`AndroidManifest.xml`, `main.dart`, `app.dart`, `app_theme.dart`, `azync_adaptive_controls.dart`, `form_registry.dart`, `azync_shell_scaffold.dart`, `app_vi.arb`, `azync_localizations.dart`, tests & Windows/Linux goldens) + `poc-results/S01-05/*`. `0` new npm/Dart deps, `0` backend/contracts edits, `paidProviderCalls: 0`, `0` leftover Docker containers, `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
+3. **Exact next action:** Owner reviews `S01-05` + `S01-05.2` + Wave 1–2 remediation (`feat/s01-space-remediation`) and authorizes resuming **Task 4 (`S01-03` -> `S01-04`)** (and re-enabling BlueStacks device verification in `S01-04`), or pushing `feat/s01-space-remediation` for PR.
+
+---
+
 ## `SPACE-REMEDIATION` Waves 1–2 Complete (`REVIEW` / Ready to Resume `S01-03`) — 2026-12-25T15:46+07:00 (Asia/Saigon)
 
 1. **Current task IDs and lifecycle phase:**

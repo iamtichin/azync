@@ -1,5 +1,41 @@
 # Current Task
 
+## S01-05.2 — Native & Adaptive Hardening Pass (Pre-`S01-03`, Device Runs Paused) — 2026-12-26T14:15+07:00 (Asia/Saigon)
+
+- **Task:** Tighten remaining Android/iOS native design foundations in `apps/mobile/` surfaced in post-Wave 1–2 review before resuming `S01-03`. **Device execution (BlueStacks 5 `Pie64` runtime, TalkBack, physical iOS/Xcode) is PAUSED by owner instruction (`2026-12-25`)**; verify via `flutter analyze`, Windows widget/golden tests, and Linux Docker (`ghcr.io/gmeligio/flutter-android:3.47.7`) headless tests/goldens only.
+- **Branch:** `feat/s01-space-remediation` atop `f7b7944` in `D:\azync` (`0` new npm/Dart dependencies, `0` backend/contracts edits, `paidProviderCalls: 0`, pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched).
+- **Scoped Files (`apps/mobile/` only):**
+  1. `apps/mobile/lib/core/widgets/azync_adaptive_controls.dart` + `apps/mobile/lib/features/forms/form_registry.dart` + `apps/mobile/lib/core/l10n/{app_vi.arb,azync_localizations.dart}`:
+     - Replace `SwitchListTile` in `form_registry.dart` with an accessible bordered row (`minTouchTargetFor(platform)`) containing `AzyncAdaptiveSwitch` (`GestureDetector` on Apple, `InkWell` on Android) — zero Material ripple on iOS switches.
+     - Add `showAzyncAdaptiveOptionPicker<T>` (`CupertinoPicker` inside `showAzyncAdaptiveBottomSheet` on iOS/macOS, bottom sheet list / Material dropdown on Android) and wire `select`/`single_choice` in `form_registry.dart` cleanly (using an accessible trigger on Apple + `DropdownButtonFormField` on Android while preserving `Key('form_select_<fieldId>')`).
+     - Add `showAzyncAdaptiveDatePicker` (`CupertinoDatePicker` in `showAzyncAdaptiveBottomSheet` on Apple, `showDatePicker` on Android) as a trailing `>= 44pt/48dp` calendar button on `date` & `date_range` inputs while keeping direct ISO `YYYY-MM-DD` typing intact.
+     - Add `AzyncAdaptiveRefresh` (`CustomScrollView` + `CupertinoSliverRefreshControl` on Apple vs `RefreshIndicator` on Android) and `AzyncSkeletonPulse` (`1200ms` neutral `0.65 <-> 1.0` pulse collapsing to static opacity when `MediaQuery.maybeDisableAnimationsOf(context) == true`).
+  2. `apps/mobile/lib/main.dart`, `apps/mobile/lib/app.dart`, `apps/mobile/lib/core/theme/app_theme.dart`, `apps/mobile/android/app/src/main/AndroidManifest.xml`:
+     - Add `android:enableOnBackInvokedCallback="true"` on `<application>` in `AndroidManifest.xml` (Android 13+ Predictive Back).
+     - Configure `SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge)` in `main.dart` and wrap `AzyncApp` child in `app.dart` with responsive `AnnotatedRegion<SystemUiOverlayStyle>` matching Light (`#FFFFFF` bar / dark icons) and AMOLED Dark (`#000000` bar / light icons).
+     - In `app_theme.dart`, omit overriding `fontFamily: 'BeVietnamPro'` inside `cupertinoOverrideTheme.textTheme.textStyle` so Cupertino system controls retain OS native font while app `TextTheme` keeps `BeVietnamPro`.
+  3. `apps/mobile/lib/features/shell/azync_shell_scaffold.dart`:
+     - Wrap bottom nav in `LayoutBuilder` and measure 5-tab label widths via `TextPainter` against available constraint width; switch automatically to horizontal-scroll full-label fallback (`Key('nav_pill_scroll_fallback')`) whenever single-line labels would truncate under narrow/high-scale constraints (`Page 16` §2), keeping all 5 destinations (`nav_item_*`) and `>= 44pt/48dp` targets without ellipsis truncation.
+  4. `apps/mobile/test/{s01_05_space_adaptive_parity_test,f09_f10_p08_7_p10_13_platform_test}.dart` + `apps/mobile/test/goldens/today_shell_{light,dark}_{windows,linux}.png`:
+     - Add positive/negative widget & manifest tests for every new symbol (`showAzyncAdaptiveOptionPicker`, `showAzyncAdaptiveDatePicker`, `AzyncAdaptiveRefresh`, `AzyncSkeletonPulse`), iOS `Switch.adaptive`/picker vs Android controls, `enableOnBackInvokedCallback`, `AnnotatedRegion<SystemUiOverlayStyle>`, `AzyncSkeletonPulse` Reduce Motion static state, and `320dp x 2.0x` `nav_pill_scroll_fallback`.
+     - Re-capture both Windows (`_windows.png`) and Linux Docker (`_linux.png`) `p10_7` goldens cleanly if `AdaptiveFormView` switch layout changes rendered golden pixels, then pass `flutter test` on BOTH OSes without `--update-goldens`.
+- **Delegation:** Parallel `/swarm` (`s01-05-native` on `Gemini Hydrogen (Medium)`, cold-context `verifier-7` on `Gemini Carbon (High)`, `monitor-7`).
+
+- **Resolution & Completion (`2026-12-26T14:15+07:00`, Asia/Saigon):** Resumed `/swarm` after server restart and quota reset (`#297`–`#298`). `s01-05-native` had already resolved all 5 Round 1 findings (`IR-1-1`..`IR-1-5`, `#296`: `FontWeight.w700` nav width math + `TextPainter.dispose()`, `_isValidIsoCalendarDate` + `DateUtils.dateOnly`, `_CupertinoOptionPickerSheet` lifecycle + `Tween.chain(CurveTween)` + `didUpdateWidget` controller/state cleanup, Android `showAzyncAdaptiveOptionPicker` + empty-field `date`/`date_range` picker + switch-toggle tests, Linux Docker `69/69` before Windows `69/69`), and cold-context `verifier-7` (`Gemini Carbon High`) completed Round 2 `INDEPENDENT_REVIEW` **PASS** (`0` unresolved findings, `#301`, recorded in [agent-review.md](../../poc-results/S01-05/agent-review.md)). Swarm workers retired cleanly (`#302`).
+
+### Phase checklist
+- [x] **1. Context recovery:** inspected `f7b7944`, `AndroidManifest.xml`, `MainActivity.kt`, `main.dart`, `app.dart`, `app_theme.dart`, `azync_adaptive_controls.dart`, `form_registry.dart`, `azync_shell_scaffold.dart`, and `agy models`.
+- [x] **2. Planning and delegation:** scoped `S01-05.2` tightening above (`0` deps, device runs paused) and handed off to `/swarm` (`s01-05-native`, `verifier-7`, `monitor-7`).
+- [x] **3. Implementation & remediation:** `s01-05-native` completed scoped `apps/mobile/` edits (`#294`) and resolved `IR-1-1`..`IR-1-5` (`#296`).
+- [x] **4. Testing:** Linux Docker `69/69` (run prior to Windows per `IR-1-5`), post-edit Windows `flutter analyze` (`0` issues), Windows `flutter test --concurrency=2` (`69/69`, no `--update-goldens`), and `tests/unit/s00-16-observability-acceptance.spec.ts` (`6/6`) verified.
+- [x] **5. Self-review:** `s01-05-native` updated `poc-results/S01-05/{agy-review,report,pr-summary}.md`.
+- [x] **6. Independent review/remediation:** cold-context `verifier-7` verified `IR-1-1`..`IR-1-5` `RESOLVED` in Round 2 (`#301`) and recorded `PASS` (`0` unresolved findings) in [agent-review.md](../../poc-results/S01-05/agent-review.md).
+- [x] **7. Evidence validation:** `verify_archive.py`, `validate_handoff.py`, `pnpm poc:validate`, `git diff --check`, and `docker ps -a` (`0` leftover containers) verified.
+- [x] **8. Git checkpoint:** scoped local commit on `feat/s01-space-remediation` (`0` unauthorized push/merge; `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched).
+- [ ] **9. Owner acceptance:** owner reviews `S01-05` + `S01-05.2` + Wave 1–2 remediation before resuming **`S01-03`** (or re-enabling BlueStacks device checks in **`S01-04`**).
+
+---
+
 ## SPACE-REMEDIATION Waves 1–2 (`S01-05` + API Hardening/Page 41 Routes + `date`/`date_range` Forms) — 2026-12-25T15:46+07:00 (Asia/Saigon)
 
 - Task: Execute Tasks 0, 1 (`S01-05`), 2, and 3 of [2026-12-25-space-drift-remediation.md](../superpowers/plans/2026-12-25-space-drift-remediation.md) via `/swarm` (`Gemini Hydrogen (Medium)`) to resolve Space drift/gap findings before resuming `S01-03`.

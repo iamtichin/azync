@@ -1,7 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
 import 'package:mobile/core/l10n/azync_localizations.dart';
+import 'package:mobile/core/theme/component_tokens.dart';
 import 'package:mobile/core/theme/primitive_tokens.dart';
+import 'package:mobile/core/theme/semantic_tokens.dart';
 import 'package:mobile/core/widgets/azync_adaptive_controls.dart';
 
 /// Result of validating/submitting an [AdaptiveFormSchema].
@@ -185,7 +188,68 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
   final _controller = AdaptiveFormController();
   final Map<String, dynamic> _answers = <String, dynamic>{};
   final Set<String> _skipped = <String>{};
+  final Map<String, TextEditingController> _dateControllers =
+      <String, TextEditingController>{};
   String? _statusMessage;
+
+  @override
+  void didUpdateWidget(covariant AdaptiveFormView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.schema.formId != widget.schema.formId ||
+        oldWidget.schema.revision != widget.schema.revision) {
+      for (final controller in _dateControllers.values) {
+        controller.dispose();
+      }
+      _dateControllers.clear();
+      _answers.clear();
+      _skipped.clear();
+      _statusMessage = null;
+      return;
+    }
+
+    final activeFieldIds =
+        widget.schema.fields.map((field) => field.fieldId).toSet();
+    final staleKeys = _dateControllers.keys.where((key) {
+      final fieldId = key.startsWith('date_')
+          ? key.substring(5)
+          : (key.startsWith('start_')
+              ? key.substring(6)
+              : (key.startsWith('end_') ? key.substring(4) : key));
+      return !activeFieldIds.contains(fieldId);
+    }).toList();
+    for (final key in staleKeys) {
+      _dateControllers.remove(key)?.dispose();
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final controller in _dateControllers.values) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  TextEditingController _controllerFor(String key) =>
+      _dateControllers.putIfAbsent(key, TextEditingController.new);
+
+  static String _formatIsoDate(DateTime dt) =>
+      '${dt.year.toString().padLeft(4, '0')}-'
+      '${dt.month.toString().padLeft(2, '0')}-'
+      '${dt.day.toString().padLeft(2, '0')}';
+
+  static DateTime? _parseIsoDate(String raw) {
+    final trimmed = raw.trim();
+    if (!AdaptiveFormController._isValidIsoCalendarDate(trimmed)) {
+      return null;
+    }
+    final parts = trimmed.split('-');
+    return DateTime(
+      int.parse(parts[0]),
+      int.parse(parts[1]),
+      int.parse(parts[2]),
+    );
+  }
 
   void _handleSubmit(AdaptiveFormAction action) {
     final outcome = _controller.buildSubmission(
@@ -283,52 +347,219 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
       case AdaptiveFormFieldType.boolean:
       case AdaptiveFormFieldType.confirm:
         final current = _answers[field.fieldId] == true;
-        return SwitchListTile(
+        final platform = Theme.of(context).platform;
+        final isApple =
+            platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
+        final semantic = AzyncSemanticColors.of(context);
+        final minTarget = AzyncComponentTokens.minTouchTargetFor(platform);
+        final borderRadius =
+            BorderRadius.circular(AzyncComponentTokens.inputRadius);
+        void toggleSwitch() {
+          setState(() => _answers[field.fieldId] = !current);
+        }
+
+        final rowContent = ConstrainedBox(
+          constraints: BoxConstraints(minHeight: minTarget),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AzyncPrimitiveTokens.space12,
+              vertical: AzyncPrimitiveTokens.space8,
+            ),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    field.label,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+                const SizedBox(width: AzyncPrimitiveTokens.space12),
+                AzyncAdaptiveSwitch(
+                  value: current,
+                  semanticsLabel: field.label,
+                  onChanged: (value) {
+                    setState(() => _answers[field.fieldId] = value);
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+
+        return Container(
           key: Key('form_switch_${field.fieldId}'),
-          title: Text(field.label),
-          value: current,
-          onChanged: (value) {
-            setState(() => _answers[field.fieldId] = value);
-          },
+          decoration: BoxDecoration(
+            color: semantic.surfaceCard,
+            borderRadius: borderRadius,
+            border: Border.all(
+              color: semantic.borderControl,
+              width: AzyncComponentTokens.hairlineBorderWidth,
+            ),
+          ),
+          child: isApple
+              ? GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: toggleSwitch,
+                  child: rowContent,
+                )
+              : InkWell(
+                  borderRadius: borderRadius,
+                  onTap: toggleSwitch,
+                  child: rowContent,
+                ),
         );
       case AdaptiveFormFieldType.select:
       case AdaptiveFormFieldType.singleChoice:
         final options = field.options ?? const <String>[];
         final selected = _answers[field.fieldId] as String?;
+        final platform = Theme.of(context).platform;
+        final isApple =
+            platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
+        final semantic = AzyncSemanticColors.of(context);
         return AzyncLabeledField(
           label: field.label,
           requiredField: field.required,
-          child: DropdownButtonFormField<String>(
-            key: Key('form_select_${field.fieldId}'),
-            initialValue: options.contains(selected) ? selected : null,
-            decoration: const InputDecoration(),
-            items: options
-                .map(
-                  (opt) => DropdownMenuItem<String>(
-                    value: opt,
-                    child: Text(opt, overflow: TextOverflow.ellipsis),
+          child: isApple
+              ? Semantics(
+                  button: true,
+                  label: field.label,
+                  value: selected,
+                  child: GestureDetector(
+                    key: Key('form_select_${field.fieldId}'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: options.isEmpty
+                        ? null
+                        : () async {
+                            final picked =
+                                await showAzyncAdaptiveOptionPicker<String>(
+                              context: context,
+                              title: field.label,
+                              options: options,
+                              labelBuilder: (opt) => opt,
+                              initialValue:
+                                  options.contains(selected) ? selected : null,
+                            );
+                            if (picked != null && mounted) {
+                              setState(() => _answers[field.fieldId] = picked);
+                            }
+                          },
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        minHeight: AzyncComponentTokens.inputMinHeight,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AzyncPrimitiveTokens.space16,
+                        vertical: AzyncPrimitiveTokens.space12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: semantic.surfaceCard,
+                        borderRadius: BorderRadius.circular(
+                          AzyncComponentTokens.inputRadius,
+                        ),
+                        border: Border.all(
+                          color: semantic.borderControl,
+                          width: AzyncComponentTokens.hairlineBorderWidth,
+                        ),
+                      ),
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(
+                              options.contains(selected)
+                                  ? selected!
+                                  : AzyncLocalizationsVi.formSelectPlaceholder,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: options.contains(selected)
+                                        ? semantic.textPrimary
+                                        : semantic.textMuted,
+                                  ),
+                            ),
+                          ),
+                          Icon(
+                            CupertinoIcons.chevron_up_chevron_down,
+                            size: 18,
+                            color: semantic.textSecondary,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 )
-                .toList(),
-            onChanged: (value) {
-              setState(() => _answers[field.fieldId] = value);
-            },
-          ),
+              : DropdownButtonFormField<String>(
+                  key: Key('form_select_${field.fieldId}'),
+                  isExpanded: true,
+                  initialValue: options.contains(selected) ? selected : null,
+                  decoration: const InputDecoration(),
+                  items: options
+                      .map(
+                        (opt) => DropdownMenuItem<String>(
+                          value: opt,
+                          child: Text(opt, overflow: TextOverflow.ellipsis),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) {
+                    setState(() => _answers[field.fieldId] = value);
+                  },
+                ),
         );
       case AdaptiveFormFieldType.date:
+        final platform = Theme.of(context).platform;
+        final isApple =
+            platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
+        final minTarget = AzyncComponentTokens.minTouchTargetFor(platform);
+        final controller = _controllerFor('date_${field.fieldId}');
         return AzyncLabeledField(
           label: field.label,
           requiredField: field.required,
           child: TextFormField(
             key: Key('form_date_${field.fieldId}'),
+            controller: controller,
             keyboardType: TextInputType.datetime,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               hintText: AzyncLocalizationsVi.formDatePlaceholder,
+              suffixIconConstraints: BoxConstraints(
+                minWidth: minTarget,
+                minHeight: minTarget,
+              ),
+              suffixIcon: IconButton(
+                key: Key('form_date_picker_btn_${field.fieldId}'),
+                tooltip: AzyncLocalizationsVi.formDatePickerTooltip,
+                constraints: BoxConstraints(
+                  minWidth: minTarget,
+                  minHeight: minTarget,
+                ),
+                icon: Icon(
+                  isApple ? CupertinoIcons.calendar : Icons.calendar_today,
+                ),
+                onPressed: () async {
+                  final picked = await showAzyncAdaptiveDatePicker(
+                    context: context,
+                    initialDate: _parseIsoDate(controller.text),
+                    title: field.label,
+                  );
+                  if (picked != null && mounted) {
+                    final formatted = _formatIsoDate(picked);
+                    controller.text = formatted;
+                    setState(() => _answers[field.fieldId] = formatted);
+                  }
+                },
+              ),
             ),
             onChanged: (value) => _answers[field.fieldId] = value,
           ),
         );
       case AdaptiveFormFieldType.dateRange:
+        final platform = Theme.of(context).platform;
+        final isApple =
+            platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
+        final minTarget = AzyncComponentTokens.minTouchTargetFor(platform);
+        final startController = _controllerFor('start_${field.fieldId}');
+        final endController = _controllerFor('end_${field.fieldId}');
         return AzyncLabeledField(
           label: field.label,
           requiredField: field.required,
@@ -337,10 +568,47 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
             children: <Widget>[
               TextFormField(
                 key: Key('form_date_range_start_${field.fieldId}'),
+                controller: startController,
                 keyboardType: TextInputType.datetime,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText:
                       '${AzyncLocalizationsVi.formDateRangeStartLabel} (${AzyncLocalizationsVi.formDatePlaceholder})',
+                  suffixIconConstraints: BoxConstraints(
+                    minWidth: minTarget,
+                    minHeight: minTarget,
+                  ),
+                  suffixIcon: IconButton(
+                    key: Key(
+                      'form_date_range_start_picker_btn_${field.fieldId}',
+                    ),
+                    tooltip: AzyncLocalizationsVi.formDateRangeStartLabel,
+                    constraints: BoxConstraints(
+                      minWidth: minTarget,
+                      minHeight: minTarget,
+                    ),
+                    icon: Icon(
+                      isApple ? CupertinoIcons.calendar : Icons.calendar_today,
+                    ),
+                    onPressed: () async {
+                      final picked = await showAzyncAdaptiveDatePicker(
+                        context: context,
+                        initialDate: _parseIsoDate(startController.text),
+                        title: AzyncLocalizationsVi.formDateRangeStartLabel,
+                      );
+                      if (picked != null && mounted) {
+                        final formatted = _formatIsoDate(picked);
+                        startController.text = formatted;
+                        setState(() {
+                          final prev = Map<String, dynamic>.from(
+                            (_answers[field.fieldId] as Map?) ??
+                                const <String, dynamic>{},
+                          );
+                          prev['start'] = formatted;
+                          _answers[field.fieldId] = prev;
+                        });
+                      }
+                    },
+                  ),
                 ),
                 onChanged: (value) {
                   final prev = Map<String, dynamic>.from(
@@ -354,10 +622,47 @@ class _AdaptiveFormViewState extends State<AdaptiveFormView> {
               const SizedBox(height: AzyncPrimitiveTokens.space8),
               TextFormField(
                 key: Key('form_date_range_end_${field.fieldId}'),
+                controller: endController,
                 keyboardType: TextInputType.datetime,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText:
                       '${AzyncLocalizationsVi.formDateRangeEndLabel} (${AzyncLocalizationsVi.formDatePlaceholder})',
+                  suffixIconConstraints: BoxConstraints(
+                    minWidth: minTarget,
+                    minHeight: minTarget,
+                  ),
+                  suffixIcon: IconButton(
+                    key: Key(
+                      'form_date_range_end_picker_btn_${field.fieldId}',
+                    ),
+                    tooltip: AzyncLocalizationsVi.formDateRangeEndLabel,
+                    constraints: BoxConstraints(
+                      minWidth: minTarget,
+                      minHeight: minTarget,
+                    ),
+                    icon: Icon(
+                      isApple ? CupertinoIcons.calendar : Icons.calendar_today,
+                    ),
+                    onPressed: () async {
+                      final picked = await showAzyncAdaptiveDatePicker(
+                        context: context,
+                        initialDate: _parseIsoDate(endController.text),
+                        title: AzyncLocalizationsVi.formDateRangeEndLabel,
+                      );
+                      if (picked != null && mounted) {
+                        final formatted = _formatIsoDate(picked);
+                        endController.text = formatted;
+                        setState(() {
+                          final prev = Map<String, dynamic>.from(
+                            (_answers[field.fieldId] as Map?) ??
+                                const <String, dynamic>{},
+                          );
+                          prev['end'] = formatted;
+                          _answers[field.fieldId] = prev;
+                        });
+                      }
+                    },
+                  ),
                 ),
                 onChanged: (value) {
                   final prev = Map<String, dynamic>.from(

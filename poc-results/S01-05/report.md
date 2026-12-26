@@ -41,5 +41,29 @@
 ## 3. Limitations & Carry-Forwards
 
 - **Zero new dependencies:** `apps/mobile/pubspec.yaml` is untouched (`0` new packages).
-- **Physical device matrix:** iOS adaptive fidelity is verified via `TargetPlatform.iOS` widget tests on Windows/Linux (no physical Apple hardware). BlueStacks 5 `Pie64` Android runtime verification is scheduled in `S01-04`.
-- **Legacy placeholder screen note:** `apps/mobile/lib/core/router/app_router.dart` (outside `S01-05` file ownership) `_HomeBranchScreen` still has a placeholder layout that overflows at `320dp x 1.6x` (`S01-03` replaces placeholder screens).
+- **Physical device matrix:** iOS adaptive fidelity is verified via `TargetPlatform.iOS` widget tests on Windows/Linux (no physical Apple hardware). BlueStacks 5 `Pie64` Android runtime verification is paused by owner instruction (`2026-12-25`) and deferred to `S01-04`.
+- **Legacy placeholder screen note:** `apps/mobile/lib/core/router/app_router.dart` (outside `S01-05` file ownership) `_HomeBranchScreen` still has a placeholder layout until `S01-03` replaces placeholder screens.
+
+---
+
+## 4. `S01-05.2` Native & Adaptive Hardening Pass (Pre-`S01-03`)
+
+- **Implementer:** `s01-05-native` (`Ponytail full`, Flutter `3.47.7`)
+- **Changes:**
+  - `apps/mobile/android/app/src/main/AndroidManifest.xml`: added `android:enableOnBackInvokedCallback="true"` on `<application>`.
+  - `apps/mobile/lib/main.dart`: added `WidgetsFlutterBinding.ensureInitialized()` and `SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge)` in `main()`.
+  - `apps/mobile/lib/app.dart`: wrapped `RootTaskOverlay` in responsive `AnnotatedRegion<SystemUiOverlayStyle>` (`#FFFFFF` / dark icons in Light vs `#000000` / light icons in AMOLED Dark, `statusBarColor: Colors.transparent`).
+  - `apps/mobile/lib/core/theme/app_theme.dart`: omitted `fontFamily: 'BeVietnamPro'` on `cupertinoOverrideTheme.textTheme.textStyle`.
+  - `apps/mobile/lib/core/widgets/azync_adaptive_controls.dart`: added `showAzyncAdaptiveOptionPicker<T>`, `showAzyncAdaptiveDatePicker`, `AzyncAdaptiveRefresh`, and `AzyncSkeletonPulse` (`1200ms` `0.65 <-> 1.0`, static opacity on `disableAnimations`).
+  - `apps/mobile/lib/features/forms/form_registry.dart` + `apps/mobile/lib/core/l10n/{app_vi.arb,azync_localizations.dart}`: replaced `SwitchListTile` with bordered `minTouchTargetFor(platform)` `AzyncAdaptiveSwitch` row, added Apple `CupertinoPicker` select vs Android `DropdownButtonFormField(isExpanded: true)`, and added `>= 44pt/48dp` trailing date picker buttons synced with `TextEditingController`.
+  - `apps/mobile/lib/features/shell/azync_shell_scaffold.dart`: added `LayoutBuilder` + `TextPainter` measurement switching to `Key('nav_pill_scroll_fallback')` on narrow/high-scale screens (`320dp x 2.0x`) without ellipsis truncation.
+  - `apps/mobile/test/{s01_05_space_adaptive_parity_test,f09_f10_p08_7_p10_13_platform_test}.dart` + `apps/mobile/test/goldens/today_shell_{light,dark}_{windows,linux}.png`: added TDD tests and refreshed Windows & Linux goldens.
+
+| Check (`S01-05.2` post-final edit) | Command | Result |
+|---|---|---|
+| Linux Docker Full Suite (no `--update-goldens`, run first per `IR-1-5`) | `docker run --rm -v "${PWD}:/workspace" -w /workspace/apps/mobile ghcr.io/gmeligio/flutter-android:3.47.7 bash -c "... && flutter test --concurrency=2"` | **PASS** — `69/69` (`All tests passed!`), `docker ps -a` `0` leftover containers |
+| Windows Offline Pub Get & Golden Refresh | `cd apps/mobile && flutter pub get --offline && flutter test --update-goldens test/goldens/p10_7_golden_test.dart` | **PASS** — `2/2` (`All tests passed!`) |
+| Static Analysis | `cd apps/mobile && flutter analyze` | **PASS** — `No issues found!` |
+| Windows Full Suite (no `--update-goldens`, run last per `IR-1-5`) | `cd apps/mobile && flutter test --concurrency=2` | **PASS** — `69/69` (`All tests passed!`) |
+| Cross-Stack & Golden Integrity | `pnpm exec vitest run tests/unit/s00-16-observability-acceptance.spec.ts` | **PASS** — `6/6` passed |
+| Diff Hygiene | `git diff --check` | **PASS** on all `s01-05-native` files (`agent-review.md:53` EOF blank line belongs to `@verifier-7`) |

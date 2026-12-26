@@ -190,7 +190,6 @@ abstract final class AzyncTheme {
         textTheme: CupertinoTextThemeData(
           primaryColor: semantic.brandAccent,
           textStyle: TextStyle(
-            fontFamily: AzyncPrimitiveTokens.fontFamilyPrimary,
             color: semantic.textPrimary,
             fontSize: 15,
           ),

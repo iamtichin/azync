@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -526,6 +527,601 @@ void main() {
         AzyncSemanticColors.darkAmoled.surfaceElevated,
       );
       expect(bottomSheet.elevation, 0);
+    });
+  });
+
+  group('S01-05.2 Native & Adaptive Hardening Pass', () {
+    testWidgets(
+        'AdaptiveFormView boolean/confirm replaces SwitchListTile with bordered AzyncAdaptiveSwitch row (no iOS InkWell)',
+        (tester) async {
+      const schema = AdaptiveFormSchema(
+        formId: 's01_05_2_switch',
+        schemaVersion: '1.0',
+        revision: 1,
+        title: 'Xác nhận',
+        fields: <AdaptiveFormField>[
+          AdaptiveFormField(
+            fieldId: 'ready',
+            type: AdaptiveFormFieldType.confirm,
+            label: 'Sẵn sàng phỏng vấn',
+            required: true,
+          ),
+        ],
+      );
+
+      // iOS
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.iOS),
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: AdaptiveFormView(
+                schema: schema,
+                serverLatestRevision: 1,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SwitchListTile), findsNothing);
+      expect(find.byType(AzyncAdaptiveSwitch), findsOneWidget);
+      final iosRow = find.byKey(const Key('form_switch_ready'));
+      expect(iosRow, findsOneWidget);
+      expect(tester.getSize(iosRow).height, greaterThanOrEqualTo(44));
+      expect(
+        find.descendant(of: iosRow, matching: find.byType(InkWell)),
+        findsNothing,
+      );
+
+      // Android
+      FormSubmissionOutcome? switchOutcome;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.android),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: AdaptiveFormView(
+                schema: schema,
+                serverLatestRevision: 1,
+                onSubmit: (o) => switchOutcome = o,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SwitchListTile), findsNothing);
+      final androidRow = find.byKey(const Key('form_switch_ready'));
+      expect(tester.getSize(androidRow).height, greaterThanOrEqualTo(48));
+      expect(
+        find.descendant(of: androidRow, matching: find.byType(InkWell)),
+        findsOneWidget,
+      );
+
+      await tester.tap(androidRow);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('adaptive_form_submit')));
+      await tester.pumpAndSettle();
+      expect(switchOutcome?.accepted, isTrue);
+      expect(switchOutcome?.submission?.answers['ready'], isTrue);
+
+      await tester.tap(androidRow);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('adaptive_form_submit')));
+      await tester.pumpAndSettle();
+      expect(switchOutcome?.submission?.answers['ready'], isFalse);
+    });
+
+    testWidgets(
+        'AdaptiveFormView select uses CupertinoPicker on iOS vs DropdownButtonFormField on Android',
+        (tester) async {
+      FormSubmissionOutcome? iosOutcome;
+      const schema = AdaptiveFormSchema(
+        formId: 's01_05_2_select',
+        schemaVersion: '1.0',
+        revision: 1,
+        title: 'Cấp bậc',
+        fields: <AdaptiveFormField>[
+          AdaptiveFormField(
+            fieldId: 'level',
+            type: AdaptiveFormFieldType.select,
+            label: 'Cấp bậc',
+            options: <String>['Intern', 'Fresher', 'Junior'],
+            required: true,
+          ),
+        ],
+      );
+
+      // iOS
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.iOS),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: AdaptiveFormView(
+                schema: schema,
+                serverLatestRevision: 1,
+                onSubmit: (o) => iosOutcome = o,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DropdownButtonFormField<String>), findsNothing);
+      final iosTrigger = find.byKey(const Key('form_select_level'));
+      expect(iosTrigger, findsOneWidget);
+      await tester.tap(iosTrigger);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CupertinoPicker), findsOneWidget);
+      await tester.drag(find.byType(CupertinoPicker), const Offset(0, -40));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AzyncLocalizationsVi.formPickerConfirm));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('adaptive_form_submit')));
+      await tester.pumpAndSettle();
+      expect(iosOutcome?.accepted, isTrue);
+      expect(
+        iosOutcome?.submission?.answers['level'],
+        isIn(<String>['Intern', 'Fresher', 'Junior']),
+      );
+
+      // Android
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.android),
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: AdaptiveFormView(
+                schema: schema,
+                serverLatestRevision: 1,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DropdownButtonFormField<String>), findsOneWidget);
+      expect(find.byKey(const Key('form_select_level')), findsOneWidget);
+    });
+
+    testWidgets(
+        'showAzyncAdaptiveOptionPicker renders Material bottom sheet list on Android',
+        (tester) async {
+      String? picked;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.android),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                key: const Key('open_android_option_picker'),
+                onPressed: () async {
+                  picked = await showAzyncAdaptiveOptionPicker<String>(
+                    context: context,
+                    title: 'Chọn cấp bậc',
+                    options: const <String>['Intern', 'Fresher', 'Junior'],
+                    labelBuilder: (opt) => opt,
+                    initialValue: 'Fresher',
+                  );
+                },
+                child: const Text('Mở'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('open_android_option_picker')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Chọn cấp bậc'), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsOneWidget);
+      await tester.tap(find.text('Junior'));
+      await tester.pumpAndSettle();
+      expect(picked, 'Junior');
+    });
+
+    testWidgets(
+        'AdaptiveFormView date & date_range provide >=44pt/48dp calendar picker buttons synced into empty fields on iOS & Android',
+        (tester) async {
+      final now = DateUtils.dateOnly(DateTime.now());
+      final todayIso = '${now.year.toString().padLeft(4, '0')}-'
+          '${now.month.toString().padLeft(2, '0')}-'
+          '${now.day.toString().padLeft(2, '0')}';
+      FormSubmissionOutcome? iosSubmitted;
+      FormSubmissionOutcome? androidSubmitted;
+      const schema = AdaptiveFormSchema(
+        formId: 's01_05_2_dates',
+        schemaVersion: '1.0',
+        revision: 1,
+        title: 'Mốc thời gian',
+        fields: <AdaptiveFormField>[
+          AdaptiveFormField(
+            fieldId: 'grad_date',
+            type: AdaptiveFormFieldType.date,
+            label: 'Ngày tốt nghiệp',
+            required: true,
+          ),
+          AdaptiveFormField(
+            fieldId: 'intern_period',
+            type: AdaptiveFormFieldType.dateRange,
+            label: 'Thời gian thực tập',
+            required: true,
+          ),
+        ],
+      );
+
+      // iOS CupertinoDatePicker into empty date + date_range (start & end)
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.iOS),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: AdaptiveFormView(
+                schema: schema,
+                serverLatestRevision: 1,
+                onSubmit: (o) => iosSubmitted = o,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final gradBtn = find.byKey(const Key('form_date_picker_btn_grad_date'));
+      final startBtn =
+          find.byKey(const Key('form_date_range_start_picker_btn_intern_period'));
+      final endBtn =
+          find.byKey(const Key('form_date_range_end_picker_btn_intern_period'));
+      expect(gradBtn, findsOneWidget);
+      expect(startBtn, findsOneWidget);
+      expect(endBtn, findsOneWidget);
+      expect(tester.getSize(gradBtn).height, greaterThanOrEqualTo(44));
+      expect(tester.getSize(gradBtn).width, greaterThanOrEqualTo(44));
+
+      // Invalid calendar date in controller must not crash picker initialization
+      await tester.enterText(
+        find.byKey(const Key('form_date_grad_date')),
+        '2026-02-30',
+      );
+      await tester.tap(gradBtn);
+      await tester.pumpAndSettle();
+      expect(find.byType(CupertinoDatePicker), findsOneWidget);
+      await tester.tap(find.text(AzyncLocalizationsVi.formPickerConfirm));
+      await tester.pumpAndSettle();
+
+      await tester.tap(startBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AzyncLocalizationsVi.formPickerConfirm));
+      await tester.pumpAndSettle();
+
+      await tester.tap(endBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AzyncLocalizationsVi.formPickerConfirm));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('adaptive_form_submit')));
+      await tester.pumpAndSettle();
+      expect(iosSubmitted?.accepted, isTrue);
+      expect(iosSubmitted?.submission?.answers['grad_date'], todayIso);
+      expect(
+        iosSubmitted?.submission?.answers['intern_period'],
+        <String, dynamic>{'start': todayIso, 'end': todayIso},
+      );
+
+      // Android Material showDatePicker into empty date + date_range
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.android),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: AdaptiveFormView(
+                schema: schema,
+                serverLatestRevision: 1,
+                onSubmit: (o) => androidSubmitted = o,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final androidGradBtn =
+          find.byKey(const Key('form_date_picker_btn_grad_date'));
+      final androidStartBtn =
+          find.byKey(const Key('form_date_range_start_picker_btn_intern_period'));
+      final androidEndBtn =
+          find.byKey(const Key('form_date_range_end_picker_btn_intern_period'));
+      expect(tester.getSize(androidGradBtn).height, greaterThanOrEqualTo(48));
+      expect(tester.getSize(androidGradBtn).width, greaterThanOrEqualTo(48));
+
+      await tester.tap(androidGradBtn);
+      await tester.pumpAndSettle();
+      expect(find.byType(DatePickerDialog), findsOneWidget);
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(androidStartBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(androidEndBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('adaptive_form_submit')));
+      await tester.pumpAndSettle();
+      expect(androidSubmitted?.accepted, isTrue);
+      expect(androidSubmitted?.submission?.answers['grad_date'], todayIso);
+      expect(
+        androidSubmitted?.submission?.answers['intern_period'],
+        <String, dynamic>{'start': todayIso, 'end': todayIso},
+      );
+    });
+
+    testWidgets(
+        'AdaptiveFormView resets controllers, answers, and status when schema revision changes',
+        (tester) async {
+      const schemaV1 = AdaptiveFormSchema(
+        formId: 's01_05_2_rev',
+        schemaVersion: '1.0',
+        revision: 1,
+        title: 'Phiên bản 1',
+        fields: <AdaptiveFormField>[
+          AdaptiveFormField(
+            fieldId: 'grad_date',
+            type: AdaptiveFormFieldType.date,
+            label: 'Ngày tốt nghiệp',
+            required: true,
+          ),
+        ],
+      );
+      const schemaV2 = AdaptiveFormSchema(
+        formId: 's01_05_2_rev',
+        schemaVersion: '1.0',
+        revision: 2,
+        title: 'Phiên bản 2',
+        fields: <AdaptiveFormField>[
+          AdaptiveFormField(
+            fieldId: 'grad_date',
+            type: AdaptiveFormFieldType.date,
+            label: 'Ngày tốt nghiệp',
+            required: true,
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(),
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: AdaptiveFormView(
+                schema: schemaV1,
+                serverLatestRevision: 1,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.byKey(const Key('form_date_grad_date')),
+        '2026-09-15',
+      );
+      await tester.tap(find.byKey(const Key('adaptive_form_submit')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('adaptive_form_status')), findsOneWidget);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(),
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: AdaptiveFormView(
+                schema: schemaV2,
+                serverLatestRevision: 2,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('adaptive_form_status')), findsNothing);
+      final field = tester.widget<TextFormField>(
+        find.byKey(const Key('form_date_grad_date')),
+      );
+      expect(field.controller?.text, isEmpty);
+    });
+
+    testWidgets(
+        'AzyncAdaptiveRefresh uses CupertinoSliverRefreshControl on iOS vs RefreshIndicator on Android',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.iOS),
+          home: Scaffold(
+            body: AzyncAdaptiveRefresh(
+              onRefresh: () async {},
+              slivers: const <Widget>[
+                SliverToBoxAdapter(child: Text('iOS item')),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(CupertinoSliverRefreshControl, skipOffstage: false),
+        findsOneWidget,
+      );
+      expect(find.byType(RefreshIndicator), findsNothing);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(platform: TargetPlatform.android),
+          home: Scaffold(
+            body: AzyncAdaptiveRefresh(
+              onRefresh: () async {},
+              slivers: const <Widget>[
+                SliverToBoxAdapter(child: Text('Android item')),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(RefreshIndicator), findsOneWidget);
+      expect(find.byType(CupertinoSliverRefreshControl), findsNothing);
+    });
+
+    testWidgets(
+        'AzyncSkeletonPulse animates 0.65<->1.0 over 1200ms and stops statically when disableAnimations is true',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(),
+          home: const MediaQuery(
+            data: MediaQueryData(disableAnimations: false),
+            child: Scaffold(
+              body: AzyncSkeletonPulse(
+                key: Key('skeleton_animated'),
+                width: 120,
+                height: 20,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      final opacityStart = tester
+          .widget<FadeTransition>(
+            find.descendant(
+              of: find.byKey(const Key('skeleton_animated')),
+              matching: find.byType(FadeTransition),
+            ),
+          )
+          .opacity
+          .value;
+      await tester.pump(const Duration(milliseconds: 600));
+      final opacityMid = tester
+          .widget<FadeTransition>(
+            find.descendant(
+              of: find.byKey(const Key('skeleton_animated')),
+              matching: find.byType(FadeTransition),
+            ),
+          )
+          .opacity
+          .value;
+      expect(opacityStart, inInclusiveRange(0.65, 1.0));
+      expect(opacityMid, greaterThan(opacityStart));
+
+      // Reduce Motion static fallback
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AzyncTheme.light(),
+          home: const MediaQuery(
+            data: MediaQueryData(disableAnimations: true),
+            child: Scaffold(
+              body: AzyncSkeletonPulse(
+                key: Key('skeleton_static'),
+                width: 120,
+                height: 20,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('skeleton_static')),
+          matching: find.byType(FadeTransition),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('skeleton_static')),
+          matching: find.byType(Opacity),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets(
+        '320dp x 2.0x text scale switches bottom nav to nav_pill_scroll_fallback without ellipsis truncation',
+        (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final router = createAppRouter(initialLocation: '/jobs');
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: <Override>[
+            secureTokenStoreProvider.overrideWithValue(
+              InMemorySecureTokenStore(),
+            ),
+          ],
+          child: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(2.0)),
+            child: AzyncApp(routerOverride: router),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('nav_pill_scroll_fallback')), findsOneWidget);
+      for (final key in const <Key>[
+        Key('nav_item_home'),
+        Key('nav_item_jobs'),
+        Key('nav_item_agent'),
+        Key('nav_item_workspace'),
+        Key('nav_item_profile'),
+      ]) {
+        final item = find.byKey(key);
+        expect(item, findsOneWidget);
+        expect(tester.getSize(item).height, greaterThanOrEqualTo(48));
+      }
+      for (final label in const <String>[
+        AzyncLocalizationsVi.navHome,
+        AzyncLocalizationsVi.navJobs,
+        AzyncLocalizationsVi.navAgent,
+        AzyncLocalizationsVi.navWorkspace,
+        AzyncLocalizationsVi.navProfile,
+      ]) {
+        final textWidget = tester.widget<Text>(
+          find.descendant(
+            of: find.byKey(const Key('nav_pill_scroll_fallback')),
+            matching: find.text(label),
+          ),
+        );
+        expect(textWidget.overflow, isNot(TextOverflow.ellipsis));
+      }
     });
   });
 }
