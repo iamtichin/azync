@@ -5,19 +5,107 @@ import 'package:mobile/core/auth/account_epoch.dart';
 import 'package:mobile/core/brand/azync_lockup.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
 import 'package:mobile/core/l10n/azync_localizations.dart';
+import 'package:mobile/core/notifications/notification_recovery_service.dart';
 import 'package:mobile/core/theme/primitive_tokens.dart';
 import 'package:mobile/core/theme/semantic_tokens.dart';
+import 'package:mobile/features/auth/presentation/recovery_screen.dart';
+import 'package:mobile/features/auth/presentation/sign_in_screen.dart';
+import 'package:mobile/features/auth/presentation/sign_up_screen.dart';
+import 'package:mobile/features/auth/state/auth_controller.dart';
 import 'package:mobile/features/forms/form_registry.dart';
+import 'package:mobile/features/onboarding/presentation/onboarding_agent_setup_screen.dart';
+import 'package:mobile/features/onboarding/presentation/onboarding_flow_screen.dart';
+import 'package:mobile/features/profile/presentation/account_settings_screen.dart';
 import 'package:mobile/features/shell/azync_shell_scaffold.dart';
 import 'package:mobile/features/shell/root_task_overlay.dart';
 
-/// 5-branch GoRouter shell (`F02`, `S01-02`):
+/// 5-branch GoRouter shell (`F02`, `S01-02`, `S01-03`):
 /// `/home` | `/jobs` | `/agent` | `/workspace` | `/profile`,
+/// auth (`/auth/sign-in`, `/auth/sign-up`, `/auth/recovery`),
+/// onboarding (`/onboarding`, `/onboarding/agent-setup`),
 /// plus legacy PoC route redirects (`/today`, `/documents`, `/activity`).
-GoRouter createAppRouter({String initialLocation = '/home'}) {
+///
+/// [enableAuthGuard] defaults to `false` so existing shell/golden tests
+/// continue mounting `/home` directly without auth mocking.
+GoRouter createAppRouter({
+  String initialLocation = '/home',
+  bool enableAuthGuard = false,
+  Ref? ref,
+  Listenable? refreshListenable,
+}) {
   return GoRouter(
-    initialLocation: initialLocation,
+    initialLocation: enableAuthGuard && initialLocation == '/home'
+        ? '/auth/sign-in'
+        : initialLocation,
+    refreshListenable: refreshListenable,
+    redirect: !enableAuthGuard || ref == null
+        ? null
+        : (context, state) {
+            final authState = ref.read(authControllerProvider);
+            final location = state.matchedLocation;
+            final isAuthRoute = location.startsWith('/auth');
+            final isOnboardingRoute = location.startsWith('/onboarding');
+
+            if (authState.status == AuthStatus.initial ||
+                authState.status == AuthStatus.loading) {
+              return isAuthRoute ? null : '/auth/sign-in';
+            }
+
+            if (!authState.isAuthenticated) {
+              if (!isAuthRoute &&
+                  !isOnboardingRoute &&
+                  isAllowedDeepLinkRoute(location)) {
+                ref
+                    .read(pendingDeepLinkProvider.notifier)
+                    .resolveIncomingDeepLink(
+                      location,
+                      authState: ref.read(accountEpochProvider),
+                    );
+              }
+              return isAuthRoute ? null : '/auth/sign-in';
+            }
+
+            if (!authState.isOnboardingCompleted) {
+              if (isOnboardingRoute) return null;
+              final step = authState.profile?.onboarding.currentStep;
+              return step == OnboardingStep.agentSetup
+                  ? '/onboarding/agent-setup'
+                  : '/onboarding';
+            }
+
+            if (isAuthRoute || isOnboardingRoute) {
+              final epochState = ref.read(accountEpochProvider);
+              final pending = ref
+                  .read(pendingDeepLinkProvider.notifier)
+                  .consumeIfAuthenticated(epochState);
+              return pending ?? '/home';
+            }
+
+            return null;
+          },
     routes: <RouteBase>[
+      GoRoute(
+        path: '/auth/sign-in',
+        builder: (context, state) => const SignInScreen(),
+      ),
+      GoRoute(
+        path: '/auth/sign-up',
+        builder: (context, state) => const SignUpScreen(),
+      ),
+      GoRoute(
+        path: '/auth/recovery',
+        builder: (context, state) => const RecoveryScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingFlowScreen(),
+        routes: <RouteBase>[
+          GoRoute(
+            path: 'agent-setup',
+            builder: (context, state) => const OnboardingAgentSetupScreen(),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/today',
         redirect: (context, state) => '/home',
@@ -59,7 +147,7 @@ GoRouter createAppRouter({String initialLocation = '/home'}) {
                   GoRoute(
                     path: 'task/:taskId',
                     builder: (context, state) => _DetailScreen(
-                      title: 'Chi tiết tác vụ',
+                      title: AzyncLocalizationsVi.routerTaskDetailTitle,
                       itemId: state.pathParameters['taskId'] ?? 'unknown',
                     ),
                   ),
@@ -76,7 +164,7 @@ GoRouter createAppRouter({String initialLocation = '/home'}) {
                   GoRoute(
                     path: 'detail/:jobId',
                     builder: (context, state) => _DetailScreen(
-                      title: 'Chi tiết việc làm',
+                      title: AzyncLocalizationsVi.routerJobDetailTitle,
                       itemId: state.pathParameters['jobId'] ?? 'unknown',
                     ),
                   ),
@@ -93,7 +181,7 @@ GoRouter createAppRouter({String initialLocation = '/home'}) {
                   GoRoute(
                     path: 'run/:runId',
                     builder: (context, state) => _DetailScreen(
-                      title: 'Nhật ký chạy Agent',
+                      title: AzyncLocalizationsVi.routerAgentRunTitle,
                       itemId: state.pathParameters['runId'] ?? 'unknown',
                     ),
                   ),
@@ -110,7 +198,7 @@ GoRouter createAppRouter({String initialLocation = '/home'}) {
                   GoRoute(
                     path: 'preview/:docId',
                     builder: (context, state) => _DetailScreen(
-                      title: 'Xem trước CV',
+                      title: AzyncLocalizationsVi.routerWorkspacePreviewTitle,
                       itemId: state.pathParameters['docId'] ?? 'unknown',
                     ),
                   ),
@@ -126,10 +214,7 @@ GoRouter createAppRouter({String initialLocation = '/home'}) {
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'settings',
-                    builder: (context, state) => const _DetailScreen(
-                      title: 'Cài đặt bảo mật',
-                      itemId: 'security-settings',
-                    ),
+                    builder: (context, state) => const AccountSettingsScreen(),
                   ),
                 ],
               ),
@@ -142,7 +227,15 @@ GoRouter createAppRouter({String initialLocation = '/home'}) {
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  return createAppRouter();
+  final refresh = ref.watch(authRouterRefreshProvider);
+  Future<void>.microtask(
+    () => ref.read(authControllerProvider.notifier).bootSession(),
+  );
+  return createAppRouter(
+    enableAuthGuard: true,
+    ref: ref,
+    refreshListenable: refresh,
+  );
 });
 
 class _HomeBranchScreen extends ConsumerWidget {
@@ -254,8 +347,8 @@ class _JobsBranchScreen extends StatelessWidget {
         const SizedBox(height: AzyncPrimitiveTokens.space12),
         Card(
           child: ListTile(
-            title: const Text('Kỹ sư Flutter (Mẫu tổng hợp)'),
-            subtitle: const Text('TP. Hồ Chí Minh • Toàn thời gian'),
+            title: const Text(AzyncLocalizationsVi.routerJobSampleTitle),
+            subtitle: const Text(AzyncLocalizationsVi.routerJobSampleSubtitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go('/jobs/detail/job-01'),
           ),
@@ -290,7 +383,7 @@ class _AgentBranchScreen extends StatelessWidget {
         ElevatedButton(
           key: const Key('agent_run_btn'),
           onPressed: () => context.go('/agent/run/run-01'),
-          child: const Text('Mở nhật ký run-01'),
+          child: const Text(AzyncLocalizationsVi.routerAgentRunBtn),
         ),
       ],
     );
@@ -314,7 +407,7 @@ class _WorkspaceBranchScreen extends StatelessWidget {
         ElevatedButton(
           key: const Key('documents_preview_btn'),
           onPressed: () => context.go('/workspace/preview/cv-01'),
-          child: const Text('Xem trước CV mẫu'),
+          child: const Text(AzyncLocalizationsVi.routerWorkspacePreviewBtn),
         ),
       ],
     );
@@ -327,6 +420,8 @@ class _ProfileBranchScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final epoch = ref.watch(accountEpochProvider);
+    final authState = ref.watch(authControllerProvider);
+    final profile = authState.profile;
     return ListView(
       key: const Key('profile_screen_root'),
       padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
@@ -337,9 +432,17 @@ class _ProfileBranchScreen extends ConsumerWidget {
         ),
         const SizedBox(height: AzyncPrimitiveTokens.space8),
         Text(
-          epoch.isAuthenticated
-              ? 'Tài khoản: ${epoch.accountId} (epoch ${epoch.epoch})'
-              : AzyncLocalizationsVi.accountSignedOut,
+          profile != null
+              ? AzyncLocalizationsVi.routerSignedInUserLabel(
+                  profile.displayName,
+                  profile.email,
+                )
+              : (epoch.isAuthenticated
+                  ? AzyncLocalizationsVi.routerSignedInEpochLabel(
+                      epoch.accountId ?? '',
+                      epoch.epoch,
+                    )
+                  : AzyncLocalizationsVi.accountSignedOut),
         ),
         const SizedBox(height: AzyncPrimitiveTokens.space12),
         Wrap(
@@ -347,6 +450,13 @@ class _ProfileBranchScreen extends ConsumerWidget {
           runSpacing: AzyncPrimitiveTokens.space8,
           children: <Widget>[
             FilledButton(
+              key: const Key('profile_settings_btn'),
+              onPressed: () => context.go('/profile/settings'),
+              child: const Text(
+                AzyncLocalizationsVi.settingsOpenAccountSettingsCta,
+              ),
+            ),
+            OutlinedButton(
               onPressed: () => ref.read(accountEpochProvider.notifier).signIn(
                     accountId: 'acc_synthetic_1',
                     bearerToken: 'tok_synthetic_1',
@@ -365,11 +475,6 @@ class _ProfileBranchScreen extends ConsumerWidget {
               onPressed: () =>
                   ref.read(accountEpochProvider.notifier).signOut(),
               child: const Text(AzyncLocalizationsVi.accountSignOut),
-            ),
-            TextButton(
-              key: const Key('profile_settings_btn'),
-              onPressed: () => context.go('/profile/settings'),
-              child: const Text('Cài đặt bảo mật'),
             ),
           ],
         ),
@@ -390,7 +495,7 @@ class _DetailScreen extends StatelessWidget {
       appBar: AppBar(title: Text(title)),
       body: Padding(
         padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
-        child: Text('Mã mục: $itemId'),
+        child: Text(AzyncLocalizationsVi.routerItemIdLabel(itemId)),
       ),
     );
   }

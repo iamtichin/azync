@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## `S01-03` Mobile Auth, Onboarding & Settings Complete (`REVIEW` / Device Runs Paused) — 2026-12-26T15:05+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:** **`S01-03`** (Wave `01.2` atop `S01-05.2` commit `b3d2ad1` on `feat/s01-space-remediation`): **Phases 1–8 complete (`Status: REVIEW`, cold-context `verifier-8` Round 2 `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings after closing `IR-S01-03-01`..`IR-S01-03-05`)**. Device execution (BlueStacks 5 `Pie64`, TalkBack, physical iOS) and headless Linux Docker `flutter test` remain PAUSED per owner instruction (`2026-12-25`) and staged for `S01-04`.
+2. **Scoped changes & invariants:** `apps/mobile/` (Freezed onboarding/profile DTOs, `EpochHttpClient.patchIdempotent`, `'/profile'` -> `'/auth/sign-in'` deep-link redirect keeping `s00-16` strings intact, `AuthRepository`/`AuthController`/`OnboardingController`, `SignInScreen`/`SignUpScreen`/`RecoveryScreen`/`OnboardingFlowScreen`/`OnboardingAgentSetupScreen`/`AccountSettingsScreen`, `enableAuthGuard` router compatibility seam, `151` UTF-8 NFC keys in `app_vi.arb`, updated `main_test.dart` / `p06_notifications_recovery_test.dart` / `app_test.dart`, and comprehensive `s01_03_auth_onboarding_settings_test.dart`) + `tests/fixtures/mobile/contracts_fixtures.json` + `poc-results/S01-03/{report,agy-review,agent-review,pr-summary}.md`. `0` new npm/Dart deps, `0` backend/contracts edits, `paidProviderCalls: 0`, `0` leftover Docker containers, `p10_7` goldens unchanged (`0%` drift), `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
+3. **Exact next action:** Owner reviews `S01-03` (`feat/s01-space-remediation`) along with prior `S01-01`/`S01-02`/`S01-05`/`S01-05.2` changes and authorizes starting **`S01-04`** (integrated E2E PostgreSQL, dual-OS Windows/Linux goldens, and whether to re-enable BlueStacks device verification).
+
+---
+
 ## `S01-05.2` Native & Adaptive Hardening Complete (`REVIEW` / Device Runs Paused) — 2026-12-26T14:15+07:00 (Asia/Saigon)
 
 1. **Current task IDs and lifecycle phase:** **`S01-05.2`** (Pre-`S01-03` native/adaptive polish pass on `feat/s01-space-remediation`): **Phases 1–8 complete (`Status: REVIEW`, `verifier-7` Round 2 `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings after closing `IR-1-1`..`IR-1-5`)**. Device execution (BlueStacks 5 `Pie64`, TalkBack, physical iOS/macOS) remains explicitly paused by owner instruction (`2026-12-25`).

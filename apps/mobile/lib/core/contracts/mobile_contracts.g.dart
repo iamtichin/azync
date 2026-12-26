@@ -195,3 +195,222 @@ const _$OrchestrationTaskStateEnumMap = {
   OrchestrationTaskState.cancelled: 'cancelled',
   OrchestrationTaskState.unknown: 'unknown',
 };
+
+_OnboardingCareerGoal _$OnboardingCareerGoalFromJson(
+  Map<String, dynamic> json,
+) => _OnboardingCareerGoal(
+  targetRole: json['targetRole'] as String?,
+  level: $enumDecodeNullable(
+    _$CareerLevelEnumMap,
+    json['level'],
+    unknownValue: CareerLevel.unknown,
+  ),
+  location: json['location'] as String?,
+);
+
+Map<String, dynamic> _$OnboardingCareerGoalToJson(
+  _OnboardingCareerGoal instance,
+) => <String, dynamic>{
+  'targetRole': instance.targetRole,
+  'level': _$CareerLevelEnumMap[instance.level],
+  'location': instance.location,
+};
+
+const _$CareerLevelEnumMap = {
+  CareerLevel.intern: 'intern',
+  CareerLevel.fresher: 'fresher',
+  CareerLevel.junior: 'junior',
+  CareerLevel.unknown: 'unknown',
+};
+
+_OnboardingCareerContext _$OnboardingCareerContextFromJson(
+  Map<String, dynamic> json,
+) => _OnboardingCareerContext(
+  skills:
+      (json['skills'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  summaryNote: json['summaryNote'] as String?,
+);
+
+Map<String, dynamic> _$OnboardingCareerContextToJson(
+  _OnboardingCareerContext instance,
+) => <String, dynamic>{
+  'skills': instance.skills,
+  'summaryNote': instance.summaryNote,
+};
+
+_OnboardingAgentDraft _$OnboardingAgentDraftFromJson(
+  Map<String, dynamic> json,
+) => _OnboardingAgentDraft(
+  targetRole: json['targetRole'] as String?,
+  location: json['location'] as String?,
+  level: $enumDecodeNullable(
+    _$CareerLevelEnumMap,
+    json['level'],
+    unknownValue: CareerLevel.unknown,
+  ),
+  preferredDailyTime: json['preferredDailyTime'] as String?,
+  scheduleConsentDraft: json['scheduleConsentDraft'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$OnboardingAgentDraftToJson(
+  _OnboardingAgentDraft instance,
+) => <String, dynamic>{
+  'targetRole': instance.targetRole,
+  'location': instance.location,
+  'level': _$CareerLevelEnumMap[instance.level],
+  'preferredDailyTime': instance.preferredDailyTime,
+  'scheduleConsentDraft': instance.scheduleConsentDraft,
+};
+
+_OnboardingStateView _$OnboardingStateViewFromJson(Map<String, dynamic> json) =>
+    _OnboardingStateView(
+      currentStep: $enumDecode(
+        _$OnboardingStepEnumMap,
+        json['currentStep'],
+        unknownValue: OnboardingStep.unknown,
+      ),
+      isCompleted: json['isCompleted'] as bool,
+      completedAt: json['completedAt'] as String?,
+      skippedSteps:
+          (json['skippedSteps'] as List<dynamic>?)
+              ?.map(
+                (e) => $enumDecode(
+                  _$OnboardingStepEnumMap,
+                  e,
+                  unknownValue: OnboardingStep.unknown,
+                ),
+              )
+              .toList() ??
+          const <OnboardingStep>[],
+      careerGoal: json['careerGoal'] == null
+          ? null
+          : OnboardingCareerGoal.fromJson(
+              json['careerGoal'] as Map<String, dynamic>,
+            ),
+      careerContext: json['careerContext'] == null
+          ? null
+          : OnboardingCareerContext.fromJson(
+              json['careerContext'] as Map<String, dynamic>,
+            ),
+      agentDraft: json['agentDraft'] == null
+          ? null
+          : OnboardingAgentDraft.fromJson(
+              json['agentDraft'] as Map<String, dynamic>,
+            ),
+      notificationChoice:
+          $enumDecodeNullable(
+            _$NotificationOnboardingChoiceEnumMap,
+            json['notificationChoice'],
+            unknownValue: NotificationOnboardingChoice.unknown,
+          ) ??
+          NotificationOnboardingChoice.unset,
+      version: (json['version'] as num?)?.toInt() ?? 0,
+      updatedAt: json['updatedAt'] as String?,
+    );
+
+Map<String, dynamic> _$OnboardingStateViewToJson(
+  _OnboardingStateView instance,
+) => <String, dynamic>{
+  'currentStep': _$OnboardingStepEnumMap[instance.currentStep]!,
+  'isCompleted': instance.isCompleted,
+  'completedAt': instance.completedAt,
+  'skippedSteps': instance.skippedSteps
+      .map((e) => _$OnboardingStepEnumMap[e]!)
+      .toList(),
+  'careerGoal': instance.careerGoal?.toJson(),
+  'careerContext': instance.careerContext?.toJson(),
+  'agentDraft': instance.agentDraft?.toJson(),
+  'notificationChoice':
+      _$NotificationOnboardingChoiceEnumMap[instance.notificationChoice]!,
+  'version': instance.version,
+  'updatedAt': instance.updatedAt,
+};
+
+const _$OnboardingStepEnumMap = {
+  OnboardingStep.welcome: 'E03',
+  OnboardingStep.careerGoal: 'E03B',
+  OnboardingStep.careerContext: 'E03C',
+  OnboardingStep.agentSetupPrompt: 'E03D',
+  OnboardingStep.agentSetup: 'A04',
+  OnboardingStep.notificationPermission: 'E03E',
+  OnboardingStep.ready: 'E03F',
+  OnboardingStep.completed: 'COMPLETED',
+  OnboardingStep.unknown: 'unknown',
+};
+
+const _$NotificationOnboardingChoiceEnumMap = {
+  NotificationOnboardingChoice.unset: 'unset',
+  NotificationOnboardingChoice.granted: 'granted',
+  NotificationOnboardingChoice.skipped: 'skipped',
+  NotificationOnboardingChoice.unknown: 'unknown',
+};
+
+_PatchOnboardingInput _$PatchOnboardingInputFromJson(
+  Map<String, dynamic> json,
+) => _PatchOnboardingInput(
+  nextStep: $enumDecode(_$OnboardingStepEnumMap, json['nextStep']),
+  markSkippedStep: $enumDecodeNullable(
+    _$OnboardingStepEnumMap,
+    json['markSkippedStep'],
+  ),
+  careerGoal: json['careerGoal'] == null
+      ? null
+      : OnboardingCareerGoal.fromJson(
+          json['careerGoal'] as Map<String, dynamic>,
+        ),
+  careerContext: json['careerContext'] == null
+      ? null
+      : OnboardingCareerContext.fromJson(
+          json['careerContext'] as Map<String, dynamic>,
+        ),
+  agentDraft: json['agentDraft'] == null
+      ? null
+      : OnboardingAgentDraft.fromJson(
+          json['agentDraft'] as Map<String, dynamic>,
+        ),
+  notificationChoice: $enumDecodeNullable(
+    _$NotificationOnboardingChoiceEnumMap,
+    json['notificationChoice'],
+  ),
+  expectedVersion: (json['expectedVersion'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$PatchOnboardingInputToJson(
+  _PatchOnboardingInput instance,
+) => <String, dynamic>{
+  'nextStep': _$OnboardingStepEnumMap[instance.nextStep]!,
+  'markSkippedStep': ?_$OnboardingStepEnumMap[instance.markSkippedStep],
+  'careerGoal': ?instance.careerGoal?.toJson(),
+  'careerContext': ?instance.careerContext?.toJson(),
+  'agentDraft': ?instance.agentDraft?.toJson(),
+  'notificationChoice':
+      ?_$NotificationOnboardingChoiceEnumMap[instance.notificationChoice],
+  'expectedVersion': ?instance.expectedVersion,
+};
+
+_MeProfileResponse _$MeProfileResponseFromJson(Map<String, dynamic> json) =>
+    _MeProfileResponse(
+      userId: json['userId'] as String,
+      accountId: json['accountId'] as String,
+      accountEpoch: (json['accountEpoch'] as num).toInt(),
+      email: json['email'] as String,
+      emailVerified: json['emailVerified'] as bool,
+      displayName: json['displayName'] as String,
+      role: json['role'] as String,
+      onboarding: OnboardingStateView.fromJson(
+        json['onboarding'] as Map<String, dynamic>,
+      ),
+    );
+
+Map<String, dynamic> _$MeProfileResponseToJson(_MeProfileResponse instance) =>
+    <String, dynamic>{
+      'userId': instance.userId,
+      'accountId': instance.accountId,
+      'accountEpoch': instance.accountEpoch,
+      'email': instance.email,
+      'emailVerified': instance.emailVerified,
+      'displayName': instance.displayName,
+      'role': instance.role,
+      'onboarding': instance.onboarding.toJson(),
+    };

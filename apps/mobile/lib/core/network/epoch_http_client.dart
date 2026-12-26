@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
+import 'package:mobile/core/contracts/mobile_contracts.dart';
 
 /// Result wrapper for epoch-fenced HTTP calls (`F03`).
 class EpochGuardedResult<T> {
@@ -98,15 +99,45 @@ class EpochHttpClient {
     required String idempotencyKey,
     required Map<String, dynamic> body,
   }) {
+    return _mutateIdempotent(
+      method: 'POST',
+      path: path,
+      idempotencyKey: idempotencyKey,
+      body: body,
+    );
+  }
+
+  /// Deduplicates concurrent PATCH writes sharing [idempotencyKey] (`F08`) and
+  /// fences the response against [AccountEpochState] (`F03`).
+  Future<EpochGuardedResult<Map<String, dynamic>>> patchIdempotent(
+    String path, {
+    required String idempotencyKey,
+    required Map<String, dynamic> body,
+  }) {
+    return _mutateIdempotent(
+      method: 'PATCH',
+      path: path,
+      idempotencyKey: idempotencyKey,
+      body: body,
+    );
+  }
+
+  Future<EpochGuardedResult<Map<String, dynamic>>> _mutateIdempotent({
+    required String method,
+    required String path,
+    required String idempotencyKey,
+    required Map<String, dynamic> body,
+  }) {
     final startState = readEpochState();
-    final mutexKey = '${startState.epoch}:$path:$idempotencyKey';
+    final mutexKey = '${startState.epoch}:$method:$path:$idempotencyKey';
 
     final existing = _inFlightMutations[mutexKey];
     if (existing != null) {
       return existing;
     }
 
-    final future = _executePost(
+    final future = _executeMutation(
+      method: method,
       path: path,
       idempotencyKey: idempotencyKey,
       body: body,
@@ -119,21 +150,24 @@ class EpochHttpClient {
     return future;
   }
 
-  Future<EpochGuardedResult<Map<String, dynamic>>> _executePost({
+  Future<EpochGuardedResult<Map<String, dynamic>>> _executeMutation({
+    required String method,
     required String path,
     required String idempotencyKey,
     required Map<String, dynamic> body,
     required AccountEpochState startState,
   }) async {
-    final response = await dio.post<Map<String, dynamic>>(
+    final options = Options(
+      method: method,
+      headers: <String, dynamic>{
+        ..._authHeaders(startState),
+        'Idempotency-Key': idempotencyKey,
+      },
+    );
+    final response = await dio.request<Map<String, dynamic>>(
       path,
       data: body,
-      options: Options(
-        headers: <String, dynamic>{
-          ..._authHeaders(startState),
-          'Idempotency-Key': idempotencyKey,
-        },
-      ),
+      options: options,
     );
 
     final endState = readEpochState();
@@ -149,6 +183,21 @@ class EpochHttpClient {
       data: response.data ?? <String, dynamic>{},
       epoch: endState.epoch,
     );
+  }
+
+  /// Extracts a typed [SafeBoundaryErrorResponse] from a [DioException] if
+  /// the server returned a canonical error payload.
+  static SafeBoundaryErrorResponse? parseBoundaryError(Object error) {
+    if (error is! DioException) return null;
+    final data = error.response?.data;
+    if (data is Map<String, dynamic>) {
+      try {
+        return SafeBoundaryErrorResponse.fromJson(data);
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
   }
 
   Map<String, dynamic> _authHeaders(AccountEpochState state) {

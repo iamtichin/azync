@@ -44,7 +44,7 @@ class PendingDeepLinkNotifier extends Notifier<String?> {
   String? build() => null;
 
   /// Validates and resolves an incoming deep link against [authState].
-  /// Returns the immediate route to navigate to (`/profile` when unauthenticated,
+  /// Returns the immediate route to navigate to (`/auth/sign-in` when unauthenticated,
   /// [rawRoute] when authenticated, or `null` if [rawRoute] is rejected).
   String? resolveIncomingDeepLink(
     String rawRoute, {
@@ -57,7 +57,7 @@ class PendingDeepLinkNotifier extends Notifier<String?> {
     if (!authState.isAuthenticated) {
       _expectedAccountId = expectedAccountId;
       state = rawRoute;
-      return '/profile';
+      return '/auth/sign-in';
     }
     if (expectedAccountId != null && authState.accountId != expectedAccountId) {
       _expectedAccountId = null;

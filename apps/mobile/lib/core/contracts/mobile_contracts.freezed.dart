@@ -1,4 +1,4 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
+﻿// GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
 // ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
@@ -1708,7 +1708,7 @@ return $default(_that.id,_that.event,_that.data);case _:
 
 class _SseEventEnvelope implements SseEventEnvelope {
   const _SseEventEnvelope({required this.id, required this.event, required this.data});
-  
+
 
 @override final  String id;
 @override final  String event;
@@ -1773,6 +1773,1887 @@ as String,
 }
 
 
+}
+
+
+/// @nodoc
+mixin _$OnboardingCareerGoal {
+
+ String? get targetRole;@JsonKey(unknownEnumValue: CareerLevel.unknown) CareerLevel? get level; String? get location;
+/// Create a copy of OnboardingCareerGoal
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OnboardingCareerGoalCopyWith<OnboardingCareerGoal> get copyWith => _$OnboardingCareerGoalCopyWithImpl<OnboardingCareerGoal>(this as OnboardingCareerGoal, _$identity);
+
+  /// Serializes this OnboardingCareerGoal to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as OnboardingCareerGoal;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingCareerGoal&&(identical(other.targetRole, _this.targetRole) || other.targetRole == _this.targetRole)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.location, _this.location) || other.location == _this.location));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as OnboardingCareerGoal;
+  return Object.hash(runtimeType,_this.targetRole,_this.level,_this.location);
+}
+
+@override
+String toString() {
+  final _this = this as OnboardingCareerGoal;
+  return 'OnboardingCareerGoal(targetRole: ${_this.targetRole}, level: ${_this.level}, location: ${_this.location})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OnboardingCareerGoalCopyWith<$Res>  {
+  factory $OnboardingCareerGoalCopyWith(OnboardingCareerGoal value, $Res Function(OnboardingCareerGoal) _then) = _$OnboardingCareerGoalCopyWithImpl;
+@useResult
+$Res call({
+ String? targetRole,@JsonKey(unknownEnumValue: CareerLevel.unknown) CareerLevel? level, String? location
+});
+
+
+
+
+}
+/// @nodoc
+class _$OnboardingCareerGoalCopyWithImpl<$Res>
+    implements $OnboardingCareerGoalCopyWith<$Res> {
+  _$OnboardingCareerGoalCopyWithImpl(this._self, this._then);
+
+  final OnboardingCareerGoal _self;
+  final $Res Function(OnboardingCareerGoal) _then;
+
+/// Create a copy of OnboardingCareerGoal
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? targetRole = freezed,Object? level = freezed,Object? location = freezed,}) {
+  return _then(OnboardingCareerGoal(
+targetRole: freezed == targetRole ? _self.targetRole : targetRole // ignore: cast_nullable_to_non_nullable
+as String?,level: freezed == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as CareerLevel?,location: freezed == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OnboardingCareerGoal].
+extension OnboardingCareerGoalPatterns on OnboardingCareerGoal {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OnboardingCareerGoal value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OnboardingCareerGoal() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OnboardingCareerGoal value)  $default,){
+final _that = this;
+switch (_that) {
+case _OnboardingCareerGoal():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OnboardingCareerGoal value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OnboardingCareerGoal() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? targetRole, @JsonKey(unknownEnumValue: CareerLevel.unknown)  CareerLevel? level,  String? location)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OnboardingCareerGoal() when $default != null:
+return $default(_that.targetRole,_that.level,_that.location);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? targetRole, @JsonKey(unknownEnumValue: CareerLevel.unknown)  CareerLevel? level,  String? location)  $default,) {final _that = this;
+switch (_that) {
+case _OnboardingCareerGoal():
+return $default(_that.targetRole,_that.level,_that.location);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? targetRole, @JsonKey(unknownEnumValue: CareerLevel.unknown)  CareerLevel? level,  String? location)?  $default,) {final _that = this;
+switch (_that) {
+case _OnboardingCareerGoal() when $default != null:
+return $default(_that.targetRole,_that.level,_that.location);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OnboardingCareerGoal implements OnboardingCareerGoal {
+  const _OnboardingCareerGoal({this.targetRole, @JsonKey(unknownEnumValue: CareerLevel.unknown) this.level, this.location});
+  factory _OnboardingCareerGoal.fromJson(Map<String, dynamic> json) => _$OnboardingCareerGoalFromJson(json);
+
+@override final  String? targetRole;
+@override@JsonKey(unknownEnumValue: CareerLevel.unknown) final  CareerLevel? level;
+@override final  String? location;
+
+/// Create a copy of OnboardingCareerGoal
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnboardingCareerGoalCopyWith<_OnboardingCareerGoal> get copyWith => __$OnboardingCareerGoalCopyWithImpl<_OnboardingCareerGoal>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OnboardingCareerGoalToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnboardingCareerGoal&&(identical(other.targetRole, targetRole) || other.targetRole == targetRole)&&(identical(other.level, level) || other.level == level)&&(identical(other.location, location) || other.location == location));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,targetRole,level,location);
+}
+
+@override
+String toString() {
+    return 'OnboardingCareerGoal(targetRole: $targetRole, level: $level, location: $location)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnboardingCareerGoalCopyWith<$Res> implements $OnboardingCareerGoalCopyWith<$Res> {
+  factory _$OnboardingCareerGoalCopyWith(_OnboardingCareerGoal value, $Res Function(_OnboardingCareerGoal) _then) = __$OnboardingCareerGoalCopyWithImpl;
+@override @useResult
+$Res call({
+ String? targetRole,@JsonKey(unknownEnumValue: CareerLevel.unknown) CareerLevel? level, String? location
+});
+
+
+
+
+}
+/// @nodoc
+class __$OnboardingCareerGoalCopyWithImpl<$Res>
+    implements _$OnboardingCareerGoalCopyWith<$Res> {
+  __$OnboardingCareerGoalCopyWithImpl(this._self, this._then);
+
+  final _OnboardingCareerGoal _self;
+  final $Res Function(_OnboardingCareerGoal) _then;
+
+/// Create a copy of OnboardingCareerGoal
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? targetRole = freezed,Object? level = freezed,Object? location = freezed,}) {
+  return _then(_OnboardingCareerGoal(
+targetRole: freezed == targetRole ? _self.targetRole : targetRole // ignore: cast_nullable_to_non_nullable
+as String?,level: freezed == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as CareerLevel?,location: freezed == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$OnboardingCareerContext {
+
+ List<String> get skills; String? get summaryNote;
+/// Create a copy of OnboardingCareerContext
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OnboardingCareerContextCopyWith<OnboardingCareerContext> get copyWith => _$OnboardingCareerContextCopyWithImpl<OnboardingCareerContext>(this as OnboardingCareerContext, _$identity);
+
+  /// Serializes this OnboardingCareerContext to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as OnboardingCareerContext;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingCareerContext&&const DeepCollectionEquality().equals(other.skills, _this.skills)&&(identical(other.summaryNote, _this.summaryNote) || other.summaryNote == _this.summaryNote));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as OnboardingCareerContext;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.skills),_this.summaryNote);
+}
+
+@override
+String toString() {
+  final _this = this as OnboardingCareerContext;
+  return 'OnboardingCareerContext(skills: ${_this.skills}, summaryNote: ${_this.summaryNote})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OnboardingCareerContextCopyWith<$Res>  {
+  factory $OnboardingCareerContextCopyWith(OnboardingCareerContext value, $Res Function(OnboardingCareerContext) _then) = _$OnboardingCareerContextCopyWithImpl;
+@useResult
+$Res call({
+ List<String> skills, String? summaryNote
+});
+
+
+
+
+}
+/// @nodoc
+class _$OnboardingCareerContextCopyWithImpl<$Res>
+    implements $OnboardingCareerContextCopyWith<$Res> {
+  _$OnboardingCareerContextCopyWithImpl(this._self, this._then);
+
+  final OnboardingCareerContext _self;
+  final $Res Function(OnboardingCareerContext) _then;
+
+/// Create a copy of OnboardingCareerContext
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? skills = null,Object? summaryNote = freezed,}) {
+  return _then(OnboardingCareerContext(
+skills: null == skills ? _self.skills : skills // ignore: cast_nullable_to_non_nullable
+as List<String>,summaryNote: freezed == summaryNote ? _self.summaryNote : summaryNote // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OnboardingCareerContext].
+extension OnboardingCareerContextPatterns on OnboardingCareerContext {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OnboardingCareerContext value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OnboardingCareerContext() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OnboardingCareerContext value)  $default,){
+final _that = this;
+switch (_that) {
+case _OnboardingCareerContext():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OnboardingCareerContext value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OnboardingCareerContext() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<String> skills,  String? summaryNote)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OnboardingCareerContext() when $default != null:
+return $default(_that.skills,_that.summaryNote);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<String> skills,  String? summaryNote)  $default,) {final _that = this;
+switch (_that) {
+case _OnboardingCareerContext():
+return $default(_that.skills,_that.summaryNote);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<String> skills,  String? summaryNote)?  $default,) {final _that = this;
+switch (_that) {
+case _OnboardingCareerContext() when $default != null:
+return $default(_that.skills,_that.summaryNote);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OnboardingCareerContext implements OnboardingCareerContext {
+  const _OnboardingCareerContext({ List<String> skills = const <String>[], this.summaryNote}): _skills = skills;
+  factory _OnboardingCareerContext.fromJson(Map<String, dynamic> json) => _$OnboardingCareerContextFromJson(json);
+
+ final  List<String> _skills;
+@override@JsonKey() List<String> get skills {
+  if (_skills is EqualUnmodifiableListView) return _skills;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_skills);
+}
+
+@override final  String? summaryNote;
+
+/// Create a copy of OnboardingCareerContext
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnboardingCareerContextCopyWith<_OnboardingCareerContext> get copyWith => __$OnboardingCareerContextCopyWithImpl<_OnboardingCareerContext>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OnboardingCareerContextToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnboardingCareerContext&&const DeepCollectionEquality().equals(other.skills, _skills)&&(identical(other.summaryNote, summaryNote) || other.summaryNote == summaryNote));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_skills),summaryNote);
+}
+
+@override
+String toString() {
+    return 'OnboardingCareerContext(skills: $skills, summaryNote: $summaryNote)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnboardingCareerContextCopyWith<$Res> implements $OnboardingCareerContextCopyWith<$Res> {
+  factory _$OnboardingCareerContextCopyWith(_OnboardingCareerContext value, $Res Function(_OnboardingCareerContext) _then) = __$OnboardingCareerContextCopyWithImpl;
+@override @useResult
+$Res call({
+ List<String> skills, String? summaryNote
+});
+
+
+
+
+}
+/// @nodoc
+class __$OnboardingCareerContextCopyWithImpl<$Res>
+    implements _$OnboardingCareerContextCopyWith<$Res> {
+  __$OnboardingCareerContextCopyWithImpl(this._self, this._then);
+
+  final _OnboardingCareerContext _self;
+  final $Res Function(_OnboardingCareerContext) _then;
+
+/// Create a copy of OnboardingCareerContext
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? skills = null,Object? summaryNote = freezed,}) {
+  return _then(_OnboardingCareerContext(
+skills: null == skills ? _self._skills : skills // ignore: cast_nullable_to_non_nullable
+as List<String>,summaryNote: freezed == summaryNote ? _self.summaryNote : summaryNote // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$OnboardingAgentDraft {
+
+ String? get targetRole; String? get location;@JsonKey(unknownEnumValue: CareerLevel.unknown) CareerLevel? get level; String? get preferredDailyTime; bool get scheduleConsentDraft;
+/// Create a copy of OnboardingAgentDraft
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OnboardingAgentDraftCopyWith<OnboardingAgentDraft> get copyWith => _$OnboardingAgentDraftCopyWithImpl<OnboardingAgentDraft>(this as OnboardingAgentDraft, _$identity);
+
+  /// Serializes this OnboardingAgentDraft to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as OnboardingAgentDraft;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingAgentDraft&&(identical(other.targetRole, _this.targetRole) || other.targetRole == _this.targetRole)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.preferredDailyTime, _this.preferredDailyTime) || other.preferredDailyTime == _this.preferredDailyTime)&&(identical(other.scheduleConsentDraft, _this.scheduleConsentDraft) || other.scheduleConsentDraft == _this.scheduleConsentDraft));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as OnboardingAgentDraft;
+  return Object.hash(runtimeType,_this.targetRole,_this.location,_this.level,_this.preferredDailyTime,_this.scheduleConsentDraft);
+}
+
+@override
+String toString() {
+  final _this = this as OnboardingAgentDraft;
+  return 'OnboardingAgentDraft(targetRole: ${_this.targetRole}, location: ${_this.location}, level: ${_this.level}, preferredDailyTime: ${_this.preferredDailyTime}, scheduleConsentDraft: ${_this.scheduleConsentDraft})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OnboardingAgentDraftCopyWith<$Res>  {
+  factory $OnboardingAgentDraftCopyWith(OnboardingAgentDraft value, $Res Function(OnboardingAgentDraft) _then) = _$OnboardingAgentDraftCopyWithImpl;
+@useResult
+$Res call({
+ String? targetRole, String? location,@JsonKey(unknownEnumValue: CareerLevel.unknown) CareerLevel? level, String? preferredDailyTime, bool scheduleConsentDraft
+});
+
+
+
+
+}
+/// @nodoc
+class _$OnboardingAgentDraftCopyWithImpl<$Res>
+    implements $OnboardingAgentDraftCopyWith<$Res> {
+  _$OnboardingAgentDraftCopyWithImpl(this._self, this._then);
+
+  final OnboardingAgentDraft _self;
+  final $Res Function(OnboardingAgentDraft) _then;
+
+/// Create a copy of OnboardingAgentDraft
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? targetRole = freezed,Object? location = freezed,Object? level = freezed,Object? preferredDailyTime = freezed,Object? scheduleConsentDraft = null,}) {
+  return _then(OnboardingAgentDraft(
+targetRole: freezed == targetRole ? _self.targetRole : targetRole // ignore: cast_nullable_to_non_nullable
+as String?,location: freezed == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String?,level: freezed == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as CareerLevel?,preferredDailyTime: freezed == preferredDailyTime ? _self.preferredDailyTime : preferredDailyTime // ignore: cast_nullable_to_non_nullable
+as String?,scheduleConsentDraft: null == scheduleConsentDraft ? _self.scheduleConsentDraft : scheduleConsentDraft // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OnboardingAgentDraft].
+extension OnboardingAgentDraftPatterns on OnboardingAgentDraft {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OnboardingAgentDraft value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OnboardingAgentDraft() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OnboardingAgentDraft value)  $default,){
+final _that = this;
+switch (_that) {
+case _OnboardingAgentDraft():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OnboardingAgentDraft value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OnboardingAgentDraft() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? targetRole,  String? location, @JsonKey(unknownEnumValue: CareerLevel.unknown)  CareerLevel? level,  String? preferredDailyTime,  bool scheduleConsentDraft)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OnboardingAgentDraft() when $default != null:
+return $default(_that.targetRole,_that.location,_that.level,_that.preferredDailyTime,_that.scheduleConsentDraft);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? targetRole,  String? location, @JsonKey(unknownEnumValue: CareerLevel.unknown)  CareerLevel? level,  String? preferredDailyTime,  bool scheduleConsentDraft)  $default,) {final _that = this;
+switch (_that) {
+case _OnboardingAgentDraft():
+return $default(_that.targetRole,_that.location,_that.level,_that.preferredDailyTime,_that.scheduleConsentDraft);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? targetRole,  String? location, @JsonKey(unknownEnumValue: CareerLevel.unknown)  CareerLevel? level,  String? preferredDailyTime,  bool scheduleConsentDraft)?  $default,) {final _that = this;
+switch (_that) {
+case _OnboardingAgentDraft() when $default != null:
+return $default(_that.targetRole,_that.location,_that.level,_that.preferredDailyTime,_that.scheduleConsentDraft);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OnboardingAgentDraft implements OnboardingAgentDraft {
+  const _OnboardingAgentDraft({this.targetRole, this.location, @JsonKey(unknownEnumValue: CareerLevel.unknown) this.level, this.preferredDailyTime, this.scheduleConsentDraft = false});
+  factory _OnboardingAgentDraft.fromJson(Map<String, dynamic> json) => _$OnboardingAgentDraftFromJson(json);
+
+@override final  String? targetRole;
+@override final  String? location;
+@override@JsonKey(unknownEnumValue: CareerLevel.unknown) final  CareerLevel? level;
+@override final  String? preferredDailyTime;
+@override@JsonKey() final  bool scheduleConsentDraft;
+
+/// Create a copy of OnboardingAgentDraft
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnboardingAgentDraftCopyWith<_OnboardingAgentDraft> get copyWith => __$OnboardingAgentDraftCopyWithImpl<_OnboardingAgentDraft>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OnboardingAgentDraftToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnboardingAgentDraft&&(identical(other.targetRole, targetRole) || other.targetRole == targetRole)&&(identical(other.location, location) || other.location == location)&&(identical(other.level, level) || other.level == level)&&(identical(other.preferredDailyTime, preferredDailyTime) || other.preferredDailyTime == preferredDailyTime)&&(identical(other.scheduleConsentDraft, scheduleConsentDraft) || other.scheduleConsentDraft == scheduleConsentDraft));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,targetRole,location,level,preferredDailyTime,scheduleConsentDraft);
+}
+
+@override
+String toString() {
+    return 'OnboardingAgentDraft(targetRole: $targetRole, location: $location, level: $level, preferredDailyTime: $preferredDailyTime, scheduleConsentDraft: $scheduleConsentDraft)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnboardingAgentDraftCopyWith<$Res> implements $OnboardingAgentDraftCopyWith<$Res> {
+  factory _$OnboardingAgentDraftCopyWith(_OnboardingAgentDraft value, $Res Function(_OnboardingAgentDraft) _then) = __$OnboardingAgentDraftCopyWithImpl;
+@override @useResult
+$Res call({
+ String? targetRole, String? location,@JsonKey(unknownEnumValue: CareerLevel.unknown) CareerLevel? level, String? preferredDailyTime, bool scheduleConsentDraft
+});
+
+
+
+
+}
+/// @nodoc
+class __$OnboardingAgentDraftCopyWithImpl<$Res>
+    implements _$OnboardingAgentDraftCopyWith<$Res> {
+  __$OnboardingAgentDraftCopyWithImpl(this._self, this._then);
+
+  final _OnboardingAgentDraft _self;
+  final $Res Function(_OnboardingAgentDraft) _then;
+
+/// Create a copy of OnboardingAgentDraft
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? targetRole = freezed,Object? location = freezed,Object? level = freezed,Object? preferredDailyTime = freezed,Object? scheduleConsentDraft = null,}) {
+  return _then(_OnboardingAgentDraft(
+targetRole: freezed == targetRole ? _self.targetRole : targetRole // ignore: cast_nullable_to_non_nullable
+as String?,location: freezed == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String?,level: freezed == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as CareerLevel?,preferredDailyTime: freezed == preferredDailyTime ? _self.preferredDailyTime : preferredDailyTime // ignore: cast_nullable_to_non_nullable
+as String?,scheduleConsentDraft: null == scheduleConsentDraft ? _self.scheduleConsentDraft : scheduleConsentDraft // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$OnboardingStateView {
+
+@JsonKey(unknownEnumValue: OnboardingStep.unknown) OnboardingStep get currentStep; bool get isCompleted; String? get completedAt;@JsonKey(unknownEnumValue: OnboardingStep.unknown) List<OnboardingStep> get skippedSteps; OnboardingCareerGoal? get careerGoal; OnboardingCareerContext? get careerContext; OnboardingAgentDraft? get agentDraft;@JsonKey(unknownEnumValue: NotificationOnboardingChoice.unknown) NotificationOnboardingChoice get notificationChoice; int get version; String? get updatedAt;
+/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OnboardingStateViewCopyWith<OnboardingStateView> get copyWith => _$OnboardingStateViewCopyWithImpl<OnboardingStateView>(this as OnboardingStateView, _$identity);
+
+  /// Serializes this OnboardingStateView to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as OnboardingStateView;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingStateView&&(identical(other.currentStep, _this.currentStep) || other.currentStep == _this.currentStep)&&(identical(other.isCompleted, _this.isCompleted) || other.isCompleted == _this.isCompleted)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt)&&const DeepCollectionEquality().equals(other.skippedSteps, _this.skippedSteps)&&(identical(other.careerGoal, _this.careerGoal) || other.careerGoal == _this.careerGoal)&&(identical(other.careerContext, _this.careerContext) || other.careerContext == _this.careerContext)&&(identical(other.agentDraft, _this.agentDraft) || other.agentDraft == _this.agentDraft)&&(identical(other.notificationChoice, _this.notificationChoice) || other.notificationChoice == _this.notificationChoice)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as OnboardingStateView;
+  return Object.hash(runtimeType,_this.currentStep,_this.isCompleted,_this.completedAt,const DeepCollectionEquality().hash(_this.skippedSteps),_this.careerGoal,_this.careerContext,_this.agentDraft,_this.notificationChoice,_this.version,_this.updatedAt);
+}
+
+@override
+String toString() {
+  final _this = this as OnboardingStateView;
+  return 'OnboardingStateView(currentStep: ${_this.currentStep}, isCompleted: ${_this.isCompleted}, completedAt: ${_this.completedAt}, skippedSteps: ${_this.skippedSteps}, careerGoal: ${_this.careerGoal}, careerContext: ${_this.careerContext}, agentDraft: ${_this.agentDraft}, notificationChoice: ${_this.notificationChoice}, version: ${_this.version}, updatedAt: ${_this.updatedAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OnboardingStateViewCopyWith<$Res>  {
+  factory $OnboardingStateViewCopyWith(OnboardingStateView value, $Res Function(OnboardingStateView) _then) = _$OnboardingStateViewCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(unknownEnumValue: OnboardingStep.unknown) OnboardingStep currentStep, bool isCompleted, String? completedAt,@JsonKey(unknownEnumValue: OnboardingStep.unknown) List<OnboardingStep> skippedSteps, OnboardingCareerGoal? careerGoal, OnboardingCareerContext? careerContext, OnboardingAgentDraft? agentDraft,@JsonKey(unknownEnumValue: NotificationOnboardingChoice.unknown) NotificationOnboardingChoice notificationChoice, int version, String? updatedAt
+});
+
+
+$OnboardingCareerGoalCopyWith<$Res>? get careerGoal;$OnboardingCareerContextCopyWith<$Res>? get careerContext;$OnboardingAgentDraftCopyWith<$Res>? get agentDraft;
+
+}
+/// @nodoc
+class _$OnboardingStateViewCopyWithImpl<$Res>
+    implements $OnboardingStateViewCopyWith<$Res> {
+  _$OnboardingStateViewCopyWithImpl(this._self, this._then);
+
+  final OnboardingStateView _self;
+  final $Res Function(OnboardingStateView) _then;
+
+/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? currentStep = null,Object? isCompleted = null,Object? completedAt = freezed,Object? skippedSteps = null,Object? careerGoal = freezed,Object? careerContext = freezed,Object? agentDraft = freezed,Object? notificationChoice = null,Object? version = null,Object? updatedAt = freezed,}) {
+  return _then(OnboardingStateView(
+currentStep: null == currentStep ? _self.currentStep : currentStep // ignore: cast_nullable_to_non_nullable
+as OnboardingStep,isCompleted: null == isCompleted ? _self.isCompleted : isCompleted // ignore: cast_nullable_to_non_nullable
+as bool,completedAt: freezed == completedAt ? _self.completedAt : completedAt // ignore: cast_nullable_to_non_nullable
+as String?,skippedSteps: null == skippedSteps ? _self.skippedSteps : skippedSteps // ignore: cast_nullable_to_non_nullable
+as List<OnboardingStep>,careerGoal: freezed == careerGoal ? _self.careerGoal : careerGoal // ignore: cast_nullable_to_non_nullable
+as OnboardingCareerGoal?,careerContext: freezed == careerContext ? _self.careerContext : careerContext // ignore: cast_nullable_to_non_nullable
+as OnboardingCareerContext?,agentDraft: freezed == agentDraft ? _self.agentDraft : agentDraft // ignore: cast_nullable_to_non_nullable
+as OnboardingAgentDraft?,notificationChoice: null == notificationChoice ? _self.notificationChoice : notificationChoice // ignore: cast_nullable_to_non_nullable
+as NotificationOnboardingChoice,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingCareerGoalCopyWith<$Res>? get careerGoal {
+    if (_self.careerGoal == null) {
+    return null;
+  }
+
+  return $OnboardingCareerGoalCopyWith<$Res>(_self.careerGoal!, (value) {
+    return _then(_self.copyWith(careerGoal: value));
+  });
+}/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingCareerContextCopyWith<$Res>? get careerContext {
+    if (_self.careerContext == null) {
+    return null;
+  }
+
+  return $OnboardingCareerContextCopyWith<$Res>(_self.careerContext!, (value) {
+    return _then(_self.copyWith(careerContext: value));
+  });
+}/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingAgentDraftCopyWith<$Res>? get agentDraft {
+    if (_self.agentDraft == null) {
+    return null;
+  }
+
+  return $OnboardingAgentDraftCopyWith<$Res>(_self.agentDraft!, (value) {
+    return _then(_self.copyWith(agentDraft: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [OnboardingStateView].
+extension OnboardingStateViewPatterns on OnboardingStateView {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OnboardingStateView value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OnboardingStateView() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OnboardingStateView value)  $default,){
+final _that = this;
+switch (_that) {
+case _OnboardingStateView():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OnboardingStateView value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OnboardingStateView() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: OnboardingStep.unknown)  OnboardingStep currentStep,  bool isCompleted,  String? completedAt, @JsonKey(unknownEnumValue: OnboardingStep.unknown)  List<OnboardingStep> skippedSteps,  OnboardingCareerGoal? careerGoal,  OnboardingCareerContext? careerContext,  OnboardingAgentDraft? agentDraft, @JsonKey(unknownEnumValue: NotificationOnboardingChoice.unknown)  NotificationOnboardingChoice notificationChoice,  int version,  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OnboardingStateView() when $default != null:
+return $default(_that.currentStep,_that.isCompleted,_that.completedAt,_that.skippedSteps,_that.careerGoal,_that.careerContext,_that.agentDraft,_that.notificationChoice,_that.version,_that.updatedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: OnboardingStep.unknown)  OnboardingStep currentStep,  bool isCompleted,  String? completedAt, @JsonKey(unknownEnumValue: OnboardingStep.unknown)  List<OnboardingStep> skippedSteps,  OnboardingCareerGoal? careerGoal,  OnboardingCareerContext? careerContext,  OnboardingAgentDraft? agentDraft, @JsonKey(unknownEnumValue: NotificationOnboardingChoice.unknown)  NotificationOnboardingChoice notificationChoice,  int version,  String? updatedAt)  $default,) {final _that = this;
+switch (_that) {
+case _OnboardingStateView():
+return $default(_that.currentStep,_that.isCompleted,_that.completedAt,_that.skippedSteps,_that.careerGoal,_that.careerContext,_that.agentDraft,_that.notificationChoice,_that.version,_that.updatedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(unknownEnumValue: OnboardingStep.unknown)  OnboardingStep currentStep,  bool isCompleted,  String? completedAt, @JsonKey(unknownEnumValue: OnboardingStep.unknown)  List<OnboardingStep> skippedSteps,  OnboardingCareerGoal? careerGoal,  OnboardingCareerContext? careerContext,  OnboardingAgentDraft? agentDraft, @JsonKey(unknownEnumValue: NotificationOnboardingChoice.unknown)  NotificationOnboardingChoice notificationChoice,  int version,  String? updatedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _OnboardingStateView() when $default != null:
+return $default(_that.currentStep,_that.isCompleted,_that.completedAt,_that.skippedSteps,_that.careerGoal,_that.careerContext,_that.agentDraft,_that.notificationChoice,_that.version,_that.updatedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _OnboardingStateView implements OnboardingStateView {
+  const _OnboardingStateView({@JsonKey(unknownEnumValue: OnboardingStep.unknown) required this.currentStep, required this.isCompleted, this.completedAt, @JsonKey(unknownEnumValue: OnboardingStep.unknown)  List<OnboardingStep> skippedSteps = const <OnboardingStep>[], this.careerGoal, this.careerContext, this.agentDraft, @JsonKey(unknownEnumValue: NotificationOnboardingChoice.unknown) this.notificationChoice = NotificationOnboardingChoice.unset, this.version = 0, this.updatedAt}): _skippedSteps = skippedSteps;
+  factory _OnboardingStateView.fromJson(Map<String, dynamic> json) => _$OnboardingStateViewFromJson(json);
+
+@override@JsonKey(unknownEnumValue: OnboardingStep.unknown) final  OnboardingStep currentStep;
+@override final  bool isCompleted;
+@override final  String? completedAt;
+ final  List<OnboardingStep> _skippedSteps;
+@override@JsonKey(unknownEnumValue: OnboardingStep.unknown) List<OnboardingStep> get skippedSteps {
+  if (_skippedSteps is EqualUnmodifiableListView) return _skippedSteps;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_skippedSteps);
+}
+
+@override final  OnboardingCareerGoal? careerGoal;
+@override final  OnboardingCareerContext? careerContext;
+@override final  OnboardingAgentDraft? agentDraft;
+@override@JsonKey(unknownEnumValue: NotificationOnboardingChoice.unknown) final  NotificationOnboardingChoice notificationChoice;
+@override@JsonKey() final  int version;
+@override final  String? updatedAt;
+
+/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnboardingStateViewCopyWith<_OnboardingStateView> get copyWith => __$OnboardingStateViewCopyWithImpl<_OnboardingStateView>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OnboardingStateViewToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnboardingStateView&&(identical(other.currentStep, currentStep) || other.currentStep == currentStep)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&const DeepCollectionEquality().equals(other.skippedSteps, _skippedSteps)&&(identical(other.careerGoal, careerGoal) || other.careerGoal == careerGoal)&&(identical(other.careerContext, careerContext) || other.careerContext == careerContext)&&(identical(other.agentDraft, agentDraft) || other.agentDraft == agentDraft)&&(identical(other.notificationChoice, notificationChoice) || other.notificationChoice == notificationChoice)&&(identical(other.version, version) || other.version == version)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,currentStep,isCompleted,completedAt,const DeepCollectionEquality().hash(_skippedSteps),careerGoal,careerContext,agentDraft,notificationChoice,version,updatedAt);
+}
+
+@override
+String toString() {
+    return 'OnboardingStateView(currentStep: $currentStep, isCompleted: $isCompleted, completedAt: $completedAt, skippedSteps: $skippedSteps, careerGoal: $careerGoal, careerContext: $careerContext, agentDraft: $agentDraft, notificationChoice: $notificationChoice, version: $version, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnboardingStateViewCopyWith<$Res> implements $OnboardingStateViewCopyWith<$Res> {
+  factory _$OnboardingStateViewCopyWith(_OnboardingStateView value, $Res Function(_OnboardingStateView) _then) = __$OnboardingStateViewCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(unknownEnumValue: OnboardingStep.unknown) OnboardingStep currentStep, bool isCompleted, String? completedAt,@JsonKey(unknownEnumValue: OnboardingStep.unknown) List<OnboardingStep> skippedSteps, OnboardingCareerGoal? careerGoal, OnboardingCareerContext? careerContext, OnboardingAgentDraft? agentDraft,@JsonKey(unknownEnumValue: NotificationOnboardingChoice.unknown) NotificationOnboardingChoice notificationChoice, int version, String? updatedAt
+});
+
+
+@override $OnboardingCareerGoalCopyWith<$Res>? get careerGoal;@override $OnboardingCareerContextCopyWith<$Res>? get careerContext;@override $OnboardingAgentDraftCopyWith<$Res>? get agentDraft;
+
+}
+/// @nodoc
+class __$OnboardingStateViewCopyWithImpl<$Res>
+    implements _$OnboardingStateViewCopyWith<$Res> {
+  __$OnboardingStateViewCopyWithImpl(this._self, this._then);
+
+  final _OnboardingStateView _self;
+  final $Res Function(_OnboardingStateView) _then;
+
+/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? currentStep = null,Object? isCompleted = null,Object? completedAt = freezed,Object? skippedSteps = null,Object? careerGoal = freezed,Object? careerContext = freezed,Object? agentDraft = freezed,Object? notificationChoice = null,Object? version = null,Object? updatedAt = freezed,}) {
+  return _then(_OnboardingStateView(
+currentStep: null == currentStep ? _self.currentStep : currentStep // ignore: cast_nullable_to_non_nullable
+as OnboardingStep,isCompleted: null == isCompleted ? _self.isCompleted : isCompleted // ignore: cast_nullable_to_non_nullable
+as bool,completedAt: freezed == completedAt ? _self.completedAt : completedAt // ignore: cast_nullable_to_non_nullable
+as String?,skippedSteps: null == skippedSteps ? _self._skippedSteps : skippedSteps // ignore: cast_nullable_to_non_nullable
+as List<OnboardingStep>,careerGoal: freezed == careerGoal ? _self.careerGoal : careerGoal // ignore: cast_nullable_to_non_nullable
+as OnboardingCareerGoal?,careerContext: freezed == careerContext ? _self.careerContext : careerContext // ignore: cast_nullable_to_non_nullable
+as OnboardingCareerContext?,agentDraft: freezed == agentDraft ? _self.agentDraft : agentDraft // ignore: cast_nullable_to_non_nullable
+as OnboardingAgentDraft?,notificationChoice: null == notificationChoice ? _self.notificationChoice : notificationChoice // ignore: cast_nullable_to_non_nullable
+as NotificationOnboardingChoice,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingCareerGoalCopyWith<$Res>? get careerGoal {
+    if (_self.careerGoal == null) {
+    return null;
+  }
+
+  return $OnboardingCareerGoalCopyWith<$Res>(_self.careerGoal!, (value) {
+    return _then(_self.copyWith(careerGoal: value));
+  });
+}/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingCareerContextCopyWith<$Res>? get careerContext {
+    if (_self.careerContext == null) {
+    return null;
+  }
+
+  return $OnboardingCareerContextCopyWith<$Res>(_self.careerContext!, (value) {
+    return _then(_self.copyWith(careerContext: value));
+  });
+}/// Create a copy of OnboardingStateView
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingAgentDraftCopyWith<$Res>? get agentDraft {
+    if (_self.agentDraft == null) {
+    return null;
+  }
+
+  return $OnboardingAgentDraftCopyWith<$Res>(_self.agentDraft!, (value) {
+    return _then(_self.copyWith(agentDraft: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$PatchOnboardingInput {
+
+ OnboardingStep get nextStep;@JsonKey(includeIfNull: false) OnboardingStep? get markSkippedStep;@JsonKey(includeIfNull: false) OnboardingCareerGoal? get careerGoal;@JsonKey(includeIfNull: false) OnboardingCareerContext? get careerContext;@JsonKey(includeIfNull: false) OnboardingAgentDraft? get agentDraft;@JsonKey(includeIfNull: false) NotificationOnboardingChoice? get notificationChoice;@JsonKey(includeIfNull: false) int? get expectedVersion;
+/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PatchOnboardingInputCopyWith<PatchOnboardingInput> get copyWith => _$PatchOnboardingInputCopyWithImpl<PatchOnboardingInput>(this as PatchOnboardingInput, _$identity);
+
+  /// Serializes this PatchOnboardingInput to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PatchOnboardingInput;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PatchOnboardingInput&&(identical(other.nextStep, _this.nextStep) || other.nextStep == _this.nextStep)&&(identical(other.markSkippedStep, _this.markSkippedStep) || other.markSkippedStep == _this.markSkippedStep)&&(identical(other.careerGoal, _this.careerGoal) || other.careerGoal == _this.careerGoal)&&(identical(other.careerContext, _this.careerContext) || other.careerContext == _this.careerContext)&&(identical(other.agentDraft, _this.agentDraft) || other.agentDraft == _this.agentDraft)&&(identical(other.notificationChoice, _this.notificationChoice) || other.notificationChoice == _this.notificationChoice)&&(identical(other.expectedVersion, _this.expectedVersion) || other.expectedVersion == _this.expectedVersion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PatchOnboardingInput;
+  return Object.hash(runtimeType,_this.nextStep,_this.markSkippedStep,_this.careerGoal,_this.careerContext,_this.agentDraft,_this.notificationChoice,_this.expectedVersion);
+}
+
+@override
+String toString() {
+  final _this = this as PatchOnboardingInput;
+  return 'PatchOnboardingInput(nextStep: ${_this.nextStep}, markSkippedStep: ${_this.markSkippedStep}, careerGoal: ${_this.careerGoal}, careerContext: ${_this.careerContext}, agentDraft: ${_this.agentDraft}, notificationChoice: ${_this.notificationChoice}, expectedVersion: ${_this.expectedVersion})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PatchOnboardingInputCopyWith<$Res>  {
+  factory $PatchOnboardingInputCopyWith(PatchOnboardingInput value, $Res Function(PatchOnboardingInput) _then) = _$PatchOnboardingInputCopyWithImpl;
+@useResult
+$Res call({
+ OnboardingStep nextStep,@JsonKey(includeIfNull: false) OnboardingStep? markSkippedStep,@JsonKey(includeIfNull: false) OnboardingCareerGoal? careerGoal,@JsonKey(includeIfNull: false) OnboardingCareerContext? careerContext,@JsonKey(includeIfNull: false) OnboardingAgentDraft? agentDraft,@JsonKey(includeIfNull: false) NotificationOnboardingChoice? notificationChoice,@JsonKey(includeIfNull: false) int? expectedVersion
+});
+
+
+$OnboardingCareerGoalCopyWith<$Res>? get careerGoal;$OnboardingCareerContextCopyWith<$Res>? get careerContext;$OnboardingAgentDraftCopyWith<$Res>? get agentDraft;
+
+}
+/// @nodoc
+class _$PatchOnboardingInputCopyWithImpl<$Res>
+    implements $PatchOnboardingInputCopyWith<$Res> {
+  _$PatchOnboardingInputCopyWithImpl(this._self, this._then);
+
+  final PatchOnboardingInput _self;
+  final $Res Function(PatchOnboardingInput) _then;
+
+/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? nextStep = null,Object? markSkippedStep = freezed,Object? careerGoal = freezed,Object? careerContext = freezed,Object? agentDraft = freezed,Object? notificationChoice = freezed,Object? expectedVersion = freezed,}) {
+  return _then(PatchOnboardingInput(
+nextStep: null == nextStep ? _self.nextStep : nextStep // ignore: cast_nullable_to_non_nullable
+as OnboardingStep,markSkippedStep: freezed == markSkippedStep ? _self.markSkippedStep : markSkippedStep // ignore: cast_nullable_to_non_nullable
+as OnboardingStep?,careerGoal: freezed == careerGoal ? _self.careerGoal : careerGoal // ignore: cast_nullable_to_non_nullable
+as OnboardingCareerGoal?,careerContext: freezed == careerContext ? _self.careerContext : careerContext // ignore: cast_nullable_to_non_nullable
+as OnboardingCareerContext?,agentDraft: freezed == agentDraft ? _self.agentDraft : agentDraft // ignore: cast_nullable_to_non_nullable
+as OnboardingAgentDraft?,notificationChoice: freezed == notificationChoice ? _self.notificationChoice : notificationChoice // ignore: cast_nullable_to_non_nullable
+as NotificationOnboardingChoice?,expectedVersion: freezed == expectedVersion ? _self.expectedVersion : expectedVersion // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingCareerGoalCopyWith<$Res>? get careerGoal {
+    if (_self.careerGoal == null) {
+    return null;
+  }
+
+  return $OnboardingCareerGoalCopyWith<$Res>(_self.careerGoal!, (value) {
+    return _then(_self.copyWith(careerGoal: value));
+  });
+}/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingCareerContextCopyWith<$Res>? get careerContext {
+    if (_self.careerContext == null) {
+    return null;
+  }
+
+  return $OnboardingCareerContextCopyWith<$Res>(_self.careerContext!, (value) {
+    return _then(_self.copyWith(careerContext: value));
+  });
+}/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingAgentDraftCopyWith<$Res>? get agentDraft {
+    if (_self.agentDraft == null) {
+    return null;
+  }
+
+  return $OnboardingAgentDraftCopyWith<$Res>(_self.agentDraft!, (value) {
+    return _then(_self.copyWith(agentDraft: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [PatchOnboardingInput].
+extension PatchOnboardingInputPatterns on PatchOnboardingInput {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PatchOnboardingInput value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PatchOnboardingInput() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PatchOnboardingInput value)  $default,){
+final _that = this;
+switch (_that) {
+case _PatchOnboardingInput():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PatchOnboardingInput value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PatchOnboardingInput() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OnboardingStep nextStep, @JsonKey(includeIfNull: false)  OnboardingStep? markSkippedStep, @JsonKey(includeIfNull: false)  OnboardingCareerGoal? careerGoal, @JsonKey(includeIfNull: false)  OnboardingCareerContext? careerContext, @JsonKey(includeIfNull: false)  OnboardingAgentDraft? agentDraft, @JsonKey(includeIfNull: false)  NotificationOnboardingChoice? notificationChoice, @JsonKey(includeIfNull: false)  int? expectedVersion)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PatchOnboardingInput() when $default != null:
+return $default(_that.nextStep,_that.markSkippedStep,_that.careerGoal,_that.careerContext,_that.agentDraft,_that.notificationChoice,_that.expectedVersion);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OnboardingStep nextStep, @JsonKey(includeIfNull: false)  OnboardingStep? markSkippedStep, @JsonKey(includeIfNull: false)  OnboardingCareerGoal? careerGoal, @JsonKey(includeIfNull: false)  OnboardingCareerContext? careerContext, @JsonKey(includeIfNull: false)  OnboardingAgentDraft? agentDraft, @JsonKey(includeIfNull: false)  NotificationOnboardingChoice? notificationChoice, @JsonKey(includeIfNull: false)  int? expectedVersion)  $default,) {final _that = this;
+switch (_that) {
+case _PatchOnboardingInput():
+return $default(_that.nextStep,_that.markSkippedStep,_that.careerGoal,_that.careerContext,_that.agentDraft,_that.notificationChoice,_that.expectedVersion);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OnboardingStep nextStep, @JsonKey(includeIfNull: false)  OnboardingStep? markSkippedStep, @JsonKey(includeIfNull: false)  OnboardingCareerGoal? careerGoal, @JsonKey(includeIfNull: false)  OnboardingCareerContext? careerContext, @JsonKey(includeIfNull: false)  OnboardingAgentDraft? agentDraft, @JsonKey(includeIfNull: false)  NotificationOnboardingChoice? notificationChoice, @JsonKey(includeIfNull: false)  int? expectedVersion)?  $default,) {final _that = this;
+switch (_that) {
+case _PatchOnboardingInput() when $default != null:
+return $default(_that.nextStep,_that.markSkippedStep,_that.careerGoal,_that.careerContext,_that.agentDraft,_that.notificationChoice,_that.expectedVersion);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _PatchOnboardingInput implements PatchOnboardingInput {
+  const _PatchOnboardingInput({required this.nextStep, @JsonKey(includeIfNull: false) this.markSkippedStep, @JsonKey(includeIfNull: false) this.careerGoal, @JsonKey(includeIfNull: false) this.careerContext, @JsonKey(includeIfNull: false) this.agentDraft, @JsonKey(includeIfNull: false) this.notificationChoice, @JsonKey(includeIfNull: false) this.expectedVersion});
+  factory _PatchOnboardingInput.fromJson(Map<String, dynamic> json) => _$PatchOnboardingInputFromJson(json);
+
+@override final  OnboardingStep nextStep;
+@override@JsonKey(includeIfNull: false) final  OnboardingStep? markSkippedStep;
+@override@JsonKey(includeIfNull: false) final  OnboardingCareerGoal? careerGoal;
+@override@JsonKey(includeIfNull: false) final  OnboardingCareerContext? careerContext;
+@override@JsonKey(includeIfNull: false) final  OnboardingAgentDraft? agentDraft;
+@override@JsonKey(includeIfNull: false) final  NotificationOnboardingChoice? notificationChoice;
+@override@JsonKey(includeIfNull: false) final  int? expectedVersion;
+
+/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PatchOnboardingInputCopyWith<_PatchOnboardingInput> get copyWith => __$PatchOnboardingInputCopyWithImpl<_PatchOnboardingInput>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PatchOnboardingInputToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PatchOnboardingInput&&(identical(other.nextStep, nextStep) || other.nextStep == nextStep)&&(identical(other.markSkippedStep, markSkippedStep) || other.markSkippedStep == markSkippedStep)&&(identical(other.careerGoal, careerGoal) || other.careerGoal == careerGoal)&&(identical(other.careerContext, careerContext) || other.careerContext == careerContext)&&(identical(other.agentDraft, agentDraft) || other.agentDraft == agentDraft)&&(identical(other.notificationChoice, notificationChoice) || other.notificationChoice == notificationChoice)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,nextStep,markSkippedStep,careerGoal,careerContext,agentDraft,notificationChoice,expectedVersion);
+}
+
+@override
+String toString() {
+    return 'PatchOnboardingInput(nextStep: $nextStep, markSkippedStep: $markSkippedStep, careerGoal: $careerGoal, careerContext: $careerContext, agentDraft: $agentDraft, notificationChoice: $notificationChoice, expectedVersion: $expectedVersion)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PatchOnboardingInputCopyWith<$Res> implements $PatchOnboardingInputCopyWith<$Res> {
+  factory _$PatchOnboardingInputCopyWith(_PatchOnboardingInput value, $Res Function(_PatchOnboardingInput) _then) = __$PatchOnboardingInputCopyWithImpl;
+@override @useResult
+$Res call({
+ OnboardingStep nextStep,@JsonKey(includeIfNull: false) OnboardingStep? markSkippedStep,@JsonKey(includeIfNull: false) OnboardingCareerGoal? careerGoal,@JsonKey(includeIfNull: false) OnboardingCareerContext? careerContext,@JsonKey(includeIfNull: false) OnboardingAgentDraft? agentDraft,@JsonKey(includeIfNull: false) NotificationOnboardingChoice? notificationChoice,@JsonKey(includeIfNull: false) int? expectedVersion
+});
+
+
+@override $OnboardingCareerGoalCopyWith<$Res>? get careerGoal;@override $OnboardingCareerContextCopyWith<$Res>? get careerContext;@override $OnboardingAgentDraftCopyWith<$Res>? get agentDraft;
+
+}
+/// @nodoc
+class __$PatchOnboardingInputCopyWithImpl<$Res>
+    implements _$PatchOnboardingInputCopyWith<$Res> {
+  __$PatchOnboardingInputCopyWithImpl(this._self, this._then);
+
+  final _PatchOnboardingInput _self;
+  final $Res Function(_PatchOnboardingInput) _then;
+
+/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? nextStep = null,Object? markSkippedStep = freezed,Object? careerGoal = freezed,Object? careerContext = freezed,Object? agentDraft = freezed,Object? notificationChoice = freezed,Object? expectedVersion = freezed,}) {
+  return _then(_PatchOnboardingInput(
+nextStep: null == nextStep ? _self.nextStep : nextStep // ignore: cast_nullable_to_non_nullable
+as OnboardingStep,markSkippedStep: freezed == markSkippedStep ? _self.markSkippedStep : markSkippedStep // ignore: cast_nullable_to_non_nullable
+as OnboardingStep?,careerGoal: freezed == careerGoal ? _self.careerGoal : careerGoal // ignore: cast_nullable_to_non_nullable
+as OnboardingCareerGoal?,careerContext: freezed == careerContext ? _self.careerContext : careerContext // ignore: cast_nullable_to_non_nullable
+as OnboardingCareerContext?,agentDraft: freezed == agentDraft ? _self.agentDraft : agentDraft // ignore: cast_nullable_to_non_nullable
+as OnboardingAgentDraft?,notificationChoice: freezed == notificationChoice ? _self.notificationChoice : notificationChoice // ignore: cast_nullable_to_non_nullable
+as NotificationOnboardingChoice?,expectedVersion: freezed == expectedVersion ? _self.expectedVersion : expectedVersion // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+
+/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingCareerGoalCopyWith<$Res>? get careerGoal {
+    if (_self.careerGoal == null) {
+    return null;
+  }
+
+  return $OnboardingCareerGoalCopyWith<$Res>(_self.careerGoal!, (value) {
+    return _then(_self.copyWith(careerGoal: value));
+  });
+}/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingCareerContextCopyWith<$Res>? get careerContext {
+    if (_self.careerContext == null) {
+    return null;
+  }
+
+  return $OnboardingCareerContextCopyWith<$Res>(_self.careerContext!, (value) {
+    return _then(_self.copyWith(careerContext: value));
+  });
+}/// Create a copy of PatchOnboardingInput
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingAgentDraftCopyWith<$Res>? get agentDraft {
+    if (_self.agentDraft == null) {
+    return null;
+  }
+
+  return $OnboardingAgentDraftCopyWith<$Res>(_self.agentDraft!, (value) {
+    return _then(_self.copyWith(agentDraft: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$MeProfileResponse {
+
+ String get userId; String get accountId; int get accountEpoch; String get email; bool get emailVerified; String get displayName; String get role; OnboardingStateView get onboarding;
+/// Create a copy of MeProfileResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MeProfileResponseCopyWith<MeProfileResponse> get copyWith => _$MeProfileResponseCopyWithImpl<MeProfileResponse>(this as MeProfileResponse, _$identity);
+
+  /// Serializes this MeProfileResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as MeProfileResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MeProfileResponse&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.accountId, _this.accountId) || other.accountId == _this.accountId)&&(identical(other.accountEpoch, _this.accountEpoch) || other.accountEpoch == _this.accountEpoch)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.emailVerified, _this.emailVerified) || other.emailVerified == _this.emailVerified)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.onboarding, _this.onboarding) || other.onboarding == _this.onboarding));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as MeProfileResponse;
+  return Object.hash(runtimeType,_this.userId,_this.accountId,_this.accountEpoch,_this.email,_this.emailVerified,_this.displayName,_this.role,_this.onboarding);
+}
+
+@override
+String toString() {
+  final _this = this as MeProfileResponse;
+  return 'MeProfileResponse(userId: ${_this.userId}, accountId: ${_this.accountId}, accountEpoch: ${_this.accountEpoch}, email: ${_this.email}, emailVerified: ${_this.emailVerified}, displayName: ${_this.displayName}, role: ${_this.role}, onboarding: ${_this.onboarding})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MeProfileResponseCopyWith<$Res>  {
+  factory $MeProfileResponseCopyWith(MeProfileResponse value, $Res Function(MeProfileResponse) _then) = _$MeProfileResponseCopyWithImpl;
+@useResult
+$Res call({
+ String userId, String accountId, int accountEpoch, String email, bool emailVerified, String displayName, String role, OnboardingStateView onboarding
+});
+
+
+$OnboardingStateViewCopyWith<$Res> get onboarding;
+
+}
+/// @nodoc
+class _$MeProfileResponseCopyWithImpl<$Res>
+    implements $MeProfileResponseCopyWith<$Res> {
+  _$MeProfileResponseCopyWithImpl(this._self, this._then);
+
+  final MeProfileResponse _self;
+  final $Res Function(MeProfileResponse) _then;
+
+/// Create a copy of MeProfileResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? accountId = null,Object? accountEpoch = null,Object? email = null,Object? emailVerified = null,Object? displayName = null,Object? role = null,Object? onboarding = null,}) {
+  return _then(MeProfileResponse(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,accountId: null == accountId ? _self.accountId : accountId // ignore: cast_nullable_to_non_nullable
+as String,accountEpoch: null == accountEpoch ? _self.accountEpoch : accountEpoch // ignore: cast_nullable_to_non_nullable
+as int,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,emailVerified: null == emailVerified ? _self.emailVerified : emailVerified // ignore: cast_nullable_to_non_nullable
+as bool,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
+as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String,onboarding: null == onboarding ? _self.onboarding : onboarding // ignore: cast_nullable_to_non_nullable
+as OnboardingStateView,
+  ));
+}
+/// Create a copy of MeProfileResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingStateViewCopyWith<$Res> get onboarding {
+
+  return $OnboardingStateViewCopyWith<$Res>(_self.onboarding, (value) {
+    return _then(_self.copyWith(onboarding: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [MeProfileResponse].
+extension MeProfileResponsePatterns on MeProfileResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _MeProfileResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _MeProfileResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _MeProfileResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _MeProfileResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _MeProfileResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _MeProfileResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  String accountId,  int accountEpoch,  String email,  bool emailVerified,  String displayName,  String role,  OnboardingStateView onboarding)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _MeProfileResponse() when $default != null:
+return $default(_that.userId,_that.accountId,_that.accountEpoch,_that.email,_that.emailVerified,_that.displayName,_that.role,_that.onboarding);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  String accountId,  int accountEpoch,  String email,  bool emailVerified,  String displayName,  String role,  OnboardingStateView onboarding)  $default,) {final _that = this;
+switch (_that) {
+case _MeProfileResponse():
+return $default(_that.userId,_that.accountId,_that.accountEpoch,_that.email,_that.emailVerified,_that.displayName,_that.role,_that.onboarding);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  String accountId,  int accountEpoch,  String email,  bool emailVerified,  String displayName,  String role,  OnboardingStateView onboarding)?  $default,) {final _that = this;
+switch (_that) {
+case _MeProfileResponse() when $default != null:
+return $default(_that.userId,_that.accountId,_that.accountEpoch,_that.email,_that.emailVerified,_that.displayName,_that.role,_that.onboarding);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _MeProfileResponse implements MeProfileResponse {
+  const _MeProfileResponse({required this.userId, required this.accountId, required this.accountEpoch, required this.email, required this.emailVerified, required this.displayName, required this.role, required this.onboarding});
+  factory _MeProfileResponse.fromJson(Map<String, dynamic> json) => _$MeProfileResponseFromJson(json);
+
+@override final  String userId;
+@override final  String accountId;
+@override final  int accountEpoch;
+@override final  String email;
+@override final  bool emailVerified;
+@override final  String displayName;
+@override final  String role;
+@override final  OnboardingStateView onboarding;
+
+/// Create a copy of MeProfileResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$MeProfileResponseCopyWith<_MeProfileResponse> get copyWith => __$MeProfileResponseCopyWithImpl<_MeProfileResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$MeProfileResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MeProfileResponse&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.accountEpoch, accountEpoch) || other.accountEpoch == accountEpoch)&&(identical(other.email, email) || other.email == email)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.role, role) || other.role == role)&&(identical(other.onboarding, onboarding) || other.onboarding == onboarding));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,userId,accountId,accountEpoch,email,emailVerified,displayName,role,onboarding);
+}
+
+@override
+String toString() {
+    return 'MeProfileResponse(userId: $userId, accountId: $accountId, accountEpoch: $accountEpoch, email: $email, emailVerified: $emailVerified, displayName: $displayName, role: $role, onboarding: $onboarding)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$MeProfileResponseCopyWith<$Res> implements $MeProfileResponseCopyWith<$Res> {
+  factory _$MeProfileResponseCopyWith(_MeProfileResponse value, $Res Function(_MeProfileResponse) _then) = __$MeProfileResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ String userId, String accountId, int accountEpoch, String email, bool emailVerified, String displayName, String role, OnboardingStateView onboarding
+});
+
+
+@override $OnboardingStateViewCopyWith<$Res> get onboarding;
+
+}
+/// @nodoc
+class __$MeProfileResponseCopyWithImpl<$Res>
+    implements _$MeProfileResponseCopyWith<$Res> {
+  __$MeProfileResponseCopyWithImpl(this._self, this._then);
+
+  final _MeProfileResponse _self;
+  final $Res Function(_MeProfileResponse) _then;
+
+/// Create a copy of MeProfileResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? accountId = null,Object? accountEpoch = null,Object? email = null,Object? emailVerified = null,Object? displayName = null,Object? role = null,Object? onboarding = null,}) {
+  return _then(_MeProfileResponse(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,accountId: null == accountId ? _self.accountId : accountId // ignore: cast_nullable_to_non_nullable
+as String,accountEpoch: null == accountEpoch ? _self.accountEpoch : accountEpoch // ignore: cast_nullable_to_non_nullable
+as int,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,emailVerified: null == emailVerified ? _self.emailVerified : emailVerified // ignore: cast_nullable_to_non_nullable
+as bool,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
+as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String,onboarding: null == onboarding ? _self.onboarding : onboarding // ignore: cast_nullable_to_non_nullable
+as OnboardingStateView,
+  ));
+}
+
+/// Create a copy of MeProfileResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OnboardingStateViewCopyWith<$Res> get onboarding {
+
+  return $OnboardingStateViewCopyWith<$Res>(_self.onboarding, (value) {
+    return _then(_self.copyWith(onboarding: value));
+  });
+}
 }
 
 // dart format on
