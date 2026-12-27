@@ -7,4 +7,11 @@
 - [ ] `S01-05` Space Design Authority status explicitly accounted for: either **executed** (if owner delivered Space Pages `12–17` during Sprint 01) or **explicitly recorded as `BLOCKED / CARRIED_FORWARD`** into Sprint 02+ (`0` unverified full-Page-15/16 claims; `shortcut: ... (S01-05)` tags tracked cleanly).
 - [ ] Independent review (`agent-review.md`) closed on all executed Sprint 01 tasks; owner reviews PRs/evidence and approves Sprint 02 entry (`Career Profile and Jobs DB feed`).
 
-**Current status: NOT_STARTED.**
+**Current status: REVIEW (Evidence complete across `S01-01`–`S01-05`; owner signoff pending before checking boxes above / entering Sprint 02).**
+
+### Verified Evidence Pointers (Ready for Owner Exit Review)
+- `S01-01`: `REVIEW` — [S01-01/agent-review.md](../../../poc-results/S01-01/agent-review.md), [s01-01-entry-onboarding.spec.ts](../../../tests/integration/s01-01-entry-onboarding.spec.ts).
+- `S01-02`: `REVIEW` — [S01-02/agent-review.md](../../../poc-results/S01-02/agent-review.md).
+- `S01-05` (+ `S01-05.2` + Wave 1–2 Space remediation): `REVIEW` — Space Pages `12–17` ingested into [docs/design/*.md](../../design/DESIGN_HANDOFF.md) & reconciled ([S01-05/agent-review.md](../../../poc-results/S01-05/agent-review.md)); not carried forward `BLOCKED`.
+- `S01-03`: `REVIEW` — [S01-03/agent-review.md](../../../poc-results/S01-03/agent-review.md).
+- `S01-04`: `REVIEW` — [s01-04-e2e-entry-onboarding-lifecycle.spec.ts](../../../tests/integration/s01-04-e2e-entry-onboarding-lifecycle.spec.ts) (`3/3`), [s01_04_lv20_a11y_responsive_test.dart](../../../apps/mobile/test/s01_04_lv20_a11y_responsive_test.dart), [s01_04_entry_brand_golden_test.dart](../../../apps/mobile/test/goldens/s01_04_entry_brand_golden_test.dart) (`_windows.png` + `_linux.png`, `0%` drift), [memu-s01-verification-redacted.txt](../../../poc-results/S01-04/logs/memu-s01-verification-redacted.txt) (MEmu Player `127.0.0.1:21503` Android 9 / API 28, `0` crashes), and [S01-04/agent-review.md](../../../poc-results/S01-04/agent-review.md) (`PASS`, `0` unresolved findings). Physical iOS/macOS hardware & `API 33+` runtime `POST_NOTIFICATIONS` / manual TalkBack remain pre-`REL-01` / deferred boundaries per `ACCEPTANCE.md` & `O-02`.

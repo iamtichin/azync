@@ -40,13 +40,24 @@ See the official [BlueStacks 5 ADB guide](https://support.bluestacks.com/hc/en-u
    Expect `ping` and `1`. If `127.0.0.1:5555` is not listed, run `adb connect 127.0.0.1:5555` and recheck `flutter devices`.
 3. **Use the explicit `127.0.0.1:5555` device ID:** `flutter devices` may list both `127.0.0.1:5555` and an `emulator-5554` alias for the same instance (and `emulator-5554` returned `error: closed` in initial checks). Always pass `-d 127.0.0.1:5555`.
 4. **Flutter integration test and normal `flutter run` workflow:**
-   - **Standardized fast commands (recommended for `S00-12`+ tasks):** From repo root, use [tools/bluestacks-dev.mjs](tools/bluestacks-dev.mjs):
-     - `pnpm mobile:bs:ensure` — starts `Pie64` only if needed, verifies loopback-only `127.0.0.1:5555` TCP listener (fails closed if non-loopback), and waits for `sys.boot_completed=1`.
-     - `pnpm mobile:bs:test` — runs `flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded` (pass custom path after `--`, e.g. `pnpm mobile:bs:test -- integration_test/other_test.dart --stop`).
-     - `pnpm mobile:bs:run` — runs interactive `flutter run -d 127.0.0.1:5555 --no-pub` (keeps BlueStacks open for hot reload `r`; press `d` to detach).
+   - **Standardized fast commands (recommended for `S00-12`+ tasks):** From repo root, use [tools/bluestacks-dev.mjs](tools/bluestacks-dev.mjs) (supports both BlueStacks 5 on `127.0.0.1:5555` and **MEmu Player** on `127.0.0.1:21503`):
+     - `pnpm mobile:bs:ensure` — uses `--device <host:port>` / `AZYNC_ANDROID_DEVICE` / `AZYNC_BLUESTACKS_DEVICE` if set; otherwise checks `127.0.0.1:5555`, automatically probes warm loopback **MEmu Player (`127.0.0.1:21503`)** if `5555` is not listening, or starts `Pie64` if needed, verifying loopback-only TCP listener (fails closed if non-loopback) and `sys.boot_completed=1`.
+     - `pnpm mobile:bs:test` — runs `flutter test integration_test/app_test.dart -d <device> --no-pub --reporter=expanded` (pass custom path or `--device 127.0.0.1:21503` after `--`, e.g. `pnpm mobile:bs:test -- integration_test/other_test.dart --stop`).
+     - `pnpm mobile:bs:run` — runs interactive `flutter run -d <device> --no-pub` (keeps emulator open for hot reload `r`; press `d` to detach).
      - `pnpm mobile:bs:smoke` — builds an `android-x64` debug APK (`flutter build apk --debug --no-pub --target-platform=android-x64`), installs (`adb install -r`), verifies cold `am start -W`, `am force-stop`, relaunch (`mResumedActivity`), and `0` lines in `adb logcat -b crash -d`.
-     - `pnpm mobile:bs:stop` — stops `HD-Player.exe` cleanly when finished.
+     - `pnpm mobile:bs:stop` — stops `HD-Player.exe` cleanly if running (never kills MEmu Player processes).
    - **Build cache & speed hygiene:** [apps/mobile/android/gradle.properties](apps/mobile/android/gradle.properties) enables `org.gradle.parallel=true`, `org.gradle.caching=true`, `org.gradle.daemon=true`, and `org.gradle.workers.max=4` so Gradle caches compiled Android tasks across iterations and fresh git worktrees. Keep `apps/mobile/build/` intact between mobile tasks (avoid `flutter clean` unless diagnosing broken build artifacts), keep BlueStacks open across consecutive test rounds (`pnpm mobile:bs:stop` only at session end), and note that passing `--full-abi` disables the `android-x64` dev filter when testing multi-ABI release packaging. For additional host speed on Windows, exclude `D:\azync\apps\mobile\build`, `%USERPROFILE%\.gradle`, Android SDK, and `C:\ProgramData\BlueStacks_nxt` in Windows Security Virus & threat protection exclusions (keep Windows Firewall enabled).
+
+#### Alternative Windows Android device: MEmu Player (`127.0.0.1:21503`)
+
+MEmu Player (Android 9 / API 28, `x86_64`, e.g. `G011A`) is supported alongside BlueStacks 5 via loopback ADB on `127.0.0.1:21503`. Keep Windows Firewall enabled and verify `127.0.0.1:21503` is bound strictly to `127.0.0.1`:
+
+```powershell
+Get-NetTCPConnection -LocalPort 21503 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
+adb -s 127.0.0.1:21503 shell getprop sys.boot_completed
+```
+
+When `127.0.0.1:5555` is not listening, [tools/bluestacks-dev.mjs](tools/bluestacks-dev.mjs) automatically detects and reuses the warm `127.0.0.1:21503` MEmu session (or you can pass `--device 127.0.0.1:21503` / `AZYNC_ANDROID_DEVICE=127.0.0.1:21503`).
 
 Disable ADB or close BlueStacks when the development session ends. The exact host check and limits are in [DEV-BLUESTACKS host check](poc-results/DEV-BLUESTACKS/host-check.md); accepted `S00-01` LDPlayer 9 evidence remains historical.
 

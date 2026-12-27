@@ -1,0 +1,67 @@
+# MEmu Player (`127.0.0.1:21503`) Sprint 01 Verification Log (Redacted)
+Timestamp: 2026-12-26T17:41+07:00
+Branch: feat/s01-space-remediation (base 336deba)
+Device Target: 127.0.0.1:21503 (MEmu Player)
+
+## 1. Loopback Listener Verification (`netstat -ano -p tcp`)
+```
+  TCP    127.0.0.1:21503        0.0.0.0:0              LISTENING       22892
+  TCP    127.0.0.1:21503        127.0.0.1:52255        ESTABLISHED     22892
+  TCP    127.0.0.1:21503        127.0.0.1:58091        ESTABLISHED     22892
+  TCP    127.0.0.1:52255        127.0.0.1:21503        ESTABLISHED     3824
+  TCP    127.0.0.1:58091        127.0.0.1:21503        ESTABLISHED     3824
+```
+
+## 2. Device Properties (`adb -s 127.0.0.1:21503 shell getprop`)
+```
+MODEL=G011A ANDROID=9 SDK=28 ABI=x86_64 BOOT=1
+```
+
+## 3. Runner Ensure (`pnpm mobile:bs:ensure`)
+```
+$ node tools/bluestacks-dev.mjs ensure
+MEmu Player ready (127.0.0.1:21503, loopback-verified, warm session reused).
+```
+
+## 4. Flutter Device Integration Test (`pnpm mobile:bs:test -- --timeout-ms 300000`)
+```
+$ node tools/bluestacks-dev.mjs test "--timeout-ms" "300000"
+MEmu Player ready (127.0.0.1:21503, loopback-verified, warm session reused).
+00:00 +0: loading D:/azync/apps/mobile/integration_test/app_test.dart
+Running Gradle task 'assembleDebug'...                            208.3s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...          25.1s
+00:00 +0: Sprint 01 E2E on device: sign-in -> E03..E03C -> cold-restart resume at E03D -> H01 5-tab -> P06 theme -> sign out
+00:17 +1: (tearDownAll)
+00:18 +1: All tests passed!
+```
+
+## 5. Android Smoke Lifecycle & Crash Buffer (`pnpm mobile:bs:smoke -- --timeout-ms 300000`)
+```
+$ node tools/bluestacks-dev.mjs smoke "--timeout-ms" "300000"
+MEmu Player ready (127.0.0.1:21503, loopback-verified, warm session reused).
+Running Gradle task 'assembleDebug'...                             43.4s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.azync.mobile/.MainActivity }
+Status: ok
+Activity: com.azync.mobile/.MainActivity
+ThisTime: 7869
+TotalTime: 7869
+WaitTime: 8179
+Complete
+Starting: Intent { cmp=com.azync.mobile/.MainActivity }
+Status: ok
+Activity: com.azync.mobile/.MainActivity
+ThisTime: 5196
+TotalTime: 5196
+WaitTime: 5374
+Complete
+BlueStacks smoke PASS (com.azync.mobile/.MainActivity relaunched cleanly after force-stop; 0 crashes).
+```
+
+## 6. Crash Buffer (`adb -s 127.0.0.1:21503 logcat -b crash -d`)
+```
+(0 lines)
+```

@@ -7,7 +7,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(__dirname, '..');
 export const MOBILE_DIR = path.resolve(REPO_ROOT, 'apps/mobile');
 
-const DEFAULT_DEVICE_ID = process.env.AZYNC_BLUESTACKS_DEVICE || '127.0.0.1:5555';
+const DEFAULT_BLUESTACKS_DEVICE = '127.0.0.1:5555';
+const MEMU_FALLBACK_DEVICE = '127.0.0.1:21503';
+const ENV_DEVICE_ID =
+  process.env.AZYNC_ANDROID_DEVICE || process.env.AZYNC_BLUESTACKS_DEVICE || '';
 const DEFAULT_INSTANCE = process.env.AZYNC_BLUESTACKS_INSTANCE || 'Pie64';
 const DEFAULT_EXE =
   process.env.AZYNC_BLUESTACKS_EXE || 'C:\\Program Files\\BlueStacks_nxt\\HD-Player.exe';
@@ -88,6 +91,7 @@ export function parseArgs(argv) {
   let fullAbi = false;
   let timeoutMs = 150_000;
   let testTarget = 'integration_test/app_test.dart';
+  let device;
 
   for (let i = 0; i < args.length; i += 1) {
     const token = args[i];
@@ -98,6 +102,14 @@ export function parseArgs(argv) {
       stopAfter = false;
     } else if (token === '--full-abi') {
       fullAbi = true;
+    } else if (token === '--device') {
+      const next = args[i + 1];
+      if (!next || next.startsWith('-')) {
+        throw new Error(`Invalid --device value: ${String(next)}`);
+      }
+      assertLoopbackDevice(next);
+      device = next.trim();
+      i += 1;
     } else if (token === '--timeout-ms') {
       const next = Number(args[i + 1]);
       if (!Number.isFinite(next) || next < 5_000) {
@@ -112,7 +124,14 @@ export function parseArgs(argv) {
     }
   }
 
-  return { command, stopAfter, fullAbi, timeoutMs, testTarget };
+  return {
+    command,
+    stopAfter,
+    fullAbi,
+    timeoutMs,
+    testTarget,
+    ...(device !== undefined ? { device } : {}),
+  };
 }
 
 function assertWindowsHost() {
@@ -183,15 +202,53 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function ensureReady({ timeoutMs = 150_000 } = {}) {
+function tryWarmSession(targetDeviceId) {
+  const { deviceId, port } = assertLoopbackDevice(targetDeviceId);
+  const portState = inspectAdbPort(port);
+  if (!portState.listening) {
+    return null;
+  }
+  if (!isDeviceOnline(deviceId)) {
+    try {
+      runCapture('adb', ['connect', deviceId], REPO_ROOT, 10_000);
+    } catch {
+      // Retry / fall through to boot check.
+    }
+  }
+  if (isBooted(deviceId)) {
+    return deviceId;
+  }
+  return null;
+}
+
+async function ensureReady({ timeoutMs = 150_000, device } = {}) {
   assertWindowsHost();
-  const { deviceId, port } = assertLoopbackDevice(DEFAULT_DEVICE_ID);
+  const explicitDevice = device || ENV_DEVICE_ID;
+  const targetDevice = explicitDevice || DEFAULT_BLUESTACKS_DEVICE;
+  const { deviceId, port } = assertLoopbackDevice(targetDevice);
   runCapture('adb', ['start-server'], REPO_ROOT, 20_000);
 
-  const initialPortState = inspectAdbPort(port);
-  if (initialPortState.listening && isBooted(deviceId)) {
-    console.log(`BlueStacks ready (${deviceId}, loopback-verified, warm session reused).`);
+  const warmPrimary = tryWarmSession(deviceId);
+  if (warmPrimary) {
+    const label = deviceId === MEMU_FALLBACK_DEVICE ? 'MEmu Player' : 'Android device';
+    console.log(`${label} ready (${deviceId}, loopback-verified, warm session reused).`);
     return deviceId;
+  }
+
+  if (!explicitDevice) {
+    const warmMemu = tryWarmSession(MEMU_FALLBACK_DEVICE);
+    if (warmMemu) {
+      console.log(
+        `MEmu Player ready (${warmMemu}, loopback-verified, warm session reused).`,
+      );
+      return warmMemu;
+    }
+  }
+
+  if (explicitDevice && deviceId !== DEFAULT_BLUESTACKS_DEVICE) {
+    throw new Error(
+      `Explicit Android device ${deviceId} is not listening or booted on loopback.`,
+    );
   }
 
   if (!isHdPlayerRunning()) {
@@ -245,22 +302,24 @@ async function ensureReady({ timeoutMs = 150_000 } = {}) {
 
 async function stopBlueStacks() {
   assertWindowsHost();
+  if (!isHdPlayerRunning()) {
+    console.log('BlueStacks (HD-Player.exe) is not running; nothing to stop.');
+    return;
+  }
+  try {
+    runCapture('taskkill', ['/IM', 'HD-Player.exe'], REPO_ROOT, 10_000);
+  } catch {
+    // Fall through to wait/force check.
+  }
+  const waitEnd = Date.now() + 15_000;
+  while (Date.now() < waitEnd && isHdPlayerRunning()) {
+    await sleep(1_000);
+  }
   if (isHdPlayerRunning()) {
     try {
-      runCapture('taskkill', ['/IM', 'HD-Player.exe'], REPO_ROOT, 10_000);
+      runCapture('taskkill', ['/IM', 'HD-Player.exe', '/F', '/T'], REPO_ROOT, 10_000);
     } catch {
-      // Fall through to wait/force check.
-    }
-    const waitEnd = Date.now() + 15_000;
-    while (Date.now() < waitEnd && isHdPlayerRunning()) {
-      await sleep(1_000);
-    }
-    if (isHdPlayerRunning()) {
-      try {
-        runCapture('taskkill', ['/IM', 'HD-Player.exe', '/F', '/T'], REPO_ROOT, 10_000);
-      } catch {
-        // Ignore if already exited.
-      }
+      // Ignore if already exited.
     }
   }
   console.log('BlueStacks (HD-Player) stopped.');
@@ -299,14 +358,15 @@ function runSmokeLifecycle(deviceId, fullAbi) {
 function printHelp() {
   console.log(`Usage: node tools/bluestacks-dev.mjs <command> [options]
 Commands:
-  ensure                 Start BlueStacks Pie64 if closed, verify loopback 127.0.0.1:5555, wait for boot
-  test [path]            Run flutter test on 127.0.0.1:5555 (--no-pub --reporter=expanded)
+  ensure                 Verify warm BlueStacks (127.0.0.1:5555) or MEmu (127.0.0.1:21503), or start BlueStacks Pie64
+  test [path]            Run flutter test on target loopback device (--no-pub --reporter=expanded)
   smoke                  Build android-x64 debug APK, install, cold start, force-stop, relaunch, 0-crash check
-  run                    Launch interactive flutter run on 127.0.0.1:5555 (--no-pub, supports hot reload)
-  stop                   Stop HD-Player.exe cleanly
+  run                    Launch interactive flutter run on target loopback device (--no-pub, supports hot reload)
+  stop                   Stop HD-Player.exe cleanly (never kills MEmu Player)
 
 Options:
-  --stop                 Stop BlueStacks after test/smoke finishes (default keeps it warm)
+  --device <host:port>   Explicit loopback ADB device (overrides AZYNC_ANDROID_DEVICE / AZYNC_BLUESTACKS_DEVICE)
+  --stop                 Stop BlueStacks (HD-Player.exe) after test/smoke finishes (default keeps it warm)
   --full-abi             Build all Android ABIs in smoke instead of android-x64 only
   --timeout-ms <ms>      Boot timeout in milliseconds (default: 150000)`);
 }
@@ -324,7 +384,7 @@ async function main() {
 
   let deviceId;
   try {
-    deviceId = await ensureReady({ timeoutMs: opts.timeoutMs });
+    deviceId = await ensureReady({ timeoutMs: opts.timeoutMs, device: opts.device });
     if (opts.command === 'ensure') {
       return;
     }

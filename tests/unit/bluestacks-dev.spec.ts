@@ -59,7 +59,35 @@ describe('tools/bluestacks-dev helpers', () => {
       timeoutMs: 150_000,
       testTarget: 'integration_test/custom_test.dart',
     });
+    expect(parseArgs(['ensure', '--device', '127.0.0.1:21503'])).toEqual({
+      command: 'ensure',
+      stopAfter: false,
+      fullAbi: false,
+      timeoutMs: 150_000,
+      testTarget: 'integration_test/app_test.dart',
+      device: '127.0.0.1:21503',
+    });
+    expect(() => parseArgs(['ensure', '--device', '192.168.1.50:21503'])).toThrow(
+      /Refusing non-loopback ADB device/,
+    );
+    expect(() => parseArgs(['ensure', '--device'])).toThrow(/Invalid --device/);
     expect(() => parseArgs(['smoke', '--bogus'])).toThrow(/Unknown option/);
     expect(() => parseArgs(['ensure', '--timeout-ms', '100'])).toThrow(/Invalid --timeout-ms/);
+  });
+
+  it('validates MEmu Player port 21503 loopback listeners', () => {
+    const sample = [
+      '  TCP    127.0.0.1:21503        0.0.0.0:0              LISTENING       22892',
+      '  TCP    127.0.0.1:21503        127.0.0.1:52255        ESTABLISHED     22892',
+    ].join('\n');
+    const listeners = parseNetstatListeners(sample, 21503);
+    expect(listeners).toEqual(['127.0.0.1']);
+    expect(validateListeningAddresses(listeners, 21503)).toEqual({
+      listening: true,
+      addresses: ['127.0.0.1'],
+    });
+    expect(() => validateListeningAddresses(['0.0.0.0'], 21503)).toThrow(
+      /Refusing unsafe ADB listener/,
+    );
   });
 });

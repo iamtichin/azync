@@ -60,7 +60,9 @@ class AzyncShellScaffold extends StatelessWidget {
                   final textScaler = MediaQuery.textScalerOf(context);
                   final labelStyle =
                       Theme.of(context).textTheme.labelSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0,
                           );
                   final textDirection = Directionality.of(context);
 
@@ -432,7 +434,9 @@ class _ShellNavItem extends StatelessWidget {
                 allowOverflow ? TextOverflow.visible : TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  fontSize: 11,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  letterSpacing: 0,
                   color: fg,
                 ),
           ),
@@ -524,7 +528,9 @@ class _CenterAgentNavItem extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0,
                       color: fg,
                     ),
               ),
