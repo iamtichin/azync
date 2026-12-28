@@ -18,7 +18,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent",
-    "status": "REVIEW",
+    "status": "DONE",
     "path": "docs/sprints/sprint-01/tasks/S01-01.md"
   },
   {
@@ -37,7 +37,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent",
-    "status": "REVIEW",
+    "status": "DONE",
     "path": "docs/sprints/sprint-01/tasks/S01-02.md"
   },
   {
@@ -60,7 +60,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent",
-    "status": "REVIEW",
+    "status": "DONE",
     "path": "docs/sprints/sprint-01/tasks/S01-03.md"
   },
   {
@@ -80,7 +80,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent (independent review)",
-    "status": "REVIEW",
+    "status": "DONE",
     "path": "docs/sprints/sprint-01/tasks/S01-04.md"
   },
   {
@@ -98,7 +98,7 @@
     ],
     "priority": "P1 conditional",
     "proposedOwner": "Active agent (triggered on Owner Space export)",
-    "status": "BLOCKED",
+    "status": "DONE",
     "path": "docs/sprints/sprint-01/tasks/S01-05.md"
   }
 ]

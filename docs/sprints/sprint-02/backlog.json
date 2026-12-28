@@ -1,0 +1,94 @@
+[
+  {
+    "id": "S02-01",
+    "phase": "02.1",
+    "title": "Backend Career Profile CRUD, completeness/staleness seams and DB-first Jobs Read + SavedJob API",
+    "dependencies": [
+      "S01-04",
+      "S01-05"
+    ],
+    "acceptance": [
+      "LP-02",
+      "LP-03",
+      "LP-08",
+      "LF-03",
+      "LF-04",
+      "LV-02",
+      "LV-05",
+      "LV-16",
+      "E2E-02",
+      "E2E-03"
+    ],
+    "priority": "P0",
+    "proposedOwner": "Active agent",
+    "status": "NOT_STARTED",
+    "path": "docs/sprints/sprint-02/tasks/S02-01.md"
+  },
+  {
+    "id": "S02-02",
+    "phase": "02.1",
+    "title": "Mobile live loopback networking config and adaptive Career Profile (LS-P01..P05) & Jobs Read (LS-J01..J02) UI shells",
+    "dependencies": [
+      "S01-04",
+      "S01-05"
+    ],
+    "acceptance": [
+      "LP-02",
+      "LP-03",
+      "LP-09",
+      "LF-03",
+      "LF-04",
+      "LV-02",
+      "LV-20",
+      "UI-01..13",
+      "A11Y-01..12"
+    ],
+    "priority": "P0",
+    "proposedOwner": "Active agent",
+    "status": "NOT_STARTED",
+    "path": "docs/sprints/sprint-02/tasks/S02-02.md"
+  },
+  {
+    "id": "S02-03",
+    "phase": "02.2",
+    "title": "Mobile-Backend Freezed contract sync and Profile (LS-P01..P05) + DB Jobs (LS-J01..J02) repository integration",
+    "dependencies": [
+      "S02-01",
+      "S02-02"
+    ],
+    "acceptance": [
+      "LP-02",
+      "LP-03",
+      "LP-08",
+      "LF-03",
+      "LF-04",
+      "LV-02",
+      "LV-16",
+      "LV-20"
+    ],
+    "priority": "P0",
+    "proposedOwner": "Active agent",
+    "status": "NOT_STARTED",
+    "path": "docs/sprints/sprint-02/tasks/S02-03.md"
+  },
+  {
+    "id": "S02-04",
+    "phase": "02.3",
+    "title": "Sprint 02 integrated acceptance (LV-02, LV-05, LV-16 seam), dual-OS goldens and live MuMu adb-reverse verification",
+    "dependencies": [
+      "S02-03"
+    ],
+    "acceptance": [
+      "LV-02",
+      "LV-05",
+      "LV-16",
+      "LV-20",
+      "E2E-02",
+      "E2E-03"
+    ],
+    "priority": "P0",
+    "proposedOwner": "Active agent (independent review)",
+    "status": "NOT_STARTED",
+    "path": "docs/sprints/sprint-02/tasks/S02-04.md"
+  }
+]

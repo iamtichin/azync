@@ -131,5 +131,19 @@ Example only: these tasks are not ready until their prerequisites are accepted, 
 ## 6. Secrets and provider setup — later
 No keys required for initial foundation. Owner creates scoped development/synthetic keys only when corresponding live PoC is approved, stores them outside source in ignored local environment or protected CI. No real personal data. Nghimmo synthetic-only. Firebase test project and email fake first. Exact budgets, source rights and production processors open. Do not purchase VPS until P09 benchmarks/cost and owner approval.
 
+### Local AI runtime (`D:\local-ai\`) and MuMu host API bridge (Sprint 02–03 dev/demo)
+For Sprint 02–03 local development and the `2027-01-18` assignment demo ([design spec](docs/superpowers/specs/2026-12-28-local-ai-layer-and-jan18-roadmap-design.md)):
+1. **Store binaries & weights on `D:` only (`D:\local-ai\`, never `C:`):** Place the official `llama.cpp` Windows CUDA `llama-server.exe` in `D:\local-ai\bin\` and `Qwen3-4B-Q4_K_M.gguf` (`~2.50 GB`) in `D:\local-ai\models\`. Never commit `.gguf` weights, binaries, or `.env` files to Git.
+2. **Start single-slot local GPU server (`GTX 1650 4GB` VRAM, loopback-only):**
+   ```powershell
+   D:\local-ai\bin\llama-server.exe -m D:\local-ai\models\Qwen3-4B-Q4_K_M.gguf --alias local-qwen3-4b --host 127.0.0.1 --port 8080 -ngl 99 -c 8192 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --jinja
+   ```
+   Set `AZYNC_AI_PROVIDER=local_llama_cpp` and `AZYNC_AI_BASE_URL=http://127.0.0.1:8080/v1` in ignored local `.env` (or switch `AZYNC_AI_PROVIDER` to `synthetic` [CI default], `nghimmo`, or `meta_muse`).
+3. **Bridge MuMu Player 12 (`127.0.0.1:16384`) to local NestJS API (`127.0.0.1:3000`) without disabling Windows Firewall:**
+   ```powershell
+   adb -s 127.0.0.1:16384 reverse tcp:3000 tcp:3000
+   ```
+   Then run `apps/mobile` with `--dart-define=AZYNC_API_BASE_URL=http://127.0.0.1:3000`.
+
 ## 7. Done with setup when
 Git initial docs commit exists, private remote verified, agents read AGENTS.md, S00-01 assigned, prerequisites reported. Later after first PR: CI executes real checks, owner reviews. Do not interpret setup as completed Sprint00.

@@ -1,5 +1,29 @@
 # Current Task
 
+## `LOCAL-AI-JAN18` — Sprint 01 Closed (`PR #60` `e3a9853`), Local-First AI Layer Specified & Sprints 02–03 Planned for Jan 18 Milestone — 2026-12-28T10:42+07:00 (Asia/Saigon)
+
+- **Owner Direction (`2026-12-28`):**
+  1. Merged Sprint 01 PR [`#60`](https://github.com/iamtichin/azync/pull/60) into `main` (`e3a9853`, `11/11` CI checks PASS; `"đã merge"`), closing Sprint 01 (`S01-01`–`S01-05` `DONE` / `ACCEPTED` in [owner-acceptance.md](../../poc-results/S01-04/owner-acceptance.md) and [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md)).
+  2. Approved incorporating the researched **Local-First AI Layer (`llama-server` + `Qwen3-4B-Q4_K_M` on `D:\local-ai\` / `GTX 1650 4GB` + `.env` Cloud fallback) & Two-Tier Public ATS/VN Discovery** into Azync's architecture, synchronizing canonical docs first, and setting up the re-sequenced **Sprint 02 + Sprint 03** roadmap to hit the **`2027-01-18` university assignment milestone** (*Live Auth + Editable User Profile + Populated Homepage `LS-H01` with AI-fetched & matched Jobs*).
+- **Branch & Invariants:** `docs/local-ai-and-sprint-02-03-replan` branched off `main` (`e3a9853`) in `D:\azync` (`0` product runtime/lockfile edits, `paidProviderCalls: 0`, pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched).
+- **Delivered Documentation & Sprint Setup:**
+  1. **Sprint 01 Phase 9 Closure:** [poc-results/S01-04/owner-acceptance.md](../../poc-results/S01-04/owner-acceptance.md), [sprint-01/EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md), and `Status: DONE` across `docs/sprints/sprint-01/{BACKLOG.md,backlog.json,backlog.csv,tasks/S01-01..05.md}`.
+  2. **Local-First AI & Jan-18 Architecture Spec:** [2026-12-28-local-ai-layer-and-jan18-roadmap-design.md](../superpowers/specs/2026-12-28-local-ai-layer-and-jan18-roadmap-design.md).
+  3. **Canonical Docs Synchronized:** [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md) (`LOCAL-AI-JAN18` scoping `O-03`/`O-04`/`O-14`), [BASELINE.md](../architecture/BASELINE.md), [DOMAIN_API.md](../contracts/DOMAIN_API.md), [INFRA.md](../operations/INFRA.md), [SETUP.md](../../SETUP.md), [SECURITY.md](../security/SECURITY.md), [QUALITY.md](../testing/QUALITY.md), [ACCEPTANCE.md](../testing/ACCEPTANCE.md) (`22` `LV` rows preserved), [PRODUCT_SEQUENCE.md](../sprints/PRODUCT_SEQUENCE.md), [SOURCE_MAP.md](../SOURCE_MAP.md), and [README.md](../../README.md).
+  4. **Sprint 02 (`28/12 – 05/01`) & Sprint 03 (`06/01 – 14/01` + `15/01–17/01` Buffer -> `18/01` Milestone) Suites & TDD Plans:**
+     - [sprint-02/BACKLOG.md](../sprints/sprint-02/BACKLOG.md), [sprint-02/DEPENDENCIES.md](../sprints/sprint-02/DEPENDENCIES.md), [sprint-02/EXIT_GATE.md](../sprints/sprint-02/EXIT_GATE.md), `backlog.{json,csv}`, `tasks/S02-01..04.md`, and [2026-12-28-sprint-02-profile-jobs-live-wiring.md](../superpowers/plans/2026-12-28-sprint-02-profile-jobs-live-wiring.md).
+     - [sprint-03/BACKLOG.md](../sprints/sprint-03/BACKLOG.md), [sprint-03/DEPENDENCIES.md](../sprints/sprint-03/DEPENDENCIES.md), [sprint-03/EXIT_GATE.md](../sprints/sprint-03/EXIT_GATE.md), `backlog.{json,csv}`, `tasks/S03-01..04.md`, and [2026-12-28-sprint-03-local-ai-discovery-matching-home.md](../superpowers/plans/2026-12-28-sprint-03-local-ai-discovery-matching-home.md).
+
+### Phase checklist (`LOCAL-AI-JAN18` Doc Sync & Sprint 02–03 Planning)
+- [x] **1. Context recovery:** fast-forwarded `main` to `e3a9853` (`PR #60` merged), audited host hardware (`Ryzen 5 4600H`, `GTX 1650 4GB`, `15.36 GiB` RAM, `D:` `55.98 GiB` free), and inspected `@azync/{ai-runtime,job-discovery,browser-sandbox,cv-renderer,database}` + `apps/{api,mobile}` seams.
+- [x] **2. Planning & architecture spec:** authored [2026-12-28-local-ai-layer-and-jan18-roadmap-design.md](../superpowers/specs/2026-12-28-local-ai-layer-and-jan18-roadmap-design.md) and Sprint 02/03 TDD plans (`writing-plans` 5-point self-review complete).
+- [x] **3. Documentation sync & Sprint 01 closure:** recorded Sprint 01 Phase 9 acceptance (`PR #60`), synced 11 canonical repository docs, and initialized `docs/sprints/sprint-02/` (`S02-01`–`S02-04`) and `docs/sprints/sprint-03/` (`S03-01`–`S03-04`).
+- [x] **4. Testing & validators:** `validate_handoff.py`, `pnpm poc:validate`, `verify_archive.py`, Sprint 01/02/03 JSON/CSV DAG & Markdown link/anchor checks, `git diff --check`, and `gitleaks` verified.
+- [x] **5. Self-review:** `SELF_REVIEW` completed across spec, canonical docs, and Sprint 02–03 task cards (`0` broken links/anchors, `22` `LV` rows intact, `0` secrets, disjoint Wave `.1` tracks).
+- [ ] **6–9. Owner review & Sprint 02 execution kickoff:** owner reviews the synced docs & Sprint 02–03 plan on `docs/local-ai-and-sprint-02-03-replan`, merges/commits or authorizes launching **Sprint 02 Wave `02.1` (`S02-01` + `S02-02`)** via `/swarm`.
+
+---
+
 ## `DEV-MUMU` — Windows Android Emulator Locked to MuMu Player 12 (`6.8.24.0`, Android 15 / API 35) — 2026-12-28T08:15+07:00 (Asia/Saigon)
 
 - **Owner Decision (`2026-12-28`):** Selected **MuMu Player 12** (`MuMuPlayer 6.8.24.0` at `D:\MuMuPlayerGlobal`, Android 15 / API 35, `x86_64`, loopback `127.0.0.1:16384` and `127.0.0.1:5555`) as the primary active Windows Android development/test device for future sessions, superseding BlueStacks 5 `Pie64` and MEmu Player (`API 28`). Recorded in [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md) and [SETUP.md](../../SETUP.md#selected-windows-android-device-mumu-player-12); Sprint 01 tasks (`S01-01`–`S01-05`) remain **`Status: REVIEW`** awaiting owner Phase 9 exit review ([EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md)).
@@ -27,7 +51,7 @@
 - [x] **6. Independent review/remediation:** cold-context `verifier-9` verified `4/4` findings `RESOLVED` in Round 3 (`#380`) and recorded **`PASS`** (`0` unresolved findings) in [agent-review.md](../../poc-results/S01-04/agent-review.md).
 - [x] **7. Evidence validation:** reconciled [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md), [ACCEPTANCE.md](../testing/ACCEPTANCE.md), [QUALITY.md](../testing/QUALITY.md), validated `verify_archive.py`, `validate_handoff.py`, `pnpm poc:validate`, `git diff --check`, and `docker ps -a` (`0` leftover test/flutter containers).
 - [x] **8. Git checkpoint:** updated `docs/sprints/sprint-01/*` & `docs/execution/*` (`Status: REVIEW`) and committed locally on `feat/s01-space-remediation` (`0` unauthorized push/merge).
-- [ ] **9. Owner acceptance:** owner reviews Sprint 01 evidence ([EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md)) and approves push/merge + Sprint 02 entry.
+- [x] **9. Owner acceptance:** owner merged PR [`#60`](https://github.com/iamtichin/azync/pull/60) (`e3a9853`, `11/11` CI checks PASS, `2026-12-28`) accepting Sprint 01 ([owner-acceptance.md](../../poc-results/S01-04/owner-acceptance.md), [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md)).
 
 ---
 

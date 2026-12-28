@@ -84,3 +84,19 @@ Internet / Mobile
   - `8 vCPU / 16 GiB` remains the scale-up comparator if workload grows.
 - **Regression Thresholds (`O-13`):** `mixed` API `p95 < 250ms`, telemetry overhead `< 5%`, warm PDF render `< 5000ms` / cold isolated session `< 10000ms`.
 - **Procurement Gate (`REL-01`):** Provider/region selection, S3-compatible object storage rights, SMTP provider (`O-07`), and full cost budget (compute, backup, object storage/egress, domain, email, search, LLM, tax) require owner approval at `REL-01`.
+
+---
+
+## 7. Local-First AI Runtime & MuMu Loopback Bridge (Dev / Jan-18 Assignment Scope)
+
+Per [`LOCAL-AI-JAN18`](../decisions/OPEN_DECISIONS.md) and [2026-12-28-local-ai-layer-and-jan18-roadmap-design.md](../superpowers/specs/2026-12-28-local-ai-layer-and-jan18-roadmap-design.md), local Windows development and the `2027-01-18` assignment demo run a zero-cost, zero-egress local GPU inference process alongside Docker PostgreSQL `18.7` and MuMu Player 12:
+
+- **Storage & VRAM Budget (`AMD Ryzen 5 4600H` + `GTX 1650` `4GB` VRAM + `15.36 GiB` RAM):**
+  - Store `llama.cpp` CUDA binaries (`D:\local-ai\bin\llama-server.exe`) and GGUF weights (`D:\local-ai\models\Qwen3-4B-Q4_K_M.gguf`, `~2.50 GB`) **exclusively on `D:`** (`C:` has `< 15 GiB` free).
+  - Run single-slot quantized inference bound strictly to `127.0.0.1:8080` (`~2.95 GB / 4.00 GB` VRAM, `0` System RAM spill):
+    `D:\local-ai\bin\llama-server.exe -m D:\local-ai\models\Qwen3-4B-Q4_K_M.gguf --alias local-qwen3-4b --host 127.0.0.1 --port 8080 -ngl 99 -c 8192 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --jinja`
+  - Keep `discovery-sandbox` Chromium on-demand only (never an always-on headless browser daemon) while Docker Desktop + MuMu Player 12 + `llama-server` share host memory.
+- **MuMu Player 12 <-> Host API Loopback Forwarding:**
+  - Keep NestJS API bound to `127.0.0.1:3000` (no `0.0.0.0` LAN exposure, `Public` Windows Firewall enabled) and bridge MuMu Player 12 over ADB loopback:
+    `adb -s 127.0.0.1:16384 reverse tcp:3000 tcp:3000`
+- **CI Separation:** GitHub Actions Linux CI never downloads `.gguf` weights or starts `llama-server`; CI defaults to `AZYNC_AI_PROVIDER=synthetic` (`paidProviderCalls: 0`).
