@@ -17,7 +17,7 @@ When the human owner starts a turn with `/swarm <task or goal>`, the active Anti
 |---|---|---|---|---|---|
 | **Coordinator** | `coordinator` | Active UI model (recommended: `Gemini 4 Hydrogen (High)`) | `Gemini 4 Carbon (High)` | Host (`D:\azync`) | Intake, decomposition, shared files, merge/reconcile, final owner handoff |
 | **Narrator & Monitor** | `narrator`, `monitor` | Omit `model` (inherits Coordinator model per `native_swarm`) | Coordinator fallback | `inherit` | Swarm UI Overview (`view.json`) & 3-minute stall watchdog |
-| **Code Worker (Mobile / BlueStacks)** | `mobile-worker`, `s00-XX-mobile` | `Gemini 4 Hydrogen (Medium)` | `Gemini 4 Hydrogen (Low)` -> `Gemini 4 Carbon (Medium)` | `inherit` (max 1 mobile author in `D:\azync` to reuse `apps/mobile/build/` cache) | Flutter implementation, unit/widget tests, `pnpm mobile:bs:{test,smoke}` |
+| **Code Worker (Mobile / Android)** | `mobile-worker`, `s00-XX-mobile` | `Gemini 4 Hydrogen (Medium)` | `Gemini 4 Hydrogen (Low)` -> `Gemini 4 Carbon (Medium)` | `inherit` (max 1 mobile author in `D:\azync` to reuse `apps/mobile/build/` cache) | Flutter implementation, unit/widget tests, `pnpm mobile:bs:{test,smoke} -- --device 127.0.0.1:16384` (MuMu Player 12) |
 | **Code Worker (Backend / Infra / Task)** | `backend-worker`, `s00-XX-worker` | `Gemini 4 Hydrogen (Medium)` | `Gemini 4 Hydrogen (Low)` -> `Gemini 4 Carbon (Medium)` *(escalate to `Hydrogen (High)` only if stuck after 2 fix rounds)* | `share` or `branch` (when running in parallel with another author) | NestJS/TS packages, Dockerfiles, scripts, integration tests |
 | **Independent Verifier / Reviewer** | `verifier` | `Gemini 4 Carbon (High)` *(distinct model family from `Hydrogen (Medium)` implementers)* | `Gemini 4 Hydrogen (High)` -> `Gemini 4 Neon (High)` | `inherit` (read-only code inspection + verification checks) | Cold-context `ponytail-review` (correctness -> safety -> scale -> risky tests -> speed -> lean), rerun commands, write findings |
 | **Research / Docs / Sync** | `researcher`, `docs` | `Gemini 4 Hydrogen (Low)` | `Gemini 4 Hydrogen (Medium)` -> `Gemini 4 Carbon (Low)` | `inherit` | Codebase discovery, evidence/log formatting, status synchronization |
@@ -40,7 +40,7 @@ When the human owner starts a turn with `/swarm <task or goal>`, the active Anti
 3. **Workspace hygiene & safe `kill`:**
    - Give parallel code authors `workspace: "share"` (working copy sharing `.git`) or `"branch"` (isolated clone), except at most one mobile worker staying on `"inherit"` in `D:\azync` to preserve the warm Android Gradle/`apps/mobile/build/` cache.
    - `kill` permanently deletes a worker's `share`/`branch` workspace: **always verify its commits/changes are merged or cherry-picked into the target task branch before calling `kill`**. Never use `kill` as a pause (`waiting` costs 0 tokens).
-4. **15.4 GB Host RAM Serialization:** Do not run heavy Docker Compose / Testcontainers integration suites and BlueStacks 5 (`Pie64`) simultaneously across parallel workers. Sequence heavy runs via `@mention` handoffs on the board.
+4. **15.4 GB Host RAM Serialization:** Do not run heavy Docker Compose / Testcontainers integration suites and the Windows Android emulator (MuMu Player 12 / BlueStacks 5 / MEmu) simultaneously across parallel workers. Sequence heavy runs via `@mention` handoffs on the board.
 
 ---
 

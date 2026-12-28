@@ -6,7 +6,7 @@
 
 ## 1. Monorepo, Local Dev & Worktree Topology
 
-- **Hybrid Toolchain:** Native Flutter/Android SDK (`Flutter 3.47.7` / `Dart ^3.13.5` + Windows BlueStacks 5 `Pie64`) alongside Docker Compose V2 infrastructure (`postgres:18.7`, isolated browser/PDF sandboxes) and optional native API/worker hot reload (`pnpm` workspace with `Node 24.18.0` / `pnpm@11.7.0`).
+- **Hybrid Toolchain:** Native Flutter/Android SDK (`Flutter 3.47.7` / `Dart ^3.13.5` + Windows **MuMu Player 12** Android 15 / API 35, superseding BlueStacks 5 `Pie64` / MEmu on `2026-12-28`) alongside Docker Compose V2 infrastructure (`postgres:18.7`, isolated browser/PDF sandboxes) and optional native API/worker hot reload (`pnpm` workspace with `Node 24.18.0` / `pnpm@11.7.0`).
 - **Worktree Isolation:** Separate Compose project names, ports, PostgreSQL volumes, network names, and fixture seeds per worktree (`infra/scripts/worktree-env.mjs`, `compose-ctl.mjs`). Never share DB volumes across worktrees or run destructive reset commands without a verified synthetic target.
 - **Compose Profiles (`infra/docker/`):**
   - `compose.base.yml`: Base PostgreSQL `18.7` service and private bridge network.

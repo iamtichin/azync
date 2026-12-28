@@ -101,4 +101,4 @@ The `wireframe-v2.1.html` prototype contains intentional mock shortcuts that MUS
   - Responsive across `320 / 360 / 393 / 430` widths and `default / large / max` OS text scaling without overflow.
   - Reduce Motion & solid glass fallback verified.
   - OS-keyed goldens (`_windows.png`, `_linux.png`) pinned to Flutter SDK/fonts/DPR/OS and human-reviewed from implemented widgets (never HTML pixels).
-  - Android runtime verified on BlueStacks 5 (`Pie64`); iOS adaptive rules verified in widget tests without claiming physical iOS/macOS execution.
+  - Android runtime verified on **MuMu Player 12** (`6.8.24.0`, Android 15 / API 35; selected `2026-12-28`, superseding BlueStacks 5 `Pie64` & MEmu `API 28`); iOS adaptive rules verified in widget tests without claiming physical iOS/macOS execution.

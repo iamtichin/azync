@@ -13,6 +13,9 @@ paths = [
   '''^tests/security/s00-18-benchmark-boundary\.spec\.ts$''',
   '''^tests/resilience/s00-19-drill-runner\.ts$''',
   '''^tests/resilience/s00-19-backup-recovery\.spec\.ts$''',
+  '''^packages/contracts/src/contracts\.spec\.ts$''',
+  '''^tests/security/s01-01-entry-onboarding-boundary\.spec\.ts$''',
+  '''^docs/sprints/sprint-00/tasks/S00-03\.md$''',
 ]
 regexTarget = "secret"
 regexes = [
@@ -21,4 +24,5 @@ regexes = [
   '''^(tok_fcm_synthetic_123456|tok_valid_123456|tok_revoked_123456)$''',
   '''^ghp_123456789012345678901234$''',
   '''^(dedup-notif-s19-1|idem-reconcile-s19-1)$''',
+  '''^(tok_synthetic_valid_123456|synth_verif_tok_1234|Gitleaks/OSV)$''',
 ]

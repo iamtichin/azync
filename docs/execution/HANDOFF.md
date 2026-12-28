@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## `DEV-MUMU` Owner Emulator Selection & Doc Sync (`2026-12-28T08:15+07:00`, Asia/Saigon)
+
+1. **Selected Windows Android Device:** Owner locked **MuMu Player 12** (`"tôi chốt dùng mumu player nhé"`, `MuMuPlayer 6.8.24.0` at `D:\MuMuPlayerGlobal`, Android 15 / API 35, `x86_64`, `SM-A5560`) as the active local Windows Android development/test device for future sessions, superseding BlueStacks 5 `Pie64` and MEmu Player (`9.5.9.0`, `API 28`).
+2. **Synchronized canonical docs:** `README.md`, `SETUP.md` (`#selected-windows-android-device-mumu-player-12`, preserving `#selected-windows-android-device-bluestacks-5` & `#selected-windows-android-device-ldplayer-9` anchors), `docs/decisions/OPEN_DECISIONS.md`, `docs/architecture/BASELINE.md`, `docs/design/{DESIGN_HANDOFF,ACCESSIBILITY_AND_LOCALIZATION}.md`, `docs/engineering/SWARM_PLAYBOOK.md`, `docs/operations/INFRA.md`, `docs/testing/{QUALITY,ACCEPTANCE}.md`, and `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md` (`0` code/dependency changes; `tools/bluestacks-dev.mjs` untouched and works via `--device 127.0.0.1:16384` or warm `127.0.0.1:5555`).
+3. **Verified checks on MuMu (`127.0.0.1:16384`):** Docker Desktop `29.9.3` / WSL 2 (`HypervisorPresent=True`) intact, `Public` Windows Firewall enabled, strictly loopback listeners (`127.0.0.1:{16384,7555,5555}`), `pnpm mobile:bs:ensure` (`127.0.0.1:16384` + `127.0.0.1:5555`), `pnpm mobile:bs:smoke -- --device 127.0.0.1:16384` (`0` crashes), `pnpm mobile:bs:test -- --device 127.0.0.1:16384` (`1/1` PASS with `_DeniedPermissionBridge` + `_SyntheticS01Backend`; non-mocked `API 33+` `POST_NOTIFICATIONS` OS dialog & manual TalkBack remain pre-`REL-01`), plus operational rule to run one emulator at a time and reset `adb kill-server` -> `adb start-server` (`D:\Android\Sdk\platform-tools\adb.exe` on `5037`) if switching emulators.
+4. **Exact next action:** Owner reviews [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md) and Sprint 01 changes + doc sync on `feat/s01-space-remediation`, authorizes push/PR merge to `main`, and approves Sprint 02 entry (`Career Profile and Jobs DB feed`). Future sessions should test mobile changes against MuMu Player 12 (`--device 127.0.0.1:16384` or warm `127.0.0.1:5555`).
+
+---
+
 ## `S01-04` & All Sprint 01 Deliverables Complete (`REVIEW` / Ready for Owner Exit Review) — 2026-12-27T15:38+07:00 (Asia/Saigon)
 
 1. **Current task IDs and lifecycle phase:** **`S01-04`** (Wave `01.3` atop `336deba` on `feat/s01-space-remediation`): **Phases 1–8 complete (`Status: REVIEW`, cold-context `verifier-9` Round 3 `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings after closing `IR-S01-04-01`..`IR-S01-04-04`)**. All Sprint 01 tasks (`S01-01`, `S01-02`, `S01-05` + `S01-05.2`, `S01-03`, `S01-04`) are now in **`REVIEW`** awaiting Phase 9 human owner signoff on [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md).

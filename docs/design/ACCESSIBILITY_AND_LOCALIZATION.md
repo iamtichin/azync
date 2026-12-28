@@ -65,6 +65,6 @@ Reference standard: **WCAG 2.2 AA** combined with Apple HIG Accessibility and An
 
 - Automated widget/contrast/layout checks (`320 / 360 / 393 / 430` widths, `1.0x / 1.3x / 1.6x` text scales, Light & AMOLED Dark, Reduce Motion) are **necessary but not sufficient** for `A11Y-01..12` sign-off; manual TalkBack verification on Android is required before `REL-01`.
 - **Honest Device Matrix (`S00-01` / `S00-21` / `S01-05`):**
-  - **Android Runtime:** Verified on Windows 11 x64 + BlueStacks 5 (`Pie64`, Android 9 / API 28), plus Linux CI (`ubuntu-latest`) widget/golden tests (`API 33+` `POST_NOTIFICATIONS` runtime dialog & physical TalkBack carried to pre-`REL-01`).
+  - **Android Runtime:** Verified on Windows 11 x64 + **MuMu Player 12** (`6.8.24.0`, Android 15 / API 35; selected `2026-12-28`, superseding BlueStacks 5 `Pie64` / MEmu `API 28`), plus Linux CI (`ubuntu-latest`) widget/golden tests (non-mocked `API 33+` `POST_NOTIFICATIONS` OS runtime dialog & manual TalkBack verification remain carried to pre-`REL-01`).
   - **iOS Adaptive Fidelity:** Verified via Flutter `TargetPlatform.iOS` widget & Cupertino control tests on Windows/Linux CI; **never claim physical iOS/macOS runtime testing** unless an Apple host/device is added.
   - **WCAG 2.2 AA:** Treated as a reference engineering standard, not a third-party certification claim.

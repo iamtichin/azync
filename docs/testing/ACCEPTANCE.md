@@ -39,7 +39,7 @@ Source authority: Space [Page 36 Lean MVP Scope](../sources/ai-career-agent-rese
 
 ## 2. End-to-End Acceptance Groups (`E2E-01`–`E2E-10`)
 
-Derived from Page 08 Step 14 & Page 42. All E2E flows use synthetic/fake providers by default, deployment-like Compose, Android emulator/BlueStacks/real devices, controlled clock/barriers/bounded polling (no arbitrary sleeps), and assert canonical PostgreSQL state plus absence of forbidden side effects.
+Derived from Page 08 Step 14 & Page 42. All E2E flows use synthetic/fake providers by default, deployment-like Compose, Android emulator (**MuMu Player 12** `127.0.0.1:16384`, fallback BlueStacks/MEmu)/real devices, controlled clock/barriers/bounded polling (no arbitrary sleeps), and assert canonical PostgreSQL state plus absence of forbidden side effects.
 
 | Group | Scope & Flow Mapping | Key Assertions & Negative Cases | Mapped `LV` |
 |---|---|---|---|

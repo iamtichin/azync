@@ -1,5 +1,12 @@
 # Current Task
 
+## `DEV-MUMU` — Windows Android Emulator Locked to MuMu Player 12 (`6.8.24.0`, Android 15 / API 35) — 2026-12-28T08:15+07:00 (Asia/Saigon)
+
+- **Owner Decision (`2026-12-28`):** Selected **MuMu Player 12** (`MuMuPlayer 6.8.24.0` at `D:\MuMuPlayerGlobal`, Android 15 / API 35, `x86_64`, loopback `127.0.0.1:16384` and `127.0.0.1:5555`) as the primary active Windows Android development/test device for future sessions, superseding BlueStacks 5 `Pie64` and MEmu Player (`API 28`). Recorded in [OPEN_DECISIONS.md](../decisions/OPEN_DECISIONS.md) and [SETUP.md](../../SETUP.md#selected-windows-android-device-mumu-player-12); Sprint 01 tasks (`S01-01`–`S01-05`) remain **`Status: REVIEW`** awaiting owner Phase 9 exit review ([EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md)).
+- **Operational Guardrails for Future Agents:** Keep only one emulator running (`MuMuNxDevice.exe` also binds `127.0.0.1:5555`), run `adb kill-server` -> `adb start-server` if another emulator's `adb.exe` holds port `5037`, use `--device 127.0.0.1:16384` (or warm `127.0.0.1:5555`) with `pnpm mobile:bs:{ensure,smoke,test,run}`, keep `Public` Windows Firewall enabled, and keep non-mocked `API 33+` OS `POST_NOTIFICATIONS` dialog & TalkBack checks explicitly tracked until verified without `_DeniedPermissionBridge`.
+
+---
+
 ## S01-04 — Sprint 01 Integrated Acceptance (`LV-01`, `LV-20`, `LV-21`), Dual-OS Goldens & MEmu Android Verification — 2026-12-27T15:38+07:00 (Asia/Saigon)
 
 - **Task:** Completed Sprint 01 Wave `01.3` **`S01-04`** atop `336deba` on `feat/s01-space-remediation` per [S01-04.md](../sprints/sprint-01/tasks/S01-04.md), Task 4 of [2026-12-17-sprint-01-entry-session-onboarding.md](../superpowers/plans/2026-12-17-sprint-01-entry-session-onboarding.md), and [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md). Executed Android runtime checks on owner's running **MEmu Player (`G011A`, `127.0.0.1:21503`, Android 9 / API 28, `android-x64`)**.
