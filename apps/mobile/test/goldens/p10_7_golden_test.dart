@@ -24,7 +24,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final router = createAppRouter(initialLocation: '/today');
+    final router = createAppRouter(initialLocation: '/home');
     await tester.pumpWidget(
       ProviderScope(
         overrides: <Override>[
@@ -38,6 +38,13 @@ void main() {
         ),
       ),
     );
+    await tester.runAsync(() async {
+      final element = tester.element(find.byType(AzyncApp));
+      await precacheImage(
+        const AssetImage('assets/brand/agent_robot_mascot.png'),
+        element,
+      );
+    });
     await tester.pumpAndSettle();
 
     await expectLater(
@@ -52,7 +59,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final router = createAppRouter(initialLocation: '/today');
+    final router = createAppRouter(initialLocation: '/home');
     await tester.pumpWidget(
       ProviderScope(
         overrides: <Override>[
@@ -66,6 +73,13 @@ void main() {
         ),
       ),
     );
+    await tester.runAsync(() async {
+      final element = tester.element(find.byType(AzyncApp));
+      await precacheImage(
+        const AssetImage('assets/brand/agent_robot_mascot.png'),
+        element,
+      );
+    });
     await tester.pumpAndSettle();
 
     await expectLater(

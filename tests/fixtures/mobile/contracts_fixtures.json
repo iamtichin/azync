@@ -69,5 +69,42 @@
   "malformedTaskSnapshotMissingRequired": {
     "taskId": "task_syn_bad",
     "state": "running"
+  },
+  "meProfileSample": {
+    "userId": "usr_syn_001",
+    "accountId": "acct_syn_001",
+    "accountEpoch": 1,
+    "email": "alpha.synthetic@example.invalid",
+    "emailVerified": true,
+    "displayName": "Alpha Synthetic",
+    "role": "member",
+    "onboarding": {
+      "currentStep": "E03B",
+      "isCompleted": false,
+      "completedAt": null,
+      "skippedSteps": [],
+      "careerGoal": {
+        "targetRole": "Flutter Developer Intern",
+        "level": "intern",
+        "location": "TP. Hồ Chí Minh"
+      },
+      "careerContext": null,
+      "agentDraft": null,
+      "notificationChoice": "unset",
+      "version": 1,
+      "updatedAt": "2026-12-26T00:00:00.000Z"
+    }
+  },
+  "patchOnboardingSample": {
+    "nextStep": "E03E",
+    "markSkippedStep": "E03D",
+    "agentDraft": {
+      "targetRole": "Backend Engineer",
+      "location": "TP. Hồ Chí Minh",
+      "level": "fresher",
+      "preferredDailyTime": "08:30",
+      "scheduleConsentDraft": true
+    },
+    "expectedVersion": 2
   }
 }

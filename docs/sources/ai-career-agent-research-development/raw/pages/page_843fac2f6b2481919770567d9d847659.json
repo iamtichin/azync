@@ -1,0 +1,230 @@
+{
+  "metadata": {
+    "page_id": "page_843fac2f6b2481919770567d9d847659",
+    "layout": "document",
+    "symbol": null,
+    "title": "38 Azync Master Wireframe Specification and Review",
+    "preview": "**Wireframe v1.0 — delegated design baseline.** Mid-fidelity, Vietnamese, Android-first; iOS adaptive design retained. Source: [37 Lean IA and Screen Inventory](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd), [36 Lean MVP]",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV84NDNmYWMyZjZiMjQ4MTkxOTc3MDU2N2Q5ZDg0NzY1OQ_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_843fac2f6b2481919770567d9d847659",
+    "position": 1392608617632768,
+    "created_at": "2026-11-27T14:44:07.353864Z",
+    "updated_at": "2026-11-27T14:56:11.931851Z",
+    "deleted_at": null,
+    "current_sequence": 2,
+    "projection_through_sequence": 2,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "38 Azync Master Wireframe Specification and Review",
+    "title_hash": "4917a20a61c3effa9b223a6369502d8e01a7421118d318be489f370aa80149b9",
+    "blocks": [
+      {
+        "id": "9695a9c6-64cd-47db-a52e-b91bfca24e1f",
+        "kind": "markdown",
+        "markdown": "**Wireframe v1.0 — delegated design baseline.** Mid-fidelity, Vietnamese, Android-first; iOS adaptive design retained. Source: [37 Lean IA and Screen Inventory](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd), [36 Lean MVP](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579), [14 Tokens](https://chatgpt.com/space/page_bcf20becfb30819187bd30f06ed461ab), [15 Components](https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4). 27 screen families; no new product features. Review below is design walkthrough, not user/device testing.",
+        "hash": "1efeeaff7847364d7f7d2744516eb6d498bece819856c9906f0ed793de4739e3",
+        "metadata": {}
+      },
+      {
+        "id": "a21dd884-03ec-4d1a-b3ab-ad19dc293371",
+        "kind": "markdown",
+        "markdown": "# Step 01 Foundation",
+        "hash": "406e17cad5d9dd5e4a08c1cdbb576818445a48992f9c208a2e8200ea1da56aed",
+        "metadata": {}
+      },
+      {
+        "id": "13518ed1-cf39-4a63-beb6-3dae49f77dc1",
+        "kind": "markdown",
+        "markdown": "393 logical reference, 320/360/430 checks; 4-column flexible grid with 12 gutter, margins 16/20/24 by token breakpoints. Single-column reading by default. Context-aware density, sticky CTA only when it does not obscure content. Mid-fidelity grayscale, realistic Vietnamese content, no final brand assets. Review: 320 width and large text require wrapping/stacking, no fixed content heights. Four patterns Root/Detail/Focused Task/Conversation.",
+        "hash": "01d628a3088c274576229d9e4083069ba1f8cb014005939056a1d9f337f28cd0",
+        "metadata": {}
+      },
+      {
+        "id": "9318577d-4be4-4c58-a889-7bcb003dbe88",
+        "kind": "markdown",
+        "markdown": "# Step 02 App Shell",
+        "hash": "e2fa8d739664d56f471a36c1ffaf84bd3db2eb91e46b3cea476734cbbba4462d",
+        "metadata": {}
+      },
+      {
+        "id": "dfa0c528-f800-438a-ba1d-a4ab8a67ca85",
+        "kind": "markdown",
+        "markdown": "Five destinations Home/Jobs/Agent/Workspace/Profile. Floating Agent 64, glyph 28, overlap 24 proposed; opens chat not run. Separate tab stacks, selected text/icon/indicator; hide nav for focused tasks and keyboard, preserve origin/back/drafts. Job Detail may retain nav if CTA fits; otherwise focus layout. Native safe areas and back; Android 48dp/iOS 44pt. Review: no sixth tab, no overlap between composer/CTA/nav; large text fallback retains all five accessible destinations. Agent icon placeholder until approved production asset.",
+        "hash": "b6880027d9224767342469a7e4c8fc9b1c40f4a207ba007ef0abf6efb5105dc1",
+        "metadata": {}
+      },
+      {
+        "id": "48930085-77fc-40e6-bebe-ee6ae7c52e26",
+        "kind": "markdown",
+        "markdown": "# Step 03 Authentication and Onboarding",
+        "hash": "c21f7c58e211f4317707bc2e7ea6fdaff96aaaf1dfa48bb2e5be9cb84f0985a9",
+        "metadata": {}
+      },
+      {
+        "id": "e3108d90-80d3-4ce6-8049-047392657aef",
+        "kind": "markdown",
+        "markdown": "LS-E01: title → email/password labeled fields → sign in → recovery/register. LS-E02: register → verification instruction/resend/change email → verified continuation. LS-E04: reset request generic response → valid link/reset → sign in; expired link retry. LS-E03: welcome/value → optional goal/skills → Agent setup or later → Home. Notification permission explained separately. Restore session/deep link after gates. Review: no Guest/Google login; skip optional fields, no AI or schedule enabled automatically; keyboard/error focus, generic auth errors, preserve nonsecret inputs; do not retain password in drafts.",
+        "hash": "98f7f2db90c005a54c4d0392b26a7aab6729b9db2faeba117867500dbcefea53",
+        "metadata": {}
+      },
+      {
+        "id": "e1082d34-afea-4c1a-bf25-197fcb578351",
+        "kind": "markdown",
+        "markdown": "**Onboarding đã được người dùng chấp thuận (27/11/2026):** E03 gồm sáu artboard: Welcome → Career Goal → Career Context → Meet your Agent → Notifications → Ready to go. Goal, Context, Agent setup và Notifications có thể bỏ qua. Agent setup quay lại Notifications sau khi hoàn tất hoặc bỏ qua; chỉ bật lịch khi đồng ý rõ ràng. Từ chối push vẫn nhận thông báo in-app. Giữ nguyên 27 screen families; Master Wireframe v2.1 có 35 artboard (27 chính + 8 biến thể). Không giới hạn mỗi family ở một artboard.",
+        "hash": "57df139bd08bf6a4c617823523a9223820ad5e8b47cd2f927960726b9037f306",
+        "metadata": {}
+      },
+      {
+        "id": "bf858322-b9b0-4ea7-bc8e-213039d25a35",
+        "kind": "markdown",
+        "markdown": "# Step 04 Home",
+        "hash": "4a97633124f4cbaf1c80a9414d670431d34ad5001836bb4a4f26189fa74766f3",
+        "metadata": {}
+      },
+      {
+        "id": "44d4932c-aa3d-419d-95f0-b4f83c439956",
+        "kind": "markdown",
+        "markdown": "LS-H01: greeting → Agent status and latest actual outcome → new opportunities summary (limited preview) → quick create CV / Jobs → profile completion if relevant. Notification bell opens LS-N01. Agent inactive shows setup; active shows next schedule and last run; partial/failure distinct from zero new jobs. Review: no duplicate Jobs feed, no fabricated counts, no automatic search on refresh. Notification deep links check auth and target, fallback to history/Jobs.",
+        "hash": "d3b784b9ec8ebd7a93df413a3971eb3ac09684839cc62c1f63d19fda87e9dcf2",
+        "metadata": {}
+      },
+      {
+        "id": "6ec9b6e3-f535-4b09-a8d8-49d3e81255c3",
+        "kind": "markdown",
+        "markdown": "# Step 05 Jobs",
+        "hash": "ce140fc4106f8c42e9e02cee9549f98de2266159fb8d5d8bad0a11e78ff45d4b",
+        "metadata": {}
+      },
+      {
+        "id": "70bdbf6d-f43d-4c47-ba9b-698f836ec315",
+        "kind": "markdown",
+        "markdown": "LS-J01: title → search shared DB → filter chips and sheet (role/location/level/work mode) → result count → job cards title/company/location/status/match/save. Empty search clear filters; loading preserves existing results; no external search on refresh. LS-J02: identity → source availability/date → match High/Medium/Low or insufficient evidence → requirements → skill gap/evidence → full JD if allowed → source provenance. Save, prepare kit, open original source. Review: unknown != gap, no percentages, expired/unverified visible, external opening never marks Applied. Manual URL optional LF-17 excluded from core prototype.",
+        "hash": "7902024bd92163fd3a8308eb6aab7bfe2ab3af2ad8808f4a06f066b3f8220860",
+        "metadata": {}
+      },
+      {
+        "id": "1f1ab12d-993a-4b7d-948c-6fab830a984a",
+        "kind": "markdown",
+        "markdown": "# Step 06 Agent",
+        "hash": "e5bc2d233bf02168287d25901d283c4427ab9938834850159d1e965b4669b9a2",
+        "metadata": {}
+      },
+      {
+        "id": "31534b51-ba77-41af-a90f-a4675f71516b",
+        "kind": "markdown",
+        "markdown": "LS-A01: history/new chat/management → contextual task label → content-first Agent response, user bubble → result cards/approval → composer. LS-A02: history list/reopen/delete confirmation. LS-A03: permission/status, next daily run, Run Now, Pause/Resume, usage, history. LS-A04: criteria role/location/level/work mode/skills, daily time, scope review, explicit authorization. LS-A05: run list status/date/count; LS-A06: real stages/source/result/error, retry if authorized. Review: pause future schedule not manual; revoke blocks new access/commit; no fake progress/ETA, no raw logs or auto apply. Chat and execution history separate. Approval revalidates scope and quota.",
+        "hash": "f43b0b67d6d2fcd0acecbb9454165bc10eb8c718a36d49aac3db292b4084da5c",
+        "metadata": {}
+      },
+      {
+        "id": "b35cb273-58a1-45db-8e1c-95878ae2eb5d",
+        "kind": "markdown",
+        "markdown": "# Step 07 Adaptive CV",
+        "hash": "8403c59dedb7297dd6cdb11bee9380552a6d1cb1a024c1a3b7cbde81a29bbef0",
+        "metadata": {}
+      },
+      {
+        "id": "48ac0a75-8234-45e7-a003-2adecb878cde",
+        "kind": "markdown",
+        "markdown": "LS-W01: Workspace groups CV Library/Kits/Tracker, common quota, create, saved CV cards. LS-W02: choose one of two fixed templates → capacity check → manual or AI reuse Profile → review context/approve AI → adaptive questions only for missing relevant data → answer/skip/correct/stop/manual → candidate. Example A sufficient profile skips questions; example B asks project contribution then optionally tools based on answer; no fixed questionnaire. LS-W03: editable content sections, preview, save/export, overwrite/delete confirmation. Review: no forced experience, no invented metrics, no silent Profile update, preserve answers on invalid schema/manual fallback, saved CV unchanged on Profile edits. 5 slots illustrative pending exact quota; no payment.",
+        "hash": "11011275465548c665729d8941c008ea6b0debc2e956e170b1f1bdf012e10f35",
+        "metadata": {}
+      },
+      {
+        "id": "f7ee75e9-1e9b-4c02-8c0b-b558c66e8e2c",
+        "kind": "markdown",
+        "markdown": "# Step 08 Kit and Tracker",
+        "hash": "134a527ccf47a342b22d76a5744d281b89acb893d94b2971966e1c6c473a18be",
+        "metadata": {}
+      },
+      {
+        "id": "2d7800a4-5b1c-45e9-9aa8-ef03222cdd35",
+        "kind": "markdown",
+        "markdown": "LS-W04: job-linked kits list and empty. LS-W05: selected JD/context → exact approval and capacity → shared CV flow → review five deliverables CV/cover letter/application email/checklist/skill gap → save/copy/export/open source. LS-W06: Saved/Applied groups with canonical saved state; explicit mark Applied only after user confirms actual submission. LS-W07: actual date/doc references, status/history; unknown allowed. Review: opening source/copying never changes status; can apply without kit; no send/submit/login external, no invented attachment. Correction/retention policy TBD; no Kanban.",
+        "hash": "ec69fa285b64f09b75c3e1ec5f0aad874bacd3668f3464e17f7c1fff73854dfe",
+        "metadata": {}
+      },
+      {
+        "id": "0a94373a-d295-4591-a693-136a960171c4",
+        "kind": "markdown",
+        "markdown": "# Step 09 Profile and Settings",
+        "hash": "729517b86da7621f951a920b2d881b3525de99a5b6418d1751cb5aa5fee0dbad",
+        "metadata": {}
+      },
+      {
+        "id": "c5ac7f25-e376-49fc-be87-807e89a5b38b",
+        "kind": "markdown",
+        "markdown": "LS-P01: goal and completeness checklist → basics/skills/projects/experience → Agent shortcut/settings. LS-P02: contact separate from login, one goal, education/links, save. LS-P03: skills list/add/edit/evidence links. LS-P04: project list/detail/edit contribution/tech/links. LS-P05: experience list/detail/edit optional, empty allowed. LS-P06: account, system/light/dark, VI, push, privacy/consent/deletion, signout. Review: explicit save and unsaved guard, impact warning on evidence deletion, no silent Agent criteria sync, no saved CV mutation; signout alone not pause, deletion revokes access. No paid plans.",
+        "hash": "2c952801f4cacdac1f964866f7ffa7c43974511181908fcd9a133acc4be04db2",
+        "metadata": {}
+      },
+      {
+        "id": "1246bf29-a33d-465a-aa80-dfdb435d1a48",
+        "kind": "markdown",
+        "markdown": "# Step 10 Shared states and surfaces",
+        "hash": "3819015b280c9c7b68bbee610e6dea18c0a097dc8e4b2da86c13a833c9e01af4",
+        "metadata": {}
+      },
+      {
+        "id": "646d2388-3b9c-4e7a-9d3c-2899424c71ce",
+        "kind": "markdown",
+        "markdown": "LS-N01: run notifications including zero/partial/failure, read/unread, safe deep links; push denied still in-app. Shared states: loading/skeleton, refresh, empty/no results, offline/error/retry, restricted, quota, stale/unavailable, success, unsaved. Sheets: filters, template selection, evidence picker; dialogs: approval, overwrite/delete, applied confirmation, permission explanation. Native keyboard/share/PDF/back. Review: no blank dead ends; retry preserves data and avoids duplicate writes; errors announced, focus restored; no offline product promise. Internal LF-16 protected logs only, no Admin UI.",
+        "hash": "e69de47b00af8809e9bfc94931734a3798426285d0d8d0ceb8fa991729328e66",
+        "metadata": {}
+      },
+      {
+        "id": "30713e60-0f3d-4597-a06a-e673c4b1e24b",
+        "kind": "markdown",
+        "markdown": "# Step 11 Master Review",
+        "hash": "5c68dc2bc2712b6e4ac5f8fc441ccdf1243145bb239ef16f458b1f2e2d8d8744",
+        "metadata": {}
+      },
+      {
+        "id": "ecfa89de-343f-4fbd-91ba-a4069c1ee1ff",
+        "kind": "markdown",
+        "markdown": "Design walkthrough coverage: 27/27 screen families (4 entry, 1 Home, 2 Jobs, 6 Agent, 7 Workspace, 6 Profile, 1 notifications). 16 core/support flow families including internal observability plus conditional LF-17. LV-01–22 traced by steps; no acceptance test executed. Key corrections: no auto enable in onboarding; separate source status and match; no fixed dynamic questionnaire; separate chat/schedule; capacity before AI; no automatic Applied; no saved CV mutation; navigation fallback. Product boundary Agent discovers, Agent prepares, Human applies. No new scope. Remaining: actual browser/device/large-text/screen reader/user testing, production assets, quota/correction/retention decisions, feasibility gates before implementation. Wireframe specification baseline complete; visual prototype is representative, not full functional app or high fidelity.",
+        "hash": "9eb8aec22c25c458a136ba05af7699a03475971e8b689ba4e57e0335c8ad1bd9",
+        "metadata": {}
+      },
+      {
+        "id": "f83065db-2336-4598-a875-fd3552036dd8",
+        "kind": "markdown",
+        "markdown": "![Azync Interactive Wireframe v1](visualize:fde1_bGliZmlsZV9wcHRqdUJtb25GNFVtT1o4c2RVcmhR_FileDrive_0c7b06eac47081918e9f8375773d568e)",
+        "hash": "9bfdd4834421b0666974b433e80998a8554117752d5eeaa99909821533e291a3",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Wireframe v1.0 — delegated design baseline.** Mid-fidelity, Vietnamese, Android-first; iOS adaptive design retained. Source: [37 Lean IA and Screen Inventory](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd), [36 Lean MVP](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579), [14 Tokens](https://chatgpt.com/space/page_bcf20becfb30819187bd30f06ed461ab), [15 Components](https://chatgpt.com/space/page_1bf26eebc97c81918f58c611cf751cd4). 27 screen families; no new product features. Review below is design walkthrough, not user/device testing.\n\n# Step 01 Foundation\n\n393 logical reference, 320/360/430 checks; 4-column flexible grid with 12 gutter, margins 16/20/24 by token breakpoints. Single-column reading by default. Context-aware density, sticky CTA only when it does not obscure content. Mid-fidelity grayscale, realistic Vietnamese content, no final brand assets. Review: 320 width and large text require wrapping/stacking, no fixed content heights. Four patterns Root/Detail/Focused Task/Conversation.\n\n# Step 02 App Shell\n\nFive destinations Home/Jobs/Agent/Workspace/Profile. Floating Agent 64, glyph 28, overlap 24 proposed; opens chat not run. Separate tab stacks, selected text/icon/indicator; hide nav for focused tasks and keyboard, preserve origin/back/drafts. Job Detail may retain nav if CTA fits; otherwise focus layout. Native safe areas and back; Android 48dp/iOS 44pt. Review: no sixth tab, no overlap between composer/CTA/nav; large text fallback retains all five accessible destinations. Agent icon placeholder until approved production asset.\n\n# Step 03 Authentication and Onboarding\n\nLS-E01: title → email/password labeled fields → sign in → recovery/register. LS-E02: register → verification instruction/resend/change email → verified continuation. LS-E04: reset request generic response → valid link/reset → sign in; expired link retry. LS-E03: welcome/value → optional goal/skills → Agent setup or later → Home. Notification permission explained separately. Restore session/deep link after gates. Review: no Guest/Google login; skip optional fields, no AI or schedule enabled automatically; keyboard/error focus, generic auth errors, preserve nonsecret inputs; do not retain password in drafts.\n\n**Onboarding đã được người dùng chấp thuận (27/11/2026):** E03 gồm sáu artboard: Welcome → Career Goal → Career Context → Meet your Agent → Notifications → Ready to go. Goal, Context, Agent setup và Notifications có thể bỏ qua. Agent setup quay lại Notifications sau khi hoàn tất hoặc bỏ qua; chỉ bật lịch khi đồng ý rõ ràng. Từ chối push vẫn nhận thông báo in-app. Giữ nguyên 27 screen families; Master Wireframe v2.1 có 35 artboard (27 chính + 8 biến thể). Không giới hạn mỗi family ở một artboard.\n\n# Step 04 Home\n\nLS-H01: greeting → Agent status and latest actual outcome → new opportunities summary (limited preview) → quick create CV / Jobs → profile completion if relevant. Notification bell opens LS-N01. Agent inactive shows setup; active shows next schedule and last run; partial/failure distinct from zero new jobs. Review: no duplicate Jobs feed, no fabricated counts, no automatic search on refresh. Notification deep links check auth and target, fallback to history/Jobs.\n\n# Step 05 Jobs\n\nLS-J01: title → search shared DB → filter chips and sheet (role/location/level/work mode) → result count → job cards title/company/location/status/match/save. Empty search clear filters; loading preserves existing results; no external search on refresh. LS-J02: identity → source availability/date → match High/Medium/Low or insufficient evidence → requirements → skill gap/evidence → full JD if allowed → source provenance. Save, prepare kit, open original source. Review: unknown != gap, no percentages, expired/unverified visible, external opening never marks Applied. Manual URL optional LF-17 excluded from core prototype.\n\n# Step 06 Agent\n\nLS-A01: history/new chat/management → contextual task label → content-first Agent response, user bubble → result cards/approval → composer. LS-A02: history list/reopen/delete confirmation. LS-A03: permission/status, next daily run, Run Now, Pause/Resume, usage, history. LS-A04: criteria role/location/level/work mode/skills, daily time, scope review, explicit authorization. LS-A05: run list status/date/count; LS-A06: real stages/source/result/error, retry if authorized. Review: pause future schedule not manual; revoke blocks new access/commit; no fake progress/ETA, no raw logs or auto apply. Chat and execution history separate. Approval revalidates scope and quota.\n\n# Step 07 Adaptive CV\n\nLS-W01: Workspace groups CV Library/Kits/Tracker, common quota, create, saved CV cards. LS-W02: choose one of two fixed templates → capacity check → manual or AI reuse Profile → review context/approve AI → adaptive questions only for missing relevant data → answer/skip/correct/stop/manual → candidate. Example A sufficient profile skips questions; example B asks project contribution then optionally tools based on answer; no fixed questionnaire. LS-W03: editable content sections, preview, save/export, overwrite/delete confirmation. Review: no forced experience, no invented metrics, no silent Profile update, preserve answers on invalid schema/manual fallback, saved CV unchanged on Profile edits. 5 slots illustrative pending exact quota; no payment.\n\n# Step 08 Kit and Tracker\n\nLS-W04: job-linked kits list and empty. LS-W05: selected JD/context → exact approval and capacity → shared CV flow → review five deliverables CV/cover letter/application email/checklist/skill gap → save/copy/export/open source. LS-W06: Saved/Applied groups with canonical saved state; explicit mark Applied only after user confirms actual submission. LS-W07: actual date/doc references, status/history; unknown allowed. Review: opening source/copying never changes status; can apply without kit; no send/submit/login external, no invented attachment. Correction/retention policy TBD; no Kanban.\n\n# Step 09 Profile and Settings\n\nLS-P01: goal and completeness checklist → basics/skills/projects/experience → Agent shortcut/settings. LS-P02: contact separate from login, one goal, education/links, save. LS-P03: skills list/add/edit/evidence links. LS-P04: project list/detail/edit contribution/tech/links. LS-P05: experience list/detail/edit optional, empty allowed. LS-P06: account, system/light/dark, VI, push, privacy/consent/deletion, signout. Review: explicit save and unsaved guard, impact warning on evidence deletion, no silent Agent criteria sync, no saved CV mutation; signout alone not pause, deletion revokes access. No paid plans.\n\n# Step 10 Shared states and surfaces\n\nLS-N01: run notifications including zero/partial/failure, read/unread, safe deep links; push denied still in-app. Shared states: loading/skeleton, refresh, empty/no results, offline/error/retry, restricted, quota, stale/unavailable, success, unsaved. Sheets: filters, template selection, evidence picker; dialogs: approval, overwrite/delete, applied confirmation, permission explanation. Native keyboard/share/PDF/back. Review: no blank dead ends; retry preserves data and avoids duplicate writes; errors announced, focus restored; no offline product promise. Internal LF-16 protected logs only, no Admin UI.\n\n# Step 11 Master Review\n\nDesign walkthrough coverage: 27/27 screen families (4 entry, 1 Home, 2 Jobs, 6 Agent, 7 Workspace, 6 Profile, 1 notifications). 16 core/support flow families including internal observability plus conditional LF-17. LV-01–22 traced by steps; no acceptance test executed. Key corrections: no auto enable in onboarding; separate source status and match; no fixed dynamic questionnaire; separate chat/schedule; capacity before AI; no automatic Applied; no saved CV mutation; navigation fallback. Product boundary Agent discovers, Agent prepares, Human applies. No new scope. Remaining: actual browser/device/large-text/screen reader/user testing, production assets, quota/correction/retention decisions, feasibility gates before implementation. Wireframe specification baseline complete; visual prototype is representative, not full functional app or high fidelity.\n\n![Azync Interactive Wireframe v1](visualize:fde1_bGliZmlsZV9wcHRqdUJtb25GNFVtT1o4c2RVcmhR_FileDrive_0c7b06eac47081918e9f8375773d568e)",
+    "page_id": "page_843fac2f6b2481919770567d9d847659"
+  },
+  "references": [
+    {
+      "reference": "visualize:fde1_bGliZmlsZV9wcHRqdUJtb25GNFVtT1o4c2RVcmhR_FileDrive_0c7b06eac47081918e9f8375773d568e",
+      "metadata_available": true,
+      "mime_type": "text/html",
+      "byte_size": 9325
+    }
+  ],
+  "references_truncated": false
+}

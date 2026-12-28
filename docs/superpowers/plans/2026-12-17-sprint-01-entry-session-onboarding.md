@@ -4,7 +4,7 @@
 
 **Goal:** Ship Sprint 01's complete vertical slice — email/password registration, verification, persistent session, anti-enumeration recovery, 6-step progressive skippable onboarding (`E03..E03F` + `A04` criteria draft, zero automatic AI runs), official `Modern Intelligence` + **Option C Logo System (`v1.2`)** Flutter design system with the 5-destination root shell (`Home`, `Jobs`, elevated center `Agent`, `Workspace`, `Profile`), and `LS-P06` Account Settings (Theme, Sign Out vs Account Deletion).
 
-**Architecture:** Wave `01.1` splits cleanly into two zero-overlap parallel tracks: `S01-01` extends `@azync/contracts`, `@azync/database` (`0010_*.sql` adding `account_onboarding_states` under `22`-table `FORCE ROW LEVEL SECURITY`), and `apps/api` (`GET /me`, `PATCH /onboarding`, `POST /account/deletion-requests`, fail-closed synthetic dev mailbox), while `S01-02` replaces `apps/mobile`'s PoC theme/tabs with the 3-layer `Modern Intelligence` token architecture, pure-vector **Option C** brand widgets, offline SIL OFL `Be Vietnam Pro` fonts, centralized `vi` `.arb` localization, and the 5-branch `StatefulShellRoute.indexedStack`. Wave `01.2` (`S01-03`) wires the mobile screens (`LS-E01`–`LS-E04`, `LS-P06`) to the real API with `AccountEpoch` fencing, and Wave `01.3` (`S01-04`) runs E2E acceptance (`LV-01`, `LV-20`, `LV-21`), dual-OS Windows/Linux goldens, and BlueStacks 5 `Pie64` kill/resume verification.
+**Architecture:** Wave `01.1` splits cleanly into two zero-overlap parallel tracks: `S01-01` extends `@azync/contracts`, `@azync/database` (`0010_*.sql` adding `account_onboarding_states` under `22`-table `FORCE ROW LEVEL SECURITY`), and `apps/api` (`GET /me`, `PATCH /onboarding`, `POST /account/deletion-requests`, fail-closed synthetic dev mailbox), while `S01-02` replaces `apps/mobile`'s PoC theme/tabs with the 3-layer `Modern Intelligence` token architecture, dual-platform Android/iOS `.adaptive` component seams (`48dp` Android / `44pt` iOS, `cupertinoOverrideTheme`, `azync_adaptive_controls.dart`), pure-vector **Option C** brand widgets, offline SIL OFL `Be Vietnam Pro` fonts, centralized `vi` `.arb` localization, and the 5-branch `StatefulShellRoute.indexedStack`. Wave `01.2` (`S01-03`) wires the mobile screens (`LS-E01`–`LS-E04`, `LS-P06`) to the real API through those adaptive wrappers with `AccountEpoch` fencing, and Wave `01.3` (`S01-04`) runs E2E acceptance (`LV-01`, `LV-20`, `LV-21`), dual-platform `TargetPlatform.{android,iOS}` widget checks, dual-OS Windows/Linux goldens, and BlueStacks 5 `Pie64` kill/resume verification. In addition, **Event-Triggered Wave `01.S` (`S01-05`)** provides a zero-rework plug-in milestone for **when the owner retrieves and sends ChatGPT Space Pages `12–17`** (executing either before `S01-04` or carrying forward cleanly into Sprints `02–07` without stalling Sprint 01).
 
 **Tech Stack:** Locked `S00-21` matrix — Node `24.18.0`, `pnpm@11.7.0`, TypeScript `6.0.3`, Vitest `5.1.2`, NestJS `12.6.3`, `better-auth@1.7.29`, `zod@4.6.7`, PostgreSQL `18.7`, `drizzle-orm@0.45.4`, Flutter `3.47.7` / Dart `^3.13.5` (`flutter_riverpod@2.6.1`, `go_router@14.8.1`, `dio@5.8.0+1`, `freezed@4.0.3`, `flutter_secure_storage@9.2.4`), BlueStacks 5 `Pie64` (`127.0.0.1:5555`).
 
@@ -15,7 +15,7 @@
 - **Zero new external packages (`Ponytail full`):** `0` new npm packages in `package.json`/`pnpm-lock.yaml` and `0` new Dart packages in `apps/mobile/pubspec.yaml` (`O-01`/`O-02` locked matrix). Render the **Option C** AZ Monogram via native Flutter `CustomPainter` (`3` closed paths) and Android `VectorDrawable` XML rather than adding `flutter_svg`.
 - **Synthetic-only & zero spend:** `paidProviderCalls: 0`; use `FakeAuthMailer` and `FakeCapturingPushSink`; never read real user profiles/emails or commit `Azync_Final_Handoff/` or `poc-results/S00-01/bluestacks-check.png`.
 - **Strict auth & RLS boundaries:** Keep `requireEmailVerification: true` enforced (`AuthSessionGuard` rejects unverified sessions with `401 UNAUTHENTICATED`); no Google or Guest login (`LP-01`); every private table (`22` total including `account_onboarding_states`) enforces `ENABLE` + `FORCE ROW LEVEL SECURITY` under `NOBYPASSRLS` runtime roles (`api_runtime`, `worker_runtime`) and is purged by `AccountDeletionService`.
-- **Official brand & UI tokens:** Brand Violet `#6F2FE2`, Dark Soft Violet `#B065FB`, Visor Graphite `#222330`, Light Primary CTA `#292A2E`, Pure White `#FFFFFF` Light (`#FAFAFA` card + `1dp #DEDFE2` border), True AMOLED `#000000` Dark (`#14151C` card + `1dp #2D2D3B` border), `0` card/button drop shadow (`elevation: 0`), `16dp` card/CTA radius, `12dp` input radius, `22dp` bottom-nav pill radius, `>= 48dp` Android touch targets, offline bundled SIL OFL `Be Vietnam Pro` `.ttf` fonts, and centralized Vietnamese (`vi`) `.arb` strings (`UTF-8 NFC`).
+- **Official brand, UI tokens & dual-platform (Android + iOS) adaptive seam:** Brand Violet `#6F2FE2`, Dark Soft Violet `#B065FB`, Visor Graphite `#222330`, Light Primary CTA `#292A2E`, Pure White `#FFFFFF` Light (`#FAFAFA` card + `1dp #DEDFE2` border), True AMOLED `#000000` Dark (`#14151C` card + `1dp #2D2D3B` border), `0` card/button drop shadow (`elevation: 0`), `16dp` card/CTA radius, `12dp` input radius, `22dp` bottom-nav pill radius, platform-aware touch targets (`>= 48dp` Android / `>= 44pt` iOS via `AzyncComponentTokens.minTouchTargetFor(TargetPlatform)`), `cupertinoOverrideTheme` + platform-native page transitions, centralized Flutter `.adaptive` control wrappers (`lib/core/widgets/azync_adaptive_controls.dart` tagged with `// shortcut: interim DESIGN_HANDOFF.md + Flutter .adaptive baseline; reconcile exact specs when Space Pages 12-17 arrive (S01-05)`), offline bundled SIL OFL `Be Vietnam Pro` `.ttf` fonts (system native fonts for native OS controls), and centralized Vietnamese (`vi`) `.arb` strings (`UTF-8 NFC`).
 - **Brand vs Mascot separation:** Use **Option C AZ Logo System** on launcher icon, splash, `LS-E01`/`LS-E02`/`LS-E04`, `LS-E03` Welcome Hero, and top app bar; use the **Page 22 Robot Mascot** (`agent_robot_mascot.png`) exclusively on Agent surfaces (`LS-A01` elevated `54×54dp` center nav button and `E03D` *Meet your Agent*).
 
 ## Review Focus
@@ -91,7 +91,7 @@
 - Create: `apps/mobile/assets/brand/agent_robot_mascot.png` (`256×256` RGBA downsampled from approved Page 22 PNG without staging `Azync_Final_Handoff/`)
 - Modify: `apps/mobile/pubspec.yaml` (asset & font family declarations ONLY — `0` new package dependencies)
 - Create: `apps/mobile/android/app/src/main/res/drawable/ic_launcher_background.xml`, `apps/mobile/android/app/src/main/res/drawable/ic_launcher_foreground.xml`, `apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml`, `apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml`
-- Create: `apps/mobile/lib/core/theme/primitive_tokens.dart`, `apps/mobile/lib/core/theme/semantic_tokens.dart`, `apps/mobile/lib/core/theme/component_tokens.dart`, `apps/mobile/lib/core/theme/theme_mode_controller.dart`
+- Create: `apps/mobile/lib/core/theme/primitive_tokens.dart`, `apps/mobile/lib/core/theme/semantic_tokens.dart`, `apps/mobile/lib/core/theme/component_tokens.dart`, `apps/mobile/lib/core/theme/theme_mode_controller.dart`, `apps/mobile/lib/core/widgets/azync_adaptive_controls.dart`
 - Modify: `apps/mobile/lib/core/theme/app_theme.dart`, `apps/mobile/lib/app.dart`
 - Create: `apps/mobile/lib/core/brand/azync_brand_mark.dart`, `apps/mobile/lib/core/brand/azync_lockup.dart`
 - Create: `apps/mobile/lib/core/l10n/app_vi.arb`, `apps/mobile/lib/core/l10n/azync_localizations.dart`
@@ -103,7 +103,7 @@
 **Interfaces:**
 - Consumes: Official Option C SVG coordinates from [docs/design/logo-system/01-monogram/azync-mark-tight-white.svg](../../design/logo-system/01-monogram/azync-mark-tight-white.svg) (`viewBox 0 0 371.33 242.0`) and `02-app-icons/azync-adaptive-fg.svg` (`108×108`), [DESIGN_HANDOFF.md](../../design/DESIGN_HANDOFF.md), and `wireframe-v2.1.html` bottom navigation layout.
 - Produces:
-  - `AzyncPrimitiveTokens`, `AzyncSemanticColors` (`ThemeExtension<AzyncSemanticColors>` for `light` `#FFFFFF`/`#FAFAFA`/`#DEDFE2`/`#222330`/`#292A2E`/`#6F2FE2` and `darkAmoled` `#000000`/`#14151C`/`#2D2D3B`/`#F4F5F8`/`#B065FB`), `AzyncComponentTokens` (`cardRadius: 16`, `ctaRadius: 16`, `inputRadius: 12`, `navPillRadius: 22`, `minTouchTarget: 48`, `agentCenterFabSize: 54`, `agentCenterFabOffset: -24`, `elevation: 0`).
+  - `AzyncPrimitiveTokens`, `AzyncSemanticColors` (`ThemeExtension<AzyncSemanticColors>` for `light` `#FFFFFF`/`#FAFAFA`/`#DEDFE2`/`#222330`/`#292A2E`/`#6F2FE2` and `darkAmoled` `#000000`/`#14151C`/`#2D2D3B`/`#F4F5F8`/`#B065FB`), `AzyncComponentTokens` (`cardRadius: 16`, `ctaRadius: 16`, `inputRadius: 12`, `navPillRadius: 22`, `minTouchTargetAndroid: 48`, `minTouchTargetIos: 44`, `minTouchTargetFor(TargetPlatform)`, `agentCenterFabSize: 54`, `agentCenterFabOffset: -24`, `elevation: 0`), `cupertinoOverrideTheme` + platform `PageTransitionsTheme`, and `azync_adaptive_controls.dart` (`Switch.adaptive`, `AlertDialog.adaptive`, `CircularProgressIndicator.adaptive` with `shortcut: ... (S01-05)`).
   - `themeModeControllerProvider` (`NotifierProvider<ThemeModeController, ThemeMode>`) persisted via `FlutterSecureStorage` key `azync.ui.theme_mode` (non-sensitive UI preference surviving cold restarts).
   - `AzyncBrandMark({double width, Color? color})`, `AzyncSquircleBadge({double size, AzyncBadgeVariant variant})`, `AzyncHorizontalLockup({bool compact, bool showTagline})`, `AzyncStackedHeroLockup()`, `AzyncAgentMascotAvatar({double size})`.
   - `AzyncLocalizations.of(context)` backed by `app_vi.arb` covering all Sprint 01 titles, CTAs, field labels, helper texts, and localized `SafeAppError` codes.
@@ -204,4 +204,40 @@
 
 - [ ] **Step 4: Run full repository regression & package Sprint 01 Exit Gate evidence**
   - Run: `pnpm check`, `pnpm test:unit`, `pnpm test:smoke`, `pnpm test:security`, `pnpm exec vitest run tests/integration --fileParallelism=false`, `pnpm mobile:test`, `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`.
-  - Check off verified items in `docs/sprints/sprint-01/EXIT_GATE.md`, write `poc-results/S01-04/{report.md,agy-review.md,pr-summary.md}`, and complete independent review in `poc-results/S01-04/agent-review.md` before owner acceptance.
+  - Check off verified items in `docs/sprints/sprint-01/EXIT_GATE.md` (explicitly recording whether `S01-05` ran during Sprint 01 or carries forward `BLOCKED` on Space export), write `poc-results/S01-04/{report.md,agy-review.md,pr-summary.md}`, and complete independent review in `poc-results/S01-04/agent-review.md` before owner acceptance.
+
+---
+
+### Task 5 (`S01-05` — Event-Triggered Wave `01.S`): Space Design Authority Intake & Android/iOS Adaptive Reconciliation
+
+> **Trigger Rule:** Currently **`BLOCKED`** while the owner retrieves verbatim exports from ChatGPT Space (**Pages `12–17`**, plus optional `18–20`, `22–24`, `38–39`). Does **NOT** block `S01-01`–`S01-04` execution or Sprint 01 closure. Activates immediately whenever the owner supplies the Space documents — either **before `S01-04`** in Sprint 01, or **carried forward as an immediate pre-UI wave task** in whichever Sprint (`02–07`) is active when delivered (mandatory before `Sprint 07` / `REL-01`).
+
+**Files:**
+- Create: `docs/design/UI_FOUNDATION_AND_GUIDELINES.md` (Pages `12` & `13`)
+- Create: `docs/design/DESIGN_TOKENS.md` (Page `14`)
+- Create: `docs/design/ADAPTIVE_COMPONENTS.md` (Page `15` — Android Material 3 vs. iOS Cupertino specification)
+- Create: `docs/design/ACCESSIBILITY_AND_LOCALIZATION.md` (Page `16` — full `A11Y-01..12`)
+- Modify: `docs/design/DESIGN_HANDOFF.md` (Page `17` — full `UI-01..13`), `docs/SOURCE_MAP.md`
+- Modify: `apps/mobile/lib/core/theme/{primitive_tokens,semantic_tokens,component_tokens,app_theme}.dart`, `apps/mobile/lib/core/widgets/azync_adaptive_controls.dart` (+ any affected screen tokens)
+- Test: `apps/mobile/test/s01_05_space_adaptive_parity_test.dart` (+ affected goldens if visual tokens change)
+- Create: `poc-results/S01-05/{report.md,agy-review.md,agent-review.md,pr-summary.md}`
+
+**Interfaces:**
+- Consumes: Owner-supplied ChatGPT Space exports (`12 UI Design Foundation and Native Experience`, `13 Azync Design Guidelines`, `14 Azync Design Tokens`, `15 Azync Adaptive Component Specification`, `16 Azync Accessibility and Localization Guidelines`, `17 Azync Design Handoff for Coding Agents`, and optional `22–24` / `38–39`).
+- Produces: Permanent Git-tracked design authority under `docs/design/*.md`, zero remaining `shortcut: ... (S01-05)` placeholders, and verified `TargetPlatform.android` + `TargetPlatform.iOS` adaptive widget parity.
+
+- [ ] **Step 1: Normalize raw Space exports into canonical `docs/design/*.md` specifications**
+  - Convert owner-provided Space text/files into `UI_FOUNDATION_AND_GUIDELINES.md`, `DESIGN_TOKENS.md`, `ADAPTIVE_COMPONENTS.md`, `ACCESSIBILITY_AND_LOCALIZATION.md`, and expanded `DESIGN_HANDOFF.md` (preserving exact `UI-01..13`, `A11Y-01..12`, and `BRAND-01..12` IDs without exposing private Space URLs or credentials).
+  - Update `docs/SOURCE_MAP.md` and future `/swarm` / `agy` UI brief templates to require reading these local `docs/design/*.md` files before any mobile UI task.
+
+- [ ] **Step 2: Produce Space Gap Matrix & write failing dual-platform (`Android` + `iOS`) parity tests**
+  - Diff implemented `apps/mobile/lib/core/{theme,widgets,brand,l10n}/` and existing screens against Pages `12–17`.
+  - In `apps/mobile/test/s01_05_space_adaptive_parity_test.dart`: write failing assertions covering every identified token/adaptive delta across both `TargetPlatform.android` (`>= 48dp` hit targets, Material 3 affordances/back behavior) and `TargetPlatform.iOS` (`>= 44pt` hit targets, Cupertino dialogs/action sheets/switches/navigation transitions, safe-area & native system control typography).
+
+- [ ] **Step 3: Reconcile centralized tokens & adaptive components and remove `S01-05` shortcuts**
+  - Update `primitive_tokens.dart`, `semantic_tokens.dart`, `component_tokens.dart`, `app_theme.dart` (`cupertinoOverrideTheme`), and `azync_adaptive_controls.dart` so all connected screens inherit the exact Page `14–16` specifications without altering API contracts or `AccountEpoch` state machines.
+  - Remove all resolved `shortcut: ... (S01-05)` comments.
+
+- [ ] **Step 4: Verify dual-platform widget matrix, refresh goldens & record `INDEPENDENT_REVIEW`**
+  - Run: `pnpm --dir apps/mobile exec flutter analyze`, `pnpm mobile:test` (verifying both `TargetPlatform.android` and `TargetPlatform.iOS` test groups + `0%`-drift Windows/Linux goldens), `pnpm poc:validate`, `python tools/validate_handoff.py`, `git diff --check`.
+  - Maintain honest platform runtime reporting: Android verified on Windows BlueStacks 5 (`Pie64`); iOS verified at Flutter `TargetPlatform.iOS` widget/golden level (`physical iOS/macOS device runtime not claimed`). Write `poc-results/S01-05/{report.md,agy-review.md,agent-review.md,pr-summary.md}`.

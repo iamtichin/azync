@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "page_id": "page_06a61e1d9f8c8191a322eb626273a5af",
+    "layout": "document",
+    "symbol": null,
+    "title": "18 Azync Information Architecture & Content Hierarchy",
+    "preview": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Giữ ownership, five destinations, native navigation/evidence hierarchy; one goal, no Guest, no paid mod",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV8wNmE2MWUxZDlmOGM4MTkxYTMyMmViNjI2MjczYTVhZg_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_06a61e1d9f8c8191a322eb626273a5af",
+    "position": 1392765883786240,
+    "created_at": "2026-11-25T20:04:27.110674Z",
+    "updated_at": "2026-11-27T13:20:12.787327Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_06a61e1d9f8c8191a322eb626273a5af"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "18 Azync Information Architecture & Content Hierarchy",
+    "title_hash": "97a5f6957e5d5e79aa5c29f74e550d9e80f42454bcc4374d58614d262f5c5d65",
+    "blocks": [
+      {
+        "id": "28f4a1da-ee7a-48be-9fe1-2aa19c1e3ce0",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Giữ ownership, five destinations, native navigation/evidence hierarchy; one goal, no Guest, no paid module; shared CV dynamic interview/editor; simplified Home/Profile.",
+        "hash": "c6668fede56fd1191fe4afc2aba290cf973d8cf97b3f823b6ca48a2c37f0cd28",
+        "metadata": {}
+      },
+      {
+        "id": "b7c9f9f1-34b5-4b51-ada6-485dde1f2040",
+        "kind": "markdown",
+        "markdown": "**IA v1.0 · Azync — AI Career Agent · 26/11/2026.** Workshop IA Step 01–05 đã xác nhận. Quyết định IA là tổ chức trải nghiệm, không thay đổi MoSCoW, không phải screen inventory, routing, database hay tech stack. Tham chiếu [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [13 Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9).",
+        "hash": "372cbdce12f0ee7f728d6544317d3d86707eb1525fdd72b14469ada9924674a0",
+        "metadata": {}
+      },
+      {
+        "id": "e2e04840-8b23-4ec9-a45d-5f0c904d8f47",
+        "kind": "markdown",
+        "markdown": "# Module Architecture",
+        "hash": "15745a8d657b017753abd0245aa542c4f84d2b72aef0ee8e5a9f80a83650c287",
+        "metadata": {}
+      },
+      {
+        "id": "e4acf533-3ec1-40b2-939b-e61ec8044988",
+        "kind": "markdown",
+        "markdown": "Hybrid Workspace Architecture: năm module độc lập, AI hỗ trợ xuyên suốt. Một Personal Agent/account; không cần AI để duyệt database, chỉnh Profile thủ công, quản lý CV hoặc xem Tracker. Home tổng quan, không sao chép Job Feed/Chat. Agent hỗ trợ theo quyền; dữ liệu nghiệp vụ có nơi quản lý chính.",
+        "hash": "102e566672b8fd703a667f05034217f0b23b353fc32f375573bae95400ad1ec6",
+        "metadata": {}
+      },
+      {
+        "id": "156e47e6-659f-463c-a6fb-609f32907850",
+        "kind": "markdown",
+        "markdown": "| Module | Trách nhiệm | Nội dung |\n|---|---|---|\n| Home | Career Dashboard | Profile completeness, Saved/Applied counts, CV count, context-aware quick actions, Notification Center entry |\n| Jobs | Job Discovery | DB-first personalized feed, search/filter, job detail, match/skill gap, Saved Jobs, Stretch và URL thủ công theo Should-have |\n| Agent | Personal AI Agent | Task-oriented Chat, conversations, settings, schedule, status, execution history, usage/quota |\n| Workspace | Application Management | CV Library, Application Kits, Application Tracker |\n| Profile | Career Identity & Account | Career Profile, Career Preferences, Account, App Settings, Subscription theo quyền lợi |",
+        "hash": "8768527ab05ecd917329e8f80166808a2a3bed5aff0a1637eeff69126a4a6f85",
+        "metadata": {}
+      },
+      {
+        "id": "56fcff52-6c0b-44fe-8f4f-26eba9390ce7",
+        "kind": "markdown",
+        "markdown": "# Information Ownership",
+        "hash": "4b91fbf9f9eda7eb9b56af7fe5df47d317cfb6973cd332ac58df7e61c15468eb",
+        "metadata": {}
+      },
+      {
+        "id": "c4e87911-c2ae-48c0-b39e-834f80daf798",
+        "kind": "markdown",
+        "markdown": "| Object | Nơi quản lý chính | Truy cập chéo |\n|---|---|---|\n| Career Profile, skills, evidence, career preferences | Profile | Home, Jobs, Agent, Workspace |\n| Job, Saved Job, JD analysis/match | Jobs | Agent, Workspace, Home |\n| Agent Search Criteria, settings, execution history | Agent | Profile shortcut, Notification deep link |\n| Conversation | Agent | Contextual entry từ Jobs, CV, Profile |\n| CV, Kit, Application Record | Workspace | Agent, Jobs, Home |\n| Subscription | Profile | Quota gates, Agent usage |\n| Notification | Global | Home, deep link |\n| Appearance, locale | App Settings | Theo thiết bị |",
+        "hash": "e248ec5e203d9a57e9fbc996e8eeb1188804f0f8416a27d390d4947a1d07d739",
+        "metadata": {}
+      },
+      {
+        "id": "f0fbe111-9cb8-46cb-9c8b-4e944366a24a",
+        "kind": "markdown",
+        "markdown": "Saved trong Tracker tham chiếu cùng trạng thái Saved Job; không sao chép thành danh sách độc lập. Applied do người dùng xác nhận, không tự chuyển khi mở URL. Career Preferences là mục tiêu nghề nghiệp; Search Criteria là cấu hình nhiệm vụ Agent, có thể tham chiếu nhưng không tự ghi đè. Profile canonical, sửa Profile không đổi CV đã lưu. Chat không sở hữu CV/Kit đã xác nhận tạo. Data ownership ở cấp IA, không phải schema.",
+        "hash": "f9ee70cabdf5aff7822480baf06f60d9d5045acda1eeb5d4783340e8e90e1be7",
+        "metadata": {}
+      },
+      {
+        "id": "da616ce1-e921-4540-858b-9711f43d47e0",
+        "kind": "markdown",
+        "markdown": "# Content Hierarchy",
+        "hash": "735956a04581c6e7672e8d533c20f01a20fb80b400921fcc8d3c736c5ad1fbeb",
+        "metadata": {}
+      },
+      {
+        "id": "28e78463-ca7a-4dae-ab35-c796a897d0d3",
+        "kind": "markdown",
+        "markdown": "Intent-based Progressive Disclosure đã chốt; P1 Essential, P2 Supporting, P3 Detailed, P4 Administrative là cấp ưu tiên theo ngữ cảnh, không thay MoSCoW. P4 có thể thành P1 khi vào màn quản lý. Không giấu thông tin cần để quyết định hoặc hành động an toàn.",
+        "hash": "e5e05bee78b46b87f28ef5dc036a647051f51903ba82cc22d2a977bc87073d63",
+        "metadata": {}
+      },
+      {
+        "id": "ec53dbe1-68e2-4569-826b-10155f61d434",
+        "kind": "markdown",
+        "markdown": "| Module | P1 Essential | P2 Supporting | P3 Detailed | P4 Administrative |\n|---|---|---|---|---|\n| Home | Context-relevant action + career overview | Profile status, Saved/Applied, CV count | Liên kết chi tiết | Không sao chép settings |\n| Jobs Feed | Job title/company/location/work mode, match nếu có, level/salary nếu công bố | Skills, date/source status nếu có | Job Detail | Filters theo nhu cầu |\n| Job Detail | Identity, availability, match | Requirements | Skill Gap, Career Evidence, Full JD được phép | Source/context metadata |\n| Agent | Conversation, composer, câu trả lời | Actual stages, recommended jobs, lỗi/retry | Chat và execution history | Settings, quota, schedule |\n| CV Library | CV identity, target, storage | Template, updated time, job link nếu có | CV preview/content | Duplicate/overwrite/delete |\n| Application Kits | Target job/company | CV/letter/email | Checklist, skill gap | Created/context links |\n| Tracker Saved | Job và match | Source/availability | Job detail | Quản lý trạng thái |\n| Tracker Applied | Job, ngày ứng tuyển, tài liệu đã dùng | CV/letter/email references | Application detail | Quản lý trạng thái |\n| Profile | Career identity và capabilities | Evidence, qualifications, links | Full sections | Account/App Settings riêng |",
+        "hash": "efbface5434fca9861d8a91c18dc237a88f4995e46d49196ddbf722ae0f4f5db",
+        "metadata": {}
+      },
+      {
+        "id": "dbaf7e42-7ccb-4207-a222-217699163c96",
+        "kind": "markdown",
+        "markdown": "Home ưu tiên theo tình trạng hồ sơ, CV, mục tiêu; rule-based là đề xuất, không thêm AI call mặc định. Completeness không phạt Intern/Fresher vì không có kinh nghiệm chính thức; công thức TBD. Job Detail thứ tự đã chốt Identity → Availability → Match → Requirements → Skill Gap → Full JD; action placement TBD. Matching 3 cấp Summary (High/Medium/Low + lý do), Analysis (matched requirements và gap), Career Evidence (skills/projects/experiences liên quan). Phân biệt chưa có bằng chứng với thiếu năng lực; nhóm Matched/Gap/Unverified/Not Required là đề xuất, không phải thuật toán. Không suy đoán lương/hạn đăng hoặc dùng % matching giả. Stretch riêng Should-have.",
+        "hash": "ab7e4f0f1b568d50ba1776f3cc5b71cd7629eb56bb966076e8190e42c094fb61",
+        "metadata": {}
+      },
+      {
+        "id": "7b035894-3f3e-40ce-a48d-4c794f51e6f6",
+        "kind": "markdown",
+        "markdown": "# Career Profile",
+        "hash": "3656c7a7e8204251bf26a3c6a9a3c4a1325bed241eca63c6903ed6e5843adce4",
+        "metadata": {}
+      },
+      {
+        "id": "bc1257ba-daa7-48dc-b4c3-eeafe17aede2",
+        "kind": "markdown",
+        "markdown": "Evidence-oriented kết hợp section quen thuộc: Personal Information; Technical Skills (có nhóm, trình độ, thời gian, kinh nghiệm và evidence); Projects (tên/mô tả, vai trò, thời gian, tech, features, repo/demo); Work Experiences (company/position, achievements, tech); Education; Certifications/Awards; Languages; Professional Links; Career Preferences. Account Management tách nhóm nghề nghiệp. Manual core; PDF import và Chat updates Should-have, thay đổi do AI đề xuất cần xác nhận.",
+        "hash": "b685bf3dde48ab8ab2585b622fc0e5ff5c6c5482026217116d36ce1dc873c00d",
+        "metadata": {}
+      },
+      {
+        "id": "2794a809-3bf9-4fde-b383-d431ea34f6fc",
+        "kind": "markdown",
+        "markdown": "# Information Sensitivity Classification",
+        "hash": "c90cab6afb5abcb2ffbd56f5a1faf6c22ba8fef3f8f5db23420d6a5fb288481d",
+        "metadata": {}
+      },
+      {
+        "id": "cb330c3b-0744-4201-821d-236fe4de4d69",
+        "kind": "markdown",
+        "markdown": "| Class | Ví dụ | Quy tắc |\n|---|---|---|\n| Shared | Job data được phép lưu | Không ghi dữ liệu riêng vào kho chung |\n| Private Career Data | Skills/projects/experience | Task-specific access; vẫn có thể chứa PII |\n| Sensitive Personal Data | Contact/address | Encryption, hạn chế AI exposure |\n| Restricted Security Data | Credentials/secrets/tokens | Không đưa vào AI context |\n| Operational Data | Logs/usage | Access control/masking |",
+        "hash": "de753f91a02ca4037ce7e04ba47006a96fafb8ac7aa3faae642024dc88fa8ae0",
+        "metadata": {}
+      },
+      {
+        "id": "f879faea-06d5-40cf-8712-d7bfdf631739",
+        "kind": "markdown",
+        "markdown": "Phân loại này đã chọn ở IA; field list, redaction, access policy, threat model và kỹ thuật mã hóa TBD. Không cung cấp full Profile chỉ vì contextual entry.",
+        "hash": "2dba33ef8a15e6336dc79e29fc6fc1df27f891b01f233ccdbcf452c1f0badaf1",
+        "metadata": {}
+      },
+      {
+        "id": "d6feace3-d4b6-417c-926f-d34c6eadc5c1",
+        "kind": "markdown",
+        "markdown": "# Constraints và TBD",
+        "hash": "ad375b20427f45a99eda0be69b670057df6c5f9f0227e6f9e48b88b79825a402",
+        "metadata": {}
+      },
+      {
+        "id": "29b03df5-f4fe-43cb-a4a4-415763234df2",
+        "kind": "markdown",
+        "markdown": "Database-first, một nguồn thông tin, không auto-apply, không fake progress, không tự tạo/ghi đè/xóa CV hoặc Kit trước xác nhận. Giữ Free 5 CV, khi đầy phải xóa trước khi tạo mới; Basic/Premium limit, Kit storage, applied snapshot, completeness rubric, job pagination, matching thresholds TBD. Design Foundation v1.0 tiếp tục áp dụng.",
+        "hash": "055a8d9ac466c5d7f4abaa9a7bc977c5e9d397e6008de0d2239afb00270afac3",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Giữ ownership, five destinations, native navigation/evidence hierarchy; one goal, no Guest, no paid module; shared CV dynamic interview/editor; simplified Home/Profile.\n\n**IA v1.0 · Azync — AI Career Agent · 26/11/2026.** Workshop IA Step 01–05 đã xác nhận. Quyết định IA là tổ chức trải nghiệm, không thay đổi MoSCoW, không phải screen inventory, routing, database hay tech stack. Tham chiếu [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [13 Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9).\n\n# Module Architecture\n\nHybrid Workspace Architecture: năm module độc lập, AI hỗ trợ xuyên suốt. Một Personal Agent/account; không cần AI để duyệt database, chỉnh Profile thủ công, quản lý CV hoặc xem Tracker. Home tổng quan, không sao chép Job Feed/Chat. Agent hỗ trợ theo quyền; dữ liệu nghiệp vụ có nơi quản lý chính.\n\n| Module | Trách nhiệm | Nội dung |\n|---|---|---|\n| Home | Career Dashboard | Profile completeness, Saved/Applied counts, CV count, context-aware quick actions, Notification Center entry |\n| Jobs | Job Discovery | DB-first personalized feed, search/filter, job detail, match/skill gap, Saved Jobs, Stretch và URL thủ công theo Should-have |\n| Agent | Personal AI Agent | Task-oriented Chat, conversations, settings, schedule, status, execution history, usage/quota |\n| Workspace | Application Management | CV Library, Application Kits, Application Tracker |\n| Profile | Career Identity & Account | Career Profile, Career Preferences, Account, App Settings, Subscription theo quyền lợi |\n\n# Information Ownership\n\n| Object | Nơi quản lý chính | Truy cập chéo |\n|---|---|---|\n| Career Profile, skills, evidence, career preferences | Profile | Home, Jobs, Agent, Workspace |\n| Job, Saved Job, JD analysis/match | Jobs | Agent, Workspace, Home |\n| Agent Search Criteria, settings, execution history | Agent | Profile shortcut, Notification deep link |\n| Conversation | Agent | Contextual entry từ Jobs, CV, Profile |\n| CV, Kit, Application Record | Workspace | Agent, Jobs, Home |\n| Subscription | Profile | Quota gates, Agent usage |\n| Notification | Global | Home, deep link |\n| Appearance, locale | App Settings | Theo thiết bị |\n\nSaved trong Tracker tham chiếu cùng trạng thái Saved Job; không sao chép thành danh sách độc lập. Applied do người dùng xác nhận, không tự chuyển khi mở URL. Career Preferences là mục tiêu nghề nghiệp; Search Criteria là cấu hình nhiệm vụ Agent, có thể tham chiếu nhưng không tự ghi đè. Profile canonical, sửa Profile không đổi CV đã lưu. Chat không sở hữu CV/Kit đã xác nhận tạo. Data ownership ở cấp IA, không phải schema.\n\n# Content Hierarchy\n\nIntent-based Progressive Disclosure đã chốt; P1 Essential, P2 Supporting, P3 Detailed, P4 Administrative là cấp ưu tiên theo ngữ cảnh, không thay MoSCoW. P4 có thể thành P1 khi vào màn quản lý. Không giấu thông tin cần để quyết định hoặc hành động an toàn.\n\n| Module | P1 Essential | P2 Supporting | P3 Detailed | P4 Administrative |\n|---|---|---|---|---|\n| Home | Context-relevant action + career overview | Profile status, Saved/Applied, CV count | Liên kết chi tiết | Không sao chép settings |\n| Jobs Feed | Job title/company/location/work mode, match nếu có, level/salary nếu công bố | Skills, date/source status nếu có | Job Detail | Filters theo nhu cầu |\n| Job Detail | Identity, availability, match | Requirements | Skill Gap, Career Evidence, Full JD được phép | Source/context metadata |\n| Agent | Conversation, composer, câu trả lời | Actual stages, recommended jobs, lỗi/retry | Chat và execution history | Settings, quota, schedule |\n| CV Library | CV identity, target, storage | Template, updated time, job link nếu có | CV preview/content | Duplicate/overwrite/delete |\n| Application Kits | Target job/company | CV/letter/email | Checklist, skill gap | Created/context links |\n| Tracker Saved | Job và match | Source/availability | Job detail | Quản lý trạng thái |\n| Tracker Applied | Job, ngày ứng tuyển, tài liệu đã dùng | CV/letter/email references | Application detail | Quản lý trạng thái |\n| Profile | Career identity và capabilities | Evidence, qualifications, links | Full sections | Account/App Settings riêng |\n\nHome ưu tiên theo tình trạng hồ sơ, CV, mục tiêu; rule-based là đề xuất, không thêm AI call mặc định. Completeness không phạt Intern/Fresher vì không có kinh nghiệm chính thức; công thức TBD. Job Detail thứ tự đã chốt Identity → Availability → Match → Requirements → Skill Gap → Full JD; action placement TBD. Matching 3 cấp Summary (High/Medium/Low + lý do), Analysis (matched requirements và gap), Career Evidence (skills/projects/experiences liên quan). Phân biệt chưa có bằng chứng với thiếu năng lực; nhóm Matched/Gap/Unverified/Not Required là đề xuất, không phải thuật toán. Không suy đoán lương/hạn đăng hoặc dùng % matching giả. Stretch riêng Should-have.\n\n# Career Profile\n\nEvidence-oriented kết hợp section quen thuộc: Personal Information; Technical Skills (có nhóm, trình độ, thời gian, kinh nghiệm và evidence); Projects (tên/mô tả, vai trò, thời gian, tech, features, repo/demo); Work Experiences (company/position, achievements, tech); Education; Certifications/Awards; Languages; Professional Links; Career Preferences. Account Management tách nhóm nghề nghiệp. Manual core; PDF import và Chat updates Should-have, thay đổi do AI đề xuất cần xác nhận.\n\n# Information Sensitivity Classification\n\n| Class | Ví dụ | Quy tắc |\n|---|---|---|\n| Shared | Job data được phép lưu | Không ghi dữ liệu riêng vào kho chung |\n| Private Career Data | Skills/projects/experience | Task-specific access; vẫn có thể chứa PII |\n| Sensitive Personal Data | Contact/address | Encryption, hạn chế AI exposure |\n| Restricted Security Data | Credentials/secrets/tokens | Không đưa vào AI context |\n| Operational Data | Logs/usage | Access control/masking |\n\nPhân loại này đã chọn ở IA; field list, redaction, access policy, threat model và kỹ thuật mã hóa TBD. Không cung cấp full Profile chỉ vì contextual entry.\n\n# Constraints và TBD\n\nDatabase-first, một nguồn thông tin, không auto-apply, không fake progress, không tự tạo/ghi đè/xóa CV hoặc Kit trước xác nhận. Giữ Free 5 CV, khi đầy phải xóa trước khi tạo mới; Basic/Premium limit, Kit storage, applied snapshot, completeness rubric, job pagination, matching thresholds TBD. Design Foundation v1.0 tiếp tục áp dụng.",
+    "page_id": "page_06a61e1d9f8c8191a322eb626273a5af"
+  }
+}

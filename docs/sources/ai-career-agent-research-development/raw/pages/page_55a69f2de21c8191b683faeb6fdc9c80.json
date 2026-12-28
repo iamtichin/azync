@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "page_id": "page_55a69f2de21c8191b683faeb6fdc9c80",
+    "layout": "document",
+    "symbol": null,
+    "title": "20 Azync Global Experience Guidelines",
+    "preview": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Guest/offline viewing/English/subscription deferred; quota, privacy, permissions, errors, account lifec",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV81NWE2OWYyZGUyMWM4MTkxYjY4M2ZhZWI2ZmRjOWM4MA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_55a69f2de21c8191b683faeb6fdc9c80",
+    "position": 1392765873494016,
+    "created_at": "2026-11-25T20:04:37.189011Z",
+    "updated_at": "2026-11-27T13:20:25.574002Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_55a69f2de21c8191b683faeb6fdc9c80"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "20 Azync Global Experience Guidelines",
+    "title_hash": "2b6c7bc168e1d10b509860bcdb47870a440747dc0f881e78adf0f7a2148b63c5",
+    "blocks": [
+      {
+        "id": "5728583a-cff8-46c5-ae3c-56f22f930058",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Guest/offline viewing/English/subscription deferred; quota, privacy, permissions, errors, account lifecycle and accessibility retained.",
+        "hash": "9389bf7ebf2040e092f02e36319e46e70f69bd5dbb1d22bd3977590ebafe0ef9",
+        "metadata": {}
+      },
+      {
+        "id": "1f202e23-282a-4dee-8533-f0b45fda296d",
+        "kind": "markdown",
+        "markdown": "**IA v1.0 · Azync — AI Career Agent · 26/11/2026.** Workshop IA Step 01–05 đã xác nhận. Quyết định IA là tổ chức trải nghiệm, không thay đổi MoSCoW, không phải screen inventory, routing, database hay tech stack. Tham chiếu [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [13 Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9).",
+        "hash": "372cbdce12f0ee7f728d6544317d3d86707eb1525fdd72b14469ada9924674a0",
+        "metadata": {}
+      },
+      {
+        "id": "220cd509-e5ff-4dca-9e73-30b8e87a292b",
+        "kind": "markdown",
+        "markdown": "# Authentication và Guest",
+        "hash": "ce3e8435c82713d07ef9567a8d2e5a4487ee620b47734c321762b94ab86718b2",
+        "metadata": {}
+      },
+      {
+        "id": "3e60b69d-1ad2-491a-8d23-e5ac9e1cd819",
+        "kind": "markdown",
+        "markdown": "Email/password + onboarding Must-have; Google Sign-in, Guest Mode Should-have. Hybrid Entry: Sign In/Create Account hoặc Explore as Guest khi Guest triển khai; core không phụ thuộc Guest. Account Recovery và exact lifecycle TBD.",
+        "hash": "8c3803cb256f959ea092b064096d8fe49b11050e9719fffa3e903ff949217121",
+        "metadata": {}
+      },
+      {
+        "id": "70c3c95b-6a7b-4ec8-808c-058374c0faee",
+        "kind": "markdown",
+        "markdown": "| Capability | Guest (S) | Registered |\n|---|---|---|\n| Job Feed DB, search/filter, detail, original source | Có, không personalized | Có |\n| CV Template mẫu | Có | Có theo entitlement |\n| Appearance | Có | Có |\n| Personalized matching, Save Job | Không | Theo quyền |\n| Career Profile, AI Chat, scheduled/manual Agent | Không | Theo quyền/quota |\n| CV Builder, Kit, Tracker | Không | Theo quyền/quota |",
+        "hash": "6bff33e99a6bd835321d017c8bdd2aebbe21d267034f19d4089365bf0d11c9a4",
+        "metadata": {}
+      },
+      {
+        "id": "d0748009-ebfc-49ec-a1fa-e1f2e174c3f4",
+        "kind": "markdown",
+        "markdown": "Guest Explore Navigation chỉ chức năng được phép; không bắt buộc đủ 5 tabs, exact presentation TBD. Không tạo Personal Agent cho Guest hay lưu dữ liệu nghề nghiệp. Contextual Authentication Gate: giải thích giá trị, cho tiếp tục explore, sau login/onboarding nếu cần quay lại context và kiểm tra quyền trước hành động. Không tự thực thi write/AI action sau đăng nhập.",
+        "hash": "54bf880201817fa5b1fb24be154a614088344ee06815ac99d483138aa5411955",
+        "metadata": {}
+      },
+      {
+        "id": "345be6fb-003f-4885-a05a-10e4c90bdeee",
+        "kind": "markdown",
+        "markdown": "# Progressive Onboarding",
+        "hash": "71db7c37c27530c02844130468be43fabfd865643e328b1be1b3112568f0be65",
+        "metadata": {}
+      },
+      {
+        "id": "9cee9853-3d51-4ae4-8cdd-ef7ce6f366fc",
+        "kind": "markdown",
+        "markdown": "Product intro → Career Intent (target position, level) → preferences (location/work mode) → basic skills/experience → notification introduction/permission khi phù hợp → first Agent guidance → workspace. Cho bỏ qua thông tin không thiết yếu; required fields và thứ tự UX chi tiết TBD. Không bắt buộc upload CV hoặc bật lịch. Profile Completeness theo mục tiêu và applicable fields, không bắt buộc work experience, công thức TBD.",
+        "hash": "a981854870dce9815fc08272c5b4e7e9b620ebe6320b400933ba84e2fd5b943a",
+        "metadata": {}
+      },
+      {
+        "id": "881f6dd3-ca36-4e64-bf39-fd0137b42c09",
+        "kind": "markdown",
+        "markdown": "# Agent authorization và system permissions",
+        "hash": "635d7fe2a65d00a163f9af0510c3489408db9629d7d58488704c509563dd375a",
+        "metadata": {}
+      },
+      {
+        "id": "d65e5311-d14f-4d4e-af0d-165754d8f1a0",
+        "kind": "markdown",
+        "markdown": "Account authentication, Agent authorization, search criteria/schedule, OS push permission là riêng. Người dùng cấp quyền lúc activation để tự search/analyze/notify theo lịch. Pause dừng lịch, manual Run Now vẫn trong quota. Từ chối push không mặc định tắt Agent đã kích hoạt; in-app notification vẫn ghi, OS push chỉ khi được phép. Không dùng push consent thay cho quyền Agent. Permissions xin theo ngữ cảnh, từ chối có fallback. Approval business actions giữ nguyên Page 05.",
+        "hash": "c67cc74048fa3dbd2d6d7f8d5a1ad2acdf2e7385a11a641cc5abd796d0643910",
+        "metadata": {}
+      },
+      {
+        "id": "5b3f7af9-db57-4d78-bc6b-9230015b2a1c",
+        "kind": "markdown",
+        "markdown": "# Notification Center",
+        "hash": "d81600e5733935e516d519fc046ab1c88767dbddc89a545ce0dad703deb18949",
+        "metadata": {}
+      },
+      {
+        "id": "bde196dd-7262-459d-b7ba-a68525bd3bf3",
+        "kind": "markdown",
+        "markdown": "Global, entry chính Home, deep links. Push và in-app ngay sau mỗi run; gom theo execution, không gửi từng job; kể cả không có tin mới; thất bại khác zero results. Nhóm: Job Discovery, Execution Completed, No New Opportunities, Execution Failed, Profile Reminder; Kit links khi có nghiệp vụ. Timeline, Read/Unread, category, actionable/unavailable là thuộc tính độc lập; read không đồng nghĩa applied/saved. Deep link check quyền, không lộ PII trên lockscreen (đề xuất payload tối thiểu). Không quảng cáo hay market intelligence. Retention và exact category/filter TBD.",
+        "hash": "a9cc40904b0283f295322017a493abadaba46c8a755b77824c36f97612c9121b",
+        "metadata": {}
+      },
+      {
+        "id": "c15374fb-1f34-4aec-9462-4a31136238b4",
+        "kind": "markdown",
+        "markdown": "# Settings ownership",
+        "hash": "5bdada970219de73cb388d3de05e7a1e8270784570cfcf085888ba980a0eece6",
+        "metadata": {}
+      },
+      {
+        "id": "67fe73ce-050f-49e2-a0d3-e2d9c9470dfa",
+        "kind": "markdown",
+        "markdown": "| Group | Owner | Policy |\n|---|---|---|\n| Appearance | Profile → App Settings | Per-device, System default, Light/Dark override, instant |\n| Locale | App Settings | Per-device, OS locale nếu hỗ trợ, VI Must/EN Should |\n| Notifications | App Settings | Permission status + preferences |\n| Career Preferences | Career Profile | Mục tiêu nghề nghiệp |\n| Search Criteria/Schedule/Authorization | Agent Settings | Không tự đổi khi Profile thay đổi |\n| Account | Profile | Account info/sign out, security/lifecycle chi tiết TBD |\n| Subscription | Profile | Plan/entitlements và links từ quota gates |\n| Privacy & Security | Profile | Data lifecycle nghiên cứu sau |",
+        "hash": "82d879fc959dd8f3c8de8c754cb6ac464e098eaac9c25875fc508a22ae8503c0",
+        "metadata": {}
+      },
+      {
+        "id": "0fdb14d6-b377-419a-b767-c53d8880841d",
+        "kind": "markdown",
+        "markdown": "Localization tập trung UI strings, errors, semantics; fallback locale khi OS unsupported là đề xuất tiếng Việt; chưa chọn kỹ thuật. Design Foundation v1.0 về text scaling, VoiceOver/TalkBack, contrast và reduce motion giữ nguyên. About/Support là node đề xuất, không thêm scope.",
+        "hash": "101d6190a4c07e4ee9c5b5556f035f32eebf281478bc9d1efa5a151b6af45ae7",
+        "metadata": {}
+      },
+      {
+        "id": "4c63bdb7-1e5c-4403-bb78-5020f8957e28",
+        "kind": "markdown",
+        "markdown": "# Quota và Subscription",
+        "hash": "5fd7f8ca9974a2824cc4ce2d1f8fdc2b4d764f0086de60694741ccce541dcc90",
+        "metadata": {}
+      },
+      {
+        "id": "affe906a-0d23-4ab7-a4a3-484518a68367",
+        "kind": "markdown",
+        "markdown": "Usage & Quota Management Must-have; Free/Basic/Premium Entitlements, sandbox payment, history, verification/idempotency, expiration, admin payment Should-have. Centralized Usage ở Agent/Subscription theo quyền lợi + contextual quota tại chức năng bị giới hạn. Free 5 CV; không tự xóa, đầy phải tự xóa trước khi tạo. Duplicate tính tạo mới. Hết hạn giữ CV và view/export, không tạo thêm khi đầy/vượt quota. Reset time nếu có dữ liệu thật; non-AI functions vẫn sử dụng. Không giả số quota; Basic/Premium limit, giá, kỳ hạn và ngân sách TBD. Gói mua trước theo kỳ hạn không auto-renew; không thu tiền thật. Sandbox xác minh thành công mới cấp quyền; callback trùng không cấp hai lần; provider TBD.",
+        "hash": "30a59ca590e822ff8ba8542e0cd6cef8cfab56f62866cf6e7e1a368fe89c85a0",
+        "metadata": {}
+      },
+      {
+        "id": "f907b225-6850-4f57-ba84-2ec35437fe56",
+        "kind": "markdown",
+        "markdown": "# Global states và offline",
+        "hash": "bacbaa6b3f9b65f58f37afa1b76644c5f4ea1a8cc9228ab54c10c9e077e207c0",
+        "metadata": {}
+      },
+      {
+        "id": "d5f7675b-8266-4b50-93ac-662242a4749e",
+        "kind": "markdown",
+        "markdown": "| State | Behavior |\n|---|---|\n| Loading | Neutral pulse skeleton khi phù hợp, activity indicator; reduce motion static |\n| Refreshing | Giữ dữ liệu hiện có nếu phù hợp; không trigger external search mặc định |\n| Empty | Chưa có dữ liệu; hướng dẫn tác vụ |\n| No Results | Không tìm thấy kết quả theo điều kiện |\n| Offline | Dữ liệu cache khả dụng + freshness, không giả online |\n| Error | Nêu lỗi an toàn và recovery/retry phù hợp |\n| Restricted | Giải thích quyền, authentication/entitlement gate |\n| Quota Exhausted | Giới hạn + reset nếu biết + đường quản lý |\n| Unavailable | Đối tượng không còn truy cập, safe fallback |\n| Success | Xác nhận chỉ khi thành công thực tế |",
+        "hash": "527342544721f43070321782450c4fcc68582bec1d9646d210e7ba52eca0ae27",
+        "metadata": {}
+      },
+      {
+        "id": "e22fdca9-6f18-45cd-9ca0-b3772f0fe631",
+        "kind": "markdown",
+        "markdown": "Offline Viewing Should-have: read-only Job/CV đã khả dụng cục bộ, freshness rõ; không giả offline editing, không AI/manual discovery offline. Scheduled backend Agent không phụ thuộc app đang mở. Secure Offline Data Must-have cho mọi local data. Cache/retention/encryption/sync TBD.",
+        "hash": "507bdac69d50d9d7eaecc68e88ea4564c45a2922cadb19bbd22a16e9985ff4c3",
+        "metadata": {}
+      },
+      {
+        "id": "42bc8225-2e8a-4a4b-831e-d4e47cf50653",
+        "kind": "markdown",
+        "markdown": "# Privacy & Account Lifecycle",
+        "hash": "d8907af78f3d692e474c41fadb94fb5c026c69ea6d3dc2eb886d2007a17323ba",
+        "metadata": {}
+      },
+      {
+        "id": "09652359-da08-4609-8df0-3ee488f7987d",
+        "kind": "markdown",
+        "markdown": "Tách Privacy & Security; data domains Career Profile, CV/Kit/Tracker, chat, agent config/memory, account và device preferences. Không tự xóa dây chuyền đối tượng khác khi xóa chat/CV. Account deletion, data export, retention, memory reset, logout/cache cleanup, secure draft restoration và yêu cầu release/compliance TBD; không tự nâng priority. Encryption, access control, agent-safe data, masking, secure offline, injection protection vẫn Must-have.",
+        "hash": "f67d2647a4f30252111e040f81d4eb326d89a3abe1dc93b9bfbb305df3454b77",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Guest/offline viewing/English/subscription deferred; quota, privacy, permissions, errors, account lifecycle and accessibility retained.\n\n**IA v1.0 · Azync — AI Career Agent · 26/11/2026.** Workshop IA Step 01–05 đã xác nhận. Quyết định IA là tổ chức trải nghiệm, không thay đổi MoSCoW, không phải screen inventory, routing, database hay tech stack. Tham chiếu [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [13 Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9).\n\n# Authentication và Guest\n\nEmail/password + onboarding Must-have; Google Sign-in, Guest Mode Should-have. Hybrid Entry: Sign In/Create Account hoặc Explore as Guest khi Guest triển khai; core không phụ thuộc Guest. Account Recovery và exact lifecycle TBD.\n\n| Capability | Guest (S) | Registered |\n|---|---|---|\n| Job Feed DB, search/filter, detail, original source | Có, không personalized | Có |\n| CV Template mẫu | Có | Có theo entitlement |\n| Appearance | Có | Có |\n| Personalized matching, Save Job | Không | Theo quyền |\n| Career Profile, AI Chat, scheduled/manual Agent | Không | Theo quyền/quota |\n| CV Builder, Kit, Tracker | Không | Theo quyền/quota |\n\nGuest Explore Navigation chỉ chức năng được phép; không bắt buộc đủ 5 tabs, exact presentation TBD. Không tạo Personal Agent cho Guest hay lưu dữ liệu nghề nghiệp. Contextual Authentication Gate: giải thích giá trị, cho tiếp tục explore, sau login/onboarding nếu cần quay lại context và kiểm tra quyền trước hành động. Không tự thực thi write/AI action sau đăng nhập.\n\n# Progressive Onboarding\n\nProduct intro → Career Intent (target position, level) → preferences (location/work mode) → basic skills/experience → notification introduction/permission khi phù hợp → first Agent guidance → workspace. Cho bỏ qua thông tin không thiết yếu; required fields và thứ tự UX chi tiết TBD. Không bắt buộc upload CV hoặc bật lịch. Profile Completeness theo mục tiêu và applicable fields, không bắt buộc work experience, công thức TBD.\n\n# Agent authorization và system permissions\n\nAccount authentication, Agent authorization, search criteria/schedule, OS push permission là riêng. Người dùng cấp quyền lúc activation để tự search/analyze/notify theo lịch. Pause dừng lịch, manual Run Now vẫn trong quota. Từ chối push không mặc định tắt Agent đã kích hoạt; in-app notification vẫn ghi, OS push chỉ khi được phép. Không dùng push consent thay cho quyền Agent. Permissions xin theo ngữ cảnh, từ chối có fallback. Approval business actions giữ nguyên Page 05.\n\n# Notification Center\n\nGlobal, entry chính Home, deep links. Push và in-app ngay sau mỗi run; gom theo execution, không gửi từng job; kể cả không có tin mới; thất bại khác zero results. Nhóm: Job Discovery, Execution Completed, No New Opportunities, Execution Failed, Profile Reminder; Kit links khi có nghiệp vụ. Timeline, Read/Unread, category, actionable/unavailable là thuộc tính độc lập; read không đồng nghĩa applied/saved. Deep link check quyền, không lộ PII trên lockscreen (đề xuất payload tối thiểu). Không quảng cáo hay market intelligence. Retention và exact category/filter TBD.\n\n# Settings ownership\n\n| Group | Owner | Policy |\n|---|---|---|\n| Appearance | Profile → App Settings | Per-device, System default, Light/Dark override, instant |\n| Locale | App Settings | Per-device, OS locale nếu hỗ trợ, VI Must/EN Should |\n| Notifications | App Settings | Permission status + preferences |\n| Career Preferences | Career Profile | Mục tiêu nghề nghiệp |\n| Search Criteria/Schedule/Authorization | Agent Settings | Không tự đổi khi Profile thay đổi |\n| Account | Profile | Account info/sign out, security/lifecycle chi tiết TBD |\n| Subscription | Profile | Plan/entitlements và links từ quota gates |\n| Privacy & Security | Profile | Data lifecycle nghiên cứu sau |\n\nLocalization tập trung UI strings, errors, semantics; fallback locale khi OS unsupported là đề xuất tiếng Việt; chưa chọn kỹ thuật. Design Foundation v1.0 về text scaling, VoiceOver/TalkBack, contrast và reduce motion giữ nguyên. About/Support là node đề xuất, không thêm scope.\n\n# Quota và Subscription\n\nUsage & Quota Management Must-have; Free/Basic/Premium Entitlements, sandbox payment, history, verification/idempotency, expiration, admin payment Should-have. Centralized Usage ở Agent/Subscription theo quyền lợi + contextual quota tại chức năng bị giới hạn. Free 5 CV; không tự xóa, đầy phải tự xóa trước khi tạo. Duplicate tính tạo mới. Hết hạn giữ CV và view/export, không tạo thêm khi đầy/vượt quota. Reset time nếu có dữ liệu thật; non-AI functions vẫn sử dụng. Không giả số quota; Basic/Premium limit, giá, kỳ hạn và ngân sách TBD. Gói mua trước theo kỳ hạn không auto-renew; không thu tiền thật. Sandbox xác minh thành công mới cấp quyền; callback trùng không cấp hai lần; provider TBD.\n\n# Global states và offline\n\n| State | Behavior |\n|---|---|\n| Loading | Neutral pulse skeleton khi phù hợp, activity indicator; reduce motion static |\n| Refreshing | Giữ dữ liệu hiện có nếu phù hợp; không trigger external search mặc định |\n| Empty | Chưa có dữ liệu; hướng dẫn tác vụ |\n| No Results | Không tìm thấy kết quả theo điều kiện |\n| Offline | Dữ liệu cache khả dụng + freshness, không giả online |\n| Error | Nêu lỗi an toàn và recovery/retry phù hợp |\n| Restricted | Giải thích quyền, authentication/entitlement gate |\n| Quota Exhausted | Giới hạn + reset nếu biết + đường quản lý |\n| Unavailable | Đối tượng không còn truy cập, safe fallback |\n| Success | Xác nhận chỉ khi thành công thực tế |\n\nOffline Viewing Should-have: read-only Job/CV đã khả dụng cục bộ, freshness rõ; không giả offline editing, không AI/manual discovery offline. Scheduled backend Agent không phụ thuộc app đang mở. Secure Offline Data Must-have cho mọi local data. Cache/retention/encryption/sync TBD.\n\n# Privacy & Account Lifecycle\n\nTách Privacy & Security; data domains Career Profile, CV/Kit/Tracker, chat, agent config/memory, account và device preferences. Không tự xóa dây chuyền đối tượng khác khi xóa chat/CV. Account deletion, data export, retention, memory reset, logout/cache cleanup, secure draft restoration và yêu cầu release/compliance TBD; không tự nâng priority. Encryption, access control, agent-safe data, masking, secure offline, injection protection vẫn Must-have.",
+    "page_id": "page_55a69f2de21c8191b683faeb6fdc9c80"
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "metadata": {
+    "page_id": "page_7c62b1a47cc48191a29fde77893e77b9",
+    "layout": "document",
+    "symbol": null,
+    "title": "13 Azync Design Guidelines",
+    "preview": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc ch",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV83YzYyYjFhNDdjYzQ4MTkxYTI5ZmRlNzc4OTNlNzdiOQ_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_7c62b1a47cc48191a29fde77893e77b9",
+    "position": 1392778988044288,
+    "created_at": "2026-11-25T16:31:09.984364Z",
+    "updated_at": "2026-11-26T19:40:49.243076Z",
+    "deleted_at": null,
+    "current_sequence": 2,
+    "projection_through_sequence": 2,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "13 Azync Design Guidelines",
+    "title_hash": "7ce19bd39077883ccff0a3db111daa9d9f637d3bab64602d59df28b033d49c6e",
+    "blocks": [
+      {
+        "id": "d9f9507f-f0f9-4a1b-81d1-cd079f89692f",
+        "kind": "markdown",
+        "markdown": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc chọn stack. Nguồn nghiên cứu: [12 UI Design Foundation and Native Experience](https://chatgpt.com/space/page_da387d9045b4819183bc33c8097b67ee).",
+        "hash": "ce997ea01a59124e3f252cc8326e26fb2034796b2d92d2ad3e1bf9606a908327",
+        "metadata": {}
+      },
+      {
+        "id": "40d91645-d721-4fd5-b393-d6ab353bc883",
+        "kind": "markdown",
+        "markdown": "# Identity và strategy",
+        "hash": "3ef5495a708ee716b8290e4a743e88362c1873c96bc19e9cc3a2461898dfa1aa",
+        "metadata": {}
+      },
+      {
+        "id": "c5e9325c-08e8-436f-811b-7bc5b86bacfe",
+        "kind": "markdown",
+        "markdown": "Tên ban đầu Azyncing Azent được rút gọn theo lựa chọn Step 09 thành **Azync — AI Career Agent**. Brand Name: Azync; Product Descriptor: AI Career Agent. Ý nghĩa Async + Sync, tagline Your career, in sync.; AZ Fusion và launcher direction đã chốt, Agent visual reference đã duyệt; production vectors TBD. Kiểm tra app stores, domain, trademark và khả năng phát âm VI/EN trước khi phát hành; chưa xác minh quyền sử dụng tên. Không đổi tên Space.",
+        "hash": "99fdfe079f662f510081c44a454eefeb6cd508492684d990674a0ce9c28b29c9",
+        "metadata": {}
+      },
+      {
+        "id": "34208ac9-1760-4e12-960a-9e19f8d7c7b1",
+        "kind": "markdown",
+        "markdown": "Chung brand, semantic colors, hierarchy, spacing, shape, iconography, Job/CV cards, nội dung Chat, trạng thái rỗng/lỗi/loading. Thích ứng navigation, scrolling, back gestures, transition, touch feedback, dialogs, sheets, switches, pickers, haptics, keyboard, safe areas và permission dialogs. Không tạo hai design system độc lập; không ép toàn bộ app dùng Material hoặc Cupertino mặc định.",
+        "hash": "a29178846b673addb920a809943ff42541923666ed070cbc4a6bcdeb35b577a8",
+        "metadata": {}
+      },
+      {
+        "id": "f48da65d-0bee-47f6-8be1-2cc70a3c6f22",
+        "kind": "markdown",
+        "markdown": "**Modern Intelligence** theo lựa chọn C, tinh chỉnh theo hướng productivity: chuyên nghiệp, hiện đại, gần gũi; neutral base + một brand accent; spacious; AI identity rất tinh tế. Linear làm nền, kết hợp ChatGPT (content-first), Claude (warmth) và Things 3 (native craft). Không dùng gradient trong UI sản phẩm; tránh cyberpunk, neon, glow, sci-fi decoration. Glass chỉ cho navigation và floating controls, không cho card/nội dung thông thường. Tên Refined Modern Intelligence là tên mô tả đề xuất, không phải lựa chọn khác với C.",
+        "hash": "9c8c63413e738daffe576f0e71f2b79cf5f3a48792ca16548bdc9ba996285562",
+        "metadata": {}
+      },
+      {
+        "id": "34fed857-c860-4847-bea1-039651148c9c",
+        "kind": "markdown",
+        "markdown": "| Trục (trái → phải) | Giá trị /100 |\n|---|---:|\n| Playful → Professional | 85 |\n| Decorative → Minimal | 85 |\n| Cold → Warm | 55 |\n| Traditional → Futuristic | 65 |\n| Compact → Spacious | 60 |\n| Flat → Layered | 60 |\n| Subtle → Expressive | 35 |\n| Platform-specific → Brand-first | 70 |",
+        "hash": "71c41b06fefbc238f7363e5424930a4f83e3f369ce7d1a77221adf6795a7b33d",
+        "metadata": {}
+      },
+      {
+        "id": "cc2a94c1-bf19-4379-bc61-38e8e287082c",
+        "kind": "markdown",
+        "markdown": "# Design Principles",
+        "hash": "4540b8f6e7b83fe6d1b9bf06738d3d29c31528df2d9acc14be7032df4b128c1b",
+        "metadata": {}
+      },
+      {
+        "id": "bf60320c-5c84-41d0-a22c-7729340b1b36",
+        "kind": "markdown",
+        "markdown": "1. **One Brand, Two Native Experiences** — Chung bản sắc, thích ứng với hành vi mỗi OS.",
+        "hash": "e321cd47a09a8786b168b8f624d97d0e2c826f76e25a3584069b01a5f30ef715",
+        "metadata": {}
+      },
+      {
+        "id": "4f5c152c-6665-478b-9233-4847cfb79662",
+        "kind": "markdown",
+        "markdown": "2. **Intelligence through Functionality** — Thể hiện AI bằng chức năng, không hiệu ứng phô trương.",
+        "hash": "75cd6e4f45226a88cbbd3adbd75ce56c86675510f2949a0002a0bff743be415e",
+        "metadata": {}
+      },
+      {
+        "id": "057dc15b-231c-4df2-8658-d05fd75f8229",
+        "kind": "markdown",
+        "markdown": "3. **Content First** — Nội dung và khả năng đọc trước trang trí.",
+        "hash": "08408d379d27aeb55f07a106fd06b36a78ffc2be2c826f32e0bcd85968c28976",
+        "metadata": {}
+      },
+      {
+        "id": "622df5fd-c1bb-4b2b-a1ee-a5af9b2fb5ac",
+        "kind": "markdown",
+        "markdown": "4. **Restrained Color** — Một accent tiết chế; màu chức năng có ý nghĩa.",
+        "hash": "1ce2858c7e6d756afbe2196f140b8dbf0ec17cbcb1a7d3e2bf16b088d7d7899b",
+        "metadata": {}
+      },
+      {
+        "id": "0836272a-9b0a-4a63-b7ae-f18b32f1539d",
+        "kind": "markdown",
+        "markdown": "5. **Whitespace with Purpose** — Spacing giúp phân cấp.",
+        "hash": "c061a93a4e2b6fb2478eba1ef93188d8e697af6dce44cc284c81f6ac580fad11",
+        "metadata": {}
+      },
+      {
+        "id": "822ded02-eece-4c82-bb3a-1c2281eddbdb",
+        "kind": "markdown",
+        "markdown": "6. **Tonal before Shadow** — Ưu tiên sắc độ; Card/Button không shadow.",
+        "hash": "225795868b971eba37cdd13c7a232cb28f1a12aa765726913328c1722a8905a8",
+        "metadata": {}
+      },
+      {
+        "id": "80afb719-9453-465e-9d86-43fc5b1ee640",
+        "kind": "markdown",
+        "markdown": "7. **Materials with Meaning** — Glass chỉ navigation/floating controls.",
+        "hash": "f1668385324b2d48d41ef61f593e45b16e475b4be9a452dc44bb7f37111b71c8",
+        "metadata": {}
+      },
+      {
+        "id": "91a8c743-701c-437a-93ad-e7c251c7641d",
+        "kind": "markdown",
+        "markdown": "8. **Native-first Motion** — Native scroll, back gesture và feedback.",
+        "hash": "2c915e10b7f4d17ad9de40da48a1e065d89ebd1adcda4a8d870434f20b8e3754",
+        "metadata": {}
+      },
+      {
+        "id": "d12b9614-80d5-4e98-aa2f-235528fc5091",
+        "kind": "markdown",
+        "markdown": "9. **Accessible by Default** — Accessibility ngay cấp component.",
+        "hash": "a064584e79de27ed2fa46dbc5621e5cf1aa2e5ef610a473f7fca436999bb65ff",
+        "metadata": {}
+      },
+      {
+        "id": "0c495fd9-030a-4811-beb2-af8e93aff727",
+        "kind": "markdown",
+        "markdown": "10. **Single Source of Truth** — Quản lý tập trung Design Tokens và localization.",
+        "hash": "3ff72c8273fe069bd3c3182c3ccc4d4e8f99b3af601e912c478995b582b51907",
+        "metadata": {}
+      },
+      {
+        "id": "2bbfe123-8c37-4464-9f01-4aaa78a46eec",
+        "kind": "markdown",
+        "markdown": "11. **Reuse before Creation** — Tái sử dụng component trước khi tạo mới.",
+        "hash": "fa5a66cb796cef3c08b15209f7711a66726894720c9351d71b22caaa19f5d840",
+        "metadata": {}
+      },
+      {
+        "id": "a6d4b0fd-d0b9-4e4b-b879-d61bee9e92f4",
+        "kind": "markdown",
+        "markdown": "12. **Honest AI Feedback** — Chỉ hiển thị trạng thái và tiến độ thực.",
+        "hash": "0addb3e6a161ce4259201821ad4cc1cb38333575fce0281b3f3bfcdc99b5a86c",
+        "metadata": {}
+      },
+      {
+        "id": "f89b0327-a8b2-4500-b533-c574b2052324",
+        "kind": "markdown",
+        "markdown": "# Design Constraints",
+        "hash": "17e56a2214bfb81095002168e470a46c4b4267bf85553ec584b8355e8276fbae",
+        "metadata": {}
+      },
+      {
+        "id": "a16cc9c0-214c-4461-ae1b-96f8d4116661",
+        "kind": "markdown",
+        "markdown": "| Bắt buộc | Không được tự ý thực hiện |\n|---|---|\n| Semantic/component tokens | Hardcode thông số UI rải rác |\n| Shared identity | Tạo style khác cho từng module |\n| Native gestures | Ghi đè toàn bộ gesture hệ thống |\n| Solid colors | Gradient, neon, cyberpunk |\n| Tonal elevation | Shadow trên Card/Button thường |\n| Glass có giới hạn | Glass trên content cards |\n| Reusable components | Tạo component trùng chức năng |\n| OS text scaling | Vô hiệu hóa hoặc giới hạn tùy tiện |\n| Real Agent status | Giả tiến độ AI |\n| Accessibility fallback | Ưu tiên visual hơn khả năng sử dụng |\n| Centralized localization | Hardcode UI strings |",
+        "hash": "fab5440e6d0ccdb61bdae596403f599a7ea3ed8cfc82b5a2b96c754979b0c0a4",
+        "metadata": {}
+      },
+      {
+        "id": "f7e13fc6-de31-442e-9088-58e9f89c55cc",
+        "kind": "markdown",
+        "markdown": "# Foundation đã chốt",
+        "hash": "7d6d45c28c52b1b14aa34489a6f82123183cfbee56e71f54f3ac95671a650135",
+        "metadata": {}
+      },
+      {
+        "id": "1e663ce1-08bb-4cc8-af72-e48455ffb2d9",
+        "kind": "markdown",
+        "markdown": "**Đã chốt:** Soft Graphite, Muted Violet, Pure White light (#FFFFFF), AMOLED Black dark (#000000), accent rất tiết chế (primary action và selected state), cố định màu brand Android/iOS, Job Matching monochrome với text + icon, mặc định System và cho đổi Light/Dark thủ công. Warm Neutral trong Color Lab chỉ là thử nghiệm, không ghi đè lựa chọn. Không gradient, neon, glow; glass chỉ navigation/floating controls.",
+        "hash": "1b78d28ffd0e8cac34006bbeef821ffee89ded36ef4f16f7a9c6b55bad851750",
+        "metadata": {}
+      },
+      {
+        "id": "4b79e52f-0baa-4896-ae84-6d03fcf3be09",
+        "kind": "markdown",
+        "markdown": "**Đã chọn:** Step 04 ghi nhận System Font và Be Vietnam Pro; Step 05 xác nhận Be Vietnam Pro cho toàn bộ app UI, native font cho system controls. Body 15 Balanced; weights 400/500/600; CV PDF typography TBD tới CV Builder. Lucide chung kết hợp native system icons, outline mặc định và filled khi selected nếu có biến thể phù hợp, stroke 2.0 trên lưới 24; selected navigation chốt thích ứng riêng ở Step 08.",
+        "hash": "9b7223063f01e6bdb1d7fcc062cd7f6b6545cdaaffa680998f27a348d96f92d2",
+        "metadata": {}
+      },
+      {
+        "id": "5896fc67-b46f-414d-93f2-4d559eed9c0a",
+        "kind": "markdown",
+        "markdown": "**Đã chốt:** Be Vietnam Pro cho toàn bộ app UI, native font cho system controls; 4-point Base + 8-point Layout Rhythm; margin adaptive theo available width; Context-aware Density với Spacious làm chủ đạo; kết hợp Card và List theo nghiệp vụ; radius chủ đạo 16, button/input 16; custom touch target tối thiểu 44 iOS và 48 Android; chiều cao theo component; edge-to-edge với controls/nội dung tôn trọng system insets. Tất cả thông số thiết kế quản lý tập trung trong các file config riêng, chỉnh một nơi và tái sử dụng. Không chọn tech stack/cấu trúc file thực tế ở bước này.",
+        "hash": "d0df99b0140459f033ea6939de7f604bae745e7577e38b1b7d79cc10a009712c",
+        "metadata": {}
+      },
+      {
+        "id": "dd336c2d-2713-4d16-894e-db57e6b73430",
+        "kind": "markdown",
+        "markdown": "**Đã chốt:** Tonal Elevation làm chủ đạo; Card/Button thông thường không shadow; Shared Frosted Glass cho iOS/Android, Brand-tinted Violet nhẹ; Dark Mode kết hợp graphite surfaces và flat black theo nghiệp vụ; Bottom Sheet/Dialog/Popover tùy component nhưng glass chỉ dành cho navigation/floating controls; tự chuyển Solid Surface khi xác định blur gây vấn đề về accessibility/performance. Không gradient/cyberpunk. Brand tint nhẹ trên glass là ngoại lệ giới hạn đối với nguyên tắc accent tiết chế ở Step 03, không mở rộng violet sang content cards. Glass Lab opacity 100%, blur 40, border có chỉ là tham khảo, không phải quyết định.",
+        "hash": "4376b12a39d04c42c1af5baf4ac0cfc121aa87040224065acd5a0b680a07d960",
+        "metadata": {}
+      },
+      {
+        "id": "9485f593-9fb8-45a0-a2de-d9be3bba22eb",
+        "kind": "markdown",
+        "markdown": "**Đã chốt:** Native-first; spring chỉ cho gesture và component đặc biệt; scroll physics riêng theo OS; platform-adaptive transitions và native back gestures; iOS highlight/Android ripple; chỉ native haptic mặc định (không custom vibration); Pulse Skeleton + Activity Indicator; Agent hiển thị từng giai đoạn nếu có dữ liệu thật; fade nhẹ khi tải nhóm nội dung mới; Reduce Motion chỉ theo thiết lập OS. Người dùng giao quyền chọn cách thực hiện skeleton. Spring Lab 300/28/1 chỉ tham khảo. Không gradient, không cyberpunk, không fake progress.",
+        "hash": "42cefa674155338a3286e009e8a057d9d849a08d33bd50bfcf2952668c403dbd",
+        "metadata": {}
+      },
+      {
+        "id": "cce51ea7-1fcf-41e6-b529-fc02de8655ab",
+        "kind": "markdown",
+        "markdown": "**Đã chốt:** Shared + Adaptive + System Components; button Primary/Secondary/Outline/Ghost/Destructive/Icon; label ngoài input; tonal search radius 16; iOS Floating Glass và Android Glass gần mép dưới, iOS selected capsule/Android active indicator cùng Muted Violet; Standard/Large Title app bar; adaptive dialog/sheet/menu; adaptive switch/picker/slider, shared filter chips và selection khi phù hợp; tonal/outlined cards và flat list; user neutral bubble, Agent content-first không bubble; tonal composer radius 16, send accent; Component Catalog khi development. Bổ sung: AI Agent control nổi đè trên navigation, dùng primary color. Step 09 xác nhận tên Azync — AI Career Agent; không đổi tên Space.",
+        "hash": "a61c74b80f4c5adb6e0f351f68fbdc70a96881f8e5143086a997867d0b80d6cd",
+        "metadata": {}
+      },
+      {
+        "id": "1495812d-813c-40ce-91d7-a9a709f5fb3e",
+        "kind": "markdown",
+        "markdown": "**Đã chốt:** Azync — AI Career Agent là tên thương hiệu được chọn cho dự án; WCAG 2.2 AA làm chuẩn tham chiếu kết hợp iOS/Android guidelines; text scaling theo OS không giới hạn tùy tiện; VoiceOver/TalkBack cho mọi component tương tác; Appearance lưu theo thiết bị; đổi theme ngay không animation trang trí; Increase Contrast theo OS khi hỗ trợ, điều chỉnh border/text/material; adaptive navigation fallback khi thiếu không gian, giữ đủ 5 destinations; automated checks + kiểm thử screen reader trên thiết bị thật; Localization Configuration tập trung cho UI strings, lỗi và semantic labels. Không đổi tên Space, chưa kiểm tra nhãn hiệu/store/domain, logo direction đã chốt, production assets chưa duyệt.",
+        "hash": "67048910ccceb77163eeb9e8a03ebf5d335d283ca90dab14bd1632116a47bc94",
+        "metadata": {}
+      },
+      {
+        "id": "0ddaf0d9-f868-47a2-9992-a72d0263e73a",
+        "kind": "markdown",
+        "markdown": "# Versioning và nguồn chuẩn",
+        "hash": "f21ccf3858a63b3cd27773ac161baa0405d480c2c6f8ac83b7d33681fc4b7947",
+        "metadata": {}
+      },
+      {
+        "id": "4e86148f-65dd-484c-9ecd-4b8baaed1f5d",
+        "kind": "markdown",
+        "markdown": "Specification v1.0 là baseline quy chuẩn; Tokens v0.1 được dùng thử và tinh chỉnh sau validation, có changelog và phê duyệt khi thay đổi quy chuẩn. Page 12 giữ lịch sử nghiên cứu; Page 13 quản lý nguyên tắc, 14 quản lý token, 15 quản lý component, 16 quản lý accessibility/theme/localization, 17 quản lý handoff. Khi mâu thuẫn, ưu tiên quyết định người dùng mới nhất; báo xung đột trước khi sửa. Không tự mở rộng MVP.",
+        "hash": "6a218b284de3b19e1f3e99100d9cfb52fc53b1667cbec67008aceb44a4789b87",
+        "metadata": {}
+      },
+      {
+        "id": "78195823-2940-4db6-be34-e9d4f7d7905c",
+        "kind": "markdown",
+        "markdown": "# Changelog",
+        "hash": "4bf8b81ff9c0302132a0717589744f30d0127cc1ebe9a32aa08a4c0fa624737a",
+        "metadata": {}
+      },
+      {
+        "id": "9090c7eb-1b01-4cd3-95b6-1b8340813eac",
+        "kind": "markdown",
+        "markdown": "25/11/2026 — v1.0: chốt Design Foundation Step 01–10; token baseline v0.1; chưa kiểm thử thiết bị thật.",
+        "hash": "9296e88d166aca250c68fbd750e91a18faf5e873b4b9289735f4cb6944959082",
+        "metadata": {}
+      },
+      {
+        "id": "61642e47-3b38-4089-816c-50f0779ba739",
+        "kind": "markdown",
+        "markdown": "# Next steps và TBD",
+        "hash": "1d69a171b8d11a78cb4477d247ac6f9ad4b1dd7b62d9108dbc17aa5a0fa78290",
+        "metadata": {}
+      },
+      {
+        "id": "fd83157f-aafa-4b7b-8f39-6e6d50629173",
+        "kind": "markdown",
+        "markdown": "IA/Sitemap và Branding Guidelines v1.0 đã chốt; User Journey & User Flows tiếp theo, sau đó screen inventory, wireframes, high-fidelity. Brand assets hoàn thiện trước high-fidelity; name availability TBD. Numeric tokens, navigation fallback, CV PDF typography, glass/motion/device validation, config format và tooling TBD.",
+        "hash": "36c237e928a78cc5b250178c5fbc65396c694b566dc5cb7aa74d22da7e3f0b2e",
+        "metadata": {}
+      },
+      {
+        "id": "f18bfe97-667e-4531-95d1-282b71b6fe31",
+        "kind": "markdown",
+        "markdown": "# Brand identity update",
+        "hash": "a514bac291668e405e2732e81e97c06513fc9b750a43d465638368e380b35708",
+        "metadata": {}
+      },
+      {
+        "id": "e4bde4d1-9685-4374-a4eb-32dc7e445a96",
+        "kind": "markdown",
+        "markdown": "Brand Guidelines v1.1 (27/11/2026) đã chốt; AZ Fusion master/launcher, semi-custom Be Vietnam Pro wordmark, tagline Your career, in sync. Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval. Floating Agent và Chat Avatar dùng approved robot glyph, không dùng AZ Fusion độc lập; primary colors, 64/28/24 baseline, label/selected semantics, native behavior và IA giữ nguyên. Static logo, status riêng. Production assets/validation/legal clearance chưa hoàn thành; hoàn thiện trước High-fidelity UI. User Journey & User Flows tiếp theo.",
+        "hash": "4b3358c5dd72413849d500bbd37ed8b55a363179bf4c4b4f097354ef17addc37",
+        "metadata": {}
+      },
+      {
+        "id": "3775bd0d-ba63-4caf-9fae-f9554219d497",
+        "kind": "markdown",
+        "markdown": "- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)",
+        "hash": "0fb9fa18815992e5dca1b268929bb6c8687c1f3e1912ed539b0fa58acfebfde1",
+        "metadata": {}
+      },
+      {
+        "id": "724d2b21-0c13-4b7b-9d3f-94814506afde",
+        "kind": "markdown",
+        "markdown": "- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)",
+        "hash": "22f350198207326f9d1d105db37d05a65f071e663908b1b26ee57b441ad7bafa",
+        "metadata": {}
+      },
+      {
+        "id": "e4926ed5-4682-40ae-b566-d6bbf067850d",
+        "kind": "markdown",
+        "markdown": "- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+        "hash": "c06f9f63625eb8fb6df9c7d658f1fac0b000a32e279e73b47ff0ebe2dce67d0a",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Design Specification v1.0 · 25/11/2026 · Azync — AI Career Agent.** Các quyết định đã chốt là ràng buộc; numeric tokens v0.1 là baseline cần validation, không phải thông số nghiệm thu cuối. Không thay đổi MVP, chưa thiết kế screen hoặc chọn stack. Nguồn nghiên cứu: [12 UI Design Foundation and Native Experience](https://chatgpt.com/space/page_da387d9045b4819183bc33c8097b67ee).\n\n# Identity và strategy\n\nTên ban đầu Azyncing Azent được rút gọn theo lựa chọn Step 09 thành **Azync — AI Career Agent**. Brand Name: Azync; Product Descriptor: AI Career Agent. Ý nghĩa Async + Sync, tagline Your career, in sync.; AZ Fusion và launcher direction đã chốt, Agent visual reference đã duyệt; production vectors TBD. Kiểm tra app stores, domain, trademark và khả năng phát âm VI/EN trước khi phát hành; chưa xác minh quyền sử dụng tên. Không đổi tên Space.\n\nChung brand, semantic colors, hierarchy, spacing, shape, iconography, Job/CV cards, nội dung Chat, trạng thái rỗng/lỗi/loading. Thích ứng navigation, scrolling, back gestures, transition, touch feedback, dialogs, sheets, switches, pickers, haptics, keyboard, safe areas và permission dialogs. Không tạo hai design system độc lập; không ép toàn bộ app dùng Material hoặc Cupertino mặc định.\n\n**Modern Intelligence** theo lựa chọn C, tinh chỉnh theo hướng productivity: chuyên nghiệp, hiện đại, gần gũi; neutral base + một brand accent; spacious; AI identity rất tinh tế. Linear làm nền, kết hợp ChatGPT (content-first), Claude (warmth) và Things 3 (native craft). Không dùng gradient trong UI sản phẩm; tránh cyberpunk, neon, glow, sci-fi decoration. Glass chỉ cho navigation và floating controls, không cho card/nội dung thông thường. Tên Refined Modern Intelligence là tên mô tả đề xuất, không phải lựa chọn khác với C.\n\n| Trục (trái → phải) | Giá trị /100 |\n|---|---:|\n| Playful → Professional | 85 |\n| Decorative → Minimal | 85 |\n| Cold → Warm | 55 |\n| Traditional → Futuristic | 65 |\n| Compact → Spacious | 60 |\n| Flat → Layered | 60 |\n| Subtle → Expressive | 35 |\n| Platform-specific → Brand-first | 70 |\n\n# Design Principles\n\n1. **One Brand, Two Native Experiences** — Chung bản sắc, thích ứng với hành vi mỗi OS.\n\n2. **Intelligence through Functionality** — Thể hiện AI bằng chức năng, không hiệu ứng phô trương.\n\n3. **Content First** — Nội dung và khả năng đọc trước trang trí.\n\n4. **Restrained Color** — Một accent tiết chế; màu chức năng có ý nghĩa.\n\n5. **Whitespace with Purpose** — Spacing giúp phân cấp.\n\n6. **Tonal before Shadow** — Ưu tiên sắc độ; Card/Button không shadow.\n\n7. **Materials with Meaning** — Glass chỉ navigation/floating controls.\n\n8. **Native-first Motion** — Native scroll, back gesture và feedback.\n\n9. **Accessible by Default** — Accessibility ngay cấp component.\n\n10. **Single Source of Truth** — Quản lý tập trung Design Tokens và localization.\n\n11. **Reuse before Creation** — Tái sử dụng component trước khi tạo mới.\n\n12. **Honest AI Feedback** — Chỉ hiển thị trạng thái và tiến độ thực.\n\n# Design Constraints\n\n| Bắt buộc | Không được tự ý thực hiện |\n|---|---|\n| Semantic/component tokens | Hardcode thông số UI rải rác |\n| Shared identity | Tạo style khác cho từng module |\n| Native gestures | Ghi đè toàn bộ gesture hệ thống |\n| Solid colors | Gradient, neon, cyberpunk |\n| Tonal elevation | Shadow trên Card/Button thường |\n| Glass có giới hạn | Glass trên content cards |\n| Reusable components | Tạo component trùng chức năng |\n| OS text scaling | Vô hiệu hóa hoặc giới hạn tùy tiện |\n| Real Agent status | Giả tiến độ AI |\n| Accessibility fallback | Ưu tiên visual hơn khả năng sử dụng |\n| Centralized localization | Hardcode UI strings |\n\n# Foundation đã chốt\n\n**Đã chốt:** Soft Graphite, Muted Violet, Pure White light (#FFFFFF), AMOLED Black dark (#000000), accent rất tiết chế (primary action và selected state), cố định màu brand Android/iOS, Job Matching monochrome với text + icon, mặc định System và cho đổi Light/Dark thủ công. Warm Neutral trong Color Lab chỉ là thử nghiệm, không ghi đè lựa chọn. Không gradient, neon, glow; glass chỉ navigation/floating controls.\n\n**Đã chọn:** Step 04 ghi nhận System Font và Be Vietnam Pro; Step 05 xác nhận Be Vietnam Pro cho toàn bộ app UI, native font cho system controls. Body 15 Balanced; weights 400/500/600; CV PDF typography TBD tới CV Builder. Lucide chung kết hợp native system icons, outline mặc định và filled khi selected nếu có biến thể phù hợp, stroke 2.0 trên lưới 24; selected navigation chốt thích ứng riêng ở Step 08.\n\n**Đã chốt:** Be Vietnam Pro cho toàn bộ app UI, native font cho system controls; 4-point Base + 8-point Layout Rhythm; margin adaptive theo available width; Context-aware Density với Spacious làm chủ đạo; kết hợp Card và List theo nghiệp vụ; radius chủ đạo 16, button/input 16; custom touch target tối thiểu 44 iOS và 48 Android; chiều cao theo component; edge-to-edge với controls/nội dung tôn trọng system insets. Tất cả thông số thiết kế quản lý tập trung trong các file config riêng, chỉnh một nơi và tái sử dụng. Không chọn tech stack/cấu trúc file thực tế ở bước này.\n\n**Đã chốt:** Tonal Elevation làm chủ đạo; Card/Button thông thường không shadow; Shared Frosted Glass cho iOS/Android, Brand-tinted Violet nhẹ; Dark Mode kết hợp graphite surfaces và flat black theo nghiệp vụ; Bottom Sheet/Dialog/Popover tùy component nhưng glass chỉ dành cho navigation/floating controls; tự chuyển Solid Surface khi xác định blur gây vấn đề về accessibility/performance. Không gradient/cyberpunk. Brand tint nhẹ trên glass là ngoại lệ giới hạn đối với nguyên tắc accent tiết chế ở Step 03, không mở rộng violet sang content cards. Glass Lab opacity 100%, blur 40, border có chỉ là tham khảo, không phải quyết định.\n\n**Đã chốt:** Native-first; spring chỉ cho gesture và component đặc biệt; scroll physics riêng theo OS; platform-adaptive transitions và native back gestures; iOS highlight/Android ripple; chỉ native haptic mặc định (không custom vibration); Pulse Skeleton + Activity Indicator; Agent hiển thị từng giai đoạn nếu có dữ liệu thật; fade nhẹ khi tải nhóm nội dung mới; Reduce Motion chỉ theo thiết lập OS. Người dùng giao quyền chọn cách thực hiện skeleton. Spring Lab 300/28/1 chỉ tham khảo. Không gradient, không cyberpunk, không fake progress.\n\n**Đã chốt:** Shared + Adaptive + System Components; button Primary/Secondary/Outline/Ghost/Destructive/Icon; label ngoài input; tonal search radius 16; iOS Floating Glass và Android Glass gần mép dưới, iOS selected capsule/Android active indicator cùng Muted Violet; Standard/Large Title app bar; adaptive dialog/sheet/menu; adaptive switch/picker/slider, shared filter chips và selection khi phù hợp; tonal/outlined cards và flat list; user neutral bubble, Agent content-first không bubble; tonal composer radius 16, send accent; Component Catalog khi development. Bổ sung: AI Agent control nổi đè trên navigation, dùng primary color. Step 09 xác nhận tên Azync — AI Career Agent; không đổi tên Space.\n\n**Đã chốt:** Azync — AI Career Agent là tên thương hiệu được chọn cho dự án; WCAG 2.2 AA làm chuẩn tham chiếu kết hợp iOS/Android guidelines; text scaling theo OS không giới hạn tùy tiện; VoiceOver/TalkBack cho mọi component tương tác; Appearance lưu theo thiết bị; đổi theme ngay không animation trang trí; Increase Contrast theo OS khi hỗ trợ, điều chỉnh border/text/material; adaptive navigation fallback khi thiếu không gian, giữ đủ 5 destinations; automated checks + kiểm thử screen reader trên thiết bị thật; Localization Configuration tập trung cho UI strings, lỗi và semantic labels. Không đổi tên Space, chưa kiểm tra nhãn hiệu/store/domain, logo direction đã chốt, production assets chưa duyệt.\n\n# Versioning và nguồn chuẩn\n\nSpecification v1.0 là baseline quy chuẩn; Tokens v0.1 được dùng thử và tinh chỉnh sau validation, có changelog và phê duyệt khi thay đổi quy chuẩn. Page 12 giữ lịch sử nghiên cứu; Page 13 quản lý nguyên tắc, 14 quản lý token, 15 quản lý component, 16 quản lý accessibility/theme/localization, 17 quản lý handoff. Khi mâu thuẫn, ưu tiên quyết định người dùng mới nhất; báo xung đột trước khi sửa. Không tự mở rộng MVP.\n\n# Changelog\n\n25/11/2026 — v1.0: chốt Design Foundation Step 01–10; token baseline v0.1; chưa kiểm thử thiết bị thật.\n\n# Next steps và TBD\n\nIA/Sitemap và Branding Guidelines v1.0 đã chốt; User Journey & User Flows tiếp theo, sau đó screen inventory, wireframes, high-fidelity. Brand assets hoàn thiện trước high-fidelity; name availability TBD. Numeric tokens, navigation fallback, CV PDF typography, glass/motion/device validation, config format và tooling TBD.\n\n# Brand identity update\n\nBrand Guidelines v1.1 (27/11/2026) đã chốt; AZ Fusion master/launcher, semi-custom Be Vietnam Pro wordmark, tagline Your career, in sync. Agent Symbol đã được user duyệt theo ảnh PNG tham chiếu tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2): đầu robot tối giản, shell trắng, visor graphite, hai mắt tím, mảng tím nổi bật với monogram AZ trắng. Không còn ràng buộc Hero Crest hoặc cảm hứng nhân vật game. Hình ảnh đã duyệt về nhận diện; vector production, chuẩn hóa màu theo token, monochrome/micro glyph và kiểm thử 16–28 logical units vẫn TBD. Không tự biến đổi master logo hoặc redraw Agent ngoài approval. Floating Agent và Chat Avatar dùng approved robot glyph, không dùng AZ Fusion độc lập; primary colors, 64/28/24 baseline, label/selected semantics, native behavior và IA giữ nguyên. Static logo, status riêng. Production assets/validation/legal clearance chưa hoàn thành; hoàn thiện trước High-fidelity UI. User Journey & User Flows tiếp theo.\n\n- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)\n\n- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)\n\n- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+    "page_id": "page_7c62b1a47cc48191a29fde77893e77b9"
+  }
+}

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app.dart';
+import 'package:mobile/core/l10n/azync_localizations.dart';
 import 'package:mobile/core/router/app_router.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
-import 'package:mobile/core/theme/app_theme.dart';
 
 void main() {
   group('F02 5-branch GoRouter shell, nested stacks, back, deep links, overlay',
@@ -12,7 +12,7 @@ void main() {
     testWidgets(
         'preserves independent branch stack and renders root overlay without mutating branch',
         (tester) async {
-      final router = createAppRouter(initialLocation: '/today');
+      final router = createAppRouter(initialLocation: '/home');
       await tester.pumpWidget(
         ProviderScope(
           overrides: <Override>[
@@ -26,11 +26,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // Verify 5 bottom navigation destinations exist.
-      expect(find.text(AzyncStringsVi.tabToday), findsOneWidget);
-      expect(find.text(AzyncStringsVi.tabJobs), findsOneWidget);
-      expect(find.text(AzyncStringsVi.tabDocuments), findsOneWidget);
-      expect(find.text(AzyncStringsVi.tabActivity), findsOneWidget);
-      expect(find.text(AzyncStringsVi.tabProfile), findsOneWidget);
+      expect(find.text(AzyncLocalizationsVi.navHome), findsOneWidget);
+      expect(find.text(AzyncLocalizationsVi.navJobs), findsOneWidget);
+      expect(find.text(AzyncLocalizationsVi.navAgent), findsOneWidget);
+      expect(find.text(AzyncLocalizationsVi.navWorkspace), findsOneWidget);
+      expect(find.text(AzyncLocalizationsVi.navProfile), findsOneWidget);
 
       // Push nested route on Today branch.
       await tester.tap(find.byKey(const Key('today_open_task_btn')));
@@ -38,14 +38,14 @@ void main() {
       expect(find.text('Mã mục: task-01'), findsOneWidget);
 
       // Switch to Jobs branch and push nested job detail.
-      await tester.tap(find.text(AzyncStringsVi.tabJobs));
+      await tester.tap(find.text(AzyncLocalizationsVi.navJobs));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Kỹ sư Flutter (Mẫu tổng hợp)'));
       await tester.pumpAndSettle();
       expect(find.text('Mã mục: job-01'), findsOneWidget);
 
-      // Switch back to Today branch -> nested stack preserved on task-01.
-      await tester.tap(find.text(AzyncStringsVi.tabToday));
+      // Switch back to Home branch -> nested stack preserved on task-01.
+      await tester.tap(find.text(AzyncLocalizationsVi.navHome));
       await tester.pumpAndSettle();
       expect(find.text('Mã mục: task-01'), findsOneWidget);
 

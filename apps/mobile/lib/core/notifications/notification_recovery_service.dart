@@ -16,17 +16,21 @@ bool isAllowedDeepLinkRoute(String route) {
     return false;
   }
   const exactRoutes = <String>{
-    '/today',
+    '/home',
     '/jobs',
-    '/documents',
-    '/activity',
+    '/agent',
+    '/workspace',
     '/profile',
     '/profile/settings',
+    // Legacy PoC aliases retained for backwards-compatible recovery payloads.
+    '/today',
+    '/documents',
+    '/activity',
   };
   if (exactRoutes.contains(route)) return true;
 
   final paramRe = RegExp(
-    r'^/(?:today/task|jobs/detail|documents/preview|activity/run)/[a-zA-Z0-9_-]{1,64}$',
+    r'^/(?:home/task|agent/run|workspace/preview|today/task|jobs/detail|documents/preview|activity/run)/[a-zA-Z0-9_-]{1,64}$',
   );
   return paramRe.hasMatch(route);
 }
@@ -40,7 +44,7 @@ class PendingDeepLinkNotifier extends Notifier<String?> {
   String? build() => null;
 
   /// Validates and resolves an incoming deep link against [authState].
-  /// Returns the immediate route to navigate to (`/profile` when unauthenticated,
+  /// Returns the immediate route to navigate to (`/auth/sign-in` when unauthenticated,
   /// [rawRoute] when authenticated, or `null` if [rawRoute] is rejected).
   String? resolveIncomingDeepLink(
     String rawRoute, {
@@ -53,7 +57,7 @@ class PendingDeepLinkNotifier extends Notifier<String?> {
     if (!authState.isAuthenticated) {
       _expectedAccountId = expectedAccountId;
       state = rawRoute;
-      return '/profile';
+      return '/auth/sign-in';
     }
     if (expectedAccountId != null && authState.accountId != expectedAccountId) {
       _expectedAccountId = null;
@@ -404,7 +408,7 @@ class NotificationRecoveryCoordinator {
             : const <String, dynamic>{};
         final preservedRoute = (isSameTask && !isTerminal)
             ? existingSaved.activeRoute
-            : '/today/task/${primaryTask.taskId}';
+            : '/home/task/${primaryTask.taskId}';
         if (!_isSameSession(startState)) {
           return false;
         }

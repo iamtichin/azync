@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "page_id": "page_377ef027a4948191a37e26d6a04b4875",
+    "layout": "document",
+    "symbol": null,
+    "title": "27 Azync Job Discovery and Matching Flows",
+    "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV8zNzdlZjAyN2E0OTQ4MTkxYTM3ZTI2ZDZhMDRiNDg3NQ_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_377ef027a4948191a37e26d6a04b4875",
+    "position": 1392677479225344,
+    "created_at": "2026-11-26T20:03:19.813568Z",
+    "updated_at": "2026-11-27T14:32:35.811441Z",
+    "deleted_at": null,
+    "current_sequence": 2,
+    "projection_through_sequence": 2,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_377ef027a4948191a37e26d6a04b4875"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "27 Azync Job Discovery and Matching Flows",
+    "title_hash": "af194645a2e408dd1f6a31cf08d9fde3b7598e6099533f6f579fc429a06cdd10",
+    "blocks": [
+      {
+        "id": "cd90af8f-5ff7-4579-a955-a716577f0d0d",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Provider-independent discovery + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.",
+        "hash": "003061a2785987fd44036920f14eeb4867226c6c82ef2f57f4592b0d2a4743e7",
+        "metadata": {}
+      },
+      {
+        "id": "dda0519d-d42f-40bf-94c9-c8d47d2ce139",
+        "kind": "markdown",
+        "markdown": "**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.",
+        "hash": "c6cc37ad213eb994a1e86412f4329895945018fffca577a0428b35df5a95e5e6",
+        "metadata": {}
+      },
+      {
+        "id": "a6813a45-27ad-4c0a-8953-ed8d9fe19c19",
+        "kind": "markdown",
+        "markdown": "# Quy tắc chung",
+        "hash": "7e887e02e696bb754901e308833c13dc1ea211d5e0b8819e7d8b8316a67acbd2",
+        "metadata": {}
+      },
+      {
+        "id": "a3aa9ee5-57a9-4cb8-8134-6fc678c7c919",
+        "kind": "markdown",
+        "markdown": "Mọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.",
+        "hash": "89825f30df64233d13ee3e4615a6fcac0289ac14fa05d016381c889aa3524e8a",
+        "metadata": {}
+      },
+      {
+        "id": "6686eb58-afe9-41c1-b412-52645237d360",
+        "kind": "markdown",
+        "markdown": "# Step 04 — Job Discovery & Matching decisions (Đề xuất)",
+        "hash": "f3e5993ca0490a83bb03d8fd76ee174e44a7716ec8adbce30ffde1b88bd0b751",
+        "metadata": {}
+      },
+      {
+        "id": "7fbd976c-ba47-444d-9540-c75724342253",
+        "kind": "markdown",
+        "markdown": "DB-first search/refresh, explicit external discovery only via Agent, or scheduled authorized run. Default personalized relevant available jobs; no personal evidence → general relevant/latest DB feed (no fabricated match). Search and filter apply to DB, no external calls by scrolling. Pagination baseline proposed (bounded pages/lazy load presentation TBD); retain scroll/filter and selected goal across navigation. Explicit filter apply/reset, unknown salary/date do not pass strict numeric filters without user choosing include unknown. Source validity independent of match and saved/applied. Keep expired/unverified entries accessible in history; default exclude confirmed expired from active discovery, clearly label unverified and never treat as verified.",
+        "hash": "da07c559e3d80067e0d44e07b108b0db53242a610cf1c55e4b7defab543b07cb",
+        "metadata": {}
+      },
+      {
+        "id": "94c85b11-d357-4798-9dcb-30e72a69072d",
+        "kind": "markdown",
+        "markdown": "| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| JOB-01 M | Open/refresh Jobs | Read permitted shared repository, personalize if sufficient → list + freshness | empty DB vs no filter match vs offline/error separated; manual Run Now link, no auto discovery |\n| JOB-02 M | Search/filter | Enter role/query → location/date/level/work mode/salary/skills where available → DB result → paginate | clear filters; unsupported/unknown fields explicitly handled; retain query on failure |\n| JOB-03 M | Open Job Detail | Identity → availability/source/date → match → requirements → gap/evidence → permitted JD/benefits | missing/expired/unverified label, source only if permitted; no fake salary/date |\n| JOB-04 M | Save/unsave | Auth check → confirm intended toggle → update canonical Saved state in Jobs/Tracker | Guest gate; duplicate tap idempotent; expired can remain saved; Applied history never removed by unsave |\n| JOB-05 S | Enter manual URL | Validate public allowed URL → check repository → retrieve permitted fields if feasible → preview → confirm import → detail | duplicate reuse existing; unsupported site/login/paywall/SSRF fail safely; no bypass; no fabricated fields |\n| JOB-06 M | Discovery by AG run | Plan authorized sources → fetch → normalize/provenance → dedup → availability check → write shared nonprivate job | source denied/timeout → limited retry/fallback; partial/failed explicit; no private data shared |\n| JOB-07 M | Match on job/profile context | Read current permitted JD and goal/evidence → classify requirements → High/Medium/Low when sufficient → reasons/evidence | insufficient data display unavailable/pending (not fourth rank); conflict clarify; reuse valid analysis |\n| JOB-08 M | Ask Agent to analyze JD | Resolve job + authorized Profile → check quota/permissions → analysis and gap → link evidence | missing JD use known fields or source only; stale data label; no fake completeness |\n| JOB-09 S | View Stretch | Show separately plausible opportunities with identified gaps and explanation | no reliable evidence → no stretch inference; strict eligibility constraints not silently ignored |\n| JOB-10 M | Expiration/recheck | Source explicit closed/validThrough past → expired; valid source confirmed → available; uncertain → unverified → update record | temporary timeout not proof expired; retain saved/applied refs; mark last checked |\n| JOB-11 M | Open original source | Show source/availability → open permitted external URL | invalid/unavailable link → explanation; external return never auto Applied |\n| JOB-12 M | High Match | Propose application kit → user review → WORK-08 approval | no automatic kit or CV creation; stale/expired recheck before generation |",
+        "hash": "86740f9c0c08d623973927df897fb5438d6c5a83fb22d4bf73be0fedc11f2771",
+        "metadata": {}
+      },
+      {
+        "id": "c936d900-fd9e-412b-b465-95d9138c56b9",
+        "kind": "markdown",
+        "markdown": "# Repository and source policy",
+        "hash": "40198006b0e80f1f82463ea110c9f251149cd26db480ba1d18b37730a63dd29e",
+        "metadata": {}
+      },
+      {
+        "id": "79d9ba8a-4354-4bc8-b803-7ab760b1e7b9",
+        "kind": "markdown",
+        "markdown": "Shared Job identity with provenance, normalized title/company/location/level/type/skills/date/source links. Store JD/logo only where permitted; use source excerpt/link if restriction. Dedup confident same posting/source ID/canonical URL or evidence-supported equivalence; title/company alone not enough (different location/role/requisition). Preserve source provenance, conflicting info unknown/review; false merges worse than candidate duplicates. No private profile, notes, user-specific match or private imported job metadata in shared repo. Manual URL import visibility defaults to private intent; only permitted public listing fields can join shared canonical repo after validation; sharing policy/terms TBD. No scraping unauthorized or bypassing access. [Google JobPosting structured data](https://developers.google.com/search/docs/appearance/structured-data/job-posting) informs optional expiration/provenance fields, not permission to collect. [OWASP SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) informs validation for user-supplied URL, including redirects/destination policy; implementation TBD.",
+        "hash": "3a45ee7d29f6cc7d090a923a663361d8bec611a0bfaa25f50ca01b454b5dc4fd",
+        "metadata": {}
+      },
+      {
+        "id": "05769534-3119-4e11-a8e2-9e8afde046e4",
+        "kind": "markdown",
+        "markdown": "# Matching decision matrix",
+        "hash": "1267f47e4010f913543c2aea3d4932970aa29a5226001a9ede89cc0e0aaf47d7",
+        "metadata": {}
+      },
+      {
+        "id": "d1787957-9d46-4c69-bffc-cc514a798658",
+        "kind": "markdown",
+        "markdown": "| Requirement evidence | Meaning |\n|---|---|\n| Matched | Relevant declared evidence supports requirement |\n| Gap | Known missing requirement or user-confirmed mismatch |\n| Unverified | Missing/ambiguous evidence; do not infer inability |\n| Not applicable | Requirement irrelevant to assessment, not arbitrary removal |",
+        "hash": "25c465244ed06d9eb9abdb6445abea1479b05f4b484fb31d533dfc38059ac780",
+        "metadata": {}
+      },
+      {
+        "id": "21289b72-c8b9-4495-a1bf-c4701c5549a3",
+        "kind": "markdown",
+        "markdown": "High/Medium/Low applies only when enough data; High means strong evidence for core requirements and no known essential disqualifier, Medium mixed fit, Low substantive known mismatch; quantitative rubric/threshold and relevance evaluation TBD. Hard job requirements vs preferences distinguished; no protected characteristics or inferred traits. Unknown essential criteria prevent unqualified High claim. Summary → Analysis → Career Evidence; no percentage. Stretch S separate flag/collection, not a fourth match rank. Match result keyed logically by Job/JD freshness, user goal and Profile evidence; update/invalidate relevant results only, reuse safe cached analysis; no auto full AI refresh. Source status and match rank independent. Exact rule/model choice, cache keys, recheck TTL, dedup/freshness and query limits TBD.",
+        "hash": "d878beddeecae2d2b6a155b546a05c8bcd42ff7894762219494ba0aa685123ff",
+        "metadata": {}
+      },
+      {
+        "id": "aa987b46-98f7-4c64-a762-cc687a040ec1",
+        "kind": "markdown",
+        "markdown": "# Research blocker and review",
+        "hash": "4b97da1c1077d902070b339f71dc4a697fedc1b85f249ba34f789e7bc43a09fc",
+        "metadata": {}
+      },
+      {
+        "id": "fe18c3ed-e21e-4a6d-a090-4def79923208",
+        "kind": "markdown",
+        "markdown": "[Google Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) official documentation says closed to new customers and existing users must transition by 2027-01-01. Do not select it as default provider. Google Search Discovery remains M but blocked on permitted feasible search solution; other sources TopCV/ITviec/VietnamWorks S conditional. Alternative provider evaluation/PoC, ToS, rate/rights, stored content and actual access TBD; if infeasible seek user approval to change scope, not silently remove. Reject external search on refresh, automatic merge from title, ranking unknown skills as gap, auto AI on profile edit.",
+        "hash": "5f6394436e6124bff310fef7ae0250542e45591cb4d48e964a67c110327e9c06",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Provider-independent discovery + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.\n\n**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.\n\n# Quy tắc chung\n\nMọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.\n\n# Step 04 — Job Discovery & Matching decisions (Đề xuất)\n\nDB-first search/refresh, explicit external discovery only via Agent, or scheduled authorized run. Default personalized relevant available jobs; no personal evidence → general relevant/latest DB feed (no fabricated match). Search and filter apply to DB, no external calls by scrolling. Pagination baseline proposed (bounded pages/lazy load presentation TBD); retain scroll/filter and selected goal across navigation. Explicit filter apply/reset, unknown salary/date do not pass strict numeric filters without user choosing include unknown. Source validity independent of match and saved/applied. Keep expired/unverified entries accessible in history; default exclude confirmed expired from active discovery, clearly label unverified and never treat as verified.\n\n| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| JOB-01 M | Open/refresh Jobs | Read permitted shared repository, personalize if sufficient → list + freshness | empty DB vs no filter match vs offline/error separated; manual Run Now link, no auto discovery |\n| JOB-02 M | Search/filter | Enter role/query → location/date/level/work mode/salary/skills where available → DB result → paginate | clear filters; unsupported/unknown fields explicitly handled; retain query on failure |\n| JOB-03 M | Open Job Detail | Identity → availability/source/date → match → requirements → gap/evidence → permitted JD/benefits | missing/expired/unverified label, source only if permitted; no fake salary/date |\n| JOB-04 M | Save/unsave | Auth check → confirm intended toggle → update canonical Saved state in Jobs/Tracker | Guest gate; duplicate tap idempotent; expired can remain saved; Applied history never removed by unsave |\n| JOB-05 S | Enter manual URL | Validate public allowed URL → check repository → retrieve permitted fields if feasible → preview → confirm import → detail | duplicate reuse existing; unsupported site/login/paywall/SSRF fail safely; no bypass; no fabricated fields |\n| JOB-06 M | Discovery by AG run | Plan authorized sources → fetch → normalize/provenance → dedup → availability check → write shared nonprivate job | source denied/timeout → limited retry/fallback; partial/failed explicit; no private data shared |\n| JOB-07 M | Match on job/profile context | Read current permitted JD and goal/evidence → classify requirements → High/Medium/Low when sufficient → reasons/evidence | insufficient data display unavailable/pending (not fourth rank); conflict clarify; reuse valid analysis |\n| JOB-08 M | Ask Agent to analyze JD | Resolve job + authorized Profile → check quota/permissions → analysis and gap → link evidence | missing JD use known fields or source only; stale data label; no fake completeness |\n| JOB-09 S | View Stretch | Show separately plausible opportunities with identified gaps and explanation | no reliable evidence → no stretch inference; strict eligibility constraints not silently ignored |\n| JOB-10 M | Expiration/recheck | Source explicit closed/validThrough past → expired; valid source confirmed → available; uncertain → unverified → update record | temporary timeout not proof expired; retain saved/applied refs; mark last checked |\n| JOB-11 M | Open original source | Show source/availability → open permitted external URL | invalid/unavailable link → explanation; external return never auto Applied |\n| JOB-12 M | High Match | Propose application kit → user review → WORK-08 approval | no automatic kit or CV creation; stale/expired recheck before generation |\n\n# Repository and source policy\n\nShared Job identity with provenance, normalized title/company/location/level/type/skills/date/source links. Store JD/logo only where permitted; use source excerpt/link if restriction. Dedup confident same posting/source ID/canonical URL or evidence-supported equivalence; title/company alone not enough (different location/role/requisition). Preserve source provenance, conflicting info unknown/review; false merges worse than candidate duplicates. No private profile, notes, user-specific match or private imported job metadata in shared repo. Manual URL import visibility defaults to private intent; only permitted public listing fields can join shared canonical repo after validation; sharing policy/terms TBD. No scraping unauthorized or bypassing access. [Google JobPosting structured data](https://developers.google.com/search/docs/appearance/structured-data/job-posting) informs optional expiration/provenance fields, not permission to collect. [OWASP SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) informs validation for user-supplied URL, including redirects/destination policy; implementation TBD.\n\n# Matching decision matrix\n\n| Requirement evidence | Meaning |\n|---|---|\n| Matched | Relevant declared evidence supports requirement |\n| Gap | Known missing requirement or user-confirmed mismatch |\n| Unverified | Missing/ambiguous evidence; do not infer inability |\n| Not applicable | Requirement irrelevant to assessment, not arbitrary removal |\n\nHigh/Medium/Low applies only when enough data; High means strong evidence for core requirements and no known essential disqualifier, Medium mixed fit, Low substantive known mismatch; quantitative rubric/threshold and relevance evaluation TBD. Hard job requirements vs preferences distinguished; no protected characteristics or inferred traits. Unknown essential criteria prevent unqualified High claim. Summary → Analysis → Career Evidence; no percentage. Stretch S separate flag/collection, not a fourth match rank. Match result keyed logically by Job/JD freshness, user goal and Profile evidence; update/invalidate relevant results only, reuse safe cached analysis; no auto full AI refresh. Source status and match rank independent. Exact rule/model choice, cache keys, recheck TTL, dedup/freshness and query limits TBD.\n\n# Research blocker and review\n\n[Google Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) official documentation says closed to new customers and existing users must transition by 2027-01-01. Do not select it as default provider. Google Search Discovery remains M but blocked on permitted feasible search solution; other sources TopCV/ITviec/VietnamWorks S conditional. Alternative provider evaluation/PoC, ToS, rate/rights, stored content and actual access TBD; if infeasible seek user approval to change scope, not silently remove. Reject external search on refresh, automatic merge from title, ranking unknown skills as gap, auto AI on profile edit.",
+    "page_id": "page_377ef027a4948191a37e26d6a04b4875"
+  }
+}

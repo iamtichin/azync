@@ -6,12 +6,17 @@ import {
   Inject,
   Optional,
   Param,
+  Patch,
   Post,
+  Put,
   Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
-import type { RegisterDeviceBindingInput } from '@azync/contracts';
+import type {
+  RegisterDeviceBindingInput,
+  UpdateNotificationPreferencesInput,
+} from '@azync/contracts';
 import type { AzyncDatabase } from '@azync/database';
 import { SafeAppError } from '@azync/security';
 import { z } from 'zod';
@@ -106,5 +111,37 @@ export class NotificationController {
   ) {
     const principal = requirePrincipal(req);
     return this.getService().getRecoveryDelta(principal.accountId, query);
+  }
+
+  @Get()
+  async listNotifications(
+    @Req() req: AuthenticatedRequest,
+    @Query() query: Record<string, unknown>,
+  ) {
+    const principal = requirePrincipal(req);
+    return this.getService().listNotifications(principal.accountId, query);
+  }
+
+  @Get('unread-count')
+  async getUnreadCount(@Req() req: AuthenticatedRequest) {
+    const principal = requirePrincipal(req);
+    return this.getService().getUnreadCount(principal.accountId);
+  }
+
+  @Patch(':id/read')
+  @HttpCode(200)
+  async markNotificationRead(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    const principal = requirePrincipal(req);
+    return this.getService().markNotificationRead(principal.accountId, id);
+  }
+
+  @Put('preferences')
+  @HttpCode(200)
+  async updatePreferences(
+    @Req() req: AuthenticatedRequest,
+    @Body() body: UpdateNotificationPreferencesInput,
+  ) {
+    const principal = requirePrincipal(req);
+    return this.getService().updateNotificationPreferences(principal.accountId, body);
   }
 }

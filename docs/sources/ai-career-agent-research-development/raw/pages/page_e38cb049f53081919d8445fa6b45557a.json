@@ -1,0 +1,466 @@
+{
+  "metadata": {
+    "page_id": "page_e38cb049f53081919d8445fa6b45557a",
+    "layout": "document",
+    "symbol": null,
+    "title": "21 Azync Master Sitemap & MVP Traceability",
+    "preview": "**HISTORICAL sitemap/83-row traceability v1.0.** Current scope trace 84 entries at [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); 17 flow families, 27 mobile logical screen families at [37 Lean IA and ",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV9lMzhjYjA0OWY1MzA4MTkxOWQ4NDQ1ZmE2YjQ1NTU3YQ_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_e38cb049f53081919d8445fa6b45557a",
+    "position": 1392765868659712,
+    "created_at": "2026-11-25T20:04:41.904508Z",
+    "updated_at": "2026-11-27T13:20:29.726958Z",
+    "deleted_at": null,
+    "current_sequence": 4,
+    "projection_through_sequence": 4,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "21 Azync Master Sitemap & MVP Traceability",
+    "title_hash": "32c8f7bbc0261597e645db83777ab479f55d45d787be773ed736bf3e94c7a421",
+    "blocks": [
+      {
+        "id": "5f316aec-f64c-40f1-a87b-e5bde2912dff",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL sitemap/83-row traceability v1.0.** Current scope trace 84 entries at [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); 17 flow families, 27 mobile logical screen families at [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Do not implement old 44/8 inventory or deferred features.",
+        "hash": "c2565b7fea08114009cdff8b50b1607ab79e12dc388bd2c843d74eab61a72813",
+        "metadata": {}
+      },
+      {
+        "id": "f7a0afd3-b7dd-4893-b220-04034f613ab4",
+        "kind": "markdown",
+        "markdown": "**IA v1.0 · Azync — AI Career Agent · 26/11/2026.** Workshop IA Step 01–05 đã xác nhận. Quyết định IA là tổ chức trải nghiệm, không thay đổi MoSCoW, không phải screen inventory, routing, database hay tech stack. Tham chiếu [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [13 Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9).",
+        "hash": "372cbdce12f0ee7f728d6544317d3d86707eb1525fdd72b14469ada9924674a0",
+        "metadata": {}
+      },
+      {
+        "id": "7b506fee-d01c-49ff-ac19-8bc0637a6629",
+        "kind": "markdown",
+        "markdown": "# Master Sitemap",
+        "hash": "03fc4bfc3fddeb5041ff74dcb065d56bb4d6c43676f8f2c5013e729a74b9fba3",
+        "metadata": {}
+      },
+      {
+        "id": "01fb5aa3-e055-47a7-b4de-0c32d0a03ea8",
+        "kind": "markdown",
+        "markdown": "[M] Must, [S] Should, [C] Could, [P] đề xuất tổ chức thông tin, [TBD] chưa chốt. Node không gắn nhãn là nhóm/chức năng con; không tương ứng một screen. Những quyết định UX không tăng số hạng mục MoSCoW.",
+        "hash": "ae2c9cc4f91b748522d32c7b5b86a2d40fc017ef456297fcfa1fa709e4f8d6d7",
+        "metadata": {}
+      },
+      {
+        "id": "80c8ea8c-0794-4869-b5a9-324f89dc839b",
+        "kind": "markdown",
+        "markdown": "## Application Entry",
+        "hash": "97c60abd761a0f65b9fb51ae81f42063e5bc49c12d221c7a997de50230716c97",
+        "metadata": {}
+      },
+      {
+        "id": "4de924d6-68b2-4a76-9661-b4b0691c94a1",
+        "kind": "markdown",
+        "markdown": "- Authentication [M]: Email/password, create account, Google Sign-in [S], recovery [TBD].",
+        "hash": "f12f6e0de436717b7f0d41326d87aac74b9df23572602792280fef8c839c9c1d",
+        "metadata": {}
+      },
+      {
+        "id": "f084bc83-0c96-48c6-98b7-050dfcf588b5",
+        "kind": "markdown",
+        "markdown": "- Guest [S]: explore DB Jobs, search/filter, detail, source, CV template preview, contextual auth gate.",
+        "hash": "f02fb56a293a1bae6aab7ab1454aa4465e950dc3eb5f94c9fce9fc1c89ddead1",
+        "metadata": {}
+      },
+      {
+        "id": "d7dd4a49-d364-4612-a98e-d2ac5a335a2e",
+        "kind": "markdown",
+        "markdown": "- Progressive Onboarding [M]: intro, intent, preferences, basic career evidence, notification permission, Agent guidance, skip nonessential.",
+        "hash": "94f97cee38dbd1e56dc3574d1f30b90c3129df28aac7109674a59a722808d7df",
+        "metadata": {}
+      },
+      {
+        "id": "94b782c8-6af6-4251-8df5-a62a35dc1f63",
+        "kind": "markdown",
+        "markdown": "## Home [M]",
+        "hash": "29f574d8d085fb2cdbd17b10f540e761ca57db3473866985cb6b070876860aab",
+        "metadata": {}
+      },
+      {
+        "id": "fe9c2411-799a-4513-8b31-b3f5fa978468",
+        "kind": "markdown",
+        "markdown": "- Career Dashboard: completeness, Saved/Applied counts, CV usage.",
+        "hash": "0545daff1e5407e4c47d939aa27a54e1c51d24dbdd347e8edc6f39f95e387085",
+        "metadata": {}
+      },
+      {
+        "id": "89cf0ce6-e8de-4974-a5f1-d61cfb10853d",
+        "kind": "markdown",
+        "markdown": "- Context-aware quick actions: Jobs, complete Profile, create CV, Agent, manage applications.",
+        "hash": "0ceabde36a1e197d4d8d13db26cff8de6662f3c768c9f8e18a80d35aca3f3185",
+        "metadata": {}
+      },
+      {
+        "id": "eb94a147-0129-4832-a8b2-2801412c31b2",
+        "kind": "markdown",
+        "markdown": "- Global Notification Center entry; Profile shortcut [P].",
+        "hash": "dbe6d982a81f3ea590249e603237307bfe40899eb76b65719604a5742be60c9d",
+        "metadata": {}
+      },
+      {
+        "id": "edbb164b-4d1e-4d50-9649-45be09993779",
+        "kind": "markdown",
+        "markdown": "## Jobs [M]",
+        "hash": "c2ecc347bd06a049be58d315fa1d5b23be0ea3c04b6d544a1a480c39b92c1af8",
+        "metadata": {}
+      },
+      {
+        "id": "e755b585-731e-4a09-b55f-685c248aa8d9",
+        "kind": "markdown",
+        "markdown": "- DB-first Feed: personalized opportunities, High/Medium/Low, Stretch [S], search/filter/results.",
+        "hash": "2bee4df9031ef7c90fc0d27757521c4f7bbd421f0ba91447b690c96eac83f0d2",
+        "metadata": {}
+      },
+      {
+        "id": "d8fdb82d-f2a3-428c-9d34-1451e2bd597e",
+        "kind": "markdown",
+        "markdown": "- Job Detail: identity/company, availability/source, match summary, requirements, analysis, skill gap/evidence, full JD được phép, benefits/additional info nếu công bố.",
+        "hash": "547212aa77af2a934cf95e3b89f8397d73a8b466437e36ffe990a68d84de1ebc",
+        "metadata": {}
+      },
+      {
+        "id": "56d90b6b-32f1-4bf6-95d9-cdfd5d886d26",
+        "kind": "markdown",
+        "markdown": "- Job Actions: save/unsave, Ask Agent, prepare Kit after confirmation, open source, confirm Applied.",
+        "hash": "25086914d85ed4bdce0ba913375cafaf67aa15badebf4fd69c66f1c4f742635a",
+        "metadata": {}
+      },
+      {
+        "id": "06530816-50f7-4e43-bdbe-2716225fed8c",
+        "kind": "markdown",
+        "markdown": "- Saved Jobs collection (same state as Tracker Saved).",
+        "hash": "7d5b346a55df0ee36eb85b90537f67bb6ead039af81c85f49c60fa8e85d70962",
+        "metadata": {}
+      },
+      {
+        "id": "4a8d5801-0115-4919-a69f-22c019670346",
+        "kind": "markdown",
+        "markdown": "- Manual Job URL [S].",
+        "hash": "ae74d64b5c628fb8184f6a9be20e0dcb3339924f9d0263bae33f25bc0914f227",
+        "metadata": {}
+      },
+      {
+        "id": "f7566834-c35b-4407-ad95-f87d5557fe70",
+        "kind": "markdown",
+        "markdown": "- System dependencies: shared repository, Google Search discovery [M] subject to feasibility, normalize/dedup, expiration/unverified retained, optional TopCV/ITviec/VietnamWorks [S] if feasible.",
+        "hash": "e2e90c339db0d67dfd2dc25217b7f88c39eea5886f7a93422c06ca56ca80352d",
+        "metadata": {}
+      },
+      {
+        "id": "ceea4e8e-58c5-4b07-854d-36fd37743835",
+        "kind": "markdown",
+        "markdown": "## Agent [M]",
+        "hash": "af8ee82529fe4d6d3c514c1f2151500909e8242019b17e8e61a86351a5325ee0",
+        "metadata": {}
+      },
+      {
+        "id": "eae83310-044d-48ad-8fe0-b1e751985d2b",
+        "kind": "markdown",
+        "markdown": "- Task-oriented Chat: current/new conversation, contextual capability suggestions, allowed context, real stages, recommended jobs, approvals and result links.",
+        "hash": "32efd0b161e613604eb0aa73a4dcf8e5a598618f33bd9165862b9c28943d56d0",
+        "metadata": {}
+      },
+      {
+        "id": "c5b2ac4e-4663-4528-b1b3-63e793253abf",
+        "kind": "markdown",
+        "markdown": "- Chat History: list/classification/reopen/rename/delete.",
+        "hash": "5a1743998ae3b56509f09bbdfac177eef8eea90bb6d6a42a9a93004ab1f3594e",
+        "metadata": {}
+      },
+      {
+        "id": "912bca33-ff19-44aa-abce-94d2da5c2b95",
+        "kind": "markdown",
+        "markdown": "- Agent Management: status, authorization, search criteria, schedule hourly/daily/weekly within quota, Run Now/Pause/Resume, usage/cost.",
+        "hash": "f5ecf676c1d1409d498d9dedf3d721f3fdb9068cfd0816aea87795a0e0b2396b",
+        "metadata": {}
+      },
+      {
+        "id": "3219b1e8-6251-49ab-aa0c-fcd7a2240fef",
+        "kind": "markdown",
+        "markdown": "- Execution History: list/detail, times/sources/counts, complete/no new results/failure, retry when appropriate.",
+        "hash": "3b8b75d7f328468d69540ea487cb55b40d1d77bbdc8f60b9b47bace6b60c2d4b",
+        "metadata": {}
+      },
+      {
+        "id": "0445d6b3-b407-427a-b396-83be3a7eb48b",
+        "kind": "markdown",
+        "markdown": "- System: one personal Agent, planning/tools, matching, JD analysis, memory, approval, retry/fallback; no raw internal logs in mobile.",
+        "hash": "5f18296830d5a424cd2d82ee8ea48c7c5f4e09c66e20acde828f3011fa258da6",
+        "metadata": {}
+      },
+      {
+        "id": "b6fde5b1-c330-4231-b9d3-ad22ddac6d17",
+        "kind": "markdown",
+        "markdown": "## Workspace [M]",
+        "hash": "3f8b20db09baadbfa31fbb511947025658aaa0d54dedecf398f6c80d3bb6020d",
+        "metadata": {}
+      },
+      {
+        "id": "a94726b5-955d-4a44-ab03-dceed9a6fe9f",
+        "kind": "markdown",
+        "markdown": "- Landing: last group, CV Library on first visit.",
+        "hash": "6fd06772f3e0fc24e28e20359712d72353122707a6b401a698e3d23e8f287889",
+        "metadata": {}
+      },
+      {
+        "id": "68a100f5-8662-4950-b0e1-61e73df8b717",
+        "kind": "markdown",
+        "markdown": "- CV Library: collection/storage, detail/preview, create manual/from Profile/AI, template selection ATS [M], Modern/Developer/Intern-Fresher/Professional [S], fixed editor, overwrite confirmation, duplicate [S], delete, PDF export.",
+        "hash": "dfbb417412a715f381c5975e3638e911ff487986ecd8e93ae2c56de1bc9178b6",
+        "metadata": {}
+      },
+      {
+        "id": "92784660-f685-46c8-aa91-758e5eeb845c",
+        "kind": "markdown",
+        "markdown": "- Application Kits: collection, proactive proposal for High Match, confirmation, target job, tailored CV, cover letter/email, checklist, skill gap, export PDF/copy text, source.",
+        "hash": "0fe9054e41dde5d2515ed85a76a948c7291ab846c46c02c09dbf9960e337256e",
+        "metadata": {}
+      },
+      {
+        "id": "1f54a0ce-75ab-48ab-9e33-30b052ff2f8a",
+        "kind": "markdown",
+        "markdown": "- Application Tracker: Saved/Applied only, list [M], Kanban [S], record detail, job/company/date, used CV/letter/email, confirm status. Historical document snapshot policy TBD.",
+        "hash": "b92442a2b359788e8c2d787fd05cd85d418603924e694bc6087b378d1e8db690",
+        "metadata": {}
+      },
+      {
+        "id": "65031e66-bb22-4951-8620-ff89552c381a",
+        "kind": "markdown",
+        "markdown": "## Profile [M]",
+        "hash": "448a21fb17c2a936c7ab01971282c9e11850013814cef1d07af2390d550ad184",
+        "metadata": {}
+      },
+      {
+        "id": "3ee284ab-fb8a-46d5-956e-2bd636b938cc",
+        "kind": "markdown",
+        "markdown": "- Career Profile: personal info, technical skills/evidence, projects, work experiences, education, certs/awards, languages, professional links, career preferences; AI PDF import [S], chat-assisted update [S].",
+        "hash": "4be07839b7d538509750af06a80f2bbf9fa3571e8ce601a77ba4aeb52395b5b2",
+        "metadata": {}
+      },
+      {
+        "id": "6e9f7a74-71e8-4c22-bf33-4c550ab37d95",
+        "kind": "markdown",
+        "markdown": "- Account Management: info, sign out; detailed recovery/security lifecycle TBD.",
+        "hash": "5a527a6651ced61a56633c1e53934d670943186ee33bcf391489f3d4c413058f",
+        "metadata": {}
+      },
+      {
+        "id": "a993e7ac-27f2-4e57-b468-275c11e53042",
+        "kind": "markdown",
+        "markdown": "- App Settings: System/Light/Dark [M], VI [M]/EN [S], notification preferences, Privacy & Security, Agent Settings shortcut; data management [TBD], About/Support [P].",
+        "hash": "1f17b9aeceb2334e539b846b63213a16fa03c4f73e4e8dc88f594e81dc8af002",
+        "metadata": {}
+      },
+      {
+        "id": "28e7bbde-d905-489d-aa3a-ea653cd22d82",
+        "kind": "markdown",
+        "markdown": "- Subscription: Free/Basic/Premium entitlements [S], plan/usage, expiration, sandbox payment, transaction history; core usage/quota remains [M].",
+        "hash": "f5bd21c791e6f9b269088e715f89182387c549dcfcfab1c167dbbaac48e6c318",
+        "metadata": {}
+      },
+      {
+        "id": "41ed1455-1630-4eb0-9e88-e32bd0757c8b",
+        "kind": "markdown",
+        "markdown": "## Global Experiences",
+        "hash": "1627f8e46ae4f15b872ef70afbab68b4cc87b7f086efac78316ed271ff0f7fa8",
+        "metadata": {}
+      },
+      {
+        "id": "dc15ec5b-1ac2-46d7-b127-9ad336a72158",
+        "kind": "markdown",
+        "markdown": "- Notification Center [M], push [M], deep links and contextual auth, permission/approval gates, quota gates, state/error/loading/recovery, offline read-only [S], accessibility/design quality across mobile.",
+        "hash": "6b6733938fa8db3346e59f5f5b2af644a2d0958c040ea6db8db4d5b79b0748e3",
+        "metadata": {}
+      },
+      {
+        "id": "d8ed5c60-37f5-43eb-a4c2-c9232878f6d0",
+        "kind": "markdown",
+        "markdown": "- Android & iOS [M], Android first.",
+        "hash": "91652e0fc62856e4a2ae113232b0ad2391d2f45233121bb88bdc4ef452c0b0a6",
+        "metadata": {}
+      },
+      {
+        "id": "fe3d474f-22f9-4bec-9a73-24a9161b3974",
+        "kind": "markdown",
+        "markdown": "## Web Administration (separate)",
+        "hash": "58fe089d6eae12797533bcf07e1fcdef822ea865dc661d259c91d2917f31869f",
+        "metadata": {}
+      },
+      {
+        "id": "a6d1b2b7-40d7-4db0-b732-1a7a21181d68",
+        "kind": "markdown",
+        "markdown": "- Basic Dashboard [M], Agent Log Center [M], AI cost/token monitoring [M], security/audit logs [M], usage/quota system [M].",
+        "hash": "acd3c2f145e3bf1e21559ef158303320772b618488d3d48570926d3bb9ae1042",
+        "metadata": {}
+      },
+      {
+        "id": "af245f47-b688-4d3f-a1cb-e5e9ca5b8a12",
+        "kind": "markdown",
+        "markdown": "- Job Repository Admin [S], User Management [S], Payment Dashboard [S], CV Template Admin [C].",
+        "hash": "d19b3c593488df0e5b7611866819942779232700bec07e0ef350c2983572bc9b",
+        "metadata": {}
+      },
+      {
+        "id": "01c9220e-9a5b-4937-bbef-9c0ae4ebe3d6",
+        "kind": "markdown",
+        "markdown": "- Webhook verification/idempotency [S] system capability, not screen.",
+        "hash": "40a3f227585c92b787c65846f93e248eb2988cde1f207b57cb5c0a2b7ab1ed16",
+        "metadata": {}
+      },
+      {
+        "id": "d05971db-1cff-4da9-98e6-b5a52d4c569e",
+        "kind": "markdown",
+        "markdown": "# Relationship map",
+        "hash": "43b21be583cda66005ab21dd1a8dad121ad248b34a53c327cc624f2e68ec3805",
+        "metadata": {}
+      },
+      {
+        "id": "bdab80d1-0f8f-470f-aed6-cfe8675e41c6",
+        "kind": "markdown",
+        "markdown": "| From | To | Intent |\n|---|---|---|\n| Home | Profile/Jobs/Workspace/Agent | Quick actions |\n| Job Detail | Agent | Contextual JD analysis |\n| Agent | Jobs/Workspace/Profile/Settings | View/edit canonical result with approval |\n| Match Analysis | Profile evidence | Explain relevance |\n| Job Detail | Application Kit | Prepare after confirmation |\n| Jobs Saved | Tracker Saved | Same state |\n| Tracker | Job Detail | View original job |\n| Notification | Job/Kit/Execution/Profile | Deep link |\n| Quota Gate | Usage/Subscription | Entitlement and limits |",
+        "hash": "58fe744197789155b23b19ab08281456719d9abd443e8cfc2e88a32fc10b2f49",
+        "metadata": {}
+      },
+      {
+        "id": "2cd00e36-4977-40b5-bc89-ad3bc83124c3",
+        "kind": "markdown",
+        "markdown": "Cross-module links preserve origin and native back, check access, don't execute writes. Guest separate Explore Navigation. Navigation and user flows remain logical, not technical routes.",
+        "hash": "4098a71e8e9364b03b47b4078e62b5ab5d56c030ae4d0c478a0df421888b09c0",
+        "metadata": {}
+      },
+      {
+        "id": "2313a96c-e276-445d-831c-3ad882507780",
+        "kind": "markdown",
+        "markdown": "# MVP traceability",
+        "hash": "fa258220a2e483dee63b7bf95a2dc8d5c5a878f65dbd806d622d9c02225cb1e5",
+        "metadata": {}
+      },
+      {
+        "id": "015275ac-a3a9-46a3-be3e-b4b8ad5ca02d",
+        "kind": "markdown",
+        "markdown": "Each item below is taken from Page 06. Mapping coverage means responsibility identified, not feature delivered/tested. Grouped UI nodes do not change priorities.",
+        "hash": "fb0aaa8f8d9bb9c5a4e1ab0180b947eeb0c82f73f256ebc3c6886f12bb834a31",
+        "metadata": {}
+      },
+      {
+        "id": "b655d4d8-2964-4cbc-8d66-4a2ffb724d99",
+        "kind": "markdown",
+        "markdown": "| Trace ID | Hạng mục Page 06 | IA responsibility |\n|---|---|---|\n| M-01 | Email/Password Authentication | Entry |\n| M-02 | Onboarding | Entry |\n| S-01 | Google Sign-in | Entry |\n| S-02 | Guest Mode | Entry |\n| M-03 | Personal Information | Profile |\n| M-04 | Evidence-based Skills | Profile |\n| M-05 | Project Management | Profile |\n| M-06 | Work Experience Management | Profile |\n| M-07 | Education, Certifications, Languages | Profile |\n| M-08 | Professional Links | Profile |\n| M-09 | Career Preferences | Profile |\n| S-03 | Import CV PDF bằng AI | Profile |\n| S-04 | Cập nhật Profile qua Agent Chat | Profile |\n| M-10 | Shared Job Repository | Jobs / System: shared repository |\n| M-11 | Database-first Job Feed | Jobs + System |\n| M-12 | Google Search Discovery | Agent / System: permitted discovery; feasibility TBD |\n| M-13 | Job Normalization & Deduplication | Jobs / System: dedup |\n| M-14 | Job Expiration Management | Jobs / System: expiry |\n| M-15 | Advanced Search & Filter | Jobs + System |\n| M-16 | High / Medium / Low Matching | Jobs + System |\n| S-05 | TopCV, ITviec, VietnamWorks nếu khả thi | Agent / System: feasibility |\n| S-06 | Manual Job URL | Jobs + System |\n| S-07 | Stretch Opportunities | Jobs + System |\n| M-17 | Personal AI Agent | Agent + System |\n| M-18 | Agent Planning & Tool Calling | Agent + System |\n| M-19 | Scheduled Job Hunting | Agent + System |\n| M-20 | Manual Agent Execution | Agent + System |\n| M-21 | Agent Chat | Agent + System |\n| M-22 | Career Profile Matching | Jobs / Agent: evidence |\n| M-23 | JD Analysis & Skill Gap | Jobs / Agent: JD detail |\n| M-24 | Agent Memory & Chat History | Agent: separate memory/history |\n| M-25 | Approval Management | Agent + System |\n| M-26 | Retry & Fallback | Agent / System |\n| M-27 | Agent History | Agent + System |\n| M-28 | CV Library & Storage Limit | Workspace |\n| M-29 | CV Builder từ Career Profile | Workspace |\n| M-30 | CV Builder thủ công | Workspace |\n| M-31 | AI CV Generation | Workspace |\n| M-32 | CV Editor với template cố định | Workspace |\n| M-33 | ATS-friendly CV Template | Workspace |\n| M-34 | Overwrite Confirmation | Workspace |\n| M-35 | PDF Export | Workspace |\n| M-36 | Application Kit Generator | Workspace |\n| M-37 | Saved / Applied Tracking | Workspace |\n| M-38 | Tracker List View | Workspace |\n| S-08 | Các nhóm template còn lại | Workspace |\n| S-09 | Duplicate CV | Workspace |\n| S-10 | Tracker Kanban View | Workspace |\n| M-39 | Career Dashboard | Home / Global / Agent / Profile |\n| M-40 | Bottom Navigation 5 tabs | Home / Global / Agent / Profile |\n| M-41 | Push Notification | Global push |\n| M-42 | In-app Notification Center | Global Notification Center |\n| M-43 | Agent Settings & Usage | Agent Settings |\n| M-44 | Vietnamese Localization | Global localization |\n| M-45 | Light & Dark Mode | Profile / all components |\n| M-46 | Android & iOS | Mobile platform quality |\n| S-11 | English Localization | Global localization |\n| S-12 | Offline Viewing | Jobs / Workspace cache |\n| M-47 | Usage & Quota Management | System / Agent & contextual quota |\n| M-48 | Web Admin Dashboard cơ bản | Web Admin + System |\n| M-49 | Agent Log Center | Web Admin + System |\n| M-50 | AI Cost & Token Monitoring | Web Admin + System |\n| M-51 | Security & Audit Logs | Web Admin + System |\n| S-13 | Job Repository Administration | Web Admin + System |\n| S-14 | User Management | Web Admin + System |\n| C-01 | CV Template Administration | Web Admin + System |\n| M-52 | Personal Data Encryption | Cross-cutting security |\n| M-53 | Agent-safe Career Profile | Cross-cutting security |\n| M-54 | Access Control | Cross-cutting security |\n| M-55 | Sensitive Data Masking | Cross-cutting security |\n| M-56 | Secure Offline Data | Cross-cutting security |\n| M-57 | Prompt Injection Protection | Cross-cutting security |\n| S-15 | Free / Basic / Premium Entitlements | Profile / Admin / System |\n| S-16 | Payment Sandbox | Profile / Admin / System |\n| S-17 | Transaction History | Profile / Admin / System |\n| S-18 | Webhook Verification & Idempotency | System: sandbox verification |\n| S-19 | Plan Expiration Management | Profile / Admin / System |\n| S-20 | Admin Payment Dashboard | Web Admin: payments |\n| W-01 | Production Payment | Ngoài MVP |\n| W-02 | Market Intelligence | Ngoài MVP |\n| W-03 | Automatic Job Application | Ngoài MVP |\n| W-04 | Advanced Career Coaching | Ngoài MVP |\n| W-05 | Mở rộng ngoài ngành IT | Ngoài MVP |",
+        "hash": "0c8bab3128307fee70c44dee16134fb9f6eba0100128e03a8e4a9ce18a21be94",
+        "metadata": {}
+      },
+      {
+        "id": "d26701b2-2569-47e5-962e-d14c6591d95e",
+        "kind": "markdown",
+        "markdown": "**Tổng:** 57 Must, 20 Should, 1 Could, 5 Won't. Trace IDs là nhãn tham chiếu mới cho bảng IA, không thay ID nghiệp vụ.",
+        "hash": "3db78cc28a00aab69aeda6b30aa3a02b319527ea1bd0eef08c7cffdebb36f1c0",
+        "metadata": {}
+      },
+      {
+        "id": "5d2df957-99bd-47f8-aa03-73c67558b48e",
+        "kind": "markdown",
+        "markdown": "# Validation scenarios đề xuất",
+        "hash": "9d50194fb8f8ae17564845ae98c0ba4908eaa3f00fa554f84ac73113f2def912",
+        "metadata": {}
+      },
+      {
+        "id": "cb997d2e-4c4a-4ce8-82b4-6c05664dde32",
+        "kind": "markdown",
+        "markdown": "| Scenario | Logical path / expected rule |\n|---|---|\n| New user | Auth → onboarding → Home → Profile → Jobs; skip nonessential |\n| Manual browsing | Jobs DB → filter → detail → save → Tracker; no external Agent run |\n| Scheduled discovery | Authorization/settings → run → notification even no results → execution detail |\n| High Match Kit | Job → Agent analysis → proposal → approval → Workspace → export |\n| Apply | Open original URL → user applies externally → confirm Applied; no auto-apply |\n| Conversation continuity | Floating Agent last state → history/new context → canonical result; return origin |\n| Guest conversion | Explore → auth gate → sign in/onboard if required → check access → intended object |\n| Full CV storage | Explain limit → manually manage existing CV → eligible create, no auto delete/overwrite |\n| Expired subscription | Retain existing CV view/export, block create if over limit |\n| Stale deep link | Auth/access/existence check → clear unavailable → safe fallback |\n| Accessibility | Large text nav fallback retains all 5 destinations for registered user; system behavior |",
+        "hash": "e1831acf5eb72a2d5970a9a83036cee1180bfb49dc6ba2da9a64f3d43ac7222e",
+        "metadata": {}
+      },
+      {
+        "id": "b5e904b0-6d97-4a46-9ab2-595f179603d0",
+        "kind": "markdown",
+        "markdown": "Coverage checked against Page 06 at documentation level; no actual usability, feasibility, security, accessibility, or runtime tests. No source access verified. No scope changes.",
+        "hash": "c40cbdb8b42cc861857a98218c6c47aad99554d65e39179285a9cd39592b55ff",
+        "metadata": {}
+      },
+      {
+        "id": "dab3f9c6-88fa-488e-a08c-4e38d748abe9",
+        "kind": "markdown",
+        "markdown": "# Open decisions and handoff",
+        "hash": "2e990d51a9c3d5b34ffb7a11dcea84964dd60daf2f4af840f903c8a233b68f15",
+        "metadata": {}
+      },
+      {
+        "id": "1a7a00f2-815a-42d2-915e-77bf504c17ea",
+        "kind": "markdown",
+        "markdown": "Required/skippable onboarding fields, recovery/lifecycle; feed paging, freshness/dedup, matching rubric; quotas/pricing/periods; Kit cardinality/storage and applied snapshot; Profile completeness; chat/memory retention, deletion/export and agent context retrieval; state recovery after restart and actual navigation visibility/large-text fallback; platform APIs, source feasibility, tech stack. Keep TBD; do not invent. Branding Guidelines v1.0 confirmed; next User Journey/User Flows, Screen Inventory, Wireframes, High-fidelity and handoff. Final brand assets before High-fidelity. Independent robot glyph is visual identity only, no change to sitemap or traceability. Changelog v1.0 26/11/2026: IA Step 01–05 confirmed, Master Sitemap approved, no MoSCoW changes.",
+        "hash": "26467d7cff765345773f3c8d309b144d8e91cb66f7ecc2bebe43b2ea0c17be90",
+        "metadata": {}
+      },
+      {
+        "id": "4c608b02-d9e4-4959-a0d2-25df06b917e2",
+        "kind": "markdown",
+        "markdown": "- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)",
+        "hash": "0fb9fa18815992e5dca1b268929bb6c8687c1f3e1912ed539b0fa58acfebfde1",
+        "metadata": {}
+      },
+      {
+        "id": "544ec58c-520d-4c35-bbae-ef807d2bc4c5",
+        "kind": "markdown",
+        "markdown": "- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)",
+        "hash": "22f350198207326f9d1d105db37d05a65f071e663908b1b26ee57b441ad7bafa",
+        "metadata": {}
+      },
+      {
+        "id": "b0a5d8fe-acd5-49cb-b122-12dad48bf6aa",
+        "kind": "markdown",
+        "markdown": "- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+        "hash": "c06f9f63625eb8fb6df9c7d658f1fac0b000a32e279e73b47ff0ebe2dce67d0a",
+        "metadata": {}
+      },
+      {
+        "id": "84f5ddb6-dcea-421d-926a-b0e43d38a2e9",
+        "kind": "markdown",
+        "markdown": "User Journey & User Flows v1.0 đã hoàn tất workshop Step 01–08, 88 flow IDs, 34 validation scenarios đề xuất, 83 hạng mục MoSCoW được ánh xạ (57 M/20 S/1 C/5 W loại trừ). Step 01–02 user xác nhận; Step 03–08 là phương án trợ lý chọn và tự review theo ủy quyền, không phải lựa chọn riêng do user trực tiếp xác nhận. Chưa triển khai hoặc chạy test runtime. Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1 và MoSCoW giữ nguyên. Tiếp theo Screen Inventory; brand asset production trước high-fidelity. [31 Azync Master User Flows and Validation](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326).",
+        "hash": "56d49e1bd87f3c44c19caa46c9a369f94bcd659b7aba60e8ff5daff955a39c3a",
+        "metadata": {}
+      },
+      {
+        "id": "d7be2b6b-84de-466b-96f0-17b679f96beb",
+        "kind": "markdown",
+        "markdown": "# Screen Inventory reference",
+        "hash": "708be41c043cdbd9d15380940d5b03d8e849f6f7315fb05e939065265b90a60d",
+        "metadata": {}
+      },
+      {
+        "id": "58db04f1-4a0f-4838-b2b9-dcbb9f5ed5b7",
+        "kind": "markdown",
+        "markdown": "Screen Inventory v1.0 — hoàn tất ở cấp tài liệu theo ủy quyền user (Đề xuất): 44 mobile logical screen families (37 core-related/4 S/3 G-TBD), 8 Web Admin families (4 core/3 S/1 C), 13 overlay patterns, 10 system/external surfaces, 9 background responsibilities và 12 shared states. 84 unique surface IDs; 88/88 User Flows, 83/83 MoSCoW items (W excluded), 34 existing VAL scenarios mapped. Không đồng nghĩa số route/artboard/implementation hoặc test passed. 5 destinations, User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 và MoSCoW không đổi. Wireframe Design tiếp theo, theo 6 batches tại [35 Azync Master Screen Inventory and Traceability](https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33). Brand production trước high-fidelity, source feasibility vẫn gate sớm; không chọn tech stack.",
+        "hash": "1f99bc15f329881a74a0b331bc2384a59845d20c86c5d1d592c9ff7d7a638a33",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL sitemap/83-row traceability v1.0.** Current scope trace 84 entries at [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579); 17 flow families, 27 mobile logical screen families at [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Do not implement old 44/8 inventory or deferred features.\n\n**IA v1.0 · Azync — AI Career Agent · 26/11/2026.** Workshop IA Step 01–05 đã xác nhận. Quyết định IA là tổ chức trải nghiệm, không thay đổi MoSCoW, không phải screen inventory, routing, database hay tech stack. Tham chiếu [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [13 Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9).\n\n# Master Sitemap\n\n[M] Must, [S] Should, [C] Could, [P] đề xuất tổ chức thông tin, [TBD] chưa chốt. Node không gắn nhãn là nhóm/chức năng con; không tương ứng một screen. Những quyết định UX không tăng số hạng mục MoSCoW.\n\n## Application Entry\n\n- Authentication [M]: Email/password, create account, Google Sign-in [S], recovery [TBD].\n\n- Guest [S]: explore DB Jobs, search/filter, detail, source, CV template preview, contextual auth gate.\n\n- Progressive Onboarding [M]: intro, intent, preferences, basic career evidence, notification permission, Agent guidance, skip nonessential.\n\n## Home [M]\n\n- Career Dashboard: completeness, Saved/Applied counts, CV usage.\n\n- Context-aware quick actions: Jobs, complete Profile, create CV, Agent, manage applications.\n\n- Global Notification Center entry; Profile shortcut [P].\n\n## Jobs [M]\n\n- DB-first Feed: personalized opportunities, High/Medium/Low, Stretch [S], search/filter/results.\n\n- Job Detail: identity/company, availability/source, match summary, requirements, analysis, skill gap/evidence, full JD được phép, benefits/additional info nếu công bố.\n\n- Job Actions: save/unsave, Ask Agent, prepare Kit after confirmation, open source, confirm Applied.\n\n- Saved Jobs collection (same state as Tracker Saved).\n\n- Manual Job URL [S].\n\n- System dependencies: shared repository, Google Search discovery [M] subject to feasibility, normalize/dedup, expiration/unverified retained, optional TopCV/ITviec/VietnamWorks [S] if feasible.\n\n## Agent [M]\n\n- Task-oriented Chat: current/new conversation, contextual capability suggestions, allowed context, real stages, recommended jobs, approvals and result links.\n\n- Chat History: list/classification/reopen/rename/delete.\n\n- Agent Management: status, authorization, search criteria, schedule hourly/daily/weekly within quota, Run Now/Pause/Resume, usage/cost.\n\n- Execution History: list/detail, times/sources/counts, complete/no new results/failure, retry when appropriate.\n\n- System: one personal Agent, planning/tools, matching, JD analysis, memory, approval, retry/fallback; no raw internal logs in mobile.\n\n## Workspace [M]\n\n- Landing: last group, CV Library on first visit.\n\n- CV Library: collection/storage, detail/preview, create manual/from Profile/AI, template selection ATS [M], Modern/Developer/Intern-Fresher/Professional [S], fixed editor, overwrite confirmation, duplicate [S], delete, PDF export.\n\n- Application Kits: collection, proactive proposal for High Match, confirmation, target job, tailored CV, cover letter/email, checklist, skill gap, export PDF/copy text, source.\n\n- Application Tracker: Saved/Applied only, list [M], Kanban [S], record detail, job/company/date, used CV/letter/email, confirm status. Historical document snapshot policy TBD.\n\n## Profile [M]\n\n- Career Profile: personal info, technical skills/evidence, projects, work experiences, education, certs/awards, languages, professional links, career preferences; AI PDF import [S], chat-assisted update [S].\n\n- Account Management: info, sign out; detailed recovery/security lifecycle TBD.\n\n- App Settings: System/Light/Dark [M], VI [M]/EN [S], notification preferences, Privacy & Security, Agent Settings shortcut; data management [TBD], About/Support [P].\n\n- Subscription: Free/Basic/Premium entitlements [S], plan/usage, expiration, sandbox payment, transaction history; core usage/quota remains [M].\n\n## Global Experiences\n\n- Notification Center [M], push [M], deep links and contextual auth, permission/approval gates, quota gates, state/error/loading/recovery, offline read-only [S], accessibility/design quality across mobile.\n\n- Android & iOS [M], Android first.\n\n## Web Administration (separate)\n\n- Basic Dashboard [M], Agent Log Center [M], AI cost/token monitoring [M], security/audit logs [M], usage/quota system [M].\n\n- Job Repository Admin [S], User Management [S], Payment Dashboard [S], CV Template Admin [C].\n\n- Webhook verification/idempotency [S] system capability, not screen.\n\n# Relationship map\n\n| From | To | Intent |\n|---|---|---|\n| Home | Profile/Jobs/Workspace/Agent | Quick actions |\n| Job Detail | Agent | Contextual JD analysis |\n| Agent | Jobs/Workspace/Profile/Settings | View/edit canonical result with approval |\n| Match Analysis | Profile evidence | Explain relevance |\n| Job Detail | Application Kit | Prepare after confirmation |\n| Jobs Saved | Tracker Saved | Same state |\n| Tracker | Job Detail | View original job |\n| Notification | Job/Kit/Execution/Profile | Deep link |\n| Quota Gate | Usage/Subscription | Entitlement and limits |\n\nCross-module links preserve origin and native back, check access, don't execute writes. Guest separate Explore Navigation. Navigation and user flows remain logical, not technical routes.\n\n# MVP traceability\n\nEach item below is taken from Page 06. Mapping coverage means responsibility identified, not feature delivered/tested. Grouped UI nodes do not change priorities.\n\n| Trace ID | Hạng mục Page 06 | IA responsibility |\n|---|---|---|\n| M-01 | Email/Password Authentication | Entry |\n| M-02 | Onboarding | Entry |\n| S-01 | Google Sign-in | Entry |\n| S-02 | Guest Mode | Entry |\n| M-03 | Personal Information | Profile |\n| M-04 | Evidence-based Skills | Profile |\n| M-05 | Project Management | Profile |\n| M-06 | Work Experience Management | Profile |\n| M-07 | Education, Certifications, Languages | Profile |\n| M-08 | Professional Links | Profile |\n| M-09 | Career Preferences | Profile |\n| S-03 | Import CV PDF bằng AI | Profile |\n| S-04 | Cập nhật Profile qua Agent Chat | Profile |\n| M-10 | Shared Job Repository | Jobs / System: shared repository |\n| M-11 | Database-first Job Feed | Jobs + System |\n| M-12 | Google Search Discovery | Agent / System: permitted discovery; feasibility TBD |\n| M-13 | Job Normalization & Deduplication | Jobs / System: dedup |\n| M-14 | Job Expiration Management | Jobs / System: expiry |\n| M-15 | Advanced Search & Filter | Jobs + System |\n| M-16 | High / Medium / Low Matching | Jobs + System |\n| S-05 | TopCV, ITviec, VietnamWorks nếu khả thi | Agent / System: feasibility |\n| S-06 | Manual Job URL | Jobs + System |\n| S-07 | Stretch Opportunities | Jobs + System |\n| M-17 | Personal AI Agent | Agent + System |\n| M-18 | Agent Planning & Tool Calling | Agent + System |\n| M-19 | Scheduled Job Hunting | Agent + System |\n| M-20 | Manual Agent Execution | Agent + System |\n| M-21 | Agent Chat | Agent + System |\n| M-22 | Career Profile Matching | Jobs / Agent: evidence |\n| M-23 | JD Analysis & Skill Gap | Jobs / Agent: JD detail |\n| M-24 | Agent Memory & Chat History | Agent: separate memory/history |\n| M-25 | Approval Management | Agent + System |\n| M-26 | Retry & Fallback | Agent / System |\n| M-27 | Agent History | Agent + System |\n| M-28 | CV Library & Storage Limit | Workspace |\n| M-29 | CV Builder từ Career Profile | Workspace |\n| M-30 | CV Builder thủ công | Workspace |\n| M-31 | AI CV Generation | Workspace |\n| M-32 | CV Editor với template cố định | Workspace |\n| M-33 | ATS-friendly CV Template | Workspace |\n| M-34 | Overwrite Confirmation | Workspace |\n| M-35 | PDF Export | Workspace |\n| M-36 | Application Kit Generator | Workspace |\n| M-37 | Saved / Applied Tracking | Workspace |\n| M-38 | Tracker List View | Workspace |\n| S-08 | Các nhóm template còn lại | Workspace |\n| S-09 | Duplicate CV | Workspace |\n| S-10 | Tracker Kanban View | Workspace |\n| M-39 | Career Dashboard | Home / Global / Agent / Profile |\n| M-40 | Bottom Navigation 5 tabs | Home / Global / Agent / Profile |\n| M-41 | Push Notification | Global push |\n| M-42 | In-app Notification Center | Global Notification Center |\n| M-43 | Agent Settings & Usage | Agent Settings |\n| M-44 | Vietnamese Localization | Global localization |\n| M-45 | Light & Dark Mode | Profile / all components |\n| M-46 | Android & iOS | Mobile platform quality |\n| S-11 | English Localization | Global localization |\n| S-12 | Offline Viewing | Jobs / Workspace cache |\n| M-47 | Usage & Quota Management | System / Agent & contextual quota |\n| M-48 | Web Admin Dashboard cơ bản | Web Admin + System |\n| M-49 | Agent Log Center | Web Admin + System |\n| M-50 | AI Cost & Token Monitoring | Web Admin + System |\n| M-51 | Security & Audit Logs | Web Admin + System |\n| S-13 | Job Repository Administration | Web Admin + System |\n| S-14 | User Management | Web Admin + System |\n| C-01 | CV Template Administration | Web Admin + System |\n| M-52 | Personal Data Encryption | Cross-cutting security |\n| M-53 | Agent-safe Career Profile | Cross-cutting security |\n| M-54 | Access Control | Cross-cutting security |\n| M-55 | Sensitive Data Masking | Cross-cutting security |\n| M-56 | Secure Offline Data | Cross-cutting security |\n| M-57 | Prompt Injection Protection | Cross-cutting security |\n| S-15 | Free / Basic / Premium Entitlements | Profile / Admin / System |\n| S-16 | Payment Sandbox | Profile / Admin / System |\n| S-17 | Transaction History | Profile / Admin / System |\n| S-18 | Webhook Verification & Idempotency | System: sandbox verification |\n| S-19 | Plan Expiration Management | Profile / Admin / System |\n| S-20 | Admin Payment Dashboard | Web Admin: payments |\n| W-01 | Production Payment | Ngoài MVP |\n| W-02 | Market Intelligence | Ngoài MVP |\n| W-03 | Automatic Job Application | Ngoài MVP |\n| W-04 | Advanced Career Coaching | Ngoài MVP |\n| W-05 | Mở rộng ngoài ngành IT | Ngoài MVP |\n\n**Tổng:** 57 Must, 20 Should, 1 Could, 5 Won't. Trace IDs là nhãn tham chiếu mới cho bảng IA, không thay ID nghiệp vụ.\n\n# Validation scenarios đề xuất\n\n| Scenario | Logical path / expected rule |\n|---|---|\n| New user | Auth → onboarding → Home → Profile → Jobs; skip nonessential |\n| Manual browsing | Jobs DB → filter → detail → save → Tracker; no external Agent run |\n| Scheduled discovery | Authorization/settings → run → notification even no results → execution detail |\n| High Match Kit | Job → Agent analysis → proposal → approval → Workspace → export |\n| Apply | Open original URL → user applies externally → confirm Applied; no auto-apply |\n| Conversation continuity | Floating Agent last state → history/new context → canonical result; return origin |\n| Guest conversion | Explore → auth gate → sign in/onboard if required → check access → intended object |\n| Full CV storage | Explain limit → manually manage existing CV → eligible create, no auto delete/overwrite |\n| Expired subscription | Retain existing CV view/export, block create if over limit |\n| Stale deep link | Auth/access/existence check → clear unavailable → safe fallback |\n| Accessibility | Large text nav fallback retains all 5 destinations for registered user; system behavior |\n\nCoverage checked against Page 06 at documentation level; no actual usability, feasibility, security, accessibility, or runtime tests. No source access verified. No scope changes.\n\n# Open decisions and handoff\n\nRequired/skippable onboarding fields, recovery/lifecycle; feed paging, freshness/dedup, matching rubric; quotas/pricing/periods; Kit cardinality/storage and applied snapshot; Profile completeness; chat/memory retention, deletion/export and agent context retrieval; state recovery after restart and actual navigation visibility/large-text fallback; platform APIs, source feasibility, tech stack. Keep TBD; do not invent. Branding Guidelines v1.0 confirmed; next User Journey/User Flows, Screen Inventory, Wireframes, High-fidelity and handoff. Final brand assets before High-fidelity. Independent robot glyph is visual identity only, no change to sitemap or traceability. Changelog v1.0 26/11/2026: IA Step 01–05 confirmed, Master Sitemap approved, no MoSCoW changes.\n\n- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)\n\n- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)\n\n- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)\n\nUser Journey & User Flows v1.0 đã hoàn tất workshop Step 01–08, 88 flow IDs, 34 validation scenarios đề xuất, 83 hạng mục MoSCoW được ánh xạ (57 M/20 S/1 C/5 W loại trừ). Step 01–02 user xác nhận; Step 03–08 là phương án trợ lý chọn và tự review theo ủy quyền, không phải lựa chọn riêng do user trực tiếp xác nhận. Chưa triển khai hoặc chạy test runtime. Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1 và MoSCoW giữ nguyên. Tiếp theo Screen Inventory; brand asset production trước high-fidelity. [31 Azync Master User Flows and Validation](https://chatgpt.com/space/page_94f269e7cd688191b119dbde13c4c326).\n\n# Screen Inventory reference\n\nScreen Inventory v1.0 — hoàn tất ở cấp tài liệu theo ủy quyền user (Đề xuất): 44 mobile logical screen families (37 core-related/4 S/3 G-TBD), 8 Web Admin families (4 core/3 S/1 C), 13 overlay patterns, 10 system/external surfaces, 9 background responsibilities và 12 shared states. 84 unique surface IDs; 88/88 User Flows, 83/83 MoSCoW items (W excluded), 34 existing VAL scenarios mapped. Không đồng nghĩa số route/artboard/implementation hoặc test passed. 5 destinations, User Flows v1.0, IA v1.0, Design Foundation v1.0, Brand Guidelines v1.1 và MoSCoW không đổi. Wireframe Design tiếp theo, theo 6 batches tại [35 Azync Master Screen Inventory and Traceability](https://chatgpt.com/space/page_a309687fdea08191965eb265c5158c33). Brand production trước high-fidelity, source feasibility vẫn gate sớm; không chọn tech stack.",
+    "page_id": "page_e38cb049f53081919d8445fa6b45557a"
+  }
+}

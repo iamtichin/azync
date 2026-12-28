@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "page_id": "page_43f642ca78e0819187689c0e314b0585",
+    "layout": "document",
+    "symbol": null,
+    "title": "39 Azync Master Wireframe Visual Review",
+    "preview": "**Wireframe v2.1 — bản thiết kế lại để review.** Thay thế prototype minh họa v1 về mặt visual; giữ nguyên [đặc tả 38](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) và [Lean Inventory 37](https://chatgpt.com/space/page_ee1",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV80M2Y2NDJjYTc4ZTA4MTkxODc2ODljMGUzMTRiMDU4NQ_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_43f642ca78e0819187689c0e314b0585",
+    "position": 1392608231132160,
+    "created_at": "2026-11-27T14:50:24.857431Z",
+    "updated_at": "2026-11-27T17:26:27.758805Z",
+    "deleted_at": null,
+    "current_sequence": 5,
+    "projection_through_sequence": 5,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "39 Azync Master Wireframe Visual Review",
+    "title_hash": "2f1013436be830cccb4ea71f7f7e47e183926284b4639eb8c96a13ad4553004c",
+    "blocks": [
+      {
+        "id": "394490cb-3a91-4f1d-a5c7-c2def2f0127f",
+        "kind": "markdown",
+        "markdown": "**Wireframe v2.1 — bản thiết kế lại để review.** Thay thế prototype minh họa v1 về mặt visual; giữ nguyên [đặc tả 38](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) và [Lean Inventory 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Grayscale, nội dung giả lập, Android-first. Chọn module hoặc màn hình để xem; các CTA liên kết mô phỏng, không thực hiện tác vụ thật.",
+        "hash": "b4adc2ec5df80b53184d01fb80b5a6b06e9bce334f46513e26f4e0fa091b854f",
+        "metadata": {}
+      },
+      {
+        "id": "4a976c84-b561-4131-a12b-e21435f21528",
+        "kind": "markdown",
+        "markdown": "**CURRENT — Quyết định 28/11/2026:** Bỏ qua High-fidelity UI/Interactive High-fidelity Prototype theo user; Wireframe v2.1 (35 artboards, 27 families) làm baseline, Onboarding 6 bước đã duyệt; UI refinement và kiểm thử trên Flutter. [17 Final Product Design Handoff v2.1](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388) là handoff hiện hành. [38 Specification](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) và [39 Visual Wireframe](https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585). Technical feasibility/PoC tiếp theo; production assets, accessibility và device testing vẫn là gates, không tự coi đã pass. Những kế hoạch cũ yêu cầu high-fidelity không còn áp dụng.",
+        "hash": "be9a3794476be8f7e2e6b2d4d4d4fc7400f6309b222b58f213b230d85a6f93dd",
+        "metadata": {}
+      },
+      {
+        "id": "40288901-a188-416b-9fbb-fe2fcb100db3",
+        "kind": "markdown",
+        "markdown": "# Master Wireframe",
+        "hash": "58552a6c5a5bfbbdd0bee97989fd8693650ebaa595abbc24a591bd530f5eccdb",
+        "metadata": {}
+      },
+      {
+        "id": "f12db4c9-56e8-4ed1-80cb-745b5899bebb",
+        "kind": "markdown",
+        "markdown": "27 nhóm màn hình, bố cục mobile thống nhất, navigation nổi với Agent trung tâm, phân cấp nội dung và focused tasks. Chưa phải bản high-fidelity hoặc sản phẩm chạy thật.",
+        "hash": "ff3dca103d6363316bfeb103df266da2b5958273bea3119092b904ec7a7af63b",
+        "metadata": {}
+      },
+      {
+        "id": "458a1483-4220-4186-bc0e-443809b42fe2",
+        "kind": "markdown",
+        "markdown": "**Onboarding đã được người dùng chấp thuận (27/11/2026):** E03 gồm sáu artboard: Welcome → Career Goal → Career Context → Meet your Agent → Notifications → Ready to go. Goal, Context, Agent setup và Notifications có thể bỏ qua. Agent setup quay lại Notifications sau khi hoàn tất hoặc bỏ qua; chỉ bật lịch khi đồng ý rõ ràng. Từ chối push vẫn nhận thông báo in-app. Giữ nguyên 27 screen families; Master Wireframe v2.1 có 35 artboard (27 chính + 8 biến thể). Không giới hạn mỗi family ở một artboard.",
+        "hash": "57df139bd08bf6a4c617823523a9223820ad5e8b47cd2f927960726b9037f306",
+        "metadata": {}
+      },
+      {
+        "id": "43b48b22-ad87-4e2f-83f9-09542f4669f1",
+        "kind": "markdown",
+        "markdown": "# Review gates",
+        "hash": "3df6c73b568b6fd126f85938fd8a1ca9b49ec5f46634b70d0f97d9590691d231",
+        "metadata": {}
+      },
+      {
+        "id": "0615ffe1-49d0-4501-a791-63c51040ecfd",
+        "kind": "markdown",
+        "markdown": "Kiểm tra thiết kế: không mở rộng scope, không auto apply, không auto bật Agent, không ép câu hỏi CV, không đồng nhất unknown với gap. Kiểm thử browser, thiết bị, accessibility và user approval vẫn chưa thực hiện. Prototype không lưu dữ liệu thật, không gọi AI, không xuất PDF.",
+        "hash": "04e137dd95885cf02c9d2c80bf460a458745ff41178a7c375ccf74b687bf0ac8",
+        "metadata": {}
+      },
+      {
+        "id": "57f6c704-f04a-46a8-aef2-457fee5bafe1",
+        "kind": "markdown",
+        "markdown": "![Azync Master Wireframe v2.1](visualize:fde1_bGliZmlsZV9SOW1NSEZWdDBPSnR6aGJCcDhvS0x3_FileDrive_0c7b06eac47081918e9f8375773d568e)",
+        "hash": "c4872df51274408b0a3f83a5f6d7da65b56a20ae44068807a32dcf6695f659a0",
+        "metadata": {}
+      },
+      {
+        "id": "c05ffa27-18b7-4d38-8c7f-bf7873c3471d",
+        "kind": "markdown",
+        "markdown": "",
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "metadata": {
+          "__page_order_v1": [
+            1507596630,
+            0,
+            1507596630,
+            4
+          ]
+        }
+      }
+    ],
+    "markdown": "**Wireframe v2.1 — bản thiết kế lại để review.** Thay thế prototype minh họa v1 về mặt visual; giữ nguyên [đặc tả 38](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) và [Lean Inventory 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Grayscale, nội dung giả lập, Android-first. Chọn module hoặc màn hình để xem; các CTA liên kết mô phỏng, không thực hiện tác vụ thật.\n\n**CURRENT — Quyết định 28/11/2026:** Bỏ qua High-fidelity UI/Interactive High-fidelity Prototype theo user; Wireframe v2.1 (35 artboards, 27 families) làm baseline, Onboarding 6 bước đã duyệt; UI refinement và kiểm thử trên Flutter. [17 Final Product Design Handoff v2.1](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388) là handoff hiện hành. [38 Specification](https://chatgpt.com/space/page_843fac2f6b2481919770567d9d847659) và [39 Visual Wireframe](https://chatgpt.com/space/page_43f642ca78e0819187689c0e314b0585). Technical feasibility/PoC tiếp theo; production assets, accessibility và device testing vẫn là gates, không tự coi đã pass. Những kế hoạch cũ yêu cầu high-fidelity không còn áp dụng.\n\n# Master Wireframe\n\n27 nhóm màn hình, bố cục mobile thống nhất, navigation nổi với Agent trung tâm, phân cấp nội dung và focused tasks. Chưa phải bản high-fidelity hoặc sản phẩm chạy thật.\n\n**Onboarding đã được người dùng chấp thuận (27/11/2026):** E03 gồm sáu artboard: Welcome → Career Goal → Career Context → Meet your Agent → Notifications → Ready to go. Goal, Context, Agent setup và Notifications có thể bỏ qua. Agent setup quay lại Notifications sau khi hoàn tất hoặc bỏ qua; chỉ bật lịch khi đồng ý rõ ràng. Từ chối push vẫn nhận thông báo in-app. Giữ nguyên 27 screen families; Master Wireframe v2.1 có 35 artboard (27 chính + 8 biến thể). Không giới hạn mỗi family ở một artboard.\n\n# Review gates\n\nKiểm tra thiết kế: không mở rộng scope, không auto apply, không auto bật Agent, không ép câu hỏi CV, không đồng nhất unknown với gap. Kiểm thử browser, thiết bị, accessibility và user approval vẫn chưa thực hiện. Prototype không lưu dữ liệu thật, không gọi AI, không xuất PDF.\n\n![Azync Master Wireframe v2.1](visualize:fde1_bGliZmlsZV9SOW1NSEZWdDBPSnR6aGJCcDhvS0x3_FileDrive_0c7b06eac47081918e9f8375773d568e)\n\n",
+    "page_id": "page_43f642ca78e0819187689c0e314b0585"
+  },
+  "references": [
+    {
+      "reference": "visualize:fde1_bGliZmlsZV9SOW1NSEZWdDBPSnR6aGJCcDhvS0x3_FileDrive_0c7b06eac47081918e9f8375773d568e",
+      "metadata_available": true,
+      "mime_type": "text/html",
+      "byte_size": 14176
+    }
+  ],
+  "references_truncated": false
+}

@@ -1,11 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
 import 'package:mobile/core/lifecycle/task_state_store.dart';
+import 'package:mobile/core/l10n/azync_localizations.dart';
 import 'package:mobile/core/router/app_router.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
 import 'package:mobile/core/theme/app_theme.dart';
@@ -31,7 +33,7 @@ void main() {
         (tester) async {
       for (final scale in <double>[1.0, 1.3, 2.0]) {
         for (final mode in <ThemeMode>[ThemeMode.light, ThemeMode.dark]) {
-          final router = createAppRouter(initialLocation: '/today');
+          final router = createAppRouter(initialLocation: '/home');
           await tester.pumpWidget(
             ProviderScope(
               overrides: <Override>[
@@ -51,7 +53,7 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(tester.takeException(), isNull);
-          expect(find.text(AzyncStringsVi.tabToday), findsOneWidget);
+          expect(find.text(AzyncLocalizationsVi.navHome), findsOneWidget);
         }
       }
     });
@@ -112,12 +114,108 @@ void main() {
   });
 
   group('P10.13 Native Android manifest permissions & lifecycle attributes', () {
-    test('declares POST_NOTIFICATIONS, INTERNET, and singleTop launchMode', () {
+    test('declares POST_NOTIFICATIONS, INTERNET, singleTop, and Predictive Back',
+        () {
       final manifest =
           _readRepoFile('android/app/src/main/AndroidManifest.xml');
       expect(manifest, contains('android.permission.POST_NOTIFICATIONS'));
       expect(manifest, contains('android.permission.INTERNET'));
       expect(manifest, contains('android:launchMode="singleTop"'));
+      expect(
+        manifest,
+        contains('android:enableOnBackInvokedCallback="true"'),
+      );
+    });
+
+    test('main.dart enables edgeToEdge system UI mode in main()', () {
+      final mainSource = _readRepoFile('lib/main.dart');
+      expect(mainSource, contains('WidgetsFlutterBinding.ensureInitialized()'));
+      expect(
+        mainSource,
+        contains('SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge)'),
+      );
+    });
+
+    test('cupertinoOverrideTheme keeps OS native font while TextTheme uses BeVietnamPro',
+        () {
+      for (final theme in <ThemeData>[
+        AzyncTheme.light(platform: TargetPlatform.iOS),
+        AzyncTheme.dark(platform: TargetPlatform.iOS),
+      ]) {
+        expect(theme.textTheme.bodyMedium?.fontFamily, 'BeVietnamPro');
+        expect(
+          theme.cupertinoOverrideTheme?.textTheme?.textStyle.fontFamily,
+          isNull,
+        );
+      }
+    });
+
+    testWidgets(
+        'AzyncApp applies responsive AnnotatedRegion<SystemUiOverlayStyle> for Light and AMOLED Dark',
+        (tester) async {
+      final lightRouter = createAppRouter(initialLocation: '/home');
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: <Override>[
+            secureTokenStoreProvider.overrideWithValue(
+              InMemorySecureTokenStore(),
+            ),
+          ],
+          child: AzyncApp(
+            routerOverride: lightRouter,
+            themeMode: ThemeMode.light,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final lightRegions = tester
+          .widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
+            find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+          )
+          .toList();
+      expect(
+        lightRegions.any(
+          (r) =>
+              r.value.statusBarColor == Colors.transparent &&
+              r.value.statusBarIconBrightness == Brightness.dark &&
+              r.value.systemNavigationBarColor == const Color(0xFFFFFFFF) &&
+              r.value.systemNavigationBarIconBrightness == Brightness.dark,
+        ),
+        isTrue,
+      );
+
+      final darkRouter = createAppRouter(initialLocation: '/home');
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: <Override>[
+            secureTokenStoreProvider.overrideWithValue(
+              InMemorySecureTokenStore(),
+            ),
+          ],
+          child: AzyncApp(
+            routerOverride: darkRouter,
+            themeMode: ThemeMode.dark,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final darkRegions = tester
+          .widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
+            find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+          )
+          .toList();
+      expect(
+        darkRegions.any(
+          (r) =>
+              r.value.statusBarColor == Colors.transparent &&
+              r.value.statusBarIconBrightness == Brightness.light &&
+              r.value.systemNavigationBarColor == const Color(0xFF000000) &&
+              r.value.systemNavigationBarIconBrightness == Brightness.light,
+        ),
+        isTrue,
+      );
     });
   });
 }

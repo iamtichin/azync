@@ -1,0 +1,214 @@
+{
+  "metadata": {
+    "page_id": "page_5f1167df25ec81919f27cc765f66fd48",
+    "layout": "document",
+    "symbol": null,
+    "title": "41 Azync Domain Data and API Contracts",
+    "preview": "**Logical contract specification DC v0.1 · Technology v0.13 · 29/11/2026.** Based on [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579), [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b8",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV81ZjExNjdkZjI1ZWM4MTkxOWYyN2NjNzY1ZjY2ZmQ0OA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_5f1167df25ec81919f27cc765f66fd48",
+    "position": 1392493807804416,
+    "created_at": "2026-11-28T21:52:46.367886Z",
+    "updated_at": "2026-11-28T21:54:46.201344Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "41 Azync Domain Data and API Contracts",
+    "title_hash": "87c76dc4e6c55bc8eaab5d7f970499f9c3a0bf7b1fd55bab07d7162af0f02ea2",
+    "blocks": [
+      {
+        "id": "69a6ac94-09ba-4067-85cf-ca8fb67c6b83",
+        "kind": "markdown",
+        "markdown": "**Logical contract specification DC v0.1 · Technology v0.13 · 29/11/2026.** Based on [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579), [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd), [09 System Architecture](https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4), [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8), [17 Design Handoff](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388). This is a design-level interface and data ownership specification. Proposed paths, field names, status/error codes and physical schemas below require review and implementation compatibility. No OpenAPI file, migrations or endpoints exist yet. No new feature scope.",
+        "hash": "bac99ae5dbc6c684fb480c0f988929e6355a5ba94516ae8ce7b1f85de6fcca01",
+        "metadata": {}
+      },
+      {
+        "id": "04ab6495-3761-4199-a5b8-f9ddce1b33ae",
+        "kind": "markdown",
+        "markdown": "**Consolidated document set:** [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d) · [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48) · [42 Master PoC and Acceptance Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e).",
+        "hash": "9c24c570ee0bcf80323f574714b606df1dd7e2f25a43d6da0e13448559805e3c",
+        "metadata": {}
+      },
+      {
+        "id": "0acbaadd-cbd5-4e47-be19-6bb2b6a3064c",
+        "kind": "markdown",
+        "markdown": "# 1. Domain ownership and logical entities",
+        "hash": "0f036507b9cec2f6126f599681d6d01a1ecf0ed67ff501d17a7fa0c8710e3eb4",
+        "metadata": {}
+      },
+      {
+        "id": "f0ab97aa-327c-44f3-aa7a-a8b05319fe53",
+        "kind": "markdown",
+        "markdown": "| Owner | Canonical logical records | Access/write rule |\n|---|---|---|\n| Identity/Consent | Account, Session, ConsentGrant, deletion request | Server-authenticated principal, grant version and scope; auth library owns its tables |\n| Career | Profile, CareerGoal, Skill, Project, Experience, Education, Link, Evidence | One active goal; explicit user edits; no silent CV sync |\n| Jobs | Job, SourceObservation, JobRevision, source provenance/status | Shared permitted facts; restricted writes via discovery; private user criteria excluded |\n| Matching | MatchAnalysis, EvidenceReference, Gap | Account + job revision + profile evidence version; unknown separate; stale explicit |\n| Agent | Conversation, Message, Task, Run, Schedule, Occurrence, ExecutionAttempt, ToolExecution, form/checkpoint | Durable lifecycle; only scoped server orchestration writes |\n| Documents | CVDraft, CV, CVRevision, TemplateVersion, Kit, Artifact | Private ownership; explicit save, immutable snapshot candidate, shared CV slot quota |\n| Tracker | SavedJob, ApplicationRecord, document references | Applied only explicit human confirmation; external date/docs unknown allowed |\n| Notifications | Notification, DeviceRegistration, Delivery, Preference | Canonical in-app record, account-binding version; no private push content |\n| Controls | Approval, UsageReservation, UsageEvent, IdempotencyRecord | Atomic reserve/reconcile, approved version, dedup; no telemetry sampling |\n| Operations | AuditEvent, protected projections | Least privilege masked lookup, domain events not arbitrary writes |",
+        "hash": "e384b15cb8b81d71e731e2d82cbbb1792faebd8ec5e88406af9ee64df6f7314a",
+        "metadata": {}
+      },
+      {
+        "id": "82fec604-35e4-4e99-8a2a-3db3d59b50c5",
+        "kind": "markdown",
+        "markdown": "Logical key rules: account-scoped private reads/writes including export and internal lookup; references validated against ownership, shared Job facts not private match analysis. Unique occurrence (account/schedule version/occurrence), unique logical domain effect (task/stage/idempotency key), one active discovery per account proposed, unique notification (account/source event/type), per-installation binding and per-delivery dedup. Capacity checked atomically at commit as well as before AI. Use PostgreSQL transactions; physical DDL/indices/RLS/AEAD fields TBD, controlled migrations; never alter auth/queue internals manually.",
+        "hash": "69b2bc3393cddd022e7cd86efbab35c3840c4505743cfb28be51a8a5c356cb3e",
+        "metadata": {}
+      },
+      {
+        "id": "bbbefd95-dae1-44c7-8bce-5ab4c7c77b5a",
+        "kind": "markdown",
+        "markdown": "# 2. Proposed API surface",
+        "hash": "1385ef1ea59b8e1756d9ae114b0a25b2a306cb2a7677b8704b21c3c910d66a69",
+        "metadata": {}
+      },
+      {
+        "id": "1d066ea3-a611-417e-836e-b508ab7c4af7",
+        "kind": "markdown",
+        "markdown": "All routes below are illustrative v1 contracts, not final endpoint inventory. Auth/session resolved server-side; no trust in client accountId. Use cursor pagination for collections, stable IDs, explicit status and safe localized error mapping. Request validation precedes policy evaluation. Idempotency keys for expensive writes; key reused with different payload rejected. Never auto-retry uncertain mutations without reconcile. Version contracts separately.",
+        "hash": "02ea6b5619f593e131a29fee1e6028e472a868281224bdac7d90f951775cb852",
+        "metadata": {}
+      },
+      {
+        "id": "188b6497-b2a5-4f2e-b73f-f0e823106f3d",
+        "kind": "markdown",
+        "markdown": "| Group / flow | Proposed endpoints | Contract constraints |\n|---|---|---|\n| Identity LF-01/02/15 | Better Auth mounted routes; GET /me; PATCH /onboarding; POST /account/deletion-requests | Generic recovery responses, verified access, no guest/Google; deletion fence |\n| Profile LF-03 | GET/PATCH /profile; CRUD /profile/skills, /projects, /experiences; PATCH /profile/goal | Explicit save, version conflicts, linked evidence validation |\n| Jobs LF-04/05/17 | GET /jobs; GET /jobs/:id; POST /discovery/runs; conditional POST /jobs/url-import | DB feed only; external work accepted task; URL import only if approved |\n| Matching LF-06 | GET /jobs/:id/match; POST /jobs/:id/match-refresh | Versioned private match; unknown/stale, no fake percentage |\n| Agent LF-07/08/09 | GET/PATCH /agent/settings; PUT /agent/schedule; POST /agent/schedule/pause or resume; GET /agent/runs; GET /agent/runs/:id | Daily + Run Now, review scope/consent, no hidden changes |\n| Chat LF-08/11 | GET/POST /conversations; GET /conversations/:id/messages; POST /conversations/:id/turns; DELETE /conversations/:id | Durable task/message references, bounded context, authorized transcript |\n| Task/approval LF-09/11 | GET /tasks/:id; POST /tasks/:id/answers; POST /tasks/:id/approve; POST /tasks/:id/cancel | Form and payload versions; explicit authorization and idempotency |\n| CV LF-10/11 | GET /cv/templates; GET /cvs; POST /cv/drafts; PATCH /cv/drafts/:id; POST /cv/drafts/:id/save; GET/DELETE /cvs/:id; POST /cv/revisions/:id/pdf; GET /artifacts/:id/content | Slot before generation, explicit overwrite, private immutable revision candidate; preview/export same snapshot |\n| Kit LF-12 | GET /kits; POST /jobs/:id/kits; GET /kits/:id; PATCH /kits/:id | Approval before generation/save; 5 deliverables, no send/apply |\n| Tracker LF-13 | GET /tracker; PUT/DELETE /saved-jobs/:jobId; POST /applications; GET/PATCH /applications/:id | Saved canonical; explicit actual applied date/documents; correction policy TBD |\n| Notification LF-14 | GET /notifications; GET /notifications/unread-count; PATCH /notifications/:id/read; PUT /notifications/preferences; PUT/DELETE /devices/:installationId | Ownership/binding fence, idempotent read, no automatic writes on tap |\n| Operations LF-16 | Protected internal CLI/query, no public admin API required | Masked diagnostics, role check and audit |",
+        "hash": "73c16ab396cc0a3018f94f530e81d978e8d23a5bd5ff06bd95b5f98b728299a4",
+        "metadata": {}
+      },
+      {
+        "id": "f38f009b-c4c8-44b2-a3b2-b17ec6be1101",
+        "kind": "markdown",
+        "markdown": "Response conventions candidate: synchronous CRUD returns authoritative resource/version; expensive action accepts durable task (HTTP 202 candidate with taskId/status), repeat returns existing logical result, GET task returns actual stage/outcome and safe error code. Distinguish empty collection, no matches, partial discovery, failed source and unavailable. Proposed error categories VALIDATION_FAILED, UNAUTHENTICATED, FORBIDDEN/NOT_FOUND, VERSION_CONFLICT, APPROVAL_REQUIRED, QUOTA_EXCEEDED, RATE_LIMITED, PROVIDER_UNAVAILABLE, TASK_TERMINAL, UNSUPPORTED_FORM. Map status/Retry-After safely; no raw exception, private IDs or cross-account existence disclosure. Exact HTTP semantics and schemas must be defined with OpenAPI/Zod and Dart contract tests.",
+        "hash": "0d50cc663491e7d3c69605fc4b86b29619a2e3c2fb400a2337edf04fe6ab1607",
+        "metadata": {}
+      },
+      {
+        "id": "2636d836-d82e-424d-abd9-0f971c0bf89c",
+        "kind": "markdown",
+        "markdown": "# 3. Durable task lifecycle and concurrency",
+        "hash": "dfa359410b95d29f59762eaeef130277b5ad5a17a4e4bacdf6412c4dd601e92a",
+        "metadata": {}
+      },
+      {
+        "id": "b912468d-ca5e-4e88-817a-4b090413cb31",
+        "kind": "markdown",
+        "markdown": "| State | Allowed next / meaning |\n|---|---|\n| queued | running; cancelled if authorized |\n| running | waiting_input, waiting_approval, succeeded, partial, failed, cancelled; retry via fenced attempt/checkpoint |\n| waiting_input | queued/resume after validated answer/version, cancelled |\n| waiting_approval | queued/resume after valid action/payload-version approval, cancelled |\n| succeeded/partial/failed/cancelled | Terminal; new explicit retry task if policy permits, never silently reopen |",
+        "hash": "5fbf06f699511da83ea9f3f7215aa21ce60676876b0497b74e4d7b351e5ecf4f",
+        "metadata": {}
+      },
+      {
+        "id": "d0c66129-3665-4a85-9141-c585174ef34b",
+        "kind": "markdown",
+        "markdown": "Invariants: durable Task/Run/Attempt records outside model; waiting states release worker slot; idempotent domain effects; worker lease/version fence; reserve quota atomically; check ownership, grants, budget, approval before external call and commit. No DB transaction spans external request. Persist domain outcome and notification intent + pg-boss enqueue atomically via fromDrizzle if P04 passes; single outbox dispatcher fallback only. Queue envelope taskId/stage/attempt/version and safe correlation metadata, not PII. At-least-once execution, logical dedup, bounded jitter/retry-after; unknown external billing/send outcome not zero/success. Stale attempts cannot commit. Revocation stops new authorized work and stale commits; cannot retract already-sent request. Pause future schedule only, logout does not auto-pause; deletion revokes and fences all private work.",
+        "hash": "1034d2039cf1642c73d592e7ad0c2c22fe032c29e43eb3a8acfc64cf30aa3338",
+        "metadata": {}
+      },
+      {
+        "id": "9516c75d-34c1-4b68-8671-7570be82f95b",
+        "kind": "markdown",
+        "markdown": "Schedule: next_run_at UTC plus IANA timezone and version; unique occurrence; daily and manual, coalesce latest eligible missed occurrence candidate, explicit skipped/missed status, grace window TBD. No automatic catch-up storm. Restart reconcile due schedules and expired leases; one active discovery/account candidate. REST foreground visible task polling only, single-flight/backoff, stop terminal/hidden/background/switch; on resume/push read canonical state. SSE optional typed version/sequence/checkpoint and reconnect via canonical snapshot, no resend prompt; NOTIFY opaque wake-up not durable data. No per-token DB writes, raw provider stream or raw reasoning.",
+        "hash": "f92339d73f209472cf1ec445f1369bdd36352ec7e57d76be838df65926e94198",
+        "metadata": {}
+      },
+      {
+        "id": "0588f191-665e-45ca-bff1-d3b1af5a9933",
+        "kind": "markdown",
+        "markdown": "# 4. Bounded Agent tool and form contracts",
+        "hash": "87fd27fad8b6ee7babc314da7818bf84ad41787826086dfea2eaf4ac357ec47b",
+        "metadata": {}
+      },
+      {
+        "id": "9998d588-137d-45a3-85fa-78af0f1aa6cd",
+        "kind": "markdown",
+        "markdown": "| Workflow | Allowed capabilities | Forbidden or gated |\n|---|---|---|\n| Discovery | Plan search criteria, permitted search/ATS/guarded read, normalize/dedup via domain service, matching, durable outcome | No full Profile to search, no login/CAPTCHA bypass/arbitrary URLs, no direct push |\n| Matching | Authorized JD and minimal profile/evidence, rubric and skill gap | Unknown != gap; no fake score or invented evidence |\n| Adaptive CV | Read safe profile and target JD if chosen; ask typed questions; generate candidate; manual fill/edit | No arbitrary UI, no silent Profile writes; save/overwrite only explicit approval and capacity |\n| Kit | Same CV builder plus cover letter/email/checklist/gap | Approval before generation/save, human sends/applies |\n| Chat/settings | Route authorized workflow, propose edits/criteria/schedule | Explicit approval where required; no external submit/send or arbitrary shell/SQL |",
+        "hash": "fc752b89865d7ea666b872afa198e9460788b990d886ad3955bf62488495a78c",
+        "metadata": {}
+      },
+      {
+        "id": "ac7d8120-c10e-479d-bd31-364d019a4f5c",
+        "kind": "markdown",
+        "markdown": "Proposed schema requirements: tool name allowlist per workflow, typed args/results, server-validated account/task context, capability/policy version, budget and reason codes. Model is proposer only. Dynamic form has schemaVersion, formId, formRevision, stable fieldId, supported registered field type, prompt/label/options, constraints, optional/skippable flag, answer state; supported type list to be finalized by F04/P03. Unknown type rejected and manual fallback preserves valid answers; no executable code/URLs; no repeated known fields; user can correct/skip/stop; server revalidates submissions and version. Profile facts not silently changed. Do not store raw chain of thought. Test malformed model output, injection in JD and tool results and revoked consent.",
+        "hash": "3dc244f87986612b4009c3905f788f3005c43d8486c65ea985cea92b93d57ca5",
+        "metadata": {}
+      },
+      {
+        "id": "335e40d9-abb0-4f0a-b16c-8c9b150fbdcc",
+        "kind": "markdown",
+        "markdown": "# 5. Data and artifact lifecycles",
+        "hash": "339dcd121285d95f92e77cf6b3561f37cd5fa81d768b5bb113e69e98064452ea",
+        "metadata": {}
+      },
+      {
+        "id": "4f55b2d5-8bae-4cf6-8fa3-e77d4d22b9b9",
+        "kind": "markdown",
+        "markdown": "CV: choose fixed template → capacity/reserve check → minimal authorized context → adaptive meaningful gaps → candidate content → manual review/edit → explicit save new/overwrite confirmation → immutable internal revision candidate → enqueue isolated render → private PDF artifact with revision/template/version/checksum → authorized streaming preview/export same snapshot. Render failure keeps content, no false ready; stale preview invalidated; reconcile object/DB crash window and deletion fences. Shared CV slot across standalone and Kit (5 proposed), drafts/retention/version limits TBD. Profile changes do not mutate saved CV. Two fixed templates, font/license/visual review pending. Tracker references actual applied documents; correction/retention decision unresolved.",
+        "hash": "f08370499a92a1ddc08bc3dc9efb1400a11017240a0f07febad82161c3c58ee5",
+        "metadata": {}
+      },
+      {
+        "id": "dabb55e0-ba27-4f69-8d87-00b1f7e74261",
+        "kind": "markdown",
+        "markdown": "Discovery: authorized schedule/manual → permitted source criteria (no raw Profile) → search candidate URLs → permission gate → API/JSON-LD/HTTP/isolated JS only when allowed → actual evidence extraction and provenance → normalization/dedup high-confidence only → shared Job facts/observations → private match keyed by evidence revision → durable actual outcome. Snippet is not JD; blocked/inaccessible is explicit; no bypass, no invented data. Source permissions and permitted retention needed first. Stale or expired status preserved.",
+        "hash": "d8695e295f3037c573e0f0cdb6f2950973c73a3ddd0202269a23450f06d17dfd",
+        "metadata": {}
+      },
+      {
+        "id": "87e2e873-56cb-43c0-aa01-c94964919c67",
+        "kind": "markdown",
+        "markdown": "Notification: canonical record created from actual domain outcome before external delivery; unique account/event/type; generic notification+data opaque ID and allowlisted intent, provider-neutral installation binding/version; check current account/grant/preference before send, no dual FID/token send; push accepted not delivered, no guaranteed order; read/unread via API; no new sends on known revoked binding, in-flight may remain. Permission denied still in-app. TTL/binding lifetime and FID compatibility TBD.",
+        "hash": "58c9d961c0ad125dec323722e62788254125f068eb12846dc66ca87bf1a1935f",
+        "metadata": {}
+      },
+      {
+        "id": "d1b774c9-0f87-4c1f-809a-e4d960a77484",
+        "kind": "markdown",
+        "markdown": "# 6. Security and operational contract",
+        "hash": "821754dee0f9628daf34690b5a96c11423f70c5b78f22718172c9171f663a242",
+        "metadata": {}
+      },
+      {
+        "id": "76fc0dad-862c-4106-a1d1-87d68e26d63b",
+        "kind": "markdown",
+        "markdown": "Identity/authorization: TLS, Better Auth candidate DB bearer sessions, secure mobile storage, account epoch fence, scope ownership on every access, server-controlled policies, request/rate/budget limits. Least privilege DB roles, RLS and standard AEAD/envelope encryption conditional PoC. Private storage and backup credentials distinct. Browser network isolation enforced, no shared renderer runtime. Agent-safe projections, strict schema validation, no model-generated executable UI, explicit approval/grant version. Sensitive logs/trace fields allowlisted; no raw prompts/CVs/tokens/secrets/device IDs. Usage event per provider attempt with reported/estimated/unknown, pricing version and separate reservation reconciliation. Audit atomic with sensitive domain change where feasible; telemetry failure not domain failure; mandatory ledger/audit failure blocks or reconciles. Account deletion pending denies private access, revokes sessions/grants/bindings, fences running jobs, purges private records/files and verifies processors; justified retained audit/usage and backup expiry policy TBD; restore reconciliation before access. No claims about already exported files. Nghimmo synthetic only; external real-data rights/legal review before actual data.",
+        "hash": "e2cb8838f1f08aa3c5d207b0e1a1e5422d3ef4b79aa71664e8557f9a20f9710e",
+        "metadata": {}
+      },
+      {
+        "id": "e9ac6eb4-c1e4-4dd5-8576-63ac8fc73bfc",
+        "kind": "markdown",
+        "markdown": "# 7. Contract verification and implementation boundaries",
+        "hash": "f2fbdb9e0c4351292475f675dfa90cffe37a175f973387916c182504355e6030",
+        "metadata": {}
+      },
+      {
+        "id": "b8e08721-8dd5-4616-b6b9-25d56adb2aa6",
+        "kind": "markdown",
+        "markdown": "Required mapping: LF/LV and LP IDs preserved, source PRD/design constraints override examples. Generate actual OpenAPI and schema fixtures only after contract review; one authoritative source per schema, drift check in CI; separate versioned tool/form/FCM/queue/CV/SSE schemas. Test authorization, idempotency, concurrency, stale version, transitions, malformed input, cross-account isolation, mixed API/mobile versions, fallback and cancellation. Physical schema, indexes, DTO types, routes, template IDs, pricing, quotas, retention, error/status enums, exact fields and Step07 packages not locked. Coding agents must request decision for changes outside accepted scope. See Technical Research for original PoC criteria and Master PoC Register for execution order.",
+        "hash": "736a0b2e8c40f4f8371c54e68ec154b162a17b223df2429a42d819608508d018",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**Logical contract specification DC v0.1 · Technology v0.13 · 29/11/2026.** Based on [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579), [37 Lean IA](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd), [09 System Architecture](https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4), [08 Technical Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8), [17 Design Handoff](https://chatgpt.com/space/page_eafe7d9215a88191933e04fd6ccb1388). This is a design-level interface and data ownership specification. Proposed paths, field names, status/error codes and physical schemas below require review and implementation compatibility. No OpenAPI file, migrations or endpoints exist yet. No new feature scope.\n\n**Consolidated document set:** [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d) · [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48) · [42 Master PoC and Acceptance Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e).\n\n# 1. Domain ownership and logical entities\n\n| Owner | Canonical logical records | Access/write rule |\n|---|---|---|\n| Identity/Consent | Account, Session, ConsentGrant, deletion request | Server-authenticated principal, grant version and scope; auth library owns its tables |\n| Career | Profile, CareerGoal, Skill, Project, Experience, Education, Link, Evidence | One active goal; explicit user edits; no silent CV sync |\n| Jobs | Job, SourceObservation, JobRevision, source provenance/status | Shared permitted facts; restricted writes via discovery; private user criteria excluded |\n| Matching | MatchAnalysis, EvidenceReference, Gap | Account + job revision + profile evidence version; unknown separate; stale explicit |\n| Agent | Conversation, Message, Task, Run, Schedule, Occurrence, ExecutionAttempt, ToolExecution, form/checkpoint | Durable lifecycle; only scoped server orchestration writes |\n| Documents | CVDraft, CV, CVRevision, TemplateVersion, Kit, Artifact | Private ownership; explicit save, immutable snapshot candidate, shared CV slot quota |\n| Tracker | SavedJob, ApplicationRecord, document references | Applied only explicit human confirmation; external date/docs unknown allowed |\n| Notifications | Notification, DeviceRegistration, Delivery, Preference | Canonical in-app record, account-binding version; no private push content |\n| Controls | Approval, UsageReservation, UsageEvent, IdempotencyRecord | Atomic reserve/reconcile, approved version, dedup; no telemetry sampling |\n| Operations | AuditEvent, protected projections | Least privilege masked lookup, domain events not arbitrary writes |\n\nLogical key rules: account-scoped private reads/writes including export and internal lookup; references validated against ownership, shared Job facts not private match analysis. Unique occurrence (account/schedule version/occurrence), unique logical domain effect (task/stage/idempotency key), one active discovery per account proposed, unique notification (account/source event/type), per-installation binding and per-delivery dedup. Capacity checked atomically at commit as well as before AI. Use PostgreSQL transactions; physical DDL/indices/RLS/AEAD fields TBD, controlled migrations; never alter auth/queue internals manually.\n\n# 2. Proposed API surface\n\nAll routes below are illustrative v1 contracts, not final endpoint inventory. Auth/session resolved server-side; no trust in client accountId. Use cursor pagination for collections, stable IDs, explicit status and safe localized error mapping. Request validation precedes policy evaluation. Idempotency keys for expensive writes; key reused with different payload rejected. Never auto-retry uncertain mutations without reconcile. Version contracts separately.\n\n| Group / flow | Proposed endpoints | Contract constraints |\n|---|---|---|\n| Identity LF-01/02/15 | Better Auth mounted routes; GET /me; PATCH /onboarding; POST /account/deletion-requests | Generic recovery responses, verified access, no guest/Google; deletion fence |\n| Profile LF-03 | GET/PATCH /profile; CRUD /profile/skills, /projects, /experiences; PATCH /profile/goal | Explicit save, version conflicts, linked evidence validation |\n| Jobs LF-04/05/17 | GET /jobs; GET /jobs/:id; POST /discovery/runs; conditional POST /jobs/url-import | DB feed only; external work accepted task; URL import only if approved |\n| Matching LF-06 | GET /jobs/:id/match; POST /jobs/:id/match-refresh | Versioned private match; unknown/stale, no fake percentage |\n| Agent LF-07/08/09 | GET/PATCH /agent/settings; PUT /agent/schedule; POST /agent/schedule/pause or resume; GET /agent/runs; GET /agent/runs/:id | Daily + Run Now, review scope/consent, no hidden changes |\n| Chat LF-08/11 | GET/POST /conversations; GET /conversations/:id/messages; POST /conversations/:id/turns; DELETE /conversations/:id | Durable task/message references, bounded context, authorized transcript |\n| Task/approval LF-09/11 | GET /tasks/:id; POST /tasks/:id/answers; POST /tasks/:id/approve; POST /tasks/:id/cancel | Form and payload versions; explicit authorization and idempotency |\n| CV LF-10/11 | GET /cv/templates; GET /cvs; POST /cv/drafts; PATCH /cv/drafts/:id; POST /cv/drafts/:id/save; GET/DELETE /cvs/:id; POST /cv/revisions/:id/pdf; GET /artifacts/:id/content | Slot before generation, explicit overwrite, private immutable revision candidate; preview/export same snapshot |\n| Kit LF-12 | GET /kits; POST /jobs/:id/kits; GET /kits/:id; PATCH /kits/:id | Approval before generation/save; 5 deliverables, no send/apply |\n| Tracker LF-13 | GET /tracker; PUT/DELETE /saved-jobs/:jobId; POST /applications; GET/PATCH /applications/:id | Saved canonical; explicit actual applied date/documents; correction policy TBD |\n| Notification LF-14 | GET /notifications; GET /notifications/unread-count; PATCH /notifications/:id/read; PUT /notifications/preferences; PUT/DELETE /devices/:installationId | Ownership/binding fence, idempotent read, no automatic writes on tap |\n| Operations LF-16 | Protected internal CLI/query, no public admin API required | Masked diagnostics, role check and audit |\n\nResponse conventions candidate: synchronous CRUD returns authoritative resource/version; expensive action accepts durable task (HTTP 202 candidate with taskId/status), repeat returns existing logical result, GET task returns actual stage/outcome and safe error code. Distinguish empty collection, no matches, partial discovery, failed source and unavailable. Proposed error categories VALIDATION_FAILED, UNAUTHENTICATED, FORBIDDEN/NOT_FOUND, VERSION_CONFLICT, APPROVAL_REQUIRED, QUOTA_EXCEEDED, RATE_LIMITED, PROVIDER_UNAVAILABLE, TASK_TERMINAL, UNSUPPORTED_FORM. Map status/Retry-After safely; no raw exception, private IDs or cross-account existence disclosure. Exact HTTP semantics and schemas must be defined with OpenAPI/Zod and Dart contract tests.\n\n# 3. Durable task lifecycle and concurrency\n\n| State | Allowed next / meaning |\n|---|---|\n| queued | running; cancelled if authorized |\n| running | waiting_input, waiting_approval, succeeded, partial, failed, cancelled; retry via fenced attempt/checkpoint |\n| waiting_input | queued/resume after validated answer/version, cancelled |\n| waiting_approval | queued/resume after valid action/payload-version approval, cancelled |\n| succeeded/partial/failed/cancelled | Terminal; new explicit retry task if policy permits, never silently reopen |\n\nInvariants: durable Task/Run/Attempt records outside model; waiting states release worker slot; idempotent domain effects; worker lease/version fence; reserve quota atomically; check ownership, grants, budget, approval before external call and commit. No DB transaction spans external request. Persist domain outcome and notification intent + pg-boss enqueue atomically via fromDrizzle if P04 passes; single outbox dispatcher fallback only. Queue envelope taskId/stage/attempt/version and safe correlation metadata, not PII. At-least-once execution, logical dedup, bounded jitter/retry-after; unknown external billing/send outcome not zero/success. Stale attempts cannot commit. Revocation stops new authorized work and stale commits; cannot retract already-sent request. Pause future schedule only, logout does not auto-pause; deletion revokes and fences all private work.\n\nSchedule: next_run_at UTC plus IANA timezone and version; unique occurrence; daily and manual, coalesce latest eligible missed occurrence candidate, explicit skipped/missed status, grace window TBD. No automatic catch-up storm. Restart reconcile due schedules and expired leases; one active discovery/account candidate. REST foreground visible task polling only, single-flight/backoff, stop terminal/hidden/background/switch; on resume/push read canonical state. SSE optional typed version/sequence/checkpoint and reconnect via canonical snapshot, no resend prompt; NOTIFY opaque wake-up not durable data. No per-token DB writes, raw provider stream or raw reasoning.\n\n# 4. Bounded Agent tool and form contracts\n\n| Workflow | Allowed capabilities | Forbidden or gated |\n|---|---|---|\n| Discovery | Plan search criteria, permitted search/ATS/guarded read, normalize/dedup via domain service, matching, durable outcome | No full Profile to search, no login/CAPTCHA bypass/arbitrary URLs, no direct push |\n| Matching | Authorized JD and minimal profile/evidence, rubric and skill gap | Unknown != gap; no fake score or invented evidence |\n| Adaptive CV | Read safe profile and target JD if chosen; ask typed questions; generate candidate; manual fill/edit | No arbitrary UI, no silent Profile writes; save/overwrite only explicit approval and capacity |\n| Kit | Same CV builder plus cover letter/email/checklist/gap | Approval before generation/save, human sends/applies |\n| Chat/settings | Route authorized workflow, propose edits/criteria/schedule | Explicit approval where required; no external submit/send or arbitrary shell/SQL |\n\nProposed schema requirements: tool name allowlist per workflow, typed args/results, server-validated account/task context, capability/policy version, budget and reason codes. Model is proposer only. Dynamic form has schemaVersion, formId, formRevision, stable fieldId, supported registered field type, prompt/label/options, constraints, optional/skippable flag, answer state; supported type list to be finalized by F04/P03. Unknown type rejected and manual fallback preserves valid answers; no executable code/URLs; no repeated known fields; user can correct/skip/stop; server revalidates submissions and version. Profile facts not silently changed. Do not store raw chain of thought. Test malformed model output, injection in JD and tool results and revoked consent.\n\n# 5. Data and artifact lifecycles\n\nCV: choose fixed template → capacity/reserve check → minimal authorized context → adaptive meaningful gaps → candidate content → manual review/edit → explicit save new/overwrite confirmation → immutable internal revision candidate → enqueue isolated render → private PDF artifact with revision/template/version/checksum → authorized streaming preview/export same snapshot. Render failure keeps content, no false ready; stale preview invalidated; reconcile object/DB crash window and deletion fences. Shared CV slot across standalone and Kit (5 proposed), drafts/retention/version limits TBD. Profile changes do not mutate saved CV. Two fixed templates, font/license/visual review pending. Tracker references actual applied documents; correction/retention decision unresolved.\n\nDiscovery: authorized schedule/manual → permitted source criteria (no raw Profile) → search candidate URLs → permission gate → API/JSON-LD/HTTP/isolated JS only when allowed → actual evidence extraction and provenance → normalization/dedup high-confidence only → shared Job facts/observations → private match keyed by evidence revision → durable actual outcome. Snippet is not JD; blocked/inaccessible is explicit; no bypass, no invented data. Source permissions and permitted retention needed first. Stale or expired status preserved.\n\nNotification: canonical record created from actual domain outcome before external delivery; unique account/event/type; generic notification+data opaque ID and allowlisted intent, provider-neutral installation binding/version; check current account/grant/preference before send, no dual FID/token send; push accepted not delivered, no guaranteed order; read/unread via API; no new sends on known revoked binding, in-flight may remain. Permission denied still in-app. TTL/binding lifetime and FID compatibility TBD.\n\n# 6. Security and operational contract\n\nIdentity/authorization: TLS, Better Auth candidate DB bearer sessions, secure mobile storage, account epoch fence, scope ownership on every access, server-controlled policies, request/rate/budget limits. Least privilege DB roles, RLS and standard AEAD/envelope encryption conditional PoC. Private storage and backup credentials distinct. Browser network isolation enforced, no shared renderer runtime. Agent-safe projections, strict schema validation, no model-generated executable UI, explicit approval/grant version. Sensitive logs/trace fields allowlisted; no raw prompts/CVs/tokens/secrets/device IDs. Usage event per provider attempt with reported/estimated/unknown, pricing version and separate reservation reconciliation. Audit atomic with sensitive domain change where feasible; telemetry failure not domain failure; mandatory ledger/audit failure blocks or reconciles. Account deletion pending denies private access, revokes sessions/grants/bindings, fences running jobs, purges private records/files and verifies processors; justified retained audit/usage and backup expiry policy TBD; restore reconciliation before access. No claims about already exported files. Nghimmo synthetic only; external real-data rights/legal review before actual data.\n\n# 7. Contract verification and implementation boundaries\n\nRequired mapping: LF/LV and LP IDs preserved, source PRD/design constraints override examples. Generate actual OpenAPI and schema fixtures only after contract review; one authoritative source per schema, drift check in CI; separate versioned tool/form/FCM/queue/CV/SSE schemas. Test authorization, idempotency, concurrency, stale version, transitions, malformed input, cross-account isolation, mixed API/mobile versions, fallback and cancellation. Physical schema, indexes, DTO types, routes, template IDs, pricing, quotas, retention, error/status enums, exact fields and Step07 packages not locked. Coding agents must request decision for changes outside accepted scope. See Technical Research for original PoC criteria and Master PoC Register for execution order.",
+    "page_id": "page_5f1167df25ec81919f27cc765f66fd48"
+  }
+}

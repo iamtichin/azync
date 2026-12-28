@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
 import 'package:mobile/core/theme/app_theme.dart';
+import 'package:mobile/core/theme/component_tokens.dart';
+import 'package:mobile/core/theme/primitive_tokens.dart';
+import 'package:mobile/core/theme/semantic_tokens.dart';
 
 class ActiveTaskOverlayState {
   const ActiveTaskOverlayState({
@@ -65,16 +68,25 @@ class RootTaskOverlay extends ConsumerWidget {
         child,
         if (overlay.visible && overlay.taskId != null)
           Positioned(
-            left: 12,
-            right: 12,
-            bottom: 84,
+            left: AzyncPrimitiveTokens.space12,
+            right: AzyncPrimitiveTokens.space12,
+            bottom: AzyncPrimitiveTokens.space64 + AzyncPrimitiveTokens.space20,
             child: Material(
               key: const Key('root_task_overlay'),
-              elevation: 4,
-              borderRadius: BorderRadius.circular(AzyncTokens.radiusMd),
-              color: Theme.of(context).colorScheme.secondaryContainer,
+              elevation: AzyncComponentTokens.elevation,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AzyncComponentTokens.cardRadius),
+                side: BorderSide(
+                  color: AzyncSemanticColors.of(context).borderHairline,
+                  width: AzyncComponentTokens.hairlineBorderWidth,
+                ),
+              ),
+              color: AzyncSemanticColors.of(context).surfaceElevated,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AzyncPrimitiveTokens.space12,
+                  vertical: AzyncPrimitiveTokens.space8,
+                ),
                 child: Row(
                   children: <Widget>[
                     Expanded(

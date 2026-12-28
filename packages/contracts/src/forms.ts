@@ -7,10 +7,47 @@ export const FORM_FIELD_TYPES = [
   'multiselect',
   'boolean',
   'number',
+  'date',
+  'date_range',
 ] as const;
 
 export type FormFieldType = (typeof FORM_FIELD_TYPES)[number];
 export const FormFieldTypeSchema = z.enum(FORM_FIELD_TYPES);
+
+const ISO_CALENDAR_DATE_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export function isValidIsoCalendarDate(value: string): boolean {
+  const match = ISO_CALENDAR_DATE_REGEX.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  return (
+    utc.getUTCFullYear() === year &&
+    utc.getUTCMonth() === month - 1 &&
+    utc.getUTCDate() === day
+  );
+}
+
+export const IsoCalendarDateSchema = z
+  .string()
+  .refine(isValidIsoCalendarDate, {
+    message: 'Expected a valid Gregorian YYYY-MM-DD date',
+  });
+
+export const DateRangeAnswerSchema = z
+  .object({
+    start: IsoCalendarDateSchema,
+    end: IsoCalendarDateSchema.nullable().optional(),
+  })
+  .strict()
+  .refine((val) => val.end == null || val.end >= val.start, {
+    message: 'Date range end must be on or after start',
+  });
+
+export type DateRangeAnswer = z.infer<typeof DateRangeAnswerSchema>;
 
 export const AdaptiveFormFieldContractSchema = z
   .object({

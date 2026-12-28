@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "page_id": "page_42abfa4774a08191a6157d881c0edf07",
+    "layout": "document",
+    "symbol": null,
+    "title": "25 Azync User Journey and Authentication Flows",
+    "preview": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV80MmFiZmE0Nzc0YTA4MTkxYTYxNTdkODgxYzBlZGYwNw_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_42abfa4774a08191a6157d881c0edf07",
+    "position": 1392677491970048,
+    "created_at": "2026-11-26T20:03:07.271734Z",
+    "updated_at": "2026-11-27T13:21:00.592350Z",
+    "deleted_at": null,
+    "current_sequence": 1,
+    "projection_through_sequence": 1,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_42abfa4774a08191a6157d881c0edf07"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "25 Azync User Journey and Authentication Flows",
+    "title_hash": "0928019ae60007196acbc871d693f40698c7975fd1864c5df31d1970715d02cb",
+    "blocks": [
+      {
+        "id": "2c371e8c-f419-4eda-b84a-276d28d7b992",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Google Search + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.",
+        "hash": "583659f09ced2d6648ea72f348b9b8c86a2bbcf1aa850cdaff3f7b0083d882c7",
+        "metadata": {}
+      },
+      {
+        "id": "894ba7ea-df3b-43bd-af5c-81ee13e7fea3",
+        "kind": "markdown",
+        "markdown": "**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.",
+        "hash": "c6cc37ad213eb994a1e86412f4329895945018fffca577a0428b35df5a95e5e6",
+        "metadata": {}
+      },
+      {
+        "id": "75295dc7-b20e-4d2f-b8d6-55d36e4a3acb",
+        "kind": "markdown",
+        "markdown": "# Quy tắc chung",
+        "hash": "7e887e02e696bb754901e308833c13dc1ea211d5e0b8819e7d8b8316a67acbd2",
+        "metadata": {}
+      },
+      {
+        "id": "346cf55e-91bd-4b58-8c4d-9cbf3e3885ed",
+        "kind": "markdown",
+        "markdown": "Mọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.",
+        "hash": "89825f30df64233d13ee3e4615a6fcac0289ac14fa05d016381c889aa3524e8a",
+        "metadata": {}
+      },
+      {
+        "id": "32440387-c76b-487c-9466-df8853eef10a",
+        "kind": "markdown",
+        "markdown": "# Step 01 — User Journey (user xác nhận)",
+        "hash": "a603738b01e80c78da45d25385b19f89f74179f40680c2c6686d0b5764436fcb",
+        "metadata": {}
+      },
+      {
+        "id": "f15579ad-cf73-44b5-b56d-c406088d5736",
+        "kind": "markdown",
+        "markdown": "Ba behavioral personas là giả thuyết: Active Fresher (primary, tìm việc tích cực, có thể đã có CV); First-time Intern (project/skills, thiếu kinh nghiệm); Passive Opportunity Seeker (theo dõi theo lịch). Không loại trừ Intern hoặc coi persona là kết quả khảo sát. Xác minh sau bằng phỏng vấn/usability.",
+        "hash": "4a037c82dd1ec877e864690b21977fa16ff11c05633d40d4114bff4fb1dc588b",
+        "metadata": {}
+      },
+      {
+        "id": "e89bb315-459d-4d3a-8d5f-d4439538e4c3",
+        "kind": "markdown",
+        "markdown": "| Stage | Nhu cầu/pain point | Kết quả và module |\n|---|---|---|\n| Discover | Hiểu app khác chatbot | Entry/Guest |\n| Establish | Nhập ít, bổ sung dần | Profile |\n| Discover jobs | Tin phân tán/trùng | Jobs DB hoặc Agent |\n| Evaluate | JD dài, thiếu evidence | Job Detail/match |\n| Prepare | CV theo từng JD | Workspace/Agent |\n| Apply | Quy trình bên ngoài | Original source |\n| Track | Không nhớ đã gửi gì | Saved/Applied |\n| Continue | Không muốn kiểm tra hằng ngày | Agent schedule/Home |",
+        "hash": "1e4e8020a61c31db2f93d7b5710fbbbe59dcfa8c478c57fb3f6bf73f5b23b5ae",
+        "metadata": {}
+      },
+      {
+        "id": "d9dc125d-039a-4ab1-9842-e1b6d7c4536d",
+        "kind": "markdown",
+        "markdown": "First Value là tìm thấy công việc liên quan; Signature Value là nhận cơ hội phù hợp từ Agent. Không hứa thời gian hay có kết quả nếu DB rỗng. Ba con đường linh hoạt, không ép tuần tự: Manual DB discovery → detail/save → CV/Kit nếu cần → tự apply → confirm Applied; Proactive Agent → authorization/schedule → run → notification → match → đề xuất Kit → approval → apply → tracker; CV-first → Profile hoặc nhập CV thủ công → CV Library → Jobs → tùy chỉnh → apply. Signature journey là proactive; non-AI vẫn hoạt động độc lập. Metrics đề xuất: time-to-first-relevant-job, onboarding completion, first authorized run, relevant job saves, approved kits, task success; không thu PII không cần thiết; targets TBD.",
+        "hash": "67bfd27fa953f9e0a87abc1bbac3fc5821355a53ba82d4c78c616b1fd6ba71d1",
+        "metadata": {}
+      },
+      {
+        "id": "992e8725-437a-497b-bbe8-d2d86545c898",
+        "kind": "markdown",
+        "markdown": "# Step 02 — Authentication & Onboarding (user xác nhận)",
+        "hash": "8c2434770140d0868364df873732d56dbfe48a8a5eb01a72c56b550af64ab257",
+        "metadata": {}
+      },
+      {
+        "id": "9413d414-d64c-4395-bd32-8a3611c2cd21",
+        "kind": "markdown",
+        "markdown": "| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| AUTH-01 | Launch/deep link | Resolve session → onboarding check → Home hoặc authorized destination | Invalid session reauth; offline authorized read-only S; không giả guest đã login |\n| AUTH-02 | Register, online | Email/password → validate → create → verify email → authenticated → onboarding | Generic response tránh enumeration, resend/expired/rate limit; timeout reconcile, không duplicate |\n| AUTH-03 | Sign in | Credentials → session valid → context restore | Sai credentials generic; recovery nếu khả dụng; hủy giữ context |\n| AUTH-04 S | Google sign-in | Provider auth → existing identity/new account → onboarding check | Hủy/fail email fallback; conflict xác minh account trước link, không merge theo email |\n| AUTH-05 TBD | Forgot password | Generic request → token/link one-use có hạn → set password → sign in | Expired resend, rate limit, revoke sessions theo policy TBD |\n| AUTH-06 S | Explore Guest | DB job/search/detail/source, template mẫu, device prefs | Không profile/save/AI/kit; restricted action auth gate |\n| AUTH-07 S | Guest restricted action | Keep minimal intent → sign in/verify/onboard nếu cần → check access/existence → return | Hủy về guest, stale object fallback; không replay write/AI |\n| AUTH-08 | Sign out/session expiry | End session → clear/invalidate private local access → entry | Pending draft cảnh báo; lịch Agent không tự pause, báo trạng thái và link settings trước logout |\n| ONB-01 | First setup | Discover/Automate/Prepare intro → continue | Skip tutorial |\n| ONB-02 | Career setup | Role, level, skills khuyến khích; preferences/evidence optional → save checkpoints | Skip nonessential; no work exp required; failed save retry |\n| ONB-03 | Notification value | User opts in → native permission → record effective permission | Denied/not now continue; in-app still works, OS settings route khi cần |\n| ONB-04 | First Agent guidance | Setup now → criteria suggestion từ Profile → review/authorization theo AG-01 | Later; không auto schedule, run hay AI usage |\n| ONB-05 | Interrupted onboarding | Resume last confirmed checkpoint → complete | Missing optional data không chặn; drafts cross-restart TBD; account isolation |\n| ONB-06 | Setup complete | Home default hoặc explicit intent/deep link → access check | No valid destination → Home; no auto execution |",
+        "hash": "077541f7cba8f7742d873f2e6a99e4d12014c977256c7d055c5bbbffd53c2cf1",
+        "metadata": {}
+      },
+      {
+        "id": "b635d2bc-3a42-4e42-aefa-73721199ea04",
+        "kind": "markdown",
+        "markdown": "Persistent session an toàn; auth fields tối thiểu, career contact riêng. Immediate verification là yêu cầu chi tiết đã xác nhận nhưng feasibility/priority bổ sung cần đánh giá; recovery priority vẫn TBD. Agent authorization, schedule, push permission độc lập. First destination hybrid; feature-specific readiness, không completion threshold. Lưu checkpoint đã xác nhận; không mặc định AI. Google S/Guest S không phải dependency core. Session duration, password policy, resend limit, exact fields/legal consent/retention TBD.",
+        "hash": "7b9bf04d21eb55c939c9ed2949c743765c0d26cd98e8854aa21532811ef0a297",
+        "metadata": {}
+      },
+      {
+        "id": "5bbd887f-281c-45d2-9849-d4dbf404358b",
+        "kind": "markdown",
+        "markdown": "# Research và release gates",
+        "hash": "01b287ddbae2802eb8eba2cc3ae6ec33566285631c567b2b855be4d33cfa52b5",
+        "metadata": {}
+      },
+      {
+        "id": "791389e9-506c-43b7-bbfb-ad1049b5e0ad",
+        "kind": "markdown",
+        "markdown": "[OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [Forgot Password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html): generic error, safe recovery; không chốt implementation. [Apple App Review 4.8, 5.1](https://developer.apple.com/app-store/review/guidelines/): Google sign-in khi phát hành iOS có thể cần equivalent login đáp ứng privacy; account deletion và consent chia sẻ dữ liệu với third-party AI là release gates. Không nâng Google S hoặc chọn provider. [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311): in-app và ngoài app deletion request. Chi tiết tại Page global flows.",
+        "hash": "1fe6b06b178783243b1b504524bcc45c83d5db9271dd109016ef29fc525d923d",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL — User Flows v1.0.** Current Lean scope is [Page 36](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579) and current flow catalog is [Page 37](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Prior IDs preserved for crosswalk, not implementation requirements when deferred or superseded. Google Search + actual permitted web reading, adaptive CV forms and human-only application are current. Read Lean dispositions before implementing.\n\n**User Journey & User Flows v1.0 — Azync.** Baseline: [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [21 Master Sitemap](https://chatgpt.com/space/page_e38cb049f53081919d8445fa6b45557a), Design Foundation v1.0, IA v1.0, Brand Guidelines v1.1/Agent Symbol đã duyệt. Step 01–02 do user xác nhận; Step 03–08 là lựa chọn (Đề xuất) đã tự rà soát theo ủy quyền user, không phải từng lựa chọn được user duyệt riêng. M/S/C/W giữ nguyên Page 06; ID flow không phải hạng mục MoSCoW hoặc route. TBD không tự giả định. Tất cả là flow logic/acceptance dự kiến, chưa screen, stack, triển khai hay test runtime.\n\n# Quy tắc chung\n\nMọi flow private cần tài khoản hợp lệ, quyền theo đối tượng, online khi ghi hoặc AI, kiểm tra entitlement/quota nếu áp dụng. Guest S chỉ đọc dữ liệu Jobs được phép và template mẫu. Lỗi: giữ context/draft an toàn, không báo thành công trước commit, retry không nhân đôi, timeout chưa rõ kết quả phải đối soát, hủy không ghi thay đổi chưa duyệt. Trạng thái/notice có text và semantics, native behavior, không fake progress; VI M/EN S. Không gửi PII thừa tới AI, dữ liệu ngoài là untrusted, quyền và approval kiểm tra ngoài model. Các điều kiện cụ thể được nêu tại từng flow.\n\n# Step 01 — User Journey (user xác nhận)\n\nBa behavioral personas là giả thuyết: Active Fresher (primary, tìm việc tích cực, có thể đã có CV); First-time Intern (project/skills, thiếu kinh nghiệm); Passive Opportunity Seeker (theo dõi theo lịch). Không loại trừ Intern hoặc coi persona là kết quả khảo sát. Xác minh sau bằng phỏng vấn/usability.\n\n| Stage | Nhu cầu/pain point | Kết quả và module |\n|---|---|---|\n| Discover | Hiểu app khác chatbot | Entry/Guest |\n| Establish | Nhập ít, bổ sung dần | Profile |\n| Discover jobs | Tin phân tán/trùng | Jobs DB hoặc Agent |\n| Evaluate | JD dài, thiếu evidence | Job Detail/match |\n| Prepare | CV theo từng JD | Workspace/Agent |\n| Apply | Quy trình bên ngoài | Original source |\n| Track | Không nhớ đã gửi gì | Saved/Applied |\n| Continue | Không muốn kiểm tra hằng ngày | Agent schedule/Home |\n\nFirst Value là tìm thấy công việc liên quan; Signature Value là nhận cơ hội phù hợp từ Agent. Không hứa thời gian hay có kết quả nếu DB rỗng. Ba con đường linh hoạt, không ép tuần tự: Manual DB discovery → detail/save → CV/Kit nếu cần → tự apply → confirm Applied; Proactive Agent → authorization/schedule → run → notification → match → đề xuất Kit → approval → apply → tracker; CV-first → Profile hoặc nhập CV thủ công → CV Library → Jobs → tùy chỉnh → apply. Signature journey là proactive; non-AI vẫn hoạt động độc lập. Metrics đề xuất: time-to-first-relevant-job, onboarding completion, first authorized run, relevant job saves, approved kits, task success; không thu PII không cần thiết; targets TBD.\n\n# Step 02 — Authentication & Onboarding (user xác nhận)\n\n| ID | Trigger + preconditions | Happy path → postcondition | Alternative/error/recovery |\n|---|---|---|---|\n| AUTH-01 | Launch/deep link | Resolve session → onboarding check → Home hoặc authorized destination | Invalid session reauth; offline authorized read-only S; không giả guest đã login |\n| AUTH-02 | Register, online | Email/password → validate → create → verify email → authenticated → onboarding | Generic response tránh enumeration, resend/expired/rate limit; timeout reconcile, không duplicate |\n| AUTH-03 | Sign in | Credentials → session valid → context restore | Sai credentials generic; recovery nếu khả dụng; hủy giữ context |\n| AUTH-04 S | Google sign-in | Provider auth → existing identity/new account → onboarding check | Hủy/fail email fallback; conflict xác minh account trước link, không merge theo email |\n| AUTH-05 TBD | Forgot password | Generic request → token/link one-use có hạn → set password → sign in | Expired resend, rate limit, revoke sessions theo policy TBD |\n| AUTH-06 S | Explore Guest | DB job/search/detail/source, template mẫu, device prefs | Không profile/save/AI/kit; restricted action auth gate |\n| AUTH-07 S | Guest restricted action | Keep minimal intent → sign in/verify/onboard nếu cần → check access/existence → return | Hủy về guest, stale object fallback; không replay write/AI |\n| AUTH-08 | Sign out/session expiry | End session → clear/invalidate private local access → entry | Pending draft cảnh báo; lịch Agent không tự pause, báo trạng thái và link settings trước logout |\n| ONB-01 | First setup | Discover/Automate/Prepare intro → continue | Skip tutorial |\n| ONB-02 | Career setup | Role, level, skills khuyến khích; preferences/evidence optional → save checkpoints | Skip nonessential; no work exp required; failed save retry |\n| ONB-03 | Notification value | User opts in → native permission → record effective permission | Denied/not now continue; in-app still works, OS settings route khi cần |\n| ONB-04 | First Agent guidance | Setup now → criteria suggestion từ Profile → review/authorization theo AG-01 | Later; không auto schedule, run hay AI usage |\n| ONB-05 | Interrupted onboarding | Resume last confirmed checkpoint → complete | Missing optional data không chặn; drafts cross-restart TBD; account isolation |\n| ONB-06 | Setup complete | Home default hoặc explicit intent/deep link → access check | No valid destination → Home; no auto execution |\n\nPersistent session an toàn; auth fields tối thiểu, career contact riêng. Immediate verification là yêu cầu chi tiết đã xác nhận nhưng feasibility/priority bổ sung cần đánh giá; recovery priority vẫn TBD. Agent authorization, schedule, push permission độc lập. First destination hybrid; feature-specific readiness, không completion threshold. Lưu checkpoint đã xác nhận; không mặc định AI. Google S/Guest S không phải dependency core. Session duration, password policy, resend limit, exact fields/legal consent/retention TBD.\n\n# Research và release gates\n\n[OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [Forgot Password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html): generic error, safe recovery; không chốt implementation. [Apple App Review 4.8, 5.1](https://developer.apple.com/app-store/review/guidelines/): Google sign-in khi phát hành iOS có thể cần equivalent login đáp ứng privacy; account deletion và consent chia sẻ dữ liệu với third-party AI là release gates. Không nâng Google S hoặc chọn provider. [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311): in-app và ngoài app deletion request. Chi tiết tại Page global flows.",
+    "page_id": "page_42abfa4774a08191a6157d881c0edf07"
+  }
+}

@@ -224,7 +224,7 @@ void main() {
         '/documents/preview/cv_9',
         authState: const AccountEpochState(epoch: 0),
       );
-      expect(unauthRedirect, '/profile');
+      expect(unauthRedirect, '/auth/sign-in');
       expect(container.read(pendingDeepLinkProvider), '/documents/preview/cv_9');
 
       final consumed = notifier.consumeIfAuthenticated(

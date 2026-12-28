@@ -17,11 +17,32 @@ flutter doctor --android-licenses
 flutter devices
 ```
 
-Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. Active development/CI targets are Windows x64 and Linux AMD64 (BlueStacks 5 is the selected Windows Android development/test device; macOS was permanently removed on 2026-12-01). No VPS needed initially.
+Install missing prerequisites using official instructions. Docker engine must be running. On Windows use PowerShell or consistent WSL2 environment; do not share Windows/WSL node_modules. Native Flutter Android tools stay on host. Active development/CI targets are Windows x64 and Linux AMD64 (**MuMu Player 12** is the selected Windows Android development/test device as of `2026-12-28`, superseding BlueStacks 5 / MEmu / LDPlayer 9; macOS was permanently removed on 2026-12-01). No VPS needed initially.
 
-### Selected Windows Android device: BlueStacks 5
+### Selected Windows Android device: MuMu Player 12
 
-BlueStacks 5 (Pie64 instance, Android 9 / API 28, `x86_64`) is the selected Windows Android development and test device for running the Android Flutter harness as a connected ADB device, replacing LDPlayer 9 for active Windows development. On this host, BlueStacks `5.22.296.1002` passed `integration_test/app_test.dart` (`1/1`) after a graceful restart on 2026-12-02. It does not need to appear under `flutter emulators`; check `flutter devices` instead. It remains a local Windows development/test device and is not a CI or release device requirement.
+**MuMu Player 12** (`MuMuPlayer 6.8.24.0` installed at `D:\MuMuPlayerGlobal`, Android 15 / API 35, `x86_64`) is the active owner-selected Windows Android development and test device (`2026-12-28`), superseding BlueStacks 5 and MEmu Player for active Windows development. On this host, MuMu Player `6.8.24.0` coexists with `HypervisorPresent=True` / WSL 2 / Docker Desktop (`29.9.3`) and passed `pnpm mobile:bs:ensure -- --device 127.0.0.1:16384`, `pnpm mobile:bs:smoke -- --device 127.0.0.1:16384` (`0` crashes), and `pnpm mobile:bs:test -- --device 127.0.0.1:16384` (`1/1`) on 2026-12-28. Note that `API 35` satisfies the `API 33+` SDK target, while non-mocked `POST_NOTIFICATIONS` OS permission dialog & manual TalkBack verification still remain pre-`REL-01` (because `integration_test/app_test.dart` currently injects `_DeniedPermissionBridge`). It remains a local Windows development/test device and is not a CI or release requirement.
+
+Keep Windows Firewall enabled for the active network profile with inbound traffic blocked by default (on this host, active Wi-Fi `Public` Windows Firewall stays **on** even if `Private` is off), and verify MuMu's TCP ADB listeners (`16384` and `5555` / `7555`) are bound strictly to `127.0.0.1` in PowerShell:
+
+```powershell
+Get-NetTCPConnection -LocalPort 16384,5555 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
+adb connect 127.0.0.1:16384
+adb -s 127.0.0.1:16384 shell getprop sys.boot_completed
+```
+
+1. **Single-emulator & `adb.exe` server rule:** Keep only **one** Android emulator running at a time (MuMu also binds `127.0.0.1:5555`, colliding with BlueStacks/LDPlayer if opened together). If another emulator's bundled `adb.exe` holds port `5037`, run `adb kill-server` -> `adb start-server` (confirming `D:\Android\Sdk\platform-tools\adb.exe` owns `5037`) then `adb connect 127.0.0.1:16384`.
+2. **Use explicit loopback `127.0.0.1:16384` (avoid `emulator-5554` alias):** Just like BlueStacks, `flutter devices` lists both `127.0.0.1:16384` and `emulator-5554`; always pass `-d 127.0.0.1:16384` (or `--device 127.0.0.1:16384` / `AZYNC_ANDROID_DEVICE=127.0.0.1:16384`). When MuMu is already warm and listening on `127.0.0.1:5555`, bare `pnpm mobile:bs:ensure` also detects and reuses it.
+3. **Standardized fast commands (`tools/bluestacks-dev.mjs`):**
+   - `pnpm mobile:bs:ensure -- --device 127.0.0.1:16384` — verifies loopback-only listener and `sys.boot_completed=1` on MuMu Player 12 (or omit `--device` when MuMu is open on `127.0.0.1:5555`). Start `D:\MuMuPlayerGlobal\nx_main\MuMuNxMain.exe` manually first if closed so `tools/bluestacks-dev.mjs` does not fall back to launching `HD-Player.exe`.
+   - `pnpm mobile:bs:test -- --device 127.0.0.1:16384` — runs `flutter test integration_test/app_test.dart -d 127.0.0.1:16384 --no-pub --reporter=expanded`.
+   - `pnpm mobile:bs:smoke -- --device 127.0.0.1:16384` — builds `android-x64` debug APK, installs via `adb install -r`, verifies cold `am start -W`, `am force-stop`, relaunch, and `0` crash log lines.
+   - `pnpm mobile:bs:run -- --device 127.0.0.1:16384` — launches interactive `flutter run` for hot reload.
+   - `pnpm mobile:bs:stop` — stops BlueStacks (`HD-Player.exe`) only (never kills MuMu Player or MEmu Player processes).
+
+#### Selected Windows Android device: BlueStacks 5
+
+Historical `S00-12` / `S00-13` / `DEV-BLUESTACKS` reference (superseded on `2026-12-28` by [MuMu Player 12](#selected-windows-android-device-mumu-player-12) for active Windows development). BlueStacks 5 (Pie64 instance, Android 9 / API 28, `x86_64`) passed `integration_test/app_test.dart` (`1/1`) after a graceful restart on `2026-12-02` (`5.22.296.1002`). Keep its anchor intact for historical links.
 
 Keep Windows Firewall enabled for the active network profile with inbound traffic blocked by default, and ensure port `5555` has no inbound LAN allow rule. On the checked host, the active Wi-Fi **Public** Windows Firewall remained **on** (enabled); a full firewall-off security test was not performed, and loopback binding is not guaranteed across future BlueStacks releases. Verify that TCP `5555` is bound only to `127.0.0.1` in PowerShell:
 
@@ -40,13 +61,24 @@ See the official [BlueStacks 5 ADB guide](https://support.bluestacks.com/hc/en-u
    Expect `ping` and `1`. If `127.0.0.1:5555` is not listed, run `adb connect 127.0.0.1:5555` and recheck `flutter devices`.
 3. **Use the explicit `127.0.0.1:5555` device ID:** `flutter devices` may list both `127.0.0.1:5555` and an `emulator-5554` alias for the same instance (and `emulator-5554` returned `error: closed` in initial checks). Always pass `-d 127.0.0.1:5555`.
 4. **Flutter integration test and normal `flutter run` workflow:**
-   - **Standardized fast commands (recommended for `S00-12`+ tasks):** From repo root, use [tools/bluestacks-dev.mjs](tools/bluestacks-dev.mjs):
-     - `pnpm mobile:bs:ensure` — starts `Pie64` only if needed, verifies loopback-only `127.0.0.1:5555` TCP listener (fails closed if non-loopback), and waits for `sys.boot_completed=1`.
-     - `pnpm mobile:bs:test` — runs `flutter test integration_test/app_test.dart -d 127.0.0.1:5555 --no-pub --reporter=expanded` (pass custom path after `--`, e.g. `pnpm mobile:bs:test -- integration_test/other_test.dart --stop`).
-     - `pnpm mobile:bs:run` — runs interactive `flutter run -d 127.0.0.1:5555 --no-pub` (keeps BlueStacks open for hot reload `r`; press `d` to detach).
+   - **Standardized fast commands (for fallback BlueStacks 5 `127.0.0.1:5555` / MEmu `127.0.0.1:21503`, or MuMu with `--device 127.0.0.1:16384`):** From repo root, use [tools/bluestacks-dev.mjs](tools/bluestacks-dev.mjs):
+     - `pnpm mobile:bs:ensure` — uses `--device <host:port>` / `AZYNC_ANDROID_DEVICE` / `AZYNC_BLUESTACKS_DEVICE` if set (recommended `--device 127.0.0.1:16384` for MuMu Player 12); otherwise checks `127.0.0.1:5555` (warm MuMu or BlueStacks), probes warm loopback **MEmu Player (`127.0.0.1:21503`)** if `5555` is not listening, or starts `Pie64` if needed, verifying loopback-only TCP listener (fails closed if non-loopback) and `sys.boot_completed=1`.
+     - `pnpm mobile:bs:test` — runs `flutter test integration_test/app_test.dart -d <device> --no-pub --reporter=expanded` (pass custom path or `--device 127.0.0.1:21503` after `--`, e.g. `pnpm mobile:bs:test -- integration_test/other_test.dart --stop`).
+     - `pnpm mobile:bs:run` — runs interactive `flutter run -d <device> --no-pub` (keeps emulator open for hot reload `r`; press `d` to detach).
      - `pnpm mobile:bs:smoke` — builds an `android-x64` debug APK (`flutter build apk --debug --no-pub --target-platform=android-x64`), installs (`adb install -r`), verifies cold `am start -W`, `am force-stop`, relaunch (`mResumedActivity`), and `0` lines in `adb logcat -b crash -d`.
-     - `pnpm mobile:bs:stop` — stops `HD-Player.exe` cleanly when finished.
-   - **Build cache & speed hygiene:** [apps/mobile/android/gradle.properties](apps/mobile/android/gradle.properties) enables `org.gradle.parallel=true`, `org.gradle.caching=true`, `org.gradle.daemon=true`, and `org.gradle.workers.max=4` so Gradle caches compiled Android tasks across iterations and fresh git worktrees. Keep `apps/mobile/build/` intact between mobile tasks (avoid `flutter clean` unless diagnosing broken build artifacts), keep BlueStacks open across consecutive test rounds (`pnpm mobile:bs:stop` only at session end), and note that passing `--full-abi` disables the `android-x64` dev filter when testing multi-ABI release packaging. For additional host speed on Windows, exclude `D:\azync\apps\mobile\build`, `%USERPROFILE%\.gradle`, Android SDK, and `C:\ProgramData\BlueStacks_nxt` in Windows Security Virus & threat protection exclusions (keep Windows Firewall enabled).
+     - `pnpm mobile:bs:stop` — stops `HD-Player.exe` cleanly if running (never kills MEmu Player processes).
+   - **Build cache & speed hygiene:** [apps/mobile/android/gradle.properties](apps/mobile/android/gradle.properties) enables `org.gradle.parallel=true`, `org.gradle.caching=true`, `org.gradle.daemon=true`, and `org.gradle.workers.max=4` so Gradle caches compiled Android tasks across iterations and fresh git worktrees. Keep `apps/mobile/build/` intact between mobile tasks (avoid `flutter clean` unless diagnosing broken build artifacts), keep the selected emulator open across consecutive test rounds (`pnpm mobile:bs:stop` stops `HD-Player.exe` only), and note that passing `--full-abi` disables the `android-x64` dev filter when testing multi-ABI release packaging. For additional host speed on Windows, exclude `D:\azync\apps\mobile\build`, `%USERPROFILE%\.gradle`, Android SDK, `D:\MuMuPlayerGlobal`, and `C:\ProgramData\BlueStacks_nxt` in Windows Security Virus & threat protection exclusions (keep Windows Firewall enabled).
+
+#### Fallback Windows Android device: MEmu Player (`127.0.0.1:21503`)
+
+MEmu Player (`9.5.9.0`, Android 9 / API 28, `x86_64`, e.g. `G011A`) remains supported as a fallback alongside MuMu Player 12 / BlueStacks 5 via loopback ADB on `127.0.0.1:21503`. Keep Windows Firewall enabled and verify `127.0.0.1:21503` is bound strictly to `127.0.0.1`:
+
+```powershell
+Get-NetTCPConnection -LocalPort 21503 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
+adb -s 127.0.0.1:21503 shell getprop sys.boot_completed
+```
+
+When `127.0.0.1:5555` is not listening, [tools/bluestacks-dev.mjs](tools/bluestacks-dev.mjs) automatically detects and reuses the warm `127.0.0.1:21503` MEmu session (or you can pass `--device 127.0.0.1:21503` / `AZYNC_ANDROID_DEVICE=127.0.0.1:21503`).
 
 Disable ADB or close BlueStacks when the development session ends. The exact host check and limits are in [DEV-BLUESTACKS host check](poc-results/DEV-BLUESTACKS/host-check.md); accepted `S00-01` LDPlayer 9 evidence remains historical.
 

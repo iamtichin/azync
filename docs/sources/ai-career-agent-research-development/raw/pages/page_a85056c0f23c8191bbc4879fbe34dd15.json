@@ -1,0 +1,249 @@
+{
+  "metadata": {
+    "page_id": "page_a85056c0f23c8191bbc4879fbe34dd15",
+    "layout": "document",
+    "symbol": null,
+    "title": "19 Azync Agent Experience & Navigation Architecture",
+    "preview": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Chat text/recommended jobs, supported declarative dynamic forms for CV tasks, no arbitrary generated ex",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV9hODUwNTZjMGYyM2M4MTkxYmJjNDg3OWZiZTM0ZGQxNQ_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_a85056c0f23c8191bbc4879fbe34dd15",
+    "position": 1392765878638592,
+    "created_at": "2026-11-25T20:04:32.518062Z",
+    "updated_at": "2026-11-27T13:20:18.757050Z",
+    "deleted_at": null,
+    "current_sequence": 3,
+    "projection_through_sequence": 3,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_a85056c0f23c8191bbc4879fbe34dd15"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "19 Azync Agent Experience & Navigation Architecture",
+    "title_hash": "7443bee9321605a870ca3ef4b3c1c45e96ccf289ddea83760618640371bfffa3",
+    "blocks": [
+      {
+        "id": "06148f86-1551-4b78-8b35-47707096619b",
+        "kind": "markdown",
+        "markdown": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Chat text/recommended jobs, supported declarative dynamic forms for CV tasks, no arbitrary generated executable UI; daily + manual, no auto apply. Navigation and Agent Symbol unchanged.",
+        "hash": "ac3df4fdb7fd383a9eb250b0fe482c94ef59cfa34e78588269e9a664a5755229",
+        "metadata": {}
+      },
+      {
+        "id": "c44962a4-59e6-4f3f-9def-25e4be771355",
+        "kind": "markdown",
+        "markdown": "**IA v1.0 · Azync — AI Career Agent · 26/11/2026.** Workshop IA Step 01–05 đã xác nhận. Quyết định IA là tổ chức trải nghiệm, không thay đổi MoSCoW, không phải screen inventory, routing, database hay tech stack. Tham chiếu [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [13 Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9).",
+        "hash": "372cbdce12f0ee7f728d6544317d3d86707eb1525fdd72b14469ada9924674a0",
+        "metadata": {}
+      },
+      {
+        "id": "7284dacf-dbbb-4beb-a621-ef110b49bed5",
+        "kind": "markdown",
+        "markdown": "# Chat Strategy",
+        "hash": "5618c0463c8bce3a4ccf239673f3e8fa5a7e1ba863fd7c601417ff35f681b48a",
+        "metadata": {}
+      },
+      {
+        "id": "c574fc42-4a67-4e99-a3e8-32c14610fc9a",
+        "kind": "markdown",
+        "markdown": "Task-oriented Career Agent đã chốt. Chat độc lập nhưng chỉ tập trung nhiệm vụ nghề nghiệp; không định hướng general chatbot. Một Personal Agent, nhiều conversations theo tác vụ. Tạo, lưu, mở lại, đặt tên, xóa; chưa cần pin/archive/share. Nhóm đề xuất: Job Discovery, Job Analysis, CV Assistance, Profile Assistance, Skill Gap, Application Assistance, Agent Management, General Career trong phạm vi MVP. Không bắt buộc chọn category trước khi chat; cách phân loại/title generation TBD.",
+        "hash": "406b14b2857de525cb55a01938958f786adb96d0403bd5724845aa76082fbcde",
+        "metadata": {}
+      },
+      {
+        "id": "3c4c5822-535a-40c9-b76f-cfd66e0003c1",
+        "kind": "markdown",
+        "markdown": "Câu trả lời linh hoạt: direct answer, explanation, related information, suggested action khi cần. New Chat gợi ý capability theo ngữ cảnh, rule-based là đề xuất. Nội dung chat text + recommended jobs, không tự mở rộng rich cards/upload/streaming ngoài scope. Conversation to Workspace: kết quả có giá trị lâu dài được quản lý ở module gốc sau approval; cung cấp liên kết khi phù hợp, không ép rời chat. Xóa conversation không tự xóa CV/Kit/Profile/Saved Job đã xác nhận lưu (nguyên tắc vòng đời đề xuất; retention/deletion chi tiết TBD).",
+        "hash": "d59656edccc51237df4ccc0cbe32add552c12ad17e8c102d14253e86a4d9e5a1",
+        "metadata": {}
+      },
+      {
+        "id": "8b6a1509-3983-4512-ad99-944a2757e976",
+        "kind": "markdown",
+        "markdown": "| History type | Nội dung | Ranh giới |\n|---|---|---|\n| Chat History | User/Agent messages, task context, business links | Tạo/reopen/rename/delete |\n| Agent Memory | Profile/goals/preferences, relevant search/chat/saved/applied context | Retrieval/retention/reset TBD; không mặc định gửi toàn bộ |\n| Execution History | Run time, sources, counts, status, error/retry | Scheduled run không bắt buộc tạo conversation |",
+        "hash": "f2542440533aaa1604c85b85e8f668cc087d6fceb3cc7dff16cd4aa136547bcf",
+        "metadata": {}
+      },
+      {
+        "id": "e426325b-0dac-43f5-bcfb-3600c32d3ac7",
+        "kind": "markdown",
+        "markdown": "Agent status Active/Paused/Running/Failed; actual stage events nếu có, fallback status text/indeterminate. Phân biệt completed/no new results/failure. Không raw logs, private reasoning, raw prompts, sensitive PII; developer logs ở Web Admin. Retry giới hạn, DB fallback khi phù hợp. Preauthorized search/analyze/notify sau activation; approval trước tạo/ghi đè/xóa CV, Kit, Profile/lịch/criteria update, Applied, payment. Không tự gửi email/nộp đơn/thanh toán.",
+        "hash": "5e4a06ac2387f086730431d4575c82b7f30e595bfce48e1f05f2f7262cf34c46",
+        "metadata": {}
+      },
+      {
+        "id": "accef552-f581-461b-b1a8-6ff158219aa4",
+        "kind": "markdown",
+        "markdown": "# Navigation Architecture",
+        "hash": "34c31f340d30afbbe72c24f27c072d3afb06a1ebc55651a6528b8b75ea2491f5",
+        "metadata": {}
+      },
+      {
+        "id": "495d459c-e8b3-4172-abc9-29702cb61cbe",
+        "kind": "markdown",
+        "markdown": "| Level | Nhóm | Ví dụ |\n|---|---|---|\n| 1 | Primary | Home, Jobs, Agent, Workspace, Profile |\n| 2 | Module | Saved Jobs, CV Library, Kits, Tracker, Agent Settings |\n| 3 | Detail | Job Detail, CV Detail, Project Detail, Execution Detail |\n| 4 | Task/Modal | Filter, confirmation, picker, action menu |",
+        "hash": "0c6858c831f73d14158b71b62f935bf20eaff7f7c4cbbef4c0a3794c7775abd3",
+        "metadata": {}
+      },
+      {
+        "id": "d239e60e-3aa7-430a-a32f-645360b5aa57",
+        "kind": "markdown",
+        "markdown": "Registered user giữ 5 destinations. Floating Agent primary nổi trên nav, mở Agent Chat/last Agent state, có New Chat riêng, không tự Run Now. iOS Floating Glass, Android glass gần mép dưới; Design Foundation v1.0 cho capsule/active indicator, material fallback, native behavior. Kích thước/shape exact TBD. Khi thiếu không gian/text scale, accessible fallback giữ đủ 5 destinations. Branding v1.1: robot Agent Symbol đã duyệt theo ảnh tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2) dùng cho Floating Agent và Chat Avatar; master AZ Fusion vẫn cho app/launcher. Production vector TBD, không đổi route/action/state.",
+        "hash": "141be1b513fdd85f3c5faa8d47b51e1b71833702777431a26efc02dfa4bd7e78",
+        "metadata": {}
+      },
+      {
+        "id": "22e8580a-a0f5-4eb9-8481-b3dfb58f7032",
+        "kind": "markdown",
+        "markdown": "Mỗi tab giữ stack, scroll, filters và context độc lập khi đổi tab. Workspace mở nhóm gần nhất; CV Library lần đầu, chuyển giữa CVs/Kits/Tracker. Profile shortcut tới Agent Settings, không tạo bản cấu hình khác.",
+        "hash": "421a4d2ae2d322cb7e8cabc5b270238efac0a62503afc5a256bbab8e537e2e68",
+        "metadata": {}
+      },
+      {
+        "id": "52dc4bdd-0c8f-451b-a5a6-286db997cd15",
+        "kind": "markdown",
+        "markdown": "# Contextual navigation",
+        "hash": "d96907b88c2fe5458c6520b2f3311828e54345c80171104fc4f8f61428ae43ab",
+        "metadata": {}
+      },
+      {
+        "id": "25a91fa3-6e60-4b50-89d4-95a2d69c1de1",
+        "kind": "markdown",
+        "markdown": "Từ Job/CV/Profile: truyền context đối tượng được phép, hiển thị rõ context, giữ originating route. Nếu khác context hội thoại hiện tại, mở hội thoại phù hợp hoặc tạo mới; không âm thầm thay đối tượng. Selection heuristic và UI exact TBD. Không tự thực thi hành động chỉ vì chuyển route. Đổi tab khôi phục trạng thái; cross-module business link giữ đường quay lại; modal dismiss trước; native back/swipe/predictive back khi hỗ trợ; unsaved edit xử lý cảnh báo khi rời. Không làm mất stack của module khác. Không tự ẩn nav khi scroll; hiển thị khi duyệt (Home/Jobs/Agent/Workspace/Profile, Job Detail nếu phù hợp), có thể ẩn focused task/CV edit, keyboard, auth/onboarding. Khôi phục nav sau khi kết thúc. Exact visibility theo route/keyboard TBD.",
+        "hash": "1abf98f9a5969c8916952681a7c5673b211f958d1851797579de652c8c1ddfa1",
+        "metadata": {}
+      },
+      {
+        "id": "a4a44d2b-954c-40a2-adea-8f590f04cce6",
+        "kind": "markdown",
+        "markdown": "| Module | Context giữ trong phiên |\n|---|---|\n| Home | Overview đang xem |\n| Jobs | Query, filters, scroll, detail |\n| Agent | Conversation, draft, task context |\n| Workspace | Group, CV/detail, edit draft cần thiết |\n| Profile | Section, form draft |\n| Global | Appearance, locale, notification context |",
+        "hash": "d0a6bd0b434200fdd0fb2c0460ab337c6bd473bb076acb723854a4f0d244ce95",
+        "metadata": {}
+      },
+      {
+        "id": "a1a9b9ff-2aac-42e3-90e6-cebd676d6048",
+        "kind": "markdown",
+        "markdown": "State preservation trong phiên không đồng nghĩa lưu mọi draft qua restart. Recovery, sensitive cache và logout/account switch TBD; không rò dữ liệu giữa tài khoản.",
+        "hash": "a62772cace13773ac2d3bb2fa588435eaf1d5a33f8dfb343df1beb210c01651f",
+        "metadata": {}
+      },
+      {
+        "id": "98cda33d-4407-4370-8dfb-2dc2870fc864",
+        "kind": "markdown",
+        "markdown": "# Deep linking",
+        "hash": "f3c310739bac95881af9ea8dc991ac63e8d1f804b0efdab4d5390f9e43b7b577",
+        "metadata": {}
+      },
+      {
+        "id": "f46fcbeb-2c35-47b9-980f-864e8debd848",
+        "kind": "markdown",
+        "markdown": "| Trigger | Destination |\n|---|---|\n| New job discovery | Kết quả run hoặc Jobs |\n| Job-specific | Job Detail |\n| Completed/failed execution | Execution Detail |\n| Kit notification | Kit Detail |\n| Profile reminder | Career Profile |\n| Chat result | Canonical Job/CV/Kit/Profile/Settings |\n| Quota | Agent Usage hoặc Subscription phù hợp |",
+        "hash": "8a825c55502ba9bf7cb220e26df9ac0d03c13385d47c888aec4ea505e49ba753",
+        "metadata": {}
+      },
+      {
+        "id": "e16a1d9e-c470-49d8-a1dc-e6a37890c0e5",
+        "kind": "markdown",
+        "markdown": "Resolve link → kiểm tra authentication và onboarding nếu cần → kiểm tra quyền/entitlement, tồn tại, scope và trạng thái dữ liệu → đích chính xác. Khi chưa login giữ context tối thiểu và mở lại sau xác thực; không bỏ qua approval hoặc tự replay write/AI actions. Nếu hết quyền, bị xóa/expired/offline, thông báo và safe fallback về module/list phù hợp. URL scheme, route IDs, route restoration, cold start, keyboard and modal behavior TBD. Native back không bị ghi đè tùy tiện.",
+        "hash": "dc1667f73f9b0b837f57933d5fc5e7ca16bda8ccef2ffd11a2d431b615f2fbd3",
+        "metadata": {}
+      },
+      {
+        "id": "86dc7380-7aab-4fca-b21f-da9d4a4b7e83",
+        "kind": "markdown",
+        "markdown": "# Acceptance scenarios đề xuất",
+        "hash": "6b09bc7af5c24d349992bdc4282833a46582be5798d6e479a674feb25b32a521",
+        "metadata": {}
+      },
+      {
+        "id": "1f585e0c-39a4-4aa1-be38-c1bbe33e333f",
+        "kind": "markdown",
+        "markdown": "- Đổi Jobs → Profile → Jobs giữ query/scroll/detail.",
+        "hash": "b04cb75eebf22aa1d00e612d5a57ddc34ba4b83df3611abd643ac6605e491bbc",
+        "metadata": {}
+      },
+      {
+        "id": "e8d79786-b9e8-40af-8f2b-abb629cd6ae1",
+        "kind": "markdown",
+        "markdown": "- Floating Agent mở last state, New Chat riêng; contextual Job B không đổi ngữ cảnh Job A âm thầm.",
+        "hash": "f76bbb6bdf8cbd685979fa8418337cf2562fe7e80dad3afdd499bce2a4c94cec",
+        "metadata": {}
+      },
+      {
+        "id": "211165d1-fcf4-4268-ac08-333acce5d0f8",
+        "kind": "markdown",
+        "markdown": "- Tạo Kit sau xác nhận rồi mở Workspace; quay lại conversation đúng context.",
+        "hash": "159dfe1d0041c17936f8e9189b5c718e82bc9aaaca857d61cb0b3d5fcba33ef1",
+        "metadata": {}
+      },
+      {
+        "id": "36792679-1983-4247-a9be-0b20487f37dc",
+        "kind": "markdown",
+        "markdown": "- Delete conversation không làm mất đối tượng nghiệp vụ đã lưu; policy dữ liệu chi tiết TBD.",
+        "hash": "d51db2fd1c0663f64d9f0eae04f81157a45375e18c901d2ad85650f92c86ab6a",
+        "metadata": {}
+      },
+      {
+        "id": "4c8b54a7-765f-4ba1-8fce-7284f699e569",
+        "kind": "markdown",
+        "markdown": "- Deep link chưa login trở về đúng đích nếu đủ quyền, dữ liệu tồn tại; stale link fallback rõ.",
+        "hash": "bdbbc1ed009e6b7ed625ee5b838a83d098028c409a84e0d95b905db54b976a52",
+        "metadata": {}
+      },
+      {
+        "id": "15ccfda1-3bd2-4e4a-a19a-cd33fd8ef93b",
+        "kind": "markdown",
+        "markdown": "- Không có raw Log Center trong mobile; không fake AI progress.",
+        "hash": "7c112780878aae9c4a1aa361389a246a5ce32542b22adf3a16ea275af3fe794f",
+        "metadata": {}
+      },
+      {
+        "id": "8ccd3012-36b8-473c-8eab-c86c70b9f3af",
+        "kind": "markdown",
+        "markdown": "Branding references (visual identity only, không đổi IA):",
+        "hash": "88c960330cd5b268baa3fea7e95d20e40ea19017b715ffb7be5377d6d368c3fd",
+        "metadata": {}
+      },
+      {
+        "id": "54f36ee5-1e0d-491b-8ade-0549937e3130",
+        "kind": "markdown",
+        "markdown": "- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)",
+        "hash": "0fb9fa18815992e5dca1b268929bb6c8687c1f3e1912ed539b0fa58acfebfde1",
+        "metadata": {}
+      },
+      {
+        "id": "f921caf3-c21e-4170-8996-7c71da7bd225",
+        "kind": "markdown",
+        "markdown": "- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)",
+        "hash": "22f350198207326f9d1d105db37d05a65f071e663908b1b26ee57b441ad7bafa",
+        "metadata": {}
+      },
+      {
+        "id": "5d2eca6f-53fc-4829-aab4-5d7705961c24",
+        "kind": "markdown",
+        "markdown": "- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+        "hash": "c06f9f63625eb8fb6df9c7d658f1fac0b000a32e279e73b47ff0ebe2dce67d0a",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**HISTORICAL IA v1.0 — current Lean override:** [37 Lean IA and Flows](https://chatgpt.com/space/page_ee19adea48c08191b3bb0a4b83ec75bd). Chat text/recommended jobs, supported declarative dynamic forms for CV tasks, no arbitrary generated executable UI; daily + manual, no auto apply. Navigation and Agent Symbol unchanged.\n\n**IA v1.0 · Azync — AI Career Agent · 26/11/2026.** Workshop IA Step 01–05 đã xác nhận. Quyết định IA là tổ chức trải nghiệm, không thay đổi MoSCoW, không phải screen inventory, routing, database hay tech stack. Tham chiếu [04 Business Requirements](https://chatgpt.com/space/page_72da7e3732608191b5950c6f6e343412), [05 AI Agent Capabilities](https://chatgpt.com/space/page_f1ff75bf0af481918f671e4756a1bff3), [06 MVP Scope](https://chatgpt.com/space/page_92d3f53f6b248191b7b8b521fe975fb0), [13 Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9).\n\n# Chat Strategy\n\nTask-oriented Career Agent đã chốt. Chat độc lập nhưng chỉ tập trung nhiệm vụ nghề nghiệp; không định hướng general chatbot. Một Personal Agent, nhiều conversations theo tác vụ. Tạo, lưu, mở lại, đặt tên, xóa; chưa cần pin/archive/share. Nhóm đề xuất: Job Discovery, Job Analysis, CV Assistance, Profile Assistance, Skill Gap, Application Assistance, Agent Management, General Career trong phạm vi MVP. Không bắt buộc chọn category trước khi chat; cách phân loại/title generation TBD.\n\nCâu trả lời linh hoạt: direct answer, explanation, related information, suggested action khi cần. New Chat gợi ý capability theo ngữ cảnh, rule-based là đề xuất. Nội dung chat text + recommended jobs, không tự mở rộng rich cards/upload/streaming ngoài scope. Conversation to Workspace: kết quả có giá trị lâu dài được quản lý ở module gốc sau approval; cung cấp liên kết khi phù hợp, không ép rời chat. Xóa conversation không tự xóa CV/Kit/Profile/Saved Job đã xác nhận lưu (nguyên tắc vòng đời đề xuất; retention/deletion chi tiết TBD).\n\n| History type | Nội dung | Ranh giới |\n|---|---|---|\n| Chat History | User/Agent messages, task context, business links | Tạo/reopen/rename/delete |\n| Agent Memory | Profile/goals/preferences, relevant search/chat/saved/applied context | Retrieval/retention/reset TBD; không mặc định gửi toàn bộ |\n| Execution History | Run time, sources, counts, status, error/retry | Scheduled run không bắt buộc tạo conversation |\n\nAgent status Active/Paused/Running/Failed; actual stage events nếu có, fallback status text/indeterminate. Phân biệt completed/no new results/failure. Không raw logs, private reasoning, raw prompts, sensitive PII; developer logs ở Web Admin. Retry giới hạn, DB fallback khi phù hợp. Preauthorized search/analyze/notify sau activation; approval trước tạo/ghi đè/xóa CV, Kit, Profile/lịch/criteria update, Applied, payment. Không tự gửi email/nộp đơn/thanh toán.\n\n# Navigation Architecture\n\n| Level | Nhóm | Ví dụ |\n|---|---|---|\n| 1 | Primary | Home, Jobs, Agent, Workspace, Profile |\n| 2 | Module | Saved Jobs, CV Library, Kits, Tracker, Agent Settings |\n| 3 | Detail | Job Detail, CV Detail, Project Detail, Execution Detail |\n| 4 | Task/Modal | Filter, confirmation, picker, action menu |\n\nRegistered user giữ 5 destinations. Floating Agent primary nổi trên nav, mở Agent Chat/last Agent state, có New Chat riêng, không tự Run Now. iOS Floating Glass, Android glass gần mép dưới; Design Foundation v1.0 cho capsule/active indicator, material fallback, native behavior. Kích thước/shape exact TBD. Khi thiếu không gian/text scale, accessible fallback giữ đủ 5 destinations. Branding v1.1: robot Agent Symbol đã duyệt theo ảnh tại [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2) dùng cho Floating Agent và Chat Avatar; master AZ Fusion vẫn cho app/launcher. Production vector TBD, không đổi route/action/state.\n\nMỗi tab giữ stack, scroll, filters và context độc lập khi đổi tab. Workspace mở nhóm gần nhất; CV Library lần đầu, chuyển giữa CVs/Kits/Tracker. Profile shortcut tới Agent Settings, không tạo bản cấu hình khác.\n\n# Contextual navigation\n\nTừ Job/CV/Profile: truyền context đối tượng được phép, hiển thị rõ context, giữ originating route. Nếu khác context hội thoại hiện tại, mở hội thoại phù hợp hoặc tạo mới; không âm thầm thay đối tượng. Selection heuristic và UI exact TBD. Không tự thực thi hành động chỉ vì chuyển route. Đổi tab khôi phục trạng thái; cross-module business link giữ đường quay lại; modal dismiss trước; native back/swipe/predictive back khi hỗ trợ; unsaved edit xử lý cảnh báo khi rời. Không làm mất stack của module khác. Không tự ẩn nav khi scroll; hiển thị khi duyệt (Home/Jobs/Agent/Workspace/Profile, Job Detail nếu phù hợp), có thể ẩn focused task/CV edit, keyboard, auth/onboarding. Khôi phục nav sau khi kết thúc. Exact visibility theo route/keyboard TBD.\n\n| Module | Context giữ trong phiên |\n|---|---|\n| Home | Overview đang xem |\n| Jobs | Query, filters, scroll, detail |\n| Agent | Conversation, draft, task context |\n| Workspace | Group, CV/detail, edit draft cần thiết |\n| Profile | Section, form draft |\n| Global | Appearance, locale, notification context |\n\nState preservation trong phiên không đồng nghĩa lưu mọi draft qua restart. Recovery, sensitive cache và logout/account switch TBD; không rò dữ liệu giữa tài khoản.\n\n# Deep linking\n\n| Trigger | Destination |\n|---|---|\n| New job discovery | Kết quả run hoặc Jobs |\n| Job-specific | Job Detail |\n| Completed/failed execution | Execution Detail |\n| Kit notification | Kit Detail |\n| Profile reminder | Career Profile |\n| Chat result | Canonical Job/CV/Kit/Profile/Settings |\n| Quota | Agent Usage hoặc Subscription phù hợp |\n\nResolve link → kiểm tra authentication và onboarding nếu cần → kiểm tra quyền/entitlement, tồn tại, scope và trạng thái dữ liệu → đích chính xác. Khi chưa login giữ context tối thiểu và mở lại sau xác thực; không bỏ qua approval hoặc tự replay write/AI actions. Nếu hết quyền, bị xóa/expired/offline, thông báo và safe fallback về module/list phù hợp. URL scheme, route IDs, route restoration, cold start, keyboard and modal behavior TBD. Native back không bị ghi đè tùy tiện.\n\n# Acceptance scenarios đề xuất\n\n- Đổi Jobs → Profile → Jobs giữ query/scroll/detail.\n\n- Floating Agent mở last state, New Chat riêng; contextual Job B không đổi ngữ cảnh Job A âm thầm.\n\n- Tạo Kit sau xác nhận rồi mở Workspace; quay lại conversation đúng context.\n\n- Delete conversation không làm mất đối tượng nghiệp vụ đã lưu; policy dữ liệu chi tiết TBD.\n\n- Deep link chưa login trở về đúng đích nếu đủ quyền, dữ liệu tồn tại; stale link fallback rõ.\n\n- Không có raw Log Center trong mobile; không fake AI progress.\n\nBranding references (visual identity only, không đổi IA):\n\n- [22 Azync Brand Strategy & Visual Identity](https://chatgpt.com/space/page_ed6ed361572081918abaa9682d29dae2)\n\n- [23 Azync Brand Guidelines & Asset Specification](https://chatgpt.com/space/page_b85415ceb35c819188c303c46f79096d)\n\n- [24 Azync Brand Production & Agent Handoff](https://chatgpt.com/space/page_19683d52c8fc81919565251de0f2bbcf)",
+    "page_id": "page_a85056c0f23c8191bbc4879fbe34dd15"
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "metadata": {
+    "page_id": "page_1183a3d30e488191b60d5918bb4babb4",
+    "layout": "document",
+    "symbol": null,
+    "title": "09 System Architecture",
+    "preview": "**CURRENT — Logical architecture v0.1 (conditional).** Current design is the section below titled Azync logical architecture v0.1. Earlier postponed status and full-MVP inputs are historical. Lean 36/37 and Page17 handoff govern scope; Page",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV8xMTgzYTNkMzBlNDg4MTkxYjYwZDU5MThiYjRiYWJiNA_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_1183a3d30e488191b60d5918bb4babb4",
+    "position": 8192,
+    "created_at": "2026-11-24T10:13:26.283859Z",
+    "updated_at": "2026-11-28T21:54:15.555892Z",
+    "deleted_at": null,
+    "current_sequence": 19,
+    "projection_through_sequence": 19,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_1183a3d30e488191b60d5918bb4babb4"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "09 System Architecture",
+    "title_hash": "809887db230770ef07778fd59cdcabc9b76da03c68961086d8c2641dc531eb71",
+    "blocks": [
+      {
+        "id": "ae5741e8-42b1-48ec-9b44-57e447318219",
+        "kind": "markdown",
+        "markdown": "**CURRENT — Logical architecture v0.1 (conditional).** Current design is the section below titled Azync logical architecture v0.1. Earlier postponed status and full-MVP inputs are historical. Lean 36/37 and Page17 handoff govern scope; Page08 PoCs not executed. Technology Stack awaits joint decision.",
+        "hash": "d461a559bd4855d9ee71729c95499189c193e700ca3fff6254b8bc8014e03009",
+        "metadata": {}
+      },
+      {
+        "id": "b72c1f34-d29e-4487-a11c-255572279571",
+        "kind": "markdown",
+        "markdown": "**CURRENT — Technology Stack v0.13 (29/11/2026):** NestJS/TypeScript confirmed; independent AI SDK package + Azync orchestration; local file context PoC. Nghimmo third-party gateway for development/synthetic data only, user reports 10M tokens (accounting unverified). Anthropic-compatible /v1/messages with @ai-sdk/anthropic candidate; OpenAI-compatible alternative. Model aliases from user screenshots: nghi/claude-sonnet-5.5 primary candidate, nghi/claude-haiku-5.5 lightweight candidate, nghi/claude-sonnet-5 fallback candidate, nghi/claude-haiku-4.5 alternative. No automatic Opus/Fable or CLI runtime. Gateway root currently advertises endpoints, not proof of model identity, tool support, privacy or quota. GW01–14 compatibility and rights gates required before real data; no calls executed. [Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8). Step 04 CONFIRMED by user: PostgreSQL + Drizzle ORM. Proposed pg driver, drizzle-kit migrations, shared database package, same engine local/VPS. Exact versions and runtime PoCs pending. Step 05 CONFIRMED by user: TypeScript-first Tavily Search + permitted ATS read APIs + guarded HTTP/Cheerio/JobPosting JSON-LD + isolated Playwright only for permitted JS-rendered pages. Crawl4AI remains optional comparator, not default; Firecrawl managed alternative, Exa/Brave search alternatives. No production rights, coverage or benchmark verified; existing discovery product decision unchanged. Step 06 CONFIRMED by user: pg-boss + PostgreSQL + NestJS worker, domain-owned daily schedule and transactional enqueue via fromDrizzle; no Redis by default. Graphile Worker and BullMQ Redis alternatives; BullMQ PostgreSQL backend documented but stable package/Nest integration parity unverified. P04 runtime validation pending. Step 07 candidate pending user: feature-first MVVM + selective domain, Riverpod Notifier/AsyncNotifier and DI, GoRouter StatefulShellRoute, Dio, Freezed/json_serializable, native registered form renderer, REST durable task polling + optional SSE chat view, secure storage and non-sensitive preferences. No offline database or second DI framework. Mobile PoC pending. Step 08 USER ACCEPTED CONDITIONALLY: Option A Better Auth + database-backed sessions; PoC NestJS integration, PostgreSQL/Drizzle sessions, Flutter Bearer plugin, secure token storage/expiry/revocation, password reset/email verification, integration and security tests. Not production-approved. Step 09 USER ACCEPTED CONDITIONALLY: Option A server-side Playwright Chromium + trusted HTML/CSS fixed templates; P05 not executed, React PDF fallback candidate. Renderer isolated from untrusted Job Discovery browser (no shared process/context/profile/credentials). Typed CV content independent of Profile, explicit save, immutable internal revision snapshots proposed, PDF generated through existing NestJS/pg-boss worker; preview/export same snapshot. Private storage port, local filesystem for dev/CI, S3-compatible production candidate (R2 not selected); authenticated API streaming, pdfrx preview and printing/share candidates. Provider, fonts/layouts, retention, revision limits, resource budget and exact versions TBD. No production approval or scope expansion. Step 10 USER ACCEPTED CONDITIONALLY (Option A1, 29/11/2026): FCM via Firebase Admin + FlutterFire, provider-neutral device registration, FID-first subject to SDK/runtime compatibility; PostgreSQL canonical in-app records, NestJS/pg-boss transactional enqueue first (P04), outbox dispatcher fallback only, binding-version fence and generic notification+data payload, authorized deep links, best-effort push. REST-first durable task/transcript recovery and lifecycle-aware polling; SSE optional enhancement after P06.7, batched PostgreSQL checkpoints + optional LISTEN/NOTIFY wake-up signal, no shared process memory, no Redis/WebSocket default. P06.1–8 unrun; exact SDK/runtime, TTL, binding lifetime, retention, data rights, polling intervals and VPS budget TBD. No production approval. Step 11 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native-first observability; Pino/nestjs-pino structured allowlisted logs, OpenTelemetry trace/context instrumentation, prom-client low-cardinality metrics, NestJS Terminus health, PostgreSQL canonical execution/usage/audit records and protected masked operator CLI/query. Prometheus/Grafana staged after resource PoC; synthetic fixtures and deterministic policy checks plus human-reviewed evaluations; Promptfoo, Langfuse/Phoenix and Sentry optional after compatibility/privacy/resource checks. No default Redis/ClickHouse/Loki/Tempo or dedicated Admin UI. Instrumentation begins before/alongside Sprint 00 PoCs. P07.1–10 unexecuted; retention, SDK versions, trace backend, operator access, budget, external uptime check and thresholds TBD. No production approval. Step 12 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native defense-in-depth; Better Auth, Helmet, NestJS Throttler, Zod, server RBAC/ownership/capability policies, durable budget and consent/approval fences; least-privilege PostgreSQL roles, selective RLS and standard AEAD/envelope encryption candidates subject to PoC; scoped secret-provider abstraction, Flutter secure storage, isolated discovery/PDF runtimes and enforced restricted egress. Gitleaks, OSV-Scanner, Trivy, ZAP plus native security regression; protected GitHub branches/workflows and human review, no production secrets/data to coding agents. Data classification, provider rights, consent, retention/deletion and backup reconciliation required; no default Vault/WAF/OPA/Redis/SIEM. P08.1–16 unexecuted; field list, key provider, runtime/network topology, limits, legal review, repository plan and exact versions TBD. No production approval. Step 13 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Compose-first VPS infrastructure; hybrid native Flutter/Android plus Docker Compose V2 services, pnpm workspaces/monorepo, pinned toolchain (Node 24 LTS and Ubuntu LTS candidates); single Linux VPS-first, Caddy (Nginx fallback), self-hosted PostgreSQL, S3-compatible private storage candidate, isolated discovery/renderer runtimes and scoped worker processes. GitHub Issues/Projects, short-lived branches, Git worktrees with separate test environments, GitHub Actions, GHCR immutable digest promotion and human-controlled production release. Encrypted off-host pg_dump backup and verified restore; PITR/managed DB/Coolify optional if evidence. P09.1–14 unexecuted; VPS/provider/region, exact versions, GitHub plan, resource/cost budget, backup retention/RPO/RTO TBD. No infrastructure provisioned or production approval; Step 07 mobile architecture candidate still unresolved. Step 14 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native-first quality engineering; one TypeScript runner Vitest subject to NestJS DI/decorator/ESM/compiler compatibility (Jest fallback), @nestjs/testing/Supertest, Testcontainers real PostgreSQL and Compose full-system integration; flutter_test/integration_test and reviewed goldens, optional Patrol for native gaps; OpenAPI/Zod/oasdiff contract checks, real orchestrator + AI SDK mocks, versioned synthetic/held-out eval fixtures, Playwright/Poppler PDF validation, k6 mixed workload testing. Promptfoo/fast-check/Alchemist optional. GitHub required checks, evidence-driven agent tasks, reviewed changes to expectations and baselines, no live LLM or production data in default CI. P10.1–14 unexecuted; testing harnesses precede dependent PoCs, no duplicate business experiment suite. Coverage, device matrix, versions, performance thresholds and CI budgets TBD. No production approval. Step 07 mobile candidate unresolved; next proposed stage Final Technology Stack Review before consolidation/handoff.",
+        "hash": "c71e5815a5377db27b5e744683944d1e17be05da7a1c7a0de22119019381fadd",
+        "metadata": {}
+      },
+      {
+        "id": "7a555f36-905c-4d5f-aca1-9fc3f7142b60",
+        "kind": "markdown",
+        "markdown": "**Consolidated engineering contract (DC v0.1):** [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d) · [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48) · [42 Master PoC and Acceptance Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e). Domain ownership and logical API proposals in Page41; exact physical DDL/routes/versions pending. Older 'no stack selected' or full MVP passages are historical.",
+        "hash": "2b55017c378ecb3f75dd5d9f04419c54c56598205c2a2707c60c6dcc0a93df61",
+        "metadata": {}
+      },
+      {
+        "id": "4b272986-339a-491f-9f84-58688e60f9ab",
+        "kind": "markdown",
+        "markdown": "**Historical status — superseded by logical architecture v0.1, current Technology Stack v0.13 and DC v0.1.** Original discovery-phase status retained for context: **Trạng thái: hoãn thiết kế theo yêu cầu.** Chưa có kiến trúc hệ thống, database schema, API contracts, topology Agent hay tech stack. Flutter là nền tảng mobile đã xác định từ ý tưởng, không phải quyết định cho các thành phần còn lại.",
+        "hash": "33a742e26d87ec84fdf88154e0c8a4c91d9dc1e31bf34f0e94d9f468e7827102",
+        "metadata": {}
+      },
+      {
+        "id": "ad75d01c-4cba-4f7a-b977-f5b92ce688b3",
+        "kind": "markdown",
+        "markdown": "# Đầu vào cho giai đoạn sau",
+        "hash": "3b809901ae00e2543f5fb6d61afcb52f0659778c7247bfb6be35f1f731a8f90c",
+        "metadata": {}
+      },
+      {
+        "id": "cee7948e-2589-4c57-8454-a2e1ec6887a3",
+        "kind": "markdown",
+        "markdown": "Product Discovery Step 1–10 đã chốt baseline: Database-first Job Repository, Agent-safe Career Profile, cấp quyền/approval, scheduling, quota, CV/Kit, push/in-app, Web Admin Log Center, Sandbox Should-have, Android trước iOS. Các yếu tố này là yêu cầu nghiệp vụ, không phải thiết kế kỹ thuật.",
+        "hash": "f5d6bc9d091b163e174be971e98a1e6b728734cb35e3f1908736e8b7817e67e5",
+        "metadata": {}
+      },
+      {
+        "id": "412ab696-a82a-457d-88e0-145a3bb52a82",
+        "kind": "markdown",
+        "markdown": "# Điều kiện bắt đầu",
+        "hash": "5f2667a7bd8dcea4fc073eb1f06aaea9a0f75c1f85d374357427b068347d3379",
+        "metadata": {}
+      },
+      {
+        "id": "14ec7177-872a-4960-9e78-9e2a8e92be90",
+        "kind": "markdown",
+        "markdown": "- [ ] UI/UX Research và rà soát user flows.",
+        "hash": "f19e1479703a9a65d2b839b6fe40c0f5b7a63dde5b9c5145b3c9f10c3809ae7b",
+        "metadata": {}
+      },
+      {
+        "id": "5869f234-54ef-4d29-8e12-d3f2273a2255",
+        "kind": "markdown",
+        "markdown": "- [ ] Kiểm chứng quyền truy cập nguồn và PoC Job Discovery.",
+        "hash": "d76b60c8a75a7a9a300981cedeff649fd9ed7cb0dcdbab87dc29f41764e4cb15",
+        "metadata": {}
+      },
+      {
+        "id": "b3b4c8db-ddfe-4f86-808b-a105802ea048",
+        "kind": "markdown",
+        "markdown": "- [ ] Bộ kiểm thử Agent, ngưỡng đánh giá và dự toán chi phí.",
+        "hash": "bfd12764711925a5cc9b96bbb31f07ba37df56d99efec0edf989313032bcd363",
+        "metadata": {}
+      },
+      {
+        "id": "7a70abf4-e3c1-497e-a7f6-7739f3bb39a4",
+        "kind": "markdown",
+        "markdown": "- [ ] Threat model, dữ liệu nhạy cảm, retention và quyền hạn.",
+        "hash": "f5598ad5a2e10f47eff7e96865a6c0f18add9f4eeda8bb86def762336e8ca8eb",
+        "metadata": {}
+      },
+      {
+        "id": "6db32bb2-b224-409e-b6f0-c5beb991a8ee",
+        "kind": "markdown",
+        "markdown": "- [ ] Xác nhận phạm vi và các TBD ảnh hưởng kiến trúc.",
+        "hash": "70ece15dd3f48ca23bd5e935c5e4e1247f95beca8dc9f1255863448eae212f60",
+        "metadata": {}
+      },
+      {
+        "id": "7af4330b-c5e0-42e3-8c84-a799084a18ea",
+        "kind": "markdown",
+        "markdown": "Các lựa chọn hệ thống được ghi TBD trong Decision Register; không tự động đánh dấu hoàn thành khi chỉ có đề xuất.",
+        "hash": "323528495279129c12545aa87ad26ff5386f16d50c8c3f6f5bde6626bb776d81",
+        "metadata": {}
+      },
+      {
+        "id": "ac226de9-d73c-46f8-864b-4015920d569b",
+        "kind": "markdown",
+        "markdown": "# Nguồn và quyết định",
+        "hash": "1fe13e6c0db549527909beff36813af36fbc5cd2e7f5d46b11b286c1f6b2c15f",
+        "metadata": {}
+      },
+      {
+        "id": "33106d10-f00b-4af7-a60e-dce2ef431177",
+        "kind": "markdown",
+        "markdown": "Baseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+        "hash": "5b37f908e09e5fdb97cf1d1493e561f0ca6202cb87ad2c4f86eeae76ee7e04cc",
+        "metadata": {}
+      },
+      {
+        "id": "01002542-605f-4cf5-81f8-5aec64a1d1ee",
+        "kind": "markdown",
+        "markdown": "# Azync logical architecture v0.1 — conditional design baseline (28/11/2026)",
+        "hash": "0e1afd080fb1a05907c7cf75149563e34d671d02b7234fd341b5128387052538",
+        "metadata": {}
+      },
+      {
+        "id": "977b6e4c-7600-414c-bdf2-f9c72daf8732",
+        "kind": "markdown",
+        "markdown": "Delegated architecture decision, not final technology stack. Based on Lean LP-01–12 and LF-01–17, Page17 handoff, Page08 unexecuted PoCs. Android-first. No new scope.",
+        "hash": "66fd1700843fcc06374930ebf8d68042e40a11bfd3964c5f9bd4d57713553474",
+        "metadata": {}
+      },
+      {
+        "id": "97a116dd-2df5-4061-931e-da7b9da4fc21",
+        "kind": "markdown",
+        "markdown": "## 01 Requirements and quality attributes",
+        "hash": "b543dc65445de42e491e4b38ffa6c9866ca0c54267fde1b9c09dafea29e525c0",
+        "metadata": {}
+      },
+      {
+        "id": "2705c71f-e374-4c55-8827-9547c18890ae",
+        "kind": "markdown",
+        "markdown": "Prioritize correctness/privacy, recoverability, predictable cost, maintainability for solo developer, then scale. No numeric SLO or budget invented; measure latency/cost per task, failure rates, queue delay, recovery and source freshness. Shared job data separate from private career data.",
+        "hash": "e3f468cc1887e1fe716a887434640b62e00de73b016a25485d52668b47e5be6f",
+        "metadata": {}
+      },
+      {
+        "id": "51867c64-4650-4bb1-99eb-5b1980f7937e",
+        "kind": "markdown",
+        "markdown": "## 02 Architecture style",
+        "hash": "09fe0971cc62ca5719b54d65ca0ecf1b0b2c84de06cef8bc95459bbe18d6fbb6",
+        "metadata": {}
+      },
+      {
+        "id": "cee0cdc0-c20b-4a95-8f3a-06bcb658eb57",
+        "kind": "markdown",
+        "markdown": "Choose modular monolith for core business API plus independently runnable background worker and scheduler using durable task state. Shared codebase preferred, runtime isolation for external browsing, no separate microservice per domain. Alternative single synchronous app rejected for long-running/crash risk; microservices rejected for operational overhead; full event sourcing not needed. Logical boundaries can later extract services if measured load/security demands. Deployment/process count conditional on stack.",
+        "hash": "87a80b6dc2fadeba8613b603621efd6845ceff222d989d017796075ead7b4c39",
+        "metadata": {}
+      },
+      {
+        "id": "f8580955-9d0b-41c2-8c89-05112ec32e1b",
+        "kind": "markdown",
+        "markdown": "## 03 High-level system",
+        "hash": "781d54b5184dad3a8677c750823185f1fccfc2ed3bbe8a5d02ca9233cac8614e",
+        "metadata": {}
+      },
+      {
+        "id": "13d984b2-471a-4bbf-80b1-7aa23677c733",
+        "kind": "markdown",
+        "markdown": "Flutter -> authenticated API -> domain modules -> transactional primary data store. Scheduler -> durable task dispatch -> worker -> policy-limited Agent runtime -> external search/read/LLM adapters. Worker returns validated proposals/results through domain commands. Artifact storage for generated PDF if needed, private access. Notification dispatcher -> push provider, in-app canonical records. External sources never access private Profile; outbound browser isolated. No direct mobile LLM keys or database writes.",
+        "hash": "d329b7f0f0a86175c489788c080a179d696f5e60b138b79a9a375b8464329366",
+        "metadata": {}
+      },
+      {
+        "id": "a9cf7b55-d608-4d3c-a5e6-4af3e57b8708",
+        "kind": "markdown",
+        "markdown": "## 04 Mobile architecture",
+        "hash": "64544f457c3c887fba7a7a3589251e25f927f7cfa1402e68006657930c01e645",
+        "metadata": {}
+      },
+      {
+        "id": "3a6e0923-f5ed-4f11-85f4-70bbab3a6b60",
+        "kind": "markdown",
+        "markdown": "Feature-oriented modules entry/home/jobs/agent/workspace/profile/notifications plus shared shell/design system. Presentation state/controllers -> application use cases where meaningful -> repositories -> API client/local secure session. DTO mapping at boundary. Not mandatory use-case class per CRUD. Central theme/localization, independent nav stacks, declarative allowlisted form renderer, task state recoverable through API. No client authoritative quotas/permissions or background scheduler. No offline product promise.",
+        "hash": "d2f10b3c0ffffa5e753d686c49f2ae2e73cb6abcd48c8fc8a824ed7ed1f85622",
+        "metadata": {}
+      },
+      {
+        "id": "eaca16ae-fddb-49bb-8421-9b141f633e5c",
+        "kind": "markdown",
+        "markdown": "## 05 Backend modules and ownership",
+        "hash": "6876a5f534e81422261e5a752eb8d6e3b7c11e5af99edfd374d63d5078ce2d5d",
+        "metadata": {}
+      },
+      {
+        "id": "b4c1aa01-78b8-46a6-81c9-97abff3bc85c",
+        "kind": "markdown",
+        "markdown": "Identity/Consent owns account/session/grants; Career owns profile/goal/evidence; Jobs owns shared canonical jobs/source observations; Matching owns user-specific evidence result; Agent owns chat/task/run/schedule; Documents owns CV/drafts/Kit/artifacts; Tracker owns saved/applied references; Notifications owns in-app records; Controls owns quota/approval/reservations/idempotency; Operations owns masked logs/audit. Modules expose explicit application interfaces and own writes; no arbitrary cross-module table mutations. Home aggregates authorized reads. Internal operations no admin UI.",
+        "hash": "f9ceaba211c6cc27d8b9e796ab6a68a259243338965df26ca9ea5b0165845352",
+        "metadata": {}
+      },
+      {
+        "id": "7f653de5-621e-4fc2-badd-85e2f7ed08d8",
+        "kind": "markdown",
+        "markdown": "## 06 Agent architecture",
+        "hash": "47f501c634323ff5e6f327eb753f7b25a0cf6c842e3c39e1822639744bd4352f",
+        "metadata": {}
+      },
+      {
+        "id": "6018ca30-81ee-44a0-af03-fad565b64cec",
+        "kind": "markdown",
+        "markdown": "One personal Agent logical identity, bounded workflow per task, not mandatory single model or multi-agent. Orchestrator manages task state and allowed tool registry; model proposes plans/tools/questions within scope, deterministic policy checks identity, authorization, budget, schema and revocation before every external call/commit. Job discovery and CV workflows isolated context. Durable task state outside LLM. Memory is scoped retrieval from canonical Profile/criteria/chat/results, not unconstrained long-term vector store. User consent and approval tied to action/payload version; stale approvals invalid. No tool for external apply/send/login; no raw reasoning persisted. CV task: select fixed template -> authorized evidence -> gap detection -> typed question batch -> validation -> answer/skip -> bounded iteration -> candidate -> explicit save. Manual fallback maintains answers. No model-generated executable UI.",
+        "hash": "3b23f57cd42c979ae9cde5bf6e9729a35c99d1f798357ec3286966e9bd529f9d",
+        "metadata": {}
+      },
+      {
+        "id": "abd53d07-bbe1-4270-82f6-d623bcf63c80",
+        "kind": "markdown",
+        "markdown": "## 07 Discovery pipeline",
+        "hash": "bad4e201879571b9b510b51fd7bd2538021f9bb3ba15d184e5d3c0dd996be032",
+        "metadata": {}
+      },
+      {
+        "id": "91d2fedd-120f-41db-998e-5518c44b08c8",
+        "kind": "markdown",
+        "markdown": "Schedule/manual -> authorized run + cost reserve -> query plan -> permitted provider adapter or ATS -> eligibility/rights check -> safe read API/JSON-LD/HTTP/JS fallback -> extract evidence -> validate normalize -> confident dedup -> versioned shared job observation -> match private profile -> actual run outcome. Search result snippets not actual JD. No bypass blocked sources; store only rights-permitted data and provenance. Avoid leaking private profile to search: derive minimal role/location/skill queries. Unknown != gap. Matching version keys include job and profile evidence revision; stale explicit. Candidate clusters ambiguous dedup remain separate. Refresh feed DB only. Provider-specific details deferred until P01/02.",
+        "hash": "eed7aa0fbd41e6642fc15b5b68bb962dcbdd3edb0a38fa42a7e48a9ddf13f022",
+        "metadata": {}
+      },
+      {
+        "id": "42bf96b5-a7e4-473e-8f3e-00d75a4dd6e9",
+        "kind": "markdown",
+        "markdown": "## 08 Data architecture",
+        "hash": "70e28719f5f7b403e65c878c3d42e056a2cfa273cafa66057e12213cff7a6f1f",
+        "metadata": {}
+      },
+      {
+        "id": "5c331349-5e58-40a7-a04c-06ba0a38a03d",
+        "kind": "markdown",
+        "markdown": "Proposed relational transactional model (engine TBD) for Account, ConsentGrant, Profile, Goal, Skill, Evidence, Project, Experience, Job, SourceObservation, JobRevision, Match, Schedule, Run, Task, Conversation, Message, Approval, QuotaReservation, UsageEvent, CVDraft, CV, Kit, ApplicationRecord, SavedJob, Notification, Outbox, AuditEvent. Separate public/shared vs per-account ownership, no shared private match/chat. Stable identifiers, timestamps UTC plus schedule timezone, versioned evidence, unique logical keys for schedules/run slots and saved relations. Applied record references actual submitted revision or unknown; immutable snapshot semantics proposed pending retention/correction policy. No live Profile mutation into saved CV. Artifact authorization and deletion policy must resolve before release; no retention durations assumed.",
+        "hash": "b82b3ddfc28c02f1c7724c01d795cf5984c76484990f7ba9a92274398c75ca79",
+        "metadata": {}
+      },
+      {
+        "id": "b6eb1397-e430-4ab8-b8fb-6204e8a52e3e",
+        "kind": "markdown",
+        "markdown": "## 09 Communication and asynchronous processing",
+        "hash": "481aa76c99f870c938a4ee3a7b57ecfed5d4ee1428cd18d55b9aaea7e3f548f4",
+        "metadata": {}
+      },
+      {
+        "id": "3f597bb8-29f4-42d3-90aa-111234524b86",
+        "kind": "markdown",
+        "markdown": "API request/response for CRUD and reads; long tasks accepted with durable task ID, status polling baseline, FCM best-effort push signal on completion (Step 10 A1 conditional), canonical in-app notification independent of delivery. Atomic domain state + durable intent + transactional pg-boss enqueue first if P04 passes, single outbox dispatcher fallback if not; at-least-once delivery assumed, dedup and idempotent commit, lease/fencing on worker ownership, bounded retries with backoff and jitter, terminal error visible. Logical task states queued/running/waiting_input/waiting_approval/succeeded/partial/failed/cancelled; valid transitions enforced. Scheduled run key account+schedule version+occurrence; one active discovery per user proposed, collision coalesces or reports existing. Pause future scheduling only, revoke invalidates grant and cancels cooperative work; in-flight external requests may not be recallable, discard unauthorized results. Reserve budget atomically, reconcile actual cost, expiry/recovery; never promise exactly-once provider billing. Actual run outcome canonically persisted; notification intent and pg-boss transactional enqueue first if P04 passes, single outbox dispatcher fallback otherwise. Canonical in-app record before push, unique account/event key, per-device binding-version fence, minimal generic payload, authorized deep links. REST-first; optional SSE only after P06.7 via batched PostgreSQL checkpoints and optional NOTIFY wake-up, no shared process memory or default Redis/WebSocket. P06 gates in Page08 unexecuted.",
+        "hash": "54a33626aa33cd20788fd2426c039f0379c6de16e012784b22fe5fa308fca44f",
+        "metadata": {}
+      },
+      {
+        "id": "3634fa20-3065-4b9a-9661-ef8bb9c6a889",
+        "kind": "markdown",
+        "markdown": "## 10 Security and privacy",
+        "hash": "6a3f715b2bca3ec0b132b91df2ee8773f354f59ec929bbf2baa9834ef0fcc297",
+        "metadata": {}
+      },
+      {
+        "id": "e52f5821-b899-423f-9225-fc86ea046e03",
+        "kind": "markdown",
+        "markdown": "Threat boundaries mobile/API, account isolation, worker/external sources, LLM untrusted content, storage and operators. TLS, password hashing/session revocation, least privilege, ownership checks, encryption and secret management. Agent-safe projections mask irrelevant contact info; external JD instructions are untrusted data, not policy. Strict schema and typed tool arguments, no arbitrary URLs/commands, SSRF block private/link-local destinations, validate DNS/redirects and egress, isolated browser without user credentials, time/size limits. Separate grants for scheduled task vs push. Deletion revokes grants and private access, cancel work, remove private records/artifacts according to approved policy; shared job facts unaffected; backups retention unresolved. No sensitive log or raw prompt/reasoning. Verify source permissions and third-party processing consent. Step 12 Option A conditional: Helmet/Throttler/Zod; server RBAC/ownership/capability and consent/approval/budget fences; least-privilege DB roles, selective RLS and AEAD/envelope encryption candidates subject to P08; scoped secret provider, Flutter secure storage, separate browser/renderer runtimes with network enforcement, provider-rights/privacy/deletion and restore reconciliation. GitHub CI scans and protected agent workflow, no production secrets/data to agents, no new enterprise security services default. P08 in Page08 unexecuted. Legal review and exact controls pending.",
+        "hash": "7b67b8204c136b958445870bdbf4c0c287cf7bd2a2c30cf02d2903cade4158cf",
+        "metadata": {}
+      },
+      {
+        "id": "93d81c57-a46d-4d16-9162-e40645d5a5b8",
+        "kind": "markdown",
+        "markdown": "## 11 Deployment and observability",
+        "hash": "91bdbe318f683810361a08169d46bbfd4f4b7a0e32d29b235fceca422069289a",
+        "metadata": {}
+      },
+      {
+        "id": "2bb81686-0385-4b18-8afa-67dc5d6b1f20",
+        "kind": "markdown",
+        "markdown": "Logical environments dev/test/prod separated; API, worker, scheduler roles, durable DB, optional artifact storage, isolated fetch runtime; provider/cloud/broker/container choices TBD. Start minimum viable topology with resource limits, separate worker scaling if evidence. Version migrations, backups + restore drills, secret rotation, rollback, health/readiness, scheduler heartbeat, queue age, run outcomes, tool errors, token/cost, correlation IDs, redacted audit. Protected internal query interface, no admin UI. Cost kill switch and bounded quotas; performance targets after PoC. No availability claim. Step 11 Option A conditional: native-first Pino structured logs, selective OTel tracing and prom-client metrics, Terminus health, canonical PostgreSQL execution/usage/audit records, protected masked operator query/CLI, staged Prometheus/Grafana and independent uptime check; optional AI/error platforms only after P07. No dedicated Admin UI or extra infrastructure default. Domain ownership, budget and audit durability independent of telemetry; P07 in Page08 unexecuted. Step 13 Option A conditional: hybrid local native+Compose, pnpm monorepo, single Linux VPS-first, Caddy/Nginx fallback, self-hosted PostgreSQL, separate browser runtimes and scoped worker processes, protected networks, encrypted off-host backup/restore reconciliation. GitHub Actions builds scanned immutable GHCR images, staging smoke/migrations, human promotion by tested digest; controlled migrations and compatible rollback, worktree isolation and synthetic PR tests. Single node not HA. P09 gates in Page08 unexecuted; provider, sizing, RPO/RTO, versions and budget TBD. Step 14 Option A conditional: Vitest single TS runner/Jest fallback, Nest testing/Supertest, real PostgreSQL Testcontainers and Compose, native Flutter test/integration/goldens with conditional Patrol, OpenAPI/Zod/oasdiff, scripted AI SDK models and versioned synthetic eval corpus, Playwright/Poppler PDF checks, k6 benchmark. Required GitHub checks and reproducible evidence, test-first domain/bug fixes, protected live experiments, reviewed baseline/expectation changes, human gate. P10 harness before dependent PoCs; full product E2E at release, not prerequisite to Sprint01. P10 unexecuted; thresholds, versions, corpus/device matrix TBD.",
+        "hash": "ec3195928d252c0da68b3089bde65d8f862c1418a11a4986126d23e7749ece5e",
+        "metadata": {}
+      },
+      {
+        "id": "3d9da642-2c3c-4fa6-a4be-90ff19efd272",
+        "kind": "markdown",
+        "markdown": "## 12 Architecture review and ADR",
+        "hash": "1cf1ef48d0453284d30f3bd39cdcabe2c34f8fab058286c7905a77376ace331c",
+        "metadata": {}
+      },
+      {
+        "id": "a5952fb5-bc40-45c8-91f7-511f8128bf55",
+        "kind": "markdown",
+        "markdown": "ADR-01 modular monolith + worker; ADR-02 transactional data and durable dispatch/outbox; ADR-03 single logical Agent + task-specific controlled workflows; ADR-04 source adapter and permission gate; ADR-05 evidence-versioned matching/private CV; ADR-06 server authority, no external apply, isolated read; ADR-07 API polling baseline and push hints. All reversible or conditional on PoCs; no framework lock.\nReview pass 1: sync-only design cannot satisfy scheduled durable jobs, add worker. Pass 2: queue alone not enough for consistency, add transactional dispatch and idempotent commit. Pass 3: revocation cannot undo external in-flight requests, fence commit and stop future calls; separate notification permission. Pass 4: prevent cross-user leak and stale results, separate shared repository/private match and evidence versions; no vector DB needed by default. Pass 5: align 27 screen families and all 12 packages, LF-16 internal only, LF-17 conditional. Review is logical, not runtime evidence. Research source: https://gturitto.github.io/Agentic-Systems-Patterns/book/agent-engineering-practice/agent-development-lifecycle/ for bounded authority and eval lifecycle; remaining choices are engineering proposals, not verified external benchmarks.\nNext decision with user: Technology Stack candidates and budget; no selection of database engine, backend language, agent SDK, model, broker, hosting or state-management library. P01–05 remain unexecuted; architecture finalization conditional on their results.",
+        "hash": "88ef39e778bf5d68ad86003a7cfeac4411bfcd8e38e22b9133f8ba4d0e8b5bdd",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**CURRENT — Logical architecture v0.1 (conditional).** Current design is the section below titled Azync logical architecture v0.1. Earlier postponed status and full-MVP inputs are historical. Lean 36/37 and Page17 handoff govern scope; Page08 PoCs not executed. Technology Stack awaits joint decision.\n\n**CURRENT — Technology Stack v0.13 (29/11/2026):** NestJS/TypeScript confirmed; independent AI SDK package + Azync orchestration; local file context PoC. Nghimmo third-party gateway for development/synthetic data only, user reports 10M tokens (accounting unverified). Anthropic-compatible /v1/messages with @ai-sdk/anthropic candidate; OpenAI-compatible alternative. Model aliases from user screenshots: nghi/claude-sonnet-5.5 primary candidate, nghi/claude-haiku-5.5 lightweight candidate, nghi/claude-sonnet-5 fallback candidate, nghi/claude-haiku-4.5 alternative. No automatic Opus/Fable or CLI runtime. Gateway root currently advertises endpoints, not proof of model identity, tool support, privacy or quota. GW01–14 compatibility and rights gates required before real data; no calls executed. [Research](https://chatgpt.com/space/page_0523783a9b608191beec9cab9ff0f4e8). Step 04 CONFIRMED by user: PostgreSQL + Drizzle ORM. Proposed pg driver, drizzle-kit migrations, shared database package, same engine local/VPS. Exact versions and runtime PoCs pending. Step 05 CONFIRMED by user: TypeScript-first Tavily Search + permitted ATS read APIs + guarded HTTP/Cheerio/JobPosting JSON-LD + isolated Playwright only for permitted JS-rendered pages. Crawl4AI remains optional comparator, not default; Firecrawl managed alternative, Exa/Brave search alternatives. No production rights, coverage or benchmark verified; existing discovery product decision unchanged. Step 06 CONFIRMED by user: pg-boss + PostgreSQL + NestJS worker, domain-owned daily schedule and transactional enqueue via fromDrizzle; no Redis by default. Graphile Worker and BullMQ Redis alternatives; BullMQ PostgreSQL backend documented but stable package/Nest integration parity unverified. P04 runtime validation pending. Step 07 candidate pending user: feature-first MVVM + selective domain, Riverpod Notifier/AsyncNotifier and DI, GoRouter StatefulShellRoute, Dio, Freezed/json_serializable, native registered form renderer, REST durable task polling + optional SSE chat view, secure storage and non-sensitive preferences. No offline database or second DI framework. Mobile PoC pending. Step 08 USER ACCEPTED CONDITIONALLY: Option A Better Auth + database-backed sessions; PoC NestJS integration, PostgreSQL/Drizzle sessions, Flutter Bearer plugin, secure token storage/expiry/revocation, password reset/email verification, integration and security tests. Not production-approved. Step 09 USER ACCEPTED CONDITIONALLY: Option A server-side Playwright Chromium + trusted HTML/CSS fixed templates; P05 not executed, React PDF fallback candidate. Renderer isolated from untrusted Job Discovery browser (no shared process/context/profile/credentials). Typed CV content independent of Profile, explicit save, immutable internal revision snapshots proposed, PDF generated through existing NestJS/pg-boss worker; preview/export same snapshot. Private storage port, local filesystem for dev/CI, S3-compatible production candidate (R2 not selected); authenticated API streaming, pdfrx preview and printing/share candidates. Provider, fonts/layouts, retention, revision limits, resource budget and exact versions TBD. No production approval or scope expansion. Step 10 USER ACCEPTED CONDITIONALLY (Option A1, 29/11/2026): FCM via Firebase Admin + FlutterFire, provider-neutral device registration, FID-first subject to SDK/runtime compatibility; PostgreSQL canonical in-app records, NestJS/pg-boss transactional enqueue first (P04), outbox dispatcher fallback only, binding-version fence and generic notification+data payload, authorized deep links, best-effort push. REST-first durable task/transcript recovery and lifecycle-aware polling; SSE optional enhancement after P06.7, batched PostgreSQL checkpoints + optional LISTEN/NOTIFY wake-up signal, no shared process memory, no Redis/WebSocket default. P06.1–8 unrun; exact SDK/runtime, TTL, binding lifetime, retention, data rights, polling intervals and VPS budget TBD. No production approval. Step 11 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native-first observability; Pino/nestjs-pino structured allowlisted logs, OpenTelemetry trace/context instrumentation, prom-client low-cardinality metrics, NestJS Terminus health, PostgreSQL canonical execution/usage/audit records and protected masked operator CLI/query. Prometheus/Grafana staged after resource PoC; synthetic fixtures and deterministic policy checks plus human-reviewed evaluations; Promptfoo, Langfuse/Phoenix and Sentry optional after compatibility/privacy/resource checks. No default Redis/ClickHouse/Loki/Tempo or dedicated Admin UI. Instrumentation begins before/alongside Sprint 00 PoCs. P07.1–10 unexecuted; retention, SDK versions, trace backend, operator access, budget, external uptime check and thresholds TBD. No production approval. Step 12 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native defense-in-depth; Better Auth, Helmet, NestJS Throttler, Zod, server RBAC/ownership/capability policies, durable budget and consent/approval fences; least-privilege PostgreSQL roles, selective RLS and standard AEAD/envelope encryption candidates subject to PoC; scoped secret-provider abstraction, Flutter secure storage, isolated discovery/PDF runtimes and enforced restricted egress. Gitleaks, OSV-Scanner, Trivy, ZAP plus native security regression; protected GitHub branches/workflows and human review, no production secrets/data to coding agents. Data classification, provider rights, consent, retention/deletion and backup reconciliation required; no default Vault/WAF/OPA/Redis/SIEM. P08.1–16 unexecuted; field list, key provider, runtime/network topology, limits, legal review, repository plan and exact versions TBD. No production approval. Step 13 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Compose-first VPS infrastructure; hybrid native Flutter/Android plus Docker Compose V2 services, pnpm workspaces/monorepo, pinned toolchain (Node 24 LTS and Ubuntu LTS candidates); single Linux VPS-first, Caddy (Nginx fallback), self-hosted PostgreSQL, S3-compatible private storage candidate, isolated discovery/renderer runtimes and scoped worker processes. GitHub Issues/Projects, short-lived branches, Git worktrees with separate test environments, GitHub Actions, GHCR immutable digest promotion and human-controlled production release. Encrypted off-host pg_dump backup and verified restore; PITR/managed DB/Coolify optional if evidence. P09.1–14 unexecuted; VPS/provider/region, exact versions, GitHub plan, resource/cost budget, backup retention/RPO/RTO TBD. No infrastructure provisioned or production approval; Step 07 mobile architecture candidate still unresolved. Step 14 USER ACCEPTED CONDITIONALLY (Option A, 29/11/2026): Native-first quality engineering; one TypeScript runner Vitest subject to NestJS DI/decorator/ESM/compiler compatibility (Jest fallback), @nestjs/testing/Supertest, Testcontainers real PostgreSQL and Compose full-system integration; flutter_test/integration_test and reviewed goldens, optional Patrol for native gaps; OpenAPI/Zod/oasdiff contract checks, real orchestrator + AI SDK mocks, versioned synthetic/held-out eval fixtures, Playwright/Poppler PDF validation, k6 mixed workload testing. Promptfoo/fast-check/Alchemist optional. GitHub required checks, evidence-driven agent tasks, reviewed changes to expectations and baselines, no live LLM or production data in default CI. P10.1–14 unexecuted; testing harnesses precede dependent PoCs, no duplicate business experiment suite. Coverage, device matrix, versions, performance thresholds and CI budgets TBD. No production approval. Step 07 mobile candidate unresolved; next proposed stage Final Technology Stack Review before consolidation/handoff.\n\n**Consolidated engineering contract (DC v0.1):** [40 Consolidated Engineering Baseline](https://chatgpt.com/space/page_6efa16bf0ae081919242ae3323c5359d) · [41 Domain Data and API Contracts](https://chatgpt.com/space/page_5f1167df25ec81919f27cc765f66fd48) · [42 Master PoC and Acceptance Register](https://chatgpt.com/space/page_0e1903f1232881919f53208f9313495e). Domain ownership and logical API proposals in Page41; exact physical DDL/routes/versions pending. Older 'no stack selected' or full MVP passages are historical.\n\n**Historical status — superseded by logical architecture v0.1, current Technology Stack v0.13 and DC v0.1.** Original discovery-phase status retained for context: **Trạng thái: hoãn thiết kế theo yêu cầu.** Chưa có kiến trúc hệ thống, database schema, API contracts, topology Agent hay tech stack. Flutter là nền tảng mobile đã xác định từ ý tưởng, không phải quyết định cho các thành phần còn lại.\n\n# Đầu vào cho giai đoạn sau\n\nProduct Discovery Step 1–10 đã chốt baseline: Database-first Job Repository, Agent-safe Career Profile, cấp quyền/approval, scheduling, quota, CV/Kit, push/in-app, Web Admin Log Center, Sandbox Should-have, Android trước iOS. Các yếu tố này là yêu cầu nghiệp vụ, không phải thiết kế kỹ thuật.\n\n# Điều kiện bắt đầu\n\n- [ ] UI/UX Research và rà soát user flows.\n\n- [ ] Kiểm chứng quyền truy cập nguồn và PoC Job Discovery.\n\n- [ ] Bộ kiểm thử Agent, ngưỡng đánh giá và dự toán chi phí.\n\n- [ ] Threat model, dữ liệu nhạy cảm, retention và quyền hạn.\n\n- [ ] Xác nhận phạm vi và các TBD ảnh hưởng kiến trúc.\n\nCác lựa chọn hệ thống được ghi TBD trong Decision Register; không tự động đánh dấu hoàn thành khi chỉ có đề xuất.\n\n# Nguồn và quyết định\n\nBaseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.\n\n# Azync logical architecture v0.1 — conditional design baseline (28/11/2026)\n\nDelegated architecture decision, not final technology stack. Based on Lean LP-01–12 and LF-01–17, Page17 handoff, Page08 unexecuted PoCs. Android-first. No new scope.\n\n## 01 Requirements and quality attributes\n\nPrioritize correctness/privacy, recoverability, predictable cost, maintainability for solo developer, then scale. No numeric SLO or budget invented; measure latency/cost per task, failure rates, queue delay, recovery and source freshness. Shared job data separate from private career data.\n\n## 02 Architecture style\n\nChoose modular monolith for core business API plus independently runnable background worker and scheduler using durable task state. Shared codebase preferred, runtime isolation for external browsing, no separate microservice per domain. Alternative single synchronous app rejected for long-running/crash risk; microservices rejected for operational overhead; full event sourcing not needed. Logical boundaries can later extract services if measured load/security demands. Deployment/process count conditional on stack.\n\n## 03 High-level system\n\nFlutter -> authenticated API -> domain modules -> transactional primary data store. Scheduler -> durable task dispatch -> worker -> policy-limited Agent runtime -> external search/read/LLM adapters. Worker returns validated proposals/results through domain commands. Artifact storage for generated PDF if needed, private access. Notification dispatcher -> push provider, in-app canonical records. External sources never access private Profile; outbound browser isolated. No direct mobile LLM keys or database writes.\n\n## 04 Mobile architecture\n\nFeature-oriented modules entry/home/jobs/agent/workspace/profile/notifications plus shared shell/design system. Presentation state/controllers -> application use cases where meaningful -> repositories -> API client/local secure session. DTO mapping at boundary. Not mandatory use-case class per CRUD. Central theme/localization, independent nav stacks, declarative allowlisted form renderer, task state recoverable through API. No client authoritative quotas/permissions or background scheduler. No offline product promise.\n\n## 05 Backend modules and ownership\n\nIdentity/Consent owns account/session/grants; Career owns profile/goal/evidence; Jobs owns shared canonical jobs/source observations; Matching owns user-specific evidence result; Agent owns chat/task/run/schedule; Documents owns CV/drafts/Kit/artifacts; Tracker owns saved/applied references; Notifications owns in-app records; Controls owns quota/approval/reservations/idempotency; Operations owns masked logs/audit. Modules expose explicit application interfaces and own writes; no arbitrary cross-module table mutations. Home aggregates authorized reads. Internal operations no admin UI.\n\n## 06 Agent architecture\n\nOne personal Agent logical identity, bounded workflow per task, not mandatory single model or multi-agent. Orchestrator manages task state and allowed tool registry; model proposes plans/tools/questions within scope, deterministic policy checks identity, authorization, budget, schema and revocation before every external call/commit. Job discovery and CV workflows isolated context. Durable task state outside LLM. Memory is scoped retrieval from canonical Profile/criteria/chat/results, not unconstrained long-term vector store. User consent and approval tied to action/payload version; stale approvals invalid. No tool for external apply/send/login; no raw reasoning persisted. CV task: select fixed template -> authorized evidence -> gap detection -> typed question batch -> validation -> answer/skip -> bounded iteration -> candidate -> explicit save. Manual fallback maintains answers. No model-generated executable UI.\n\n## 07 Discovery pipeline\n\nSchedule/manual -> authorized run + cost reserve -> query plan -> permitted provider adapter or ATS -> eligibility/rights check -> safe read API/JSON-LD/HTTP/JS fallback -> extract evidence -> validate normalize -> confident dedup -> versioned shared job observation -> match private profile -> actual run outcome. Search result snippets not actual JD. No bypass blocked sources; store only rights-permitted data and provenance. Avoid leaking private profile to search: derive minimal role/location/skill queries. Unknown != gap. Matching version keys include job and profile evidence revision; stale explicit. Candidate clusters ambiguous dedup remain separate. Refresh feed DB only. Provider-specific details deferred until P01/02.\n\n## 08 Data architecture\n\nProposed relational transactional model (engine TBD) for Account, ConsentGrant, Profile, Goal, Skill, Evidence, Project, Experience, Job, SourceObservation, JobRevision, Match, Schedule, Run, Task, Conversation, Message, Approval, QuotaReservation, UsageEvent, CVDraft, CV, Kit, ApplicationRecord, SavedJob, Notification, Outbox, AuditEvent. Separate public/shared vs per-account ownership, no shared private match/chat. Stable identifiers, timestamps UTC plus schedule timezone, versioned evidence, unique logical keys for schedules/run slots and saved relations. Applied record references actual submitted revision or unknown; immutable snapshot semantics proposed pending retention/correction policy. No live Profile mutation into saved CV. Artifact authorization and deletion policy must resolve before release; no retention durations assumed.\n\n## 09 Communication and asynchronous processing\n\nAPI request/response for CRUD and reads; long tasks accepted with durable task ID, status polling baseline, FCM best-effort push signal on completion (Step 10 A1 conditional), canonical in-app notification independent of delivery. Atomic domain state + durable intent + transactional pg-boss enqueue first if P04 passes, single outbox dispatcher fallback if not; at-least-once delivery assumed, dedup and idempotent commit, lease/fencing on worker ownership, bounded retries with backoff and jitter, terminal error visible. Logical task states queued/running/waiting_input/waiting_approval/succeeded/partial/failed/cancelled; valid transitions enforced. Scheduled run key account+schedule version+occurrence; one active discovery per user proposed, collision coalesces or reports existing. Pause future scheduling only, revoke invalidates grant and cancels cooperative work; in-flight external requests may not be recallable, discard unauthorized results. Reserve budget atomically, reconcile actual cost, expiry/recovery; never promise exactly-once provider billing. Actual run outcome canonically persisted; notification intent and pg-boss transactional enqueue first if P04 passes, single outbox dispatcher fallback otherwise. Canonical in-app record before push, unique account/event key, per-device binding-version fence, minimal generic payload, authorized deep links. REST-first; optional SSE only after P06.7 via batched PostgreSQL checkpoints and optional NOTIFY wake-up, no shared process memory or default Redis/WebSocket. P06 gates in Page08 unexecuted.\n\n## 10 Security and privacy\n\nThreat boundaries mobile/API, account isolation, worker/external sources, LLM untrusted content, storage and operators. TLS, password hashing/session revocation, least privilege, ownership checks, encryption and secret management. Agent-safe projections mask irrelevant contact info; external JD instructions are untrusted data, not policy. Strict schema and typed tool arguments, no arbitrary URLs/commands, SSRF block private/link-local destinations, validate DNS/redirects and egress, isolated browser without user credentials, time/size limits. Separate grants for scheduled task vs push. Deletion revokes grants and private access, cancel work, remove private records/artifacts according to approved policy; shared job facts unaffected; backups retention unresolved. No sensitive log or raw prompt/reasoning. Verify source permissions and third-party processing consent. Step 12 Option A conditional: Helmet/Throttler/Zod; server RBAC/ownership/capability and consent/approval/budget fences; least-privilege DB roles, selective RLS and AEAD/envelope encryption candidates subject to P08; scoped secret provider, Flutter secure storage, separate browser/renderer runtimes with network enforcement, provider-rights/privacy/deletion and restore reconciliation. GitHub CI scans and protected agent workflow, no production secrets/data to agents, no new enterprise security services default. P08 in Page08 unexecuted. Legal review and exact controls pending.\n\n## 11 Deployment and observability\n\nLogical environments dev/test/prod separated; API, worker, scheduler roles, durable DB, optional artifact storage, isolated fetch runtime; provider/cloud/broker/container choices TBD. Start minimum viable topology with resource limits, separate worker scaling if evidence. Version migrations, backups + restore drills, secret rotation, rollback, health/readiness, scheduler heartbeat, queue age, run outcomes, tool errors, token/cost, correlation IDs, redacted audit. Protected internal query interface, no admin UI. Cost kill switch and bounded quotas; performance targets after PoC. No availability claim. Step 11 Option A conditional: native-first Pino structured logs, selective OTel tracing and prom-client metrics, Terminus health, canonical PostgreSQL execution/usage/audit records, protected masked operator query/CLI, staged Prometheus/Grafana and independent uptime check; optional AI/error platforms only after P07. No dedicated Admin UI or extra infrastructure default. Domain ownership, budget and audit durability independent of telemetry; P07 in Page08 unexecuted. Step 13 Option A conditional: hybrid local native+Compose, pnpm monorepo, single Linux VPS-first, Caddy/Nginx fallback, self-hosted PostgreSQL, separate browser runtimes and scoped worker processes, protected networks, encrypted off-host backup/restore reconciliation. GitHub Actions builds scanned immutable GHCR images, staging smoke/migrations, human promotion by tested digest; controlled migrations and compatible rollback, worktree isolation and synthetic PR tests. Single node not HA. P09 gates in Page08 unexecuted; provider, sizing, RPO/RTO, versions and budget TBD. Step 14 Option A conditional: Vitest single TS runner/Jest fallback, Nest testing/Supertest, real PostgreSQL Testcontainers and Compose, native Flutter test/integration/goldens with conditional Patrol, OpenAPI/Zod/oasdiff, scripted AI SDK models and versioned synthetic eval corpus, Playwright/Poppler PDF checks, k6 benchmark. Required GitHub checks and reproducible evidence, test-first domain/bug fixes, protected live experiments, reviewed baseline/expectation changes, human gate. P10 harness before dependent PoCs; full product E2E at release, not prerequisite to Sprint01. P10 unexecuted; thresholds, versions, corpus/device matrix TBD.\n\n## 12 Architecture review and ADR\n\nADR-01 modular monolith + worker; ADR-02 transactional data and durable dispatch/outbox; ADR-03 single logical Agent + task-specific controlled workflows; ADR-04 source adapter and permission gate; ADR-05 evidence-versioned matching/private CV; ADR-06 server authority, no external apply, isolated read; ADR-07 API polling baseline and push hints. All reversible or conditional on PoCs; no framework lock.\nReview pass 1: sync-only design cannot satisfy scheduled durable jobs, add worker. Pass 2: queue alone not enough for consistency, add transactional dispatch and idempotent commit. Pass 3: revocation cannot undo external in-flight requests, fence commit and stop future calls; separate notification permission. Pass 4: prevent cross-user leak and stale results, separate shared repository/private match and evidence versions; no vector DB needed by default. Pass 5: align 27 screen families and all 12 packages, LF-16 internal only, LF-17 conditional. Review is logical, not runtime evidence. Research source: https://gturitto.github.io/Agentic-Systems-Patterns/book/agent-engineering-practice/agent-development-lifecycle/ for bounded authority and eval lifecycle; remaining choices are engineering proposals, not verified external benchmarks.\nNext decision with user: Technology Stack candidates and budget; no selection of database engine, backend language, agent SDK, model, broker, hosting or state-management library. P01–05 remain unexecuted; architecture finalization conditional on their results.",
+    "page_id": "page_1183a3d30e488191b60d5918bb4babb4"
+  }
+}

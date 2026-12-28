@@ -1,3 +1,8 @@
+import {
+  DateRangeAnswerSchema,
+  FORM_FIELD_TYPES,
+  IsoCalendarDateSchema,
+} from '@azync/contracts';
 import { SafeAppError, redactSensitiveValue } from '@azync/security';
 import { z } from 'zod';
 import type {
@@ -7,21 +12,12 @@ import type {
   StructuredOutputSpec,
 } from './types.js';
 
-const REGISTERED_FORM_FIELD_TYPES = [
-  'text',
-  'textarea',
-  'select',
-  'multiselect',
-  'boolean',
-  'number',
-] as const;
-
 const EXECUTABLE_HTML_PATTERN = /<\s*(?:script|iframe|object|embed|svg|style)\b|on[a-z]+\s*=|javascript:/i;
 
 const dynamicFormFieldSchema = z
   .object({
     fieldId: z.string().min(1).max(64).regex(/^[a-zA-Z0-9_.-]+$/),
-    type: z.enum(REGISTERED_FORM_FIELD_TYPES),
+    type: z.enum(FORM_FIELD_TYPES),
     label: z.string().min(1).max(200),
     required: z.boolean(),
     options: z.array(z.string().min(1).max(120)).min(1).max(50).optional(),
@@ -246,6 +242,30 @@ function validateSingleFieldAnswer(field: DynamicFormField, value: unknown): unk
         throw new SafeAppError('VALIDATION_FAILED', `Field ${field.fieldId} exceeds maximum`);
       }
       return value;
+    }
+    case 'date': {
+      if (typeof value !== 'string') {
+        throw new SafeAppError('VALIDATION_FAILED', `Field ${field.fieldId} expects a YYYY-MM-DD date string`);
+      }
+      if (containsExecutableMarkup(value)) {
+        throw new SafeAppError('VALIDATION_FAILED', `Field ${field.fieldId} contains forbidden markup`);
+      }
+      const parsed = IsoCalendarDateSchema.safeParse(value);
+      if (!parsed.success) {
+        throw new SafeAppError('VALIDATION_FAILED', `Field ${field.fieldId} is not a valid Gregorian YYYY-MM-DD date`);
+      }
+      return parsed.data;
+    }
+    case 'date_range': {
+      const serialized = typeof value === 'string' ? value : JSON.stringify(value) ?? '';
+      if (containsExecutableMarkup(serialized)) {
+        throw new SafeAppError('VALIDATION_FAILED', `Field ${field.fieldId} contains forbidden markup`);
+      }
+      const parsed = DateRangeAnswerSchema.safeParse(value);
+      if (!parsed.success) {
+        throw new SafeAppError('VALIDATION_FAILED', `Field ${field.fieldId} must be a valid { start, end? } date range`);
+      }
+      return parsed.data;
     }
   }
 }

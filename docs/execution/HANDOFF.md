@@ -1,5 +1,116 @@
 # Active Agent Handoff
 
+## `DEV-MUMU` Owner Emulator Selection & Doc Sync (`2026-12-28T08:15+07:00`, Asia/Saigon)
+
+1. **Selected Windows Android Device:** Owner locked **MuMu Player 12** (`"tôi chốt dùng mumu player nhé"`, `MuMuPlayer 6.8.24.0` at `D:\MuMuPlayerGlobal`, Android 15 / API 35, `x86_64`, `SM-A5560`) as the active local Windows Android development/test device for future sessions, superseding BlueStacks 5 `Pie64` and MEmu Player (`9.5.9.0`, `API 28`).
+2. **Synchronized canonical docs:** `README.md`, `SETUP.md` (`#selected-windows-android-device-mumu-player-12`, preserving `#selected-windows-android-device-bluestacks-5` & `#selected-windows-android-device-ldplayer-9` anchors), `docs/decisions/OPEN_DECISIONS.md`, `docs/architecture/BASELINE.md`, `docs/design/{DESIGN_HANDOFF,ACCESSIBILITY_AND_LOCALIZATION}.md`, `docs/engineering/SWARM_PLAYBOOK.md`, `docs/operations/INFRA.md`, `docs/testing/{QUALITY,ACCEPTANCE}.md`, and `docs/execution/{CURRENT_TASK,PROJECT_STATUS,HANDOFF,BLOCKERS}.md` (`0` code/dependency changes; `tools/bluestacks-dev.mjs` untouched and works via `--device 127.0.0.1:16384` or warm `127.0.0.1:5555`).
+3. **Verified checks on MuMu (`127.0.0.1:16384`):** Docker Desktop `29.9.3` / WSL 2 (`HypervisorPresent=True`) intact, `Public` Windows Firewall enabled, strictly loopback listeners (`127.0.0.1:{16384,7555,5555}`), `pnpm mobile:bs:ensure` (`127.0.0.1:16384` + `127.0.0.1:5555`), `pnpm mobile:bs:smoke -- --device 127.0.0.1:16384` (`0` crashes), `pnpm mobile:bs:test -- --device 127.0.0.1:16384` (`1/1` PASS with `_DeniedPermissionBridge` + `_SyntheticS01Backend`; non-mocked `API 33+` `POST_NOTIFICATIONS` OS dialog & manual TalkBack remain pre-`REL-01`), plus operational rule to run one emulator at a time and reset `adb kill-server` -> `adb start-server` (`D:\Android\Sdk\platform-tools\adb.exe` on `5037`) if switching emulators.
+4. **Exact next action:** Owner reviews [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md) and Sprint 01 changes + doc sync on `feat/s01-space-remediation`, authorizes push/PR merge to `main`, and approves Sprint 02 entry (`Career Profile and Jobs DB feed`). Future sessions should test mobile changes against MuMu Player 12 (`--device 127.0.0.1:16384` or warm `127.0.0.1:5555`).
+
+---
+
+## `S01-04` & All Sprint 01 Deliverables Complete (`REVIEW` / Ready for Owner Exit Review) — 2026-12-27T15:38+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:** **`S01-04`** (Wave `01.3` atop `336deba` on `feat/s01-space-remediation`): **Phases 1–8 complete (`Status: REVIEW`, cold-context `verifier-9` Round 3 `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings after closing `IR-S01-04-01`..`IR-S01-04-04`)**. All Sprint 01 tasks (`S01-01`, `S01-02`, `S01-05` + `S01-05.2`, `S01-03`, `S01-04`) are now in **`REVIEW`** awaiting Phase 9 human owner signoff on [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md).
+2. **Scoped changes & invariants:** `tests/integration/s01-04-e2e-entry-onboarding-lifecycle.spec.ts`, `tools/bluestacks-dev.mjs`, `tests/unit/bluestacks-dev.spec.ts`, `SETUP.md`, `apps/mobile/lib/features/shell/azync_shell_scaffold.dart` (coordinator-approved `IR-S01-04-04` bottom-nav font/spacing fix keeping `nav_agent_orb` + Robot Mascot intact at `360–393dp @ 1.0x`), `apps/mobile/test/s01_04_lv20_a11y_responsive_test.dart`, `apps/mobile/test/goldens/{s01_04_entry_brand_golden_test.dart,e01_*,e03_*,h01_*,today_shell_*}`, `apps/mobile/integration_test/app_test.dart`, `docs/sprints/sprint-01/*`, `docs/testing/{ACCEPTANCE,QUALITY}.md`, `docs/execution/*`, and `poc-results/S01-04/{report,agy-review,agent-review,pr-summary,logs/memu-s01-verification-redacted.txt}`. `0` new npm/Dart deps, `0` backend API/DB schema edits, `paidProviderCalls: 0`, `0` leftover Docker containers, `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
+3. **Exact next action:** Owner reviews [EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md) and Sprint 01 changes on `feat/s01-space-remediation`, authorizes push/PR merge to `main`, and approves Sprint 02 entry (`Career Profile and Jobs DB feed`).
+
+---
+
+## `S01-03` Mobile Auth, Onboarding & Settings Complete (`REVIEW` / Device Runs Paused) — 2026-12-26T15:05+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:** **`S01-03`** (Wave `01.2` atop `S01-05.2` commit `b3d2ad1` on `feat/s01-space-remediation`): **Phases 1–8 complete (`Status: REVIEW`, cold-context `verifier-8` Round 2 `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings after closing `IR-S01-03-01`..`IR-S01-03-05`)**. Device execution (BlueStacks 5 `Pie64`, TalkBack, physical iOS) and headless Linux Docker `flutter test` remain PAUSED per owner instruction (`2026-12-25`) and staged for `S01-04`.
+2. **Scoped changes & invariants:** `apps/mobile/` (Freezed onboarding/profile DTOs, `EpochHttpClient.patchIdempotent`, `'/profile'` -> `'/auth/sign-in'` deep-link redirect keeping `s00-16` strings intact, `AuthRepository`/`AuthController`/`OnboardingController`, `SignInScreen`/`SignUpScreen`/`RecoveryScreen`/`OnboardingFlowScreen`/`OnboardingAgentSetupScreen`/`AccountSettingsScreen`, `enableAuthGuard` router compatibility seam, `151` UTF-8 NFC keys in `app_vi.arb`, updated `main_test.dart` / `p06_notifications_recovery_test.dart` / `app_test.dart`, and comprehensive `s01_03_auth_onboarding_settings_test.dart`) + `tests/fixtures/mobile/contracts_fixtures.json` + `poc-results/S01-03/{report,agy-review,agent-review,pr-summary}.md`. `0` new npm/Dart deps, `0` backend/contracts edits, `paidProviderCalls: 0`, `0` leftover Docker containers, `p10_7` goldens unchanged (`0%` drift), `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
+3. **Exact next action:** Owner reviews `S01-03` (`feat/s01-space-remediation`) along with prior `S01-01`/`S01-02`/`S01-05`/`S01-05.2` changes and authorizes starting **`S01-04`** (integrated E2E PostgreSQL, dual-OS Windows/Linux goldens, and whether to re-enable BlueStacks device verification).
+
+---
+
+## `S01-05.2` Native & Adaptive Hardening Complete (`REVIEW` / Device Runs Paused) — 2026-12-26T14:15+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:** **`S01-05.2`** (Pre-`S01-03` native/adaptive polish pass on `feat/s01-space-remediation`): **Phases 1–8 complete (`Status: REVIEW`, `verifier-7` Round 2 `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings after closing `IR-1-1`..`IR-1-5`)**. Device execution (BlueStacks 5 `Pie64`, TalkBack, physical iOS/macOS) remains explicitly paused by owner instruction (`2026-12-25`).
+2. **Scoped changes & invariants:** `apps/mobile/` (`AndroidManifest.xml`, `main.dart`, `app.dart`, `app_theme.dart`, `azync_adaptive_controls.dart`, `form_registry.dart`, `azync_shell_scaffold.dart`, `app_vi.arb`, `azync_localizations.dart`, tests & Windows/Linux goldens) + `poc-results/S01-05/*`. `0` new npm/Dart deps, `0` backend/contracts edits, `paidProviderCalls: 0`, `0` leftover Docker containers, `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
+3. **Exact next action:** Owner reviews `S01-05` + `S01-05.2` + Wave 1–2 remediation (`feat/s01-space-remediation`) and authorizes resuming **Task 4 (`S01-03` -> `S01-04`)** (and re-enabling BlueStacks device verification in `S01-04`), or pushing `feat/s01-space-remediation` for PR.
+
+---
+
+## `SPACE-REMEDIATION` Waves 1–2 Complete (`REVIEW` / Ready to Resume `S01-03`) — 2026-12-25T15:46+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - **Task 0 + `S01-05` (Task 1) + Backend/Smoke Remediation (Task 2) + Cross-Stack `date`/`date_range` Forms (Task 3):** **Phases 1–8 complete (`Status: REVIEW`, `verifier-6` `INDEPENDENT_REVIEW` `PASS` with `0` unresolved findings across Wave 1 & Wave 2)**.
+   - **Next Planned Wave (`Task 4` = `S01-03` -> `S01-04`):** Awaits owner acceptance/greenlight to mount `LS-E01..E04` / `LS-P06` and switch unauthenticated deep links (`'/profile'` -> `'/auth/sign-in'`).
+2. **Branch and commit SHA:** `feat/s01-space-remediation` in `D:\azync` (unified `chore/space-rd-import` @ `371db62`, `feat/s01-01-entry-onboarding-api` @ `ef101da`, `S01-05`, Wave 1 backend `59b9eda`/`8ab535c`, and Wave 2 Task 3 local commit; `0` pushes/merges to `main`).
+3. **Working tree invariants:** `0` new external npm or `pubspec` dependencies (`package.json`/`pnpm-lock.yaml`/`pubspec.yaml` untouched), `paidProviderCalls: 0`, `0` new DB migrations, `0` leftover Docker containers, pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched.
+4. **Completed work:** Reconciled Page `14` tokens/`Body 15` typography/`64x64` `brandAccent` orb/frosted glass pill + `A11Y-08` fallback/iOS capsule vs Android indicator/`AzyncLabeledField` external labels/`<monochrome>` launcher XML + Windows/Linux goldens (`poc-results/S01-05/*`); hardened `apps/api/src/auth/mount.ts` with 7 security headers & bounded sliding-window rate limiter; added Page `41` §2 notification/device endpoints (`PUT/DELETE /devices/:installationId`, inbox/unread/read/preferences) under `FORCE RLS`; fixed `tools/smoke-built.mjs` Windows timeout (`30s` + `stderr`); added Gregorian ISO `date`/`date_range` form validation & Freezed Dart parity across `@azync/contracts`, `@azync/ai-runtime`, and `apps/mobile`.
+5. **Known caveats:** `pnpm lint` hits pre-existing `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs` outside repo code (`pnpm exec eslint scripts tools packages apps tests` passes `0`); iOS verified via `TargetPlatform.iOS` widget tests (no physical Apple hardware); BlueStacks 5 `Pie64` runtime execution & placeholder `_HomeBranchScreen` `320dp x 1.6x` check wait for `S01-03`/`S01-04`; `date`/`date_range` uses ISO `YYYY-MM-DD` keyboard inputs until OS calendar pickers are layered in later slices; in-memory API rate limiter is single-instance scoped.
+
+---
+
+## `SPACE-SYNC-AUDIT` Complete (`REVIEW` / Sprint 01 Paused) — 2026-12-25T14:26+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - **`SPACE-SYNC-AUDIT`** (`Space doc synchronization & code compliance audit`): **Phases 1–8 complete (`Status: REVIEW`, `verifier-5` `INDEPENDENT_REVIEW` `PASS` with 0 unresolved findings; pending Phase 9 owner review)**.
+   - **Sprint 01 (`S01-01` @ `ef101da`, `S01-02` @ `5b429ae`):** **PAUSED** locally per owner instruction while Space doc sync & gap audit are reviewed. `S01-05` doc sources (`Pages 12–17`) are now synced in `docs/design/*.md`, but `S01-05` mobile reconciliation remains `NOT_RUN`.
+2. **Branch and commit SHA:** `chore/space-rd-import` atop `5b429ae` in `D:\azync` (uncommitted dirty-tree checkpoint; no commit/push/merge).
+3. **Completed work:** Synchronized 18 canonical repository docs across `docs/design/`, `docs/product/`, `docs/sprints/PRODUCT_SEQUENCE.md`, `docs/architecture/`, `docs/contracts/`, `docs/security/`, `docs/operations/`, `docs/engineering/`, `docs/testing/`, `docs/poc/GATES.md`, and `docs/SOURCE_MAP.md` (`0` private Space URLs, `0` broken relative links); audited Sprint 00 + `S01-01` + `S01-02` in `poc-results/SPACE-SYNC-AUDIT/{audit-01..04,agent-review}.md`.
+4. **Pending decisions:** Owner reviews synced docs & prioritized code gap findings (`S01-05` mobile tokens/glass pill/64dp brand orb/external labels, `S01-03` auth/deep-link redirect, `Helmet`/`ThrottlerModule` edge hardening, `S01-01` `smoke-built.mjs` Windows timeout) and authorizes next action (commit/push `chore/space-rd-import`, run `S01-05`, or resume `S01-01`/`S01-02` PRs).
+
+---
+
+## `SPACE-RD-IMPORT` Round 1 Remediation Complete (`REVIEW` / Pending Independent Recheck) — 2026-12-25T14:09+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - **`SPACE-RD-IMPORT`** (`Owner-requested Space archive intake`): **Phases 3–5, 7 & explicit dirty-tree Phase 8 handoff complete (`Status: REVIEW`, `IR-SPACE-01` & `IR-SPACE-02` remediated; pending receiving agent recheck and Phase 9 owner acceptance)**.
+   - **`S01-05` note:** Verbatim Space Pages `12–17` are now available locally in `docs/sources/ai-career-agent-research-development/pages/`, but `S01-05` runtime/mobile reconciliation remains **`NOT_RUN`** and unaccepted. Original owner approvals (`OPEN_DECISIONS.md`, `BASELINE.md`, `Option C` Logo System `v1.2`, accepted Sprint 00/01 deliverables) remain current.
+2. **Branch and commit SHA:** `chore/space-rd-import` in `D:\azync` atop `5b429ae` (`feat/s01-02-design-system-shell`), uncommitted scoped working tree (explicit dirty-tree handoff permitted; no commit/push/merge performed).
+3. **Working tree and clean scope:**
+   - Scoped changes: `docs/sources/ai-career-agent-research-development/{README.md,inventory.json,verify_archive.py,pages/*.md,raw/*,assets/*}`, `docs/SOURCE_MAP.md`, `docs/execution/{CURRENT_TASK.md,PROJECT_STATUS.md,HANDOFF.md,BLOCKERS.md}`, and `poc-results/SPACE-RD-IMPORT/{agy-review.md,report.md,pr-summary.md}` (`agent-review.md` owned by receiving agent, untouched by `agy`).
+   - Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched; `0` product/mobile/dependency changes; `paidProviderCalls: 0`.
+4. **Completed work:** Organized `44` offline-readable Markdown pages (remote hyperlinks converted to label text, internal Space links rewritten to local `.md`, `agent-symbol-approved.png` embedded locally, `wireframe-v1.html` and `wireframe-v2.1.html` linked locally with `0` external deps), incorporated `raw/browser-file-inventory.json` and the 4th historical asset (`assets/wireframe-visual-review-previous.html`) into `inventory.json`, `README.md`, `verify_archive.py`, `docs/SOURCE_MAP.md`, `docs/execution/*`, and `poc-results/SPACE-RD-IMPORT/{agy-review.md,report.md,pr-summary.md}`, and added `verify_archive.py --self-test` covering missing/altered/extra asset and missing readable page failure cases in temporary copies.
+5. **Remaining work:** Receiving agent rechecks `IR-SPACE-01` & `IR-SPACE-02` in `poc-results/SPACE-RD-IMPORT/agent-review.md`, followed by Phase 9 owner acceptance.
+6. **Actual check results:** `python docs/sources/ai-career-agent-research-development/verify_archive.py` (`EXIT 0`), `python docs/sources/ai-career-agent-research-development/verify_archive.py --self-test` (`EXIT 0`), `python tools/validate_handoff.py` (`EXIT 0`), `git diff --check` (`EXIT 0`).
+7. **Evidence file paths:** [agy-review.md](../../poc-results/SPACE-RD-IMPORT/agy-review.md), [report.md](../../poc-results/SPACE-RD-IMPORT/report.md), [pr-summary.md](../../poc-results/SPACE-RD-IMPORT/pr-summary.md), [README.md](../sources/ai-career-agent-research-development/README.md), [inventory.json](../sources/ai-career-agent-research-development/inventory.json), [verify_archive.py](../sources/ai-career-agent-research-development/verify_archive.py).
+8. **Known coverage boundary:** Current accessible Space and Page file inventory is complete (`44` Pages, `4` files: page 22 = `1` PNG, page 38 = `1` HTML, page 39 = `2` HTMLs, other `41` = `0`); deleted files, version history, account-wide Library, and conversation-only files are outside this snapshot; `44` current comment reads returned empty thread lists. *(Historical note: the initial connector pass saw a browser sign-in redirect before owner login unlocked the 44-page `Files` inspection.)*
+9. **Pending decisions:** Independent recheck (`INDEPENDENT_REVIEW`), owner acceptance of `SPACE-RD-IMPORT`, and separate future scheduling of `S01-05` mobile reconciliation.
+10. **Exact next action:** Receiving agent rechecks `IR-SPACE-01` & `IR-SPACE-02` on `chore/space-rd-import` (`verify_archive.py`, `verify_archive.py --self-test`, `validate_handoff.py`, `git diff --check`, and `poc-results/SPACE-RD-IMPORT/*`) and updates `poc-results/SPACE-RD-IMPORT/agent-review.md`.
+
+- **Review Status:**
+  - `SELF_REVIEW:` `COMPLETE` (`Gemini Hydrogen (Medium)` in [agy-review.md](../../poc-results/SPACE-RD-IMPORT/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` `PENDING_RECHECK` (assigned to receiving agent after `IR-SPACE-01` & `IR-SPACE-02` remediation).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
+## Sprint 01 Wave `01.1` (`S01-01` & `S01-02`) Phases 1–8 Complete (`REVIEW`) + `S01-05` Planned — 2026-12-23T11:52+07:00 (Asia/Saigon)
+
+1. **Current task IDs and lifecycle phase:**
+   - **`S01-01`** (`Backend entry, session and progressive onboarding API`, Wave `01.1`): **Phases 1–8 complete (`Status: REVIEW`, Round 2 `INDEPENDENT_REVIEW` approved in `poc-results/S01-01/agent-review.md` on `feat/s01-01-entry-onboarding-api`)**.
+   - **`S01-02`** (`Modern Intelligence design system, Option C brand widgets, Android/iOS adaptive seams and 5-tab root shell`, Wave `01.1`): **Phases 1–8 complete (`Status: REVIEW`, Round 2 `INDEPENDENT_REVIEW` approved in [S01-02/agent-review.md](../../poc-results/S01-02/agent-review.md))**.
+   - **`S01-05`** (`Space design authority ingestion (Pages 12–17) and Android/iOS adaptive reconciliation`, Wave `01.S`): **`BLOCKED`** event-triggered milestone added to Sprint 01 plan/backlog/DAG (activates when owner sends Space Pages `12–17`; carries forward into Sprint `02–07` if unavailable before Sprint 01 close).
+2. **Branch and commit SHA:**
+   - `feat/s01-01-entry-onboarding-api` @ `ef101da` (code verified at `dcfd116` + `agent-review.md` checkpoint `ef101da`, branched from `main` @ `4b215c7`; `0` shared files with `S01-02`).
+   - `feat/s01-02-design-system-shell` in `D:\azync` (branched from `main` @ `4b215c7`, local Phase 8 commit).
+3. **Working tree and clean scope:**
+   - `feat/s01-01-entry-onboarding-api` contains only `S01-01` scoped changes (`packages/{contracts,database}`, `apps/api/src`, `tests/`, `poc-results/S01-01/`).
+   - `feat/s01-02-design-system-shell` contains `S01-02` scoped mobile UI (`apps/mobile/`), `poc-results/S01-02/`, Sprint 01 `S01-05` plan updates (`docs/sprints/`, `docs/superpowers/plans/`), and `docs/execution/`.
+   - Pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched; `0` new external npm/Dart deps; `paidProviderCalls: 0`.
+4. **Completed work:**
+   - Executed Wave `01.1` in parallel via `/swarm` (`s01-01-worker`, `s01-02-worker`, cold-context `verifier-4`, `monitor-4`), closed all Round 1 findings (`IR-S01-01-01..04` and `IR-S01-02-01..06`), landed `feat/s01-01-entry-onboarding-api`, shut down swarm cleanly, and reconciled Sprint 01 execution docs (`S01-05` event-triggered wave included).
+5. **Remaining work:** Owner push/PR authorization for `feat/s01-01-entry-onboarding-api` and `feat/s01-02-design-system-shell`, CI run + owner merge & acceptance, then Wave `01.2` **`S01-03`** (and **`S01-05`** whenever Space Pages `12–17` arrive).
+6. **Actual check results:**
+   - **`S01-01` (`verifier-4` `#242`):** `pnpm check:ts`, `pnpm exec eslint scripts tools packages apps tests`, root unit `17/17` (`67/67`), security `16/16` (`66/66`, `22` RLS tables), Testcontainers `postgres:18.7` integration `3/3` (`10/10`: `s01-01` `2/2`, `s00-15` `3/3` without extra CLI `--testTimeout`, `s00-11` `5/5`), `0` leftover containers. *(Known caveat: `tools/smoke-built.mjs` `15000ms` timeout can flake cold on Windows `C:` worktree; direct `apps/worker/dist/main.js` exited `0`.)*
+   - **`S01-02` + Docs (post-final edit in `D:\azync`):** `node tools/check-flutter-version.mjs` (`3.47.7`), `flutter analyze` (`0`), `pnpm mobile:test` Windows (`47/47`, goldens match without `--update-goldens`), Linux Docker `ghcr.io/gmeligio/flutter-android:3.47.7` `flutter test` (`47/47` without `--update-goldens`, `0` containers), `vitest run tests/unit/s00-16-observability-acceptance.spec.ts` (`6/6`), `python tools/validate_handoff.py` (`PASS`), `pnpm poc:validate` (`PASS`), Sprint 01 5-task DAG & link validation (`PASS`), `git diff --check` (`0`).
+7. **Evidence file paths:** `poc-results/S01-01/{agent-review.md,report.md}` (on `feat/s01-01-entry-onboarding-api`), [S01-02/agent-review.md](../../poc-results/S01-02/agent-review.md), [S01-02/report.md](../../poc-results/S01-02/report.md), [S01-05.md](../sprints/sprint-01/tasks/S01-05.md), [BACKLOG.md](../sprints/sprint-01/BACKLOG.md).
+8. **Known blockers:** `S01-05` is `BLOCKED` waiting for owner Space Pages `12–17` export (does not block `S01-01`–`S01-04`).
+9. **Pending decisions:** Owner authorization to push `feat/s01-01-entry-onboarding-api` and `feat/s01-02-design-system-shell` & open PRs, followed by Phase 9 acceptance of `S01-01` & `S01-02` (`REL-01` gates remain downstream).
+10. **Exact next action:** Owner authorizes pushing both Wave `01.1` branches (`feat/s01-01-entry-onboarding-api` and `feat/s01-02-design-system-shell`) for CI + merge review, unlocking Wave `01.2` **`S01-03`**.
+
+- **Review Status:**
+  - `SELF_REVIEW:` `COMPLETE` (`poc-results/S01-01/agy-review.md` on `feat/s01-01-entry-onboarding-api`, [S01-02/agy-review.md](../../poc-results/S01-02/agy-review.md)).
+  - `INDEPENDENT_REVIEW:` **`APPROVED FOR PHASE 8 LOCAL CHECKPOINT`** (`verifier-4`, cold-context Round 2 in `poc-results/S01-01/agent-review.md` & [S01-02/agent-review.md](../../poc-results/S01-02/agent-review.md)).
+  - `OWNER_ACCEPTANCE:` `PENDING`.
+
+---
+
 ## Official Brand & Logo System (`v1.2` Option C) + Sprint 01 Master Plan Checkpointed — 2026-12-17T14:12+07:00 (Asia/Saigon)
 
 1. **Current task IDs and lifecycle phase:**

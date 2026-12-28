@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "page_id": "page_a0ddda599b84819191d8671e98170bc2",
+    "layout": "document",
+    "symbol": null,
+    "title": "01 Product Vision",
+    "preview": "**CURRENT direction — Lean v2.0:** AI job discovery qua Provider-independent discovery + đọc trang được phép, Adaptive AI CV Builder (template selection, context-aware dynamic forms), Application Kit theo JD; human applies. [36 Lean MVP Sco",
+    "creator_account_user_id": "user-8GGr5mL5GLXjh6frwVyEShpi",
+    "owner_workspace_id": null,
+    "parent": {
+      "page_id": "page_6b0562e758588191802d9e6f7a8c4194",
+      "title": "AI Career Agent Research & Development"
+    },
+    "drive_scope": "space",
+    "drive_space_id": "page_space_a53c81844de0819187cd01bd73ab8561",
+    "library_container_id": "fde3_cGFnZV9hMGRkZGE1OTliODQ4MTkxOTFkODY3MWU5ODE3MGJjMg_0c7b06eac47081918e9f8375773d568e",
+    "file_upload_page_id": "page_a0ddda599b84819191d8671e98170bc2",
+    "position": 0,
+    "created_at": "2026-11-24T10:12:48.267609Z",
+    "updated_at": "2026-11-27T14:31:54.629332Z",
+    "deleted_at": null,
+    "current_sequence": 6,
+    "projection_through_sequence": 6,
+    "access": {
+      "can_read": true,
+      "can_comment": true,
+      "can_write": true,
+      "can_share": true,
+      "can_delete": true,
+      "sources": [
+        "library"
+      ]
+    },
+    "url": "https://chatgpt.com/space/page_a0ddda599b84819191d8671e98170bc2"
+  },
+  "content": {
+    "schema_version": 2,
+    "symbol": null,
+    "title": "01 Product Vision",
+    "title_hash": "ed4eaaa7b280859a8263e564eb4a13830faab8520d8d2423b1b3dd82ba2119c2",
+    "blocks": [
+      {
+        "id": "2f24ee88-3d62-466c-aa5c-c9232c1d2b60",
+        "kind": "markdown",
+        "markdown": "**CURRENT direction — Lean v2.0:** AI job discovery qua Provider-independent discovery + đọc trang được phép, Adaptive AI CV Builder (template selection, context-aware dynamic forms), Application Kit theo JD; human applies. [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579).",
+        "hash": "2503c8203a7607e2d7a0bef3165b71bf2520f9165e3585d05954bce2aacdf342",
+        "metadata": {}
+      },
+      {
+        "id": "2bfd4930-f014-460b-8565-2eadafad62f1",
+        "kind": "markdown",
+        "markdown": "**Azync — AI Career Agent. Định vị:** AI-powered Job Hunting Workspace, lấy Proactive Web Research Agent và Adaptive AI CV Builder làm trung tâm; hỗ trợ IT Intern/Fresher Việt Nam tìm việc chủ động và chuẩn bị hồ sơ theo JD. Mục tiêu chính: portfolio Mobile, Backend và AI Agent Engineering; sản phẩm đa module, có thể sử dụng lại trong các đợt tìm việc.",
+        "hash": "dec7e8467072cf5ac5ab41cb82d47c3aa083964a9640e898a2e822624b4ac021",
+        "metadata": {}
+      },
+      {
+        "id": "d2685b6d-e55d-4230-a300-81b6be25cd9f",
+        "kind": "markdown",
+        "markdown": "# Giá trị cốt lõi",
+        "hash": "fc559872a48c18f5d9edf8df7237790c14676f694fffd58dda2b742680406888",
+        "metadata": {}
+      },
+      {
+        "id": "984889e3-50f4-409a-8d63-9e5953a0cbcf",
+        "kind": "markdown",
+        "markdown": "Tiết kiệm thời gian tìm thủ công, giảm bỏ lỡ cơ hội, lọc tin trùng/hết hạn/không liên quan, hỗ trợ matching và hiểu thị trường qua dữ liệu (Market Intelligence sau MVP), quản lý ứng tuyển. Signature: tìm việc theo lịch + Application Kit theo JD. Agent tạm dừng khi đã tìm được việc, giữ dữ liệu để quay lại.",
+        "hash": "0c3878f75b93516fdd1d405bd7d40a315245516957308318949c8a04e99cd4b2",
+        "metadata": {}
+      },
+      {
+        "id": "94cb314d-7d2e-4e0f-92d4-dc7b11c1a30e",
+        "kind": "markdown",
+        "markdown": "# Nguyên tắc",
+        "hash": "b177d7869e969dcbe78abf7c3b6d619180873a9de01956436430c062755b4853",
+        "metadata": {}
+      },
+      {
+        "id": "038dc8fb-c761-4fe6-924d-9dde5887241f",
+        "kind": "markdown",
+        "markdown": "Database-first; một Career Profile chính nhiều mục tiêu; evidence-based Skills liên kết Project/Experience; một Agent cá nhân; người dùng duyệt thay đổi quan trọng; không tự nộp hồ sơ hoặc bịa kỹ năng. Privacy by Design, quota và observability. Modern AI, mobile-first Android trước iOS, Việt/Anh, light/dark. Design Foundation v1.0: Modern Intelligence, Brand-first Adaptive, Native-first Motion. [Azync Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9). Tên thương hiệu đã chọn, availability chưa xác minh.",
+        "hash": "f3c73d1bc6f131bebe4f687af808b36a07d04d7642373efdd9a5f82862ef2037",
+        "metadata": {}
+      },
+      {
+        "id": "0519b8ae-e1a5-4e07-89ed-eb7c5544da71",
+        "kind": "markdown",
+        "markdown": "# Mục tiêu phát triển",
+        "hash": "15fd398a42f2403f1be6a5e670efc7a640e0c265f9c0749fa7620813bade9123",
+        "metadata": {}
+      },
+      {
+        "id": "7d9580ce-dad9-4964-81f0-cd27e91ee0e0",
+        "kind": "markdown",
+        "markdown": "3–4 tháng, solo + coding agents. Đo chất lượng matching, Kit, hoàn thành nhiệm vụ, chi phí và độ trễ; ngưỡng TBD. Không coi thời hạn là cam kết khả thi.",
+        "hash": "fa2e2774b8e59ca42382e38104203e7df705ac3dfb18f90f83f743c6dc92cf4c",
+        "metadata": {}
+      },
+      {
+        "id": "9a9dd324-5579-4e77-9cbe-61efa898537f",
+        "kind": "markdown",
+        "markdown": "# Nguồn và quyết định",
+        "hash": "1fe13e6c0db549527909beff36813af36fbc5cd2e7f5d46b11b286c1f6b2c15f",
+        "metadata": {}
+      },
+      {
+        "id": "936e6934-8538-490e-8c28-1cc424b9217b",
+        "kind": "markdown",
+        "markdown": "Baseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+        "hash": "5b37f908e09e5fdb97cf1d1493e561f0ca6202cb87ad2c4f86eeae76ee7e04cc",
+        "metadata": {}
+      }
+    ],
+    "markdown": "**CURRENT direction — Lean v2.0:** AI job discovery qua Provider-independent discovery + đọc trang được phép, Adaptive AI CV Builder (template selection, context-aware dynamic forms), Application Kit theo JD; human applies. [36 Lean MVP Scope](https://chatgpt.com/space/page_5f553076aef881919c8a8fb0e6b2a579).\n\n**Azync — AI Career Agent. Định vị:** AI-powered Job Hunting Workspace, lấy Proactive Web Research Agent và Adaptive AI CV Builder làm trung tâm; hỗ trợ IT Intern/Fresher Việt Nam tìm việc chủ động và chuẩn bị hồ sơ theo JD. Mục tiêu chính: portfolio Mobile, Backend và AI Agent Engineering; sản phẩm đa module, có thể sử dụng lại trong các đợt tìm việc.\n\n# Giá trị cốt lõi\n\nTiết kiệm thời gian tìm thủ công, giảm bỏ lỡ cơ hội, lọc tin trùng/hết hạn/không liên quan, hỗ trợ matching và hiểu thị trường qua dữ liệu (Market Intelligence sau MVP), quản lý ứng tuyển. Signature: tìm việc theo lịch + Application Kit theo JD. Agent tạm dừng khi đã tìm được việc, giữ dữ liệu để quay lại.\n\n# Nguyên tắc\n\nDatabase-first; một Career Profile chính nhiều mục tiêu; evidence-based Skills liên kết Project/Experience; một Agent cá nhân; người dùng duyệt thay đổi quan trọng; không tự nộp hồ sơ hoặc bịa kỹ năng. Privacy by Design, quota và observability. Modern AI, mobile-first Android trước iOS, Việt/Anh, light/dark. Design Foundation v1.0: Modern Intelligence, Brand-first Adaptive, Native-first Motion. [Azync Design Guidelines](https://chatgpt.com/space/page_7c62b1a47cc48191a29fde77893e77b9). Tên thương hiệu đã chọn, availability chưa xác minh.\n\n# Mục tiêu phát triển\n\n3–4 tháng, solo + coding agents. Đo chất lượng matching, Kit, hoàn thành nhiệm vụ, chi phí và độ trễ; ngưỡng TBD. Không coi thời hạn là cam kết khả thi.\n\n# Nguồn và quyết định\n\nBaseline: câu trả lời Product Discovery Step 1–10 (25/11/2026). [Decision Register và TBD](https://chatgpt.com/space/page_fa2344bbc1608191bb68eb57b0550fa9). [Nghiên cứu Flutter ban đầu](https://chatgpt.com/space/page_c210c98930608191b1b966c1c783ea9e) là tài liệu lịch sử, không ghi đè quyết định workshop.",
+    "page_id": "page_a0ddda599b84819191d8671e98170bc2"
+  }
+}

@@ -2,32 +2,152 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
+import 'package:mobile/core/brand/azync_lockup.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
-import 'package:mobile/core/theme/app_theme.dart';
+import 'package:mobile/core/l10n/azync_localizations.dart';
+import 'package:mobile/core/notifications/notification_recovery_service.dart';
+import 'package:mobile/core/theme/primitive_tokens.dart';
+import 'package:mobile/core/theme/semantic_tokens.dart';
+import 'package:mobile/features/auth/presentation/recovery_screen.dart';
+import 'package:mobile/features/auth/presentation/sign_in_screen.dart';
+import 'package:mobile/features/auth/presentation/sign_up_screen.dart';
+import 'package:mobile/features/auth/state/auth_controller.dart';
 import 'package:mobile/features/forms/form_registry.dart';
+import 'package:mobile/features/onboarding/presentation/onboarding_agent_setup_screen.dart';
+import 'package:mobile/features/onboarding/presentation/onboarding_flow_screen.dart';
+import 'package:mobile/features/profile/presentation/account_settings_screen.dart';
+import 'package:mobile/features/shell/azync_shell_scaffold.dart';
 import 'package:mobile/features/shell/root_task_overlay.dart';
 
-/// 5-branch GoRouter shell (`F02`) with independent nested stacks,
-/// deep links, and Android back handling.
-GoRouter createAppRouter({String initialLocation = '/today'}) {
+/// 5-branch GoRouter shell (`F02`, `S01-02`, `S01-03`):
+/// `/home` | `/jobs` | `/agent` | `/workspace` | `/profile`,
+/// auth (`/auth/sign-in`, `/auth/sign-up`, `/auth/recovery`),
+/// onboarding (`/onboarding`, `/onboarding/agent-setup`),
+/// plus legacy PoC route redirects (`/today`, `/documents`, `/activity`).
+///
+/// [enableAuthGuard] defaults to `false` so existing shell/golden tests
+/// continue mounting `/home` directly without auth mocking.
+GoRouter createAppRouter({
+  String initialLocation = '/home',
+  bool enableAuthGuard = false,
+  Ref? ref,
+  Listenable? refreshListenable,
+}) {
   return GoRouter(
-    initialLocation: initialLocation,
+    initialLocation: enableAuthGuard && initialLocation == '/home'
+        ? '/auth/sign-in'
+        : initialLocation,
+    refreshListenable: refreshListenable,
+    redirect: !enableAuthGuard || ref == null
+        ? null
+        : (context, state) {
+            final authState = ref.read(authControllerProvider);
+            final location = state.matchedLocation;
+            final isAuthRoute = location.startsWith('/auth');
+            final isOnboardingRoute = location.startsWith('/onboarding');
+
+            if (authState.status == AuthStatus.initial ||
+                authState.status == AuthStatus.loading) {
+              return isAuthRoute ? null : '/auth/sign-in';
+            }
+
+            if (!authState.isAuthenticated) {
+              if (!isAuthRoute &&
+                  !isOnboardingRoute &&
+                  isAllowedDeepLinkRoute(location)) {
+                ref
+                    .read(pendingDeepLinkProvider.notifier)
+                    .resolveIncomingDeepLink(
+                      location,
+                      authState: ref.read(accountEpochProvider),
+                    );
+              }
+              return isAuthRoute ? null : '/auth/sign-in';
+            }
+
+            if (!authState.isOnboardingCompleted) {
+              if (isOnboardingRoute) return null;
+              final step = authState.profile?.onboarding.currentStep;
+              return step == OnboardingStep.agentSetup
+                  ? '/onboarding/agent-setup'
+                  : '/onboarding';
+            }
+
+            if (isAuthRoute || isOnboardingRoute) {
+              final epochState = ref.read(accountEpochProvider);
+              final pending = ref
+                  .read(pendingDeepLinkProvider.notifier)
+                  .consumeIfAuthenticated(epochState);
+              return pending ?? '/home';
+            }
+
+            return null;
+          },
     routes: <RouteBase>[
+      GoRoute(
+        path: '/auth/sign-in',
+        builder: (context, state) => const SignInScreen(),
+      ),
+      GoRoute(
+        path: '/auth/sign-up',
+        builder: (context, state) => const SignUpScreen(),
+      ),
+      GoRoute(
+        path: '/auth/recovery',
+        builder: (context, state) => const RecoveryScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingFlowScreen(),
+        routes: <RouteBase>[
+          GoRoute(
+            path: 'agent-setup',
+            builder: (context, state) => const OnboardingAgentSetupScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/today',
+        redirect: (context, state) => '/home',
+      ),
+      GoRoute(
+        path: '/today/task/:taskId',
+        redirect: (_, state) =>
+            '/home/task/${state.pathParameters['taskId'] ?? 'unknown'}',
+      ),
+      GoRoute(
+        path: '/documents',
+        redirect: (context, state) => '/workspace',
+      ),
+      GoRoute(
+        path: '/documents/preview/:docId',
+        redirect: (_, state) =>
+            '/workspace/preview/${state.pathParameters['docId'] ?? 'unknown'}',
+      ),
+      GoRoute(
+        path: '/activity',
+        redirect: (context, state) => '/agent',
+      ),
+      GoRoute(
+        path: '/activity/run/:runId',
+        redirect: (_, state) =>
+            '/agent/run/${state.pathParameters['runId'] ?? 'unknown'}',
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return _AzyncShellScaffold(navigationShell: navigationShell);
+          return AzyncShellScaffold(navigationShell: navigationShell);
         },
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: '/today',
-                builder: (context, state) => const _TodayBranchScreen(),
+                path: '/home',
+                builder: (context, state) => const _HomeBranchScreen(),
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'task/:taskId',
                     builder: (context, state) => _DetailScreen(
-                      title: 'Chi tiết tác vụ',
+                      title: AzyncLocalizationsVi.routerTaskDetailTitle,
                       itemId: state.pathParameters['taskId'] ?? 'unknown',
                     ),
                   ),
@@ -44,7 +164,7 @@ GoRouter createAppRouter({String initialLocation = '/today'}) {
                   GoRoute(
                     path: 'detail/:jobId',
                     builder: (context, state) => _DetailScreen(
-                      title: 'Chi tiết việc làm',
+                      title: AzyncLocalizationsVi.routerJobDetailTitle,
                       itemId: state.pathParameters['jobId'] ?? 'unknown',
                     ),
                   ),
@@ -55,14 +175,14 @@ GoRouter createAppRouter({String initialLocation = '/today'}) {
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: '/documents',
-                builder: (context, state) => const _DocumentsBranchScreen(),
+                path: '/agent',
+                builder: (context, state) => const _AgentBranchScreen(),
                 routes: <RouteBase>[
                   GoRoute(
-                    path: 'preview/:docId',
+                    path: 'run/:runId',
                     builder: (context, state) => _DetailScreen(
-                      title: 'Xem trước CV',
-                      itemId: state.pathParameters['docId'] ?? 'unknown',
+                      title: AzyncLocalizationsVi.routerAgentRunTitle,
+                      itemId: state.pathParameters['runId'] ?? 'unknown',
                     ),
                   ),
                 ],
@@ -72,14 +192,14 @@ GoRouter createAppRouter({String initialLocation = '/today'}) {
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: '/activity',
-                builder: (context, state) => const _ActivityBranchScreen(),
+                path: '/workspace',
+                builder: (context, state) => const _WorkspaceBranchScreen(),
                 routes: <RouteBase>[
                   GoRoute(
-                    path: 'run/:runId',
+                    path: 'preview/:docId',
                     builder: (context, state) => _DetailScreen(
-                      title: 'Nhật ký chạy',
-                      itemId: state.pathParameters['runId'] ?? 'unknown',
+                      title: AzyncLocalizationsVi.routerWorkspacePreviewTitle,
+                      itemId: state.pathParameters['docId'] ?? 'unknown',
                     ),
                   ),
                 ],
@@ -94,10 +214,7 @@ GoRouter createAppRouter({String initialLocation = '/today'}) {
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'settings',
-                    builder: (context, state) => const _DetailScreen(
-                      title: 'Cài đặt bảo mật',
-                      itemId: 'security-settings',
-                    ),
+                    builder: (context, state) => const AccountSettingsScreen(),
                   ),
                 ],
               ),
@@ -110,60 +227,19 @@ GoRouter createAppRouter({String initialLocation = '/today'}) {
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  return createAppRouter();
+  final refresh = ref.watch(authRouterRefreshProvider);
+  Future<void>.microtask(
+    () => ref.read(authControllerProvider.notifier).bootSession(),
+  );
+  return createAppRouter(
+    enableAuthGuard: true,
+    ref: ref,
+    refreshListenable: refresh,
+  );
 });
 
-class _AzyncShellScaffold extends StatelessWidget {
-  const _AzyncShellScaffold({required this.navigationShell});
-
-  final StatefulNavigationShell navigationShell;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(child: navigationShell),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (index) {
-          navigationShell.goBranch(
-            index,
-            initialLocation: index == navigationShell.currentIndex,
-          );
-        },
-        destinations: const <NavigationDestination>[
-          NavigationDestination(
-            icon: Icon(Icons.today_outlined),
-            selectedIcon: Icon(Icons.today),
-            label: AzyncStringsVi.tabToday,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.work_outline),
-            selectedIcon: Icon(Icons.work),
-            label: AzyncStringsVi.tabJobs,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.description_outlined),
-            selectedIcon: Icon(Icons.description),
-            label: AzyncStringsVi.tabDocuments,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history),
-            label: AzyncStringsVi.tabActivity,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: AzyncStringsVi.tabProfile,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TodayBranchScreen extends ConsumerWidget {
-  const _TodayBranchScreen();
+class _HomeBranchScreen extends ConsumerWidget {
+  const _HomeBranchScreen();
 
   static const _sampleForm = AdaptiveFormSchema(
     schemaVersion: '1.0',
@@ -196,25 +272,39 @@ class _TodayBranchScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final epoch = ref.watch(accountEpochProvider);
+    final semantic = AzyncSemanticColors.of(context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(AzyncTokens.spacingMd),
+      key: const Key('home_screen_root'),
+      padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
-            '${AzyncStringsVi.appTitle} — ${AzyncStringsVi.tabToday}',
-            style: Theme.of(context).textTheme.headlineSmall,
+          Row(
+            children: <Widget>[
+              const Expanded(
+                child: AzyncHorizontalLockup(compact: true),
+              ),
+              Text(
+                'Trang chủ',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: semantic.textSecondary,
+                    ),
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
-          Text('Phiên tài khoản (epoch): ${epoch.epoch}'),
-          const SizedBox(height: 12),
+          const SizedBox(height: AzyncPrimitiveTokens.space12),
+          Text(
+            'Phiên tài khoản (epoch): ${epoch.epoch}',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: AzyncPrimitiveTokens.space12),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AzyncPrimitiveTokens.space8,
+            runSpacing: AzyncPrimitiveTokens.space8,
             children: <Widget>[
               ElevatedButton(
                 key: const Key('today_open_task_btn'),
-                onPressed: () => context.go('/today/task/task-01'),
+                onPressed: () => context.go('/home/task/task-01'),
                 child: const Text('Mở tác vụ task-01'),
               ),
               OutlinedButton(
@@ -230,7 +320,7 @@ class _TodayBranchScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AzyncPrimitiveTokens.space16),
           const AdaptiveFormView(
             schema: _sampleForm,
             serverLatestRevision: 1,
@@ -247,17 +337,18 @@ class _JobsBranchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(AzyncTokens.spacingMd),
+      key: const Key('jobs_screen_root'),
+      padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
       children: <Widget>[
         Text(
-          AzyncStringsVi.tabJobs,
+          AzyncLocalizationsVi.navJobs,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AzyncPrimitiveTokens.space12),
         Card(
           child: ListTile(
-            title: const Text('Kỹ sư Flutter (Mẫu tổng hợp)'),
-            subtitle: const Text('TP. Hồ Chí Minh • Toàn thời gian'),
+            title: const Text(AzyncLocalizationsVi.routerJobSampleTitle),
+            subtitle: const Text(AzyncLocalizationsVi.routerJobSampleSubtitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go('/jobs/detail/job-01'),
           ),
@@ -267,46 +358,56 @@ class _JobsBranchScreen extends StatelessWidget {
   }
 }
 
-class _DocumentsBranchScreen extends StatelessWidget {
-  const _DocumentsBranchScreen();
+class _AgentBranchScreen extends StatelessWidget {
+  const _AgentBranchScreen();
 
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(AzyncTokens.spacingMd),
+      key: const Key('agent_screen_root'),
+      padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
       children: <Widget>[
-        Text(
-          AzyncStringsVi.tabDocuments,
-          style: Theme.of(context).textTheme.headlineSmall,
+        Row(
+          children: <Widget>[
+            const AzyncAgentMascotAvatar(size: 40),
+            const SizedBox(width: AzyncPrimitiveTokens.space12),
+            Expanded(
+              child: Text(
+                AzyncLocalizationsVi.navAgent,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AzyncPrimitiveTokens.space12),
         ElevatedButton(
-          key: const Key('documents_preview_btn'),
-          onPressed: () => context.go('/documents/preview/cv-01'),
-          child: const Text('Xem trước CV mẫu'),
+          key: const Key('agent_run_btn'),
+          onPressed: () => context.go('/agent/run/run-01'),
+          child: const Text(AzyncLocalizationsVi.routerAgentRunBtn),
         ),
       ],
     );
   }
 }
 
-class _ActivityBranchScreen extends StatelessWidget {
-  const _ActivityBranchScreen();
+class _WorkspaceBranchScreen extends StatelessWidget {
+  const _WorkspaceBranchScreen();
 
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(AzyncTokens.spacingMd),
+      key: const Key('workspace_screen_root'),
+      padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
       children: <Widget>[
         Text(
-          AzyncStringsVi.tabActivity,
+          AzyncLocalizationsVi.navWorkspace,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AzyncPrimitiveTokens.space12),
         ElevatedButton(
-          key: const Key('activity_run_btn'),
-          onPressed: () => context.go('/activity/run/run-01'),
-          child: const Text('Mở nhật ký run-01'),
+          key: const Key('documents_preview_btn'),
+          onPressed: () => context.go('/workspace/preview/cv-01'),
+          child: const Text(AzyncLocalizationsVi.routerWorkspacePreviewBtn),
         ),
       ],
     );
@@ -319,30 +420,48 @@ class _ProfileBranchScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final epoch = ref.watch(accountEpochProvider);
+    final authState = ref.watch(authControllerProvider);
+    final profile = authState.profile;
     return ListView(
-      padding: const EdgeInsets.all(AzyncTokens.spacingMd),
+      key: const Key('profile_screen_root'),
+      padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
       children: <Widget>[
         Text(
-          AzyncStringsVi.tabProfile,
+          AzyncLocalizationsVi.navProfile,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AzyncPrimitiveTokens.space8),
         Text(
-          epoch.isAuthenticated
-              ? 'Tài khoản: ${epoch.accountId} (epoch ${epoch.epoch})'
-              : AzyncStringsVi.accountSignedOut,
+          profile != null
+              ? AzyncLocalizationsVi.routerSignedInUserLabel(
+                  profile.displayName,
+                  profile.email,
+                )
+              : (epoch.isAuthenticated
+                  ? AzyncLocalizationsVi.routerSignedInEpochLabel(
+                      epoch.accountId ?? '',
+                      epoch.epoch,
+                    )
+                  : AzyncLocalizationsVi.accountSignedOut),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AzyncPrimitiveTokens.space12),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: AzyncPrimitiveTokens.space8,
+          runSpacing: AzyncPrimitiveTokens.space8,
           children: <Widget>[
             FilledButton(
+              key: const Key('profile_settings_btn'),
+              onPressed: () => context.go('/profile/settings'),
+              child: const Text(
+                AzyncLocalizationsVi.settingsOpenAccountSettingsCta,
+              ),
+            ),
+            OutlinedButton(
               onPressed: () => ref.read(accountEpochProvider.notifier).signIn(
                     accountId: 'acc_synthetic_1',
                     bearerToken: 'tok_synthetic_1',
                   ),
-              child: const Text(AzyncStringsVi.accountSignInDemo),
+              child: const Text(AzyncLocalizationsVi.accountSignInDemo),
             ),
             OutlinedButton(
               onPressed: () =>
@@ -350,17 +469,12 @@ class _ProfileBranchScreen extends ConsumerWidget {
                         accountId: 'acc_synthetic_2',
                         bearerToken: 'tok_synthetic_2',
                       ),
-              child: const Text(AzyncStringsVi.accountSwitchDemo),
+              child: const Text(AzyncLocalizationsVi.accountSwitchDemo),
             ),
             TextButton(
               onPressed: () =>
                   ref.read(accountEpochProvider.notifier).signOut(),
-              child: const Text(AzyncStringsVi.accountSignOut),
-            ),
-            TextButton(
-              key: const Key('profile_settings_btn'),
-              onPressed: () => context.go('/profile/settings'),
-              child: const Text('Cài đặt bảo mật'),
+              child: const Text(AzyncLocalizationsVi.accountSignOut),
             ),
           ],
         ),
@@ -380,8 +494,8 @@ class _DetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Padding(
-        padding: const EdgeInsets.all(AzyncTokens.spacingMd),
-        child: Text('Mã mục: $itemId'),
+        padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
+        child: Text(AzyncLocalizationsVi.routerItemIdLabel(itemId)),
       ),
     );
   }

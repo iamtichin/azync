@@ -24,9 +24,18 @@ export {
   type AuthPrincipal,
 } from './guard.js';
 export {
+  DevSyntheticMailboxController,
+  FAKE_AUTH_MAILER,
+} from './dev-mailbox.controller.js';
+export {
+  defaultOnboardingStateView,
+  ONBOARDING_SERVICE,
+  OnboardingService,
+} from './onboarding.service.js';
+export { SAFE_LOGGER, SafeErrorExceptionFilter } from './safe-error.filter.js';
+export {
   configureApiApp,
   startAzyncApiServer,
   type ConfigureApiAppOptions,
   type StartAzyncApiServerOptions,
 } from './mount.js';
-export { SAFE_LOGGER, SafeErrorExceptionFilter } from './safe-error.filter.js';
