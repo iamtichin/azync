@@ -78,6 +78,13 @@
       "when": 1797576418376,
       "tag": "0010_account_onboarding_states",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798447848837,
+      "tag": "0011_career_profile_and_saved_jobs",
+      "breakpoints": true
     }
   ]
 }

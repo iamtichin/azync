@@ -37,6 +37,12 @@ import type { FakeAuthMailer } from './auth/fake-mailer.js';
 import { AUTH_INSTANCE, AuthSessionGuard, DB_CLIENT } from './auth/guard.js';
 import { ONBOARDING_SERVICE, OnboardingService } from './auth/onboarding.service.js';
 import { SAFE_LOGGER } from './auth/safe-error.filter.js';
+import {
+  CAREER_PROFILE_SERVICE,
+  CareerProfileService,
+  ProfileController,
+} from './profile/index.js';
+import { JOBS_READ_SERVICE, JobsController, JobsReadService } from './jobs/index.js';
 
 export interface AppModuleOptions {
   auth?: AzyncAuthInstance;
@@ -59,6 +65,8 @@ export interface AppModuleOptions {
     NotificationController,
     DevicesController,
     DevSyntheticMailboxController,
+    ProfileController,
+    JobsController,
   ],
   providers: [
     AppService,
@@ -66,6 +74,10 @@ export interface AppModuleOptions {
     OperatorRoleGuard,
     OnboardingService,
     { provide: ONBOARDING_SERVICE, useExisting: OnboardingService },
+    CareerProfileService,
+    { provide: CAREER_PROFILE_SERVICE, useExisting: CareerProfileService },
+    JobsReadService,
+    { provide: JOBS_READ_SERVICE, useExisting: JobsReadService },
     { provide: METRICS_REGISTRY, useFactory: () => createDefaultMetricsRegistry() },
   ],
 })
@@ -78,6 +90,10 @@ export class AppModule {
       OperatorRoleGuard,
       OnboardingService,
       { provide: ONBOARDING_SERVICE, useExisting: OnboardingService },
+      CareerProfileService,
+      { provide: CAREER_PROFILE_SERVICE, useExisting: CareerProfileService },
+      JobsReadService,
+      { provide: JOBS_READ_SERVICE, useExisting: JobsReadService },
       { provide: METRICS_REGISTRY, useValue: metricsRegistry },
       ...(options.auth ? [{ provide: AUTH_INSTANCE, useValue: options.auth }] : []),
       ...(options.db ? [{ provide: DB_CLIENT, useValue: options.db }] : []),
@@ -103,6 +119,8 @@ export class AppModule {
         NotificationController,
         DevicesController,
         DevSyntheticMailboxController,
+        ProfileController,
+        JobsController,
       ],
       providers,
     };

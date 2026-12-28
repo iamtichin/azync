@@ -20,6 +20,7 @@ import {
   validateAuthSecret,
 } from './auth/index.js';
 import { NotificationService } from './notifications/index.js';
+import { seedDevSyntheticJobsIfEnabled } from './jobs/index.js';
 import {
   AccountDeletionService,
   FakeProcessorDeletionSink,
@@ -65,6 +66,7 @@ if (databaseUrl) {
   const secret = validateAuthSecret(process.env.AUTH_SECRET);
   const conn = createRuntimeDbConnection(process.env, 'api_runtime');
   dbClose = conn.close;
+  await seedDevSyntheticJobsIfEnabled(conn.db);
   const mailer = new FakeAuthMailer();
   const baseURL = process.env.AUTH_BASE_URL?.trim() || `http://127.0.0.1:${port}`;
   auth = createAzyncAuth({ db: conn.db, secret, baseURL, mailer, logger });

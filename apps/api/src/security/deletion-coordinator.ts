@@ -13,6 +13,7 @@ import {
   authSessions,
   authUsers,
   authVerifications,
+  careerProfiles,
   cvArtifacts,
   cvDrafts,
   cvRevisions,
@@ -26,7 +27,11 @@ import {
   jobRuns,
   notificationDeliveries,
   notifications,
+  profileExperiences,
+  profileProjects,
+  profileSkills,
   rateLimitBuckets,
+  savedJobs,
   scheduleDefinitions,
   scheduleOccurrences,
   syntheticItems,
@@ -576,6 +581,11 @@ export class AccountDeletionService {
       await tx
         .delete(accountOnboardingStates)
         .where(eq(accountOnboardingStates.accountId, input.accountId));
+      await tx.delete(savedJobs).where(eq(savedJobs.accountId, input.accountId));
+      await tx.delete(profileSkills).where(eq(profileSkills.accountId, input.accountId));
+      await tx.delete(profileProjects).where(eq(profileProjects.accountId, input.accountId));
+      await tx.delete(profileExperiences).where(eq(profileExperiences.accountId, input.accountId));
+      await tx.delete(careerProfiles).where(eq(careerProfiles.accountId, input.accountId));
 
       await tx.insert(auditEvents).values({
         id: `aud_${randomUUID()}`,

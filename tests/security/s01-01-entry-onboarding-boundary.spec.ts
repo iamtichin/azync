@@ -148,8 +148,8 @@ describe('S01-01 Entry, Onboarding & Dev Mailbox Security Boundaries', () => {
     await closeServer();
   });
 
-  it('registers account_onboarding_states in RLS_ENABLED_TABLES (22 tables total)', () => {
-    expect(RLS_ENABLED_TABLES).toHaveLength(22);
+  it('registers account_onboarding_states in RLS_ENABLED_TABLES (27 tables total)', () => {
+    expect(RLS_ENABLED_TABLES).toHaveLength(27);
     expect(RLS_ENABLED_TABLES).toContain('account_onboarding_states');
   });
 
