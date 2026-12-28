@@ -1,0 +1,5 @@
+ID,Title,Phase,Priority,Status,Dependencies,Acceptance,Proposed owner,Task path
+S02-01,"Backend Career Profile CRUD, completeness/staleness seams and DB-first Jobs Read + SavedJob API",02.1,P0,NOT_STARTED,S01-04;S01-05,LP-02;LP-03;LP-08;LF-03;LF-04;LV-02;LV-05;LV-16;E2E-02;E2E-03,Active agent,docs/sprints/sprint-02/tasks/S02-01.md
+S02-02,"Mobile live loopback networking config and adaptive Career Profile (LS-P01..P05) & Jobs Read (LS-J01..J02) UI shells",02.1,P0,NOT_STARTED,S01-04;S01-05,LP-02;LP-03;LP-09;LF-03;LF-04;LV-02;LV-20;UI-01..13;A11Y-01..12,Active agent,docs/sprints/sprint-02/tasks/S02-02.md
+S02-03,"Mobile-Backend Freezed contract sync and Profile (LS-P01..P05) + DB Jobs (LS-J01..J02) repository integration",02.2,P0,NOT_STARTED,S02-01;S02-02,LP-02;LP-03;LP-08;LF-03;LF-04;LV-02;LV-16;LV-20,Active agent,docs/sprints/sprint-02/tasks/S02-03.md
+S02-04,"Sprint 02 integrated acceptance (LV-02, LV-05, LV-16 seam), dual-OS goldens and live MuMu adb-reverse verification",02.3,P0,NOT_STARTED,S02-03,LV-02;LV-05;LV-16;LV-20;E2E-02;E2E-03,Active agent (independent review),docs/sprints/sprint-02/tasks/S02-04.md

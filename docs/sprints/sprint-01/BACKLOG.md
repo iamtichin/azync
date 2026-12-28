@@ -8,11 +8,11 @@
 
 | ID | Wave | Work package | Prerequisites | Priority | Status |
 |---|---|---|---|---|---|
-| [S01-01](tasks/S01-01.md) | 01.1 | Backend entry, session and progressive onboarding API | S00-21 | P0 | REVIEW |
-| [S01-02](tasks/S01-02.md) | 01.1 | Modern Intelligence design system, Option C brand widgets, Android/iOS adaptive seams and 5-tab root shell | S00-21 | P0 | REVIEW |
-| [S01-03](tasks/S01-03.md) | 01.2 | Mobile auth (`E01`–`E04`), 6-step onboarding (`E03..E03F`) and settings (`P06`) integration | S01-01, S01-02 | P0 | REVIEW |
-| [S01-04](tasks/S01-04.md) | 01.3 | Sprint 01 integrated acceptance (`LV-01`, `LV-20`, `LV-21`), dual-OS goldens and BlueStacks verification | S01-03 | P0 | REVIEW |
-| [S01-05](tasks/S01-05.md) | 01.S | Space design authority ingestion (`Pages 12–17`) and Android/iOS adaptive reconciliation | S01-02 + Owner Space export | P1 conditional | REVIEW |
+| [S01-01](tasks/S01-01.md) | 01.1 | Backend entry, session and progressive onboarding API | S00-21 | P0 | DONE |
+| [S01-02](tasks/S01-02.md) | 01.1 | Modern Intelligence design system, Option C brand widgets, Android/iOS adaptive seams and 5-tab root shell | S00-21 | P0 | DONE |
+| [S01-03](tasks/S01-03.md) | 01.2 | Mobile auth (`E01`–`E04`), 6-step onboarding (`E03..E03F`) and settings (`P06`) integration | S01-01, S01-02 | P0 | DONE |
+| [S01-04](tasks/S01-04.md) | 01.3 | Sprint 01 integrated acceptance (`LV-01`, `LV-20`, `LV-21`), dual-OS goldens and Android emulator verification | S01-03 | P0 | DONE |
+| [S01-05](tasks/S01-05.md) | 01.S | Space design authority ingestion (`Pages 12–17`) and Android/iOS adaptive reconciliation | S01-02 + Owner Space export | P1 conditional | DONE |
 
 Parallel & Space-intake execution policy:
 - **Wave `01.1` (`S01-01` and `S01-02`) has `0` overlapping files** (`packages/` + `apps/api/` + `tests/` vs `apps/mobile/`) and runs in parallel via `/swarm` per [SWARM_PLAYBOOK.md](../../engineering/SWARM_PLAYBOOK.md).

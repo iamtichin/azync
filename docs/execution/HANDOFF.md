@@ -1,5 +1,19 @@
 # Active Agent Handoff
 
+## `LOCAL-AI-JAN18` Sprint 01 Closed (`PR #60` `e3a9853`), Local-First AI Spec Synced & Sprints 02–03 Initialized (`2026-12-28T10:42+07:00`, Asia/Saigon)
+
+1. **Sprint 01 Closed (`DONE` / `ACCEPTED`):** Owner merged PR [`#60`](https://github.com/iamtichin/azync/pull/60) (`e3a9853`, `11/11` GitHub Actions CI checks PASS) into `main`. Phase 9 acceptance is recorded in [poc-results/S01-04/owner-acceptance.md](../../poc-results/S01-04/owner-acceptance.md) and [docs/sprints/sprint-01/EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md); all `S01-01`–`S01-05` task cards/backlog files are marked `DONE`.
+2. **Local-First AI Layer & Jan-18 Assignment Architecture (`docs/local-ai-and-sprint-02-03-replan`):**
+   - Authored [2026-12-28-local-ai-layer-and-jan18-roadmap-design.md](../superpowers/specs/2026-12-28-local-ai-layer-and-jan18-roadmap-design.md) locking the dev/assignment AI stack: `D:\local-ai\bin\llama-server.exe` + `Qwen3-4B-Q4_K_M.gguf` on `127.0.0.1:8080` (`GTX 1650 4GB` VRAM, `-ngl 99 -c 8192 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --jinja`, `enable_thinking: false` strict JSON, `GatewayConcurrencyLimiter(1, 16)`, `45s` local timeout), `.env` `AZYNC_AI_PROVIDER` switching (`synthetic` CI default `paidProviderCalls: 0` / `local_llama_cpp` / `nghimmo` / `meta_muse`), **mandatory PII-stripped prompt builders**, **Two-Tier Public ATS JSON (`Greenhouse`/`Lever`) + 20-posting VN IT Intern/Fresher Demo Feed** (`<= 8` postings/scan GPU pre-filter), and **`adb -s 127.0.0.1:16384 reverse tcp:3000 tcp:3000`** MuMu Player 12 loopback bridge.
+   - Synchronized `OPEN_DECISIONS.md` (`LOCAL-AI-JAN18`), `BASELINE.md`, `DOMAIN_API.md`, `INFRA.md`, `SETUP.md`, `SECURITY.md`, `QUALITY.md`, `ACCEPTANCE.md` (`22` `LV` rows), `PRODUCT_SEQUENCE.md`, `SOURCE_MAP.md`, and `README.md`.
+3. **Sprint 02 (`28/12 – 05/01`) & Sprint 03 (`06/01 – 14/01` + `15/01–17/01` Buffer -> `18/01` Milestone) Ready:**
+   - **Sprint 02:** [sprint-02/BACKLOG.md](../sprints/sprint-02/BACKLOG.md), `S02-01`–`S02-04`, and TDD plan [2026-12-28-sprint-02-profile-jobs-live-wiring.md](../superpowers/plans/2026-12-28-sprint-02-profile-jobs-live-wiring.md) (disjoint parallel Wave `02.1`: `S02-01` Backend Profile CRUD + Migration `0011` `27`-table `FORCE RLS` + DB Jobs Read/Save vs `S02-02` Mobile Android 15 debug `127.0.0.1` loopback config + `LS-P01`–`P05` & `LS-J01`–`J02` adaptive UI).
+   - **Sprint 03:** [sprint-03/BACKLOG.md](../sprints/sprint-03/BACKLOG.md), `S03-01`–`S03-04`, and TDD plan [2026-12-28-sprint-03-local-ai-discovery-matching-home.md](../superpowers/plans/2026-12-28-sprint-03-local-ai-discovery-matching-home.md) (disjoint parallel Wave `03.1`: `S03-01` `@azync/ai-runtime` `Qwen3-4B` + `@azync/job-discovery` `public_ats_json`/VN feed + Migration `0012` `match_analyses` + `GET /home` vs `S03-02` Mobile `LS-H01` Homepage & `LS-J02` Match UI).
+4. **Working tree invariants:** `0` product runtime `.ts`/`.dart` or lockfile changes on `docs/local-ai-and-sprint-02-03-replan`; pre-existing untracked `poc-results/S00-01/bluestacks-check.png` and gitignored `Azync_Final_Handoff/` preserved untouched.
+5. **Exact next action:** Owner reviews the synced docs & Sprint 02–03 plans on `docs/local-ai-and-sprint-02-03-replan`, approves committing/merging the planning baseline (or starting directly from it), and invokes `/swarm` to execute **Sprint 02 Wave `02.1` (`S02-01` + `S02-02` in parallel)**.
+
+---
+
 ## `DEV-MUMU` Owner Emulator Selection & Doc Sync (`2026-12-28T08:15+07:00`, Asia/Saigon)
 
 1. **Selected Windows Android Device:** Owner locked **MuMu Player 12** (`"tôi chốt dùng mumu player nhé"`, `MuMuPlayer 6.8.24.0` at `D:\MuMuPlayerGlobal`, Android 15 / API 35, `x86_64`, `SM-A5560`) as the active local Windows Android development/test device for future sessions, superseding BlueStacks 5 `Pie64` and MEmu Player (`9.5.9.0`, `API 28`).

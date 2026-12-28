@@ -19,7 +19,7 @@ Primary threats: cross-account object/property access (BOLA), excessive Agent ag
 ## 2. Authentication, Authorization & Rate Controls
 
 - **Better Auth (`apps/api/src/auth/better-auth.ts`):** Database-backed sessions (`auth_session`) with `bearer()` plugin, `emailAndPassword` (`autoSignIn: false`, `requireEmailVerification: true`), `revokeSessionsOnPasswordReset: true`, single-use SHA-256 verification token consumption guard, and `validateAuthSecret` rejecting missing/short/placeholder secrets. Production email provider (`O-07`) is gated at `REL-01` (`FakeAuthMailer` synthetic-only).
-- **Rate Limiting & Edge Hardening:** Caddy enforces `1MB` body limit (`256kb` JSON/urlencoded in NestJS) and read/write timeouts. Better Auth configures in-memory auth rate limits (`signInMax`, `resetMax`); `rate_limit_buckets` provides durable per-account quota/rate state. Wiring `Helmet` and `NestJS Throttler` (single-instance or multi-replica store) is tracked for Sprint 01+ API hardening.
+- **Rate Limiting & Edge Hardening:** Caddy enforces `1MB` body limit (`256kb` JSON/urlencoded in NestJS) and read/write timeouts. `apps/api/src/auth/mount.ts` (`S01-01` / `PR #60`) sets 7 HTTP security headers (`X-Powered-By` stripped) and a bounded sliding-window rate limiter (`maxTrackedKeys: 4096`, `/health/*` exempt), alongside Better Auth in-memory auth rate limits (`signInMax`, `resetMax`) and durable `rate_limit_buckets`. Multi-replica distributed throttling remains gated pre-`REL-01`.
 - **Operator Access:** `/metrics` and `/ops/diagnostics` require `AuthSessionGuard` + `OperatorRoleGuard` (`role === 'operator'`), write mandatory `audit_events`, and return masked/redacted projections only.
 
 ---
@@ -30,7 +30,7 @@ Primary threats: cross-account object/property access (BOLA), excessive Agent ag
   - `migrator`: schema owner (`NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS`), sole role allowed to run Drizzle and `pg-boss` DDL migrations.
   - `api_runtime` & `worker_runtime`: non-owner DML-only roles (`NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS`). No runtime superuser; browser sandboxes have zero DB access.
   - Cross-tenant global observability aggregates use the narrow `SECURITY DEFINER` function `public.azync_global_observability_summary()` returning counts/lags only with zero PII or account IDs.
-- **Row-Level Security (`packages/database/src/rls.ts`):** `21` tenant-scoped tables on `main` (`22` including `account_onboarding_states` in `S01-01`) enforce `ENABLE` + `FORCE ROW LEVEL SECURITY` scoped to transaction-local `current_setting('app.account_id', true)` via `withAccountRls()`. Connection-pool reuse, rollback, and fail-closed empty-setting behavior are verified against `NOBYPASSRLS` roles.
+- **Row-Level Security (`packages/database/src/rls.ts`):** `22` tenant-scoped tables on `main` (`PR #60` `e3a9853`) enforce `ENABLE` + `FORCE ROW LEVEL SECURITY` scoped to transaction-local `current_setting('app.account_id', true)` via `withAccountRls()`. Connection-pool reuse, rollback, and fail-closed empty-setting behavior are verified against `NOBYPASSRLS` roles.
 - **AEAD & KMS Envelope Encryption (`packages/security/src/aead.ts`):** Standard `aes-256-gcm` (`12`-byte nonce, `16`-byte tag, `256`-bit DEK) with AAD binding (`accountId|fieldName|keyVersion`), versioned key rotation, and KMS envelope DEK wrapping (`LocalSyntheticKmsAdapter` for synthetic/dev; live cloud KMS, legal retention, and final encrypted field list gated at `O-09` / `REL-01`).
 
 ---
@@ -44,6 +44,9 @@ Primary threats: cross-account object/property access (BOLA), excessive Agent ag
   - Per-workflow tool allowlists (`DEFAULT_WORKFLOW_TOOL_MANIFESTS`) and permanent blocklist (`FORBIDDEN_AGENT_TOOLS`: `external_apply`, `send_email`, `arbitrary_shell`, `arbitrary_sql`, `hidden_profile_write`).
   - Every tool execution and commit rechecks `accountId`, `consentVersion`, `approvalVersion`, `payloadHash`, and atomic `usage_reservations`.
   - Dynamic forms validate against `FORM_FIELD_TYPES`; unknown types fail closed to manual editing.
+- **Local-First LLM Zero-Egress & Mandatory PII-Stripped Prompts (`LOCAL-AI-JAN18`):**
+  - Local dev/demo defaults to `llama-server` bound strictly to `127.0.0.1:8080` (`Qwen3-4B-Q4_K_M`, zero external network egress). Production cloud LLM rights remain blocked (`LIVE_PROVIDER_RIGHTS_APPROVED = false` in `NODE_ENV === 'production'`, gated at `O-04` / `REL-01`).
+  - Prompt builders across Matching, Chat, Adaptive Forms, and CV/Kit **must strip direct PII** (`account.email`, `displayName`, phone numbers, street addresses, personal social links) before calling `@azync/ai-runtime`, passing only capability facts keyed by `evidenceId` and re-attaching user contact headers deterministically in server TypeScript (`@azync/cv-renderer`).
 - **Browser & PDF Sandbox Isolation (`@azync/browser-sandbox`, `infra/network/`):**
   - Containers run non-root (`10001:10001`), `cap_drop: ALL`, `no-new-privileges:true`, `pids_limit`, `mem_limit`, Chromium sandbox enabled (unsafe flags `--no-sandbox`, `--disable-setuid-sandbox`, `--disable-web-security` rejected), and custom seccomp (`infra/network/seccomp-browser.json`).
   - `egress-policy.json` blocks IPv4/IPv6 loopback, RFC1918, CGNAT, link-local, metadata (`169.254.169.254`, `fd00:ec2::254`, `metadata.google.internal`), `.local`/`.internal`/`.localhost`, service workers, and redirects > `3`. `pdf-renderer` sets `allowOutbound: false`.
