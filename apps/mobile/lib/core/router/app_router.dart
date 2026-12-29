@@ -13,9 +13,18 @@ import 'package:mobile/features/auth/presentation/sign_in_screen.dart';
 import 'package:mobile/features/auth/presentation/sign_up_screen.dart';
 import 'package:mobile/features/auth/state/auth_controller.dart';
 import 'package:mobile/features/forms/form_registry.dart';
+import 'package:mobile/features/jobs/jobs_controller.dart';
+import 'package:mobile/features/jobs/screens/job_detail_screen.dart';
+import 'package:mobile/features/jobs/screens/jobs_feed_screen.dart';
 import 'package:mobile/features/onboarding/presentation/onboarding_agent_setup_screen.dart';
 import 'package:mobile/features/onboarding/presentation/onboarding_flow_screen.dart';
 import 'package:mobile/features/profile/presentation/account_settings_screen.dart';
+import 'package:mobile/features/profile/profile_controller.dart';
+import 'package:mobile/features/profile/screens/profile_basics_goal_screen.dart';
+import 'package:mobile/features/profile/screens/profile_experiences_screen.dart';
+import 'package:mobile/features/profile/screens/profile_hub_screen.dart';
+import 'package:mobile/features/profile/screens/profile_projects_screen.dart';
+import 'package:mobile/features/profile/screens/profile_skills_screen.dart';
 import 'package:mobile/features/shell/azync_shell_scaffold.dart';
 import 'package:mobile/features/shell/root_task_overlay.dart';
 
@@ -30,9 +39,11 @@ import 'package:mobile/features/shell/root_task_overlay.dart';
 GoRouter createAppRouter({
   String initialLocation = '/home',
   bool enableAuthGuard = false,
+  bool? useLiveProfileAndJobs,
   Ref? ref,
   Listenable? refreshListenable,
 }) {
+  final liveTabs = useLiveProfileAndJobs ?? enableAuthGuard;
   return GoRouter(
     initialLocation: enableAuthGuard && initialLocation == '/home'
         ? '/auth/sign-in'
@@ -159,14 +170,21 @@ GoRouter createAppRouter({
             routes: <RouteBase>[
               GoRoute(
                 path: '/jobs',
-                builder: (context, state) => const _JobsBranchScreen(),
+                builder: (context, state) => liveTabs
+                    ? const _LiveJobsBranchScreen()
+                    : const _JobsBranchScreen(),
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'detail/:jobId',
-                    builder: (context, state) => _DetailScreen(
-                      title: AzyncLocalizationsVi.routerJobDetailTitle,
-                      itemId: state.pathParameters['jobId'] ?? 'unknown',
-                    ),
+                    builder: (context, state) {
+                      final jobId = state.pathParameters['jobId'] ?? 'unknown';
+                      return liveTabs
+                          ? _LiveJobDetailScreen(jobId: jobId)
+                          : _DetailScreen(
+                              title: AzyncLocalizationsVi.routerJobDetailTitle,
+                              itemId: jobId,
+                            );
+                    },
                   ),
                 ],
               ),
@@ -210,8 +228,30 @@ GoRouter createAppRouter({
             routes: <RouteBase>[
               GoRoute(
                 path: '/profile',
-                builder: (context, state) => const _ProfileBranchScreen(),
+                builder: (context, state) => liveTabs
+                    ? const _LiveProfileBranchScreen()
+                    : const _ProfileBranchScreen(),
                 routes: <RouteBase>[
+                  GoRoute(
+                    path: 'basics',
+                    builder: (context, state) =>
+                        const _LiveProfileBasicsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'skills',
+                    builder: (context, state) =>
+                        const _LiveProfileSkillsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'projects',
+                    builder: (context, state) =>
+                        const _LiveProfileProjectsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'experiences',
+                    builder: (context, state) =>
+                        const _LiveProfileExperiencesScreen(),
+                  ),
                   GoRoute(
                     path: 'settings',
                     builder: (context, state) => const AccountSettingsScreen(),
@@ -497,6 +537,181 @@ class _DetailScreen extends StatelessWidget {
         padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
         child: Text(AzyncLocalizationsVi.routerItemIdLabel(itemId)),
       ),
+    );
+  }
+}
+
+class _LiveJobsBranchScreen extends ConsumerStatefulWidget {
+  const _LiveJobsBranchScreen();
+
+  @override
+  ConsumerState<_LiveJobsBranchScreen> createState() =>
+      _LiveJobsBranchScreenState();
+}
+
+class _LiveJobsBranchScreenState extends ConsumerState<_LiveJobsBranchScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final jobsState = ref.read(jobsControllerProvider);
+      if (jobsState.feed.items.isEmpty && !jobsState.feed.isLoading) {
+        ref.read(jobsControllerProvider.notifier).loadJobs();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final jobsState = ref.watch(jobsControllerProvider);
+    final notifier = ref.read(jobsControllerProvider.notifier);
+    return JobsFeedScreen(
+      state: jobsState.feed,
+      onFilterChanged: notifier.updateFilter,
+      onRefresh: () => notifier.loadJobs(isRefresh: true),
+      onToggleSave: notifier.toggleSave,
+      onOpenDetail: (jobId) => context.go('/jobs/detail/$jobId'),
+    );
+  }
+}
+
+class _LiveJobDetailScreen extends ConsumerStatefulWidget {
+  const _LiveJobDetailScreen({required this.jobId});
+
+  final String jobId;
+
+  @override
+  ConsumerState<_LiveJobDetailScreen> createState() =>
+      _LiveJobDetailScreenState();
+}
+
+class _LiveJobDetailScreenState extends ConsumerState<_LiveJobDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(jobsControllerProvider.notifier).loadJobDetail(widget.jobId);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final jobsState = ref.watch(jobsControllerProvider);
+    final notifier = ref.read(jobsControllerProvider.notifier);
+    final detail = jobsState.activeDetail;
+
+    if (detail == null || detail.id != widget.jobId) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    return JobDetailScreen(
+      detail: detail,
+      onToggleSave: () => notifier.toggleSave(widget.jobId),
+    );
+  }
+}
+
+class _LiveProfileBranchScreen extends ConsumerStatefulWidget {
+  const _LiveProfileBranchScreen();
+
+  @override
+  ConsumerState<_LiveProfileBranchScreen> createState() =>
+      _LiveProfileBranchScreenState();
+}
+
+class _LiveProfileBranchScreenState
+    extends ConsumerState<_LiveProfileBranchScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final profile = ref.read(profileControllerProvider);
+      if (profile.version == 0 && !profile.isLoading) {
+        ref.read(profileControllerProvider.notifier).loadProfile();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final profileState = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileHubScreen(
+      state: profileState,
+      onRefresh: notifier.loadProfile,
+      onOpenBasics: () => context.go('/profile/basics'),
+      onOpenSkills: () => context.go('/profile/skills'),
+      onOpenProjects: () => context.go('/profile/projects'),
+      onOpenExperiences: () => context.go('/profile/experiences'),
+      onOpenSettings: () => context.go('/profile/settings'),
+    );
+  }
+}
+
+class _LiveProfileBasicsScreen extends ConsumerWidget {
+  const _LiveProfileBasicsScreen();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(profileControllerProvider);
+    return ProfileBasicsGoalScreen(
+      initialState: state,
+      onSave: (data) =>
+          ref.read(profileControllerProvider.notifier).saveBasicsAndGoal(data),
+    );
+  }
+}
+
+class _LiveProfileSkillsScreen extends ConsumerWidget {
+  const _LiveProfileSkillsScreen();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileSkillsScreen(
+      skills: state.skills,
+      evidenceOptions: state.evidenceOptions,
+      isSaving: state.isSaving,
+      onSaveSkill: notifier.saveSkill,
+      onDeleteSkill: notifier.deleteSkill,
+    );
+  }
+}
+
+class _LiveProfileProjectsScreen extends ConsumerWidget {
+  const _LiveProfileProjectsScreen();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileProjectsScreen(
+      projects: state.projects,
+      isSaving: state.isSaving,
+      onSaveProject: notifier.saveProject,
+      onDeleteProject: notifier.deleteProject,
+    );
+  }
+}
+
+class _LiveProfileExperiencesScreen extends ConsumerWidget {
+  const _LiveProfileExperiencesScreen();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileExperiencesScreen(
+      experiences: state.experiences,
+      isSaving: state.isSaving,
+      onSaveExperience: notifier.saveExperience,
+      onDeleteExperience: notifier.deleteExperience,
     );
   }
 }

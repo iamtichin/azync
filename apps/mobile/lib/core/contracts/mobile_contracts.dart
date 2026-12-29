@@ -397,3 +397,359 @@ abstract class MeProfileResponse with _$MeProfileResponse {
   factory MeProfileResponse.fromJson(Map<String, dynamic> json) =>
       _$MeProfileResponseFromJson(json);
 }
+
+// =============================================================================
+// Sprint 02: Career Profile & DB-First Jobs Contracts (`profile.ts`, `jobs.ts`)
+// =============================================================================
+
+enum ContractWorkMode {
+  @JsonValue('onsite')
+  onsite,
+  @JsonValue('hybrid')
+  hybrid,
+  @JsonValue('remote')
+  remote,
+  @JsonValue('unknown')
+  unknown,
+}
+
+enum ContractSkillProficiency {
+  @JsonValue('beginner')
+  beginner,
+  @JsonValue('intermediate')
+  intermediate,
+  @JsonValue('advanced')
+  advanced,
+  @JsonValue('unknown')
+  unknown,
+}
+
+enum ContractProfileCompletenessKey {
+  @JsonValue('basics')
+  basics,
+  @JsonValue('careerGoal')
+  careerGoal,
+  @JsonValue('skills')
+  skills,
+  @JsonValue('evidence')
+  evidence,
+  unknown,
+}
+
+enum ContractJobStatus {
+  @JsonValue('active')
+  active,
+  @JsonValue('expired')
+  expired,
+  unknown,
+}
+
+enum ContractJobMatchTier {
+  @JsonValue('high')
+  high,
+  @JsonValue('medium')
+  medium,
+  @JsonValue('low')
+  low,
+  @JsonValue('unknown')
+  unknown,
+}
+
+@freezed
+abstract class ProfileEducationItem with _$ProfileEducationItem {
+  const factory ProfileEducationItem({
+    required String id,
+    required String school,
+    required String degree,
+    String? major,
+    String? startDate,
+    String? endDate,
+  }) = _ProfileEducationItem;
+
+  factory ProfileEducationItem.fromJson(Map<String, dynamic> json) =>
+      _$ProfileEducationItemFromJson(json);
+}
+
+@freezed
+abstract class ProfileLinkItem with _$ProfileLinkItem {
+  const factory ProfileLinkItem({
+    required String id,
+    required String label,
+    required String url,
+  }) = _ProfileLinkItem;
+
+  factory ProfileLinkItem.fromJson(Map<String, dynamic> json) =>
+      _$ProfileLinkItemFromJson(json);
+}
+
+@freezed
+abstract class ProfileBasics with _$ProfileBasics {
+  // ignore: invalid_annotation_target
+  @JsonSerializable(explicitToJson: true)
+  const factory ProfileBasics({
+    String? fullName,
+    String? contactEmail,
+    String? phone,
+    String? headline,
+    String? location,
+    String? summary,
+    @Default(<ProfileEducationItem>[]) List<ProfileEducationItem> education,
+    @Default(<ProfileLinkItem>[]) List<ProfileLinkItem> links,
+  }) = _ProfileBasics;
+
+  factory ProfileBasics.fromJson(Map<String, dynamic> json) =>
+      _$ProfileBasicsFromJson(json);
+}
+
+@freezed
+abstract class CareerGoal with _$CareerGoal {
+  const factory CareerGoal({
+    String? targetRole,
+    @JsonKey(unknownEnumValue: CareerLevel.unknown) CareerLevel? level,
+    @Default(<String>[]) List<String> preferredLocations,
+    @Default(<ContractWorkMode>[])
+    @JsonKey(unknownEnumValue: ContractWorkMode.unknown)
+    List<ContractWorkMode> workModes,
+  }) = _CareerGoal;
+
+  factory CareerGoal.fromJson(Map<String, dynamic> json) =>
+      _$CareerGoalFromJson(json);
+}
+
+@freezed
+abstract class ProfileSkillItem with _$ProfileSkillItem {
+  const factory ProfileSkillItem({
+    required String id,
+    required String name,
+    @JsonKey(unknownEnumValue: ContractSkillProficiency.unknown)
+    @Default(ContractSkillProficiency.unknown)
+    ContractSkillProficiency proficiency,
+    @Default(<String>[]) List<String> evidenceIds,
+  }) = _ProfileSkillItem;
+
+  factory ProfileSkillItem.fromJson(Map<String, dynamic> json) =>
+      _$ProfileSkillItemFromJson(json);
+}
+
+@freezed
+abstract class ProfileProjectItem with _$ProfileProjectItem {
+  const factory ProfileProjectItem({
+    required String id,
+    required String title,
+    required String role,
+    required String contribution,
+    @Default(<String>[]) List<String> technologies,
+    String? repoUrl,
+    String? demoUrl,
+    String? startDate,
+    String? endDate,
+  }) = _ProfileProjectItem;
+
+  factory ProfileProjectItem.fromJson(Map<String, dynamic> json) =>
+      _$ProfileProjectItemFromJson(json);
+}
+
+@freezed
+abstract class ProfileExperienceItem with _$ProfileExperienceItem {
+  const factory ProfileExperienceItem({
+    required String id,
+    required String company,
+    required String title,
+    required String achievements,
+    @Default(<String>[]) List<String> technologies,
+    String? startDate,
+    String? endDate,
+  }) = _ProfileExperienceItem;
+
+  factory ProfileExperienceItem.fromJson(Map<String, dynamic> json) =>
+      _$ProfileExperienceItemFromJson(json);
+}
+
+@freezed
+abstract class ProfileCompleteness with _$ProfileCompleteness {
+  const factory ProfileCompleteness({
+    required int percent,
+    @Default(<ContractProfileCompletenessKey>[])
+    @JsonKey(unknownEnumValue: ContractProfileCompletenessKey.unknown)
+    List<ContractProfileCompletenessKey> completedKeys,
+    @Default(<ContractProfileCompletenessKey>[])
+    @JsonKey(unknownEnumValue: ContractProfileCompletenessKey.unknown)
+    List<ContractProfileCompletenessKey> missingKeys,
+  }) = _ProfileCompleteness;
+
+  factory ProfileCompleteness.fromJson(Map<String, dynamic> json) =>
+      _$ProfileCompletenessFromJson(json);
+}
+
+@freezed
+abstract class CareerProfileView with _$CareerProfileView {
+  // ignore: invalid_annotation_target
+  @JsonSerializable(explicitToJson: true)
+  const factory CareerProfileView({
+    required String accountId,
+    required int profileVersion,
+    required ProfileBasics basics,
+    CareerGoal? careerGoal,
+    @Default(<ProfileSkillItem>[]) List<ProfileSkillItem> skills,
+    @Default(<ProfileProjectItem>[]) List<ProfileProjectItem> projects,
+    @Default(<ProfileExperienceItem>[]) List<ProfileExperienceItem> experiences,
+    required ProfileCompleteness completeness,
+    required String updatedAt,
+  }) = _CareerProfileView;
+
+  factory CareerProfileView.fromJson(Map<String, dynamic> json) =>
+      _$CareerProfileViewFromJson(json);
+}
+
+@freezed
+abstract class PatchProfileBasicsInput with _$PatchProfileBasicsInput {
+  // ignore: invalid_annotation_target
+  @JsonSerializable(explicitToJson: true)
+  const factory PatchProfileBasicsInput({
+    @JsonKey(includeIfNull: false) String? fullName,
+    @JsonKey(includeIfNull: false) String? contactEmail,
+    @JsonKey(includeIfNull: false) String? phone,
+    @JsonKey(includeIfNull: false) String? headline,
+    @JsonKey(includeIfNull: false) String? location,
+    @JsonKey(includeIfNull: false) String? summary,
+    @JsonKey(includeIfNull: false) List<ProfileEducationItem>? education,
+    @JsonKey(includeIfNull: false) List<ProfileLinkItem>? links,
+  }) = _PatchProfileBasicsInput;
+
+  factory PatchProfileBasicsInput.fromJson(Map<String, dynamic> json) =>
+      _$PatchProfileBasicsInputFromJson(json);
+}
+
+@freezed
+abstract class PatchProfileInput with _$PatchProfileInput {
+  // ignore: invalid_annotation_target
+  @JsonSerializable(explicitToJson: true)
+  const factory PatchProfileInput({
+    @JsonKey(includeIfNull: false) int? expectedVersion,
+    required PatchProfileBasicsInput basics,
+  }) = _PatchProfileInput;
+
+  factory PatchProfileInput.fromJson(Map<String, dynamic> json) =>
+      _$PatchProfileInputFromJson(json);
+}
+
+@freezed
+abstract class PatchCareerGoalInput with _$PatchCareerGoalInput {
+  const factory PatchCareerGoalInput({
+    @JsonKey(includeIfNull: false) int? expectedVersion,
+    @JsonKey(includeIfNull: false) String? targetRole,
+    @JsonKey(includeIfNull: false) CareerLevel? level,
+    @JsonKey(includeIfNull: false) List<String>? preferredLocations,
+    @JsonKey(includeIfNull: false) List<ContractWorkMode>? workModes,
+  }) = _PatchCareerGoalInput;
+
+  factory PatchCareerGoalInput.fromJson(Map<String, dynamic> json) =>
+      _$PatchCareerGoalInputFromJson(json);
+}
+
+@freezed
+abstract class JobMatchBadgeSummary with _$JobMatchBadgeSummary {
+  const factory JobMatchBadgeSummary({
+    @JsonKey(unknownEnumValue: ContractJobMatchTier.unknown)
+    required ContractJobMatchTier matchTier,
+    required String summaryVi,
+    required bool isStale,
+  }) = _JobMatchBadgeSummary;
+
+  factory JobMatchBadgeSummary.fromJson(Map<String, dynamic> json) =>
+      _$JobMatchBadgeSummaryFromJson(json);
+}
+
+@freezed
+abstract class JobProvenance with _$JobProvenance {
+  const factory JobProvenance({
+    required String sourceKey,
+    required String sourceDisplayName,
+    required String canonicalUrl,
+    required String firstSeenAt,
+    required String lastSeenAt,
+  }) = _JobProvenance;
+
+  factory JobProvenance.fromJson(Map<String, dynamic> json) =>
+      _$JobProvenanceFromJson(json);
+}
+
+@freezed
+abstract class JobCardSummary with _$JobCardSummary {
+  // ignore: invalid_annotation_target
+  @JsonSerializable(explicitToJson: true)
+  const factory JobCardSummary({
+    required String id,
+    required String title,
+    required String company,
+    required String location,
+    @JsonKey(unknownEnumValue: ContractWorkMode.unknown)
+    required ContractWorkMode workMode,
+    String? salaryText,
+    String? employmentType,
+    String? validThrough,
+    @JsonKey(unknownEnumValue: ContractJobStatus.unknown)
+    required ContractJobStatus status,
+    required bool isSaved,
+    String? savedAt,
+    JobMatchBadgeSummary? matchSummary,
+    required JobProvenance provenance,
+  }) = _JobCardSummary;
+
+  factory JobCardSummary.fromJson(Map<String, dynamic> json) =>
+      _$JobCardSummaryFromJson(json);
+}
+
+@freezed
+abstract class JobDetailView with _$JobDetailView {
+  // ignore: invalid_annotation_target
+  @JsonSerializable(explicitToJson: true)
+  const factory JobDetailView({
+    required String id,
+    required String title,
+    required String company,
+    required String location,
+    @JsonKey(unknownEnumValue: ContractWorkMode.unknown)
+    required ContractWorkMode workMode,
+    String? salaryText,
+    String? employmentType,
+    String? validThrough,
+    @JsonKey(unknownEnumValue: ContractJobStatus.unknown)
+    required ContractJobStatus status,
+    required bool isSaved,
+    String? savedAt,
+    JobMatchBadgeSummary? matchSummary,
+    required JobProvenance provenance,
+    String? postedAt,
+    required String description,
+  }) = _JobDetailView;
+
+  factory JobDetailView.fromJson(Map<String, dynamic> json) =>
+      _$JobDetailViewFromJson(json);
+}
+
+@freezed
+abstract class JobsListResponse with _$JobsListResponse {
+  // ignore: invalid_annotation_target
+  @JsonSerializable(explicitToJson: true)
+  const factory JobsListResponse({
+    required List<JobCardSummary> items,
+    String? nextCursor,
+    required int totalCount,
+  }) = _JobsListResponse;
+
+  factory JobsListResponse.fromJson(Map<String, dynamic> json) =>
+      _$JobsListResponseFromJson(json);
+}
+
+@freezed
+abstract class SavedJobMutationResponse with _$SavedJobMutationResponse {
+  const factory SavedJobMutationResponse({
+    required String jobId,
+    required bool isSaved,
+    String? savedAt,
+  }) = _SavedJobMutationResponse;
+
+  factory SavedJobMutationResponse.fromJson(Map<String, dynamic> json) =>
+      _$SavedJobMutationResponseFromJson(json);
+}

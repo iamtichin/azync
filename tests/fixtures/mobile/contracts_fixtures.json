@@ -106,5 +106,146 @@
       "scheduleConsentDraft": true
     },
     "expectedVersion": 2
+  },
+  "careerProfileSample": {
+    "accountId": "acct_syn_001",
+    "profileVersion": 3,
+    "basics": {
+      "fullName": "Nguyễn Văn A (Synthetic)",
+      "contactEmail": "alpha.synthetic@example.invalid",
+      "phone": "0900000001",
+      "headline": "Flutter Developer Intern",
+      "location": "TP. Hồ Chí Minh",
+      "summary": "Sinh viên năm cuối tập trung vào Flutter và REST API.",
+      "education": [
+        {
+          "id": "edu_syn_001",
+          "school": "Đại học Bách Khoa TP.HCM",
+          "degree": "Cử nhân",
+          "major": "Khoa học máy tính",
+          "startDate": "2023-09-01",
+          "endDate": "2027-06-30"
+        }
+      ],
+      "links": [
+        {
+          "id": "lnk_syn_001",
+          "label": "GitHub",
+          "url": "https://github.com/azync-synthetic"
+        }
+      ]
+    },
+    "careerGoal": {
+      "targetRole": "Flutter Developer Intern",
+      "level": "intern",
+      "preferredLocations": ["TP. Hồ Chí Minh"],
+      "workModes": ["hybrid", "remote"]
+    },
+    "skills": [
+      {
+        "id": "skl_syn_001",
+        "name": "Flutter",
+        "proficiency": "intermediate",
+        "evidenceIds": ["prj_syn_001"]
+      },
+      {
+        "id": "skl_syn_002",
+        "name": "Dart",
+        "proficiency": "intermediate",
+        "evidenceIds": ["prj_syn_001"]
+      },
+      {
+        "id": "skl_syn_003",
+        "name": "SQL",
+        "proficiency": "unknown",
+        "evidenceIds": []
+      }
+    ],
+    "projects": [
+      {
+        "id": "prj_syn_001",
+        "title": "Azync Career Sync",
+        "role": "Mobile Developer",
+        "contribution": "Xây dựng màn hình hồ sơ và danh sách việc làm.",
+        "technologies": ["Flutter", "Riverpod", "Dio"],
+        "repoUrl": "https://github.com/azync-synthetic/career-sync",
+        "demoUrl": null,
+        "startDate": "2026-09-01",
+        "endDate": null
+      }
+    ],
+    "experiences": [],
+    "completeness": {
+      "percent": 100,
+      "completedKeys": ["basics", "careerGoal", "skills", "evidence"],
+      "missingKeys": []
+    },
+    "updatedAt": "2026-12-28T09:00:00.000Z"
+  },
+  "patchProfileSample": {
+    "expectedVersion": 3,
+    "basics": {
+      "fullName": "Nguyễn Văn A (Updated)",
+      "headline": "Mobile & Backend Fresher",
+      "location": "Hà Nội"
+    }
+  },
+  "jobsListSample": {
+    "items": [
+      {
+        "id": "job_syn_001",
+        "title": "Flutter Developer Intern",
+        "company": "Azync Synthetic Labs",
+        "location": "TP. Hồ Chí Minh",
+        "workMode": "hybrid",
+        "salaryText": "8.000.000 - 12.000.000 VND",
+        "employmentType": "Internship",
+        "validThrough": "2027-02-28",
+        "status": "active",
+        "isSaved": true,
+        "savedAt": "2026-12-28T08:30:00.000Z",
+        "matchSummary": {
+          "matchTier": "high",
+          "summaryVi": "Phù hợp kỹ năng Flutter/Dart và mục tiêu Intern.",
+          "isStale": false
+        },
+        "provenance": {
+          "sourceKey": "synthetic_board",
+          "sourceDisplayName": "Synthetic Board",
+          "canonicalUrl": "https://example.invalid/jobs/job_syn_001",
+          "firstSeenAt": "2026-12-27T08:00:00.000Z",
+          "lastSeenAt": "2026-12-28T08:00:00.000Z"
+        }
+      }
+    ],
+    "nextCursor": null,
+    "totalCount": 1
+  },
+  "jobDetailSample": {
+    "id": "job_syn_001",
+    "title": "Flutter Developer Intern",
+    "company": "Azync Synthetic Labs",
+    "location": "TP. Hồ Chí Minh",
+    "workMode": "hybrid",
+    "salaryText": "8.000.000 - 12.000.000 VND",
+    "employmentType": "Internship",
+    "validThrough": "2027-02-28",
+    "status": "active",
+    "isSaved": true,
+    "savedAt": "2026-12-28T08:30:00.000Z",
+    "matchSummary": {
+      "matchTier": "high",
+      "summaryVi": "Phù hợp kỹ năng Flutter/Dart và mục tiêu Intern.",
+      "isStale": false
+    },
+    "provenance": {
+      "sourceKey": "synthetic_board",
+      "sourceDisplayName": "Synthetic Board",
+      "canonicalUrl": "https://example.invalid/jobs/job_syn_001",
+      "firstSeenAt": "2026-12-27T08:00:00.000Z",
+      "lastSeenAt": "2026-12-28T08:00:00.000Z"
+    },
+    "postedAt": "2026-12-27",
+    "description": "Phát triển ứng dụng Flutter đa nền tảng với Riverpod và REST API."
   }
 }
