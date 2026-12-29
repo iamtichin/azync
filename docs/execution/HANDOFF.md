@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## `S02-01` & `S02-02` Sprint 02 Wave `02.1` Paused Cleanly (`2026-12-28T16:26+07:00`, Asia/Saigon)
+
+1. **State:** Sprint 02 Wave `02.1` (`feat/sprint-02-profile-jobs-live-wiring` atop `main` `ebcd6a6`) paused cleanly per owner request (`"ngưng task nhé"`). All swarm members remain parked (`waiting`, zero `kill` so `share` workspace `swarm-s02-01-backend-34d925f5` is preserved); `0` leftover Azync test containers in `docker ps -a`; pre-existing `poc-results/S00-01/bluestacks-check.png` preserved untouched.
+2. **Where each track stopped:**
+   - **`S02-01` (`s02-01-backend`):** Committed `d4acf84` in `C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s02-01-backend-34d925f5` (`#391`); **`verifier-10` independent review still pending**.
+   - **`S02-02` (`s02-02-mobile`):** Uncommitted changes in `D:\azync`; `verifier-10` Round 1 (`#396`) opened `IR-S02-02-01` & `IR-S02-02-02`; `s02-02-mobile` edited remediation fixes (`#398`) and stopped on `429` before finishing final `pnpm mobile:test` output & Round 2 re-review.
+3. **Exact next action:** When resuming `/swarm`, revive `@s02-02-mobile` to finish Round 2 verification tests -> `@verifier-10` to recheck `S02-02` + review `S02-01` (`d4acf84`) -> land `d4acf84` into `feat/sprint-02-profile-jobs-live-wiring` -> run `S02-03` & `S02-04`. (Note: Gemini family quota at pause time was `12%`, resetting `2026-12-30T04:26:49Z`.)
+
+---
+
 ## `LOCAL-AI-JAN18` Sprint 01 Closed (`PR #60` `e3a9853`), Local-First AI Spec Synced & Sprints 02–03 Initialized (`2026-12-28T10:42+07:00`, Asia/Saigon)
 
 1. **Sprint 01 Closed (`DONE` / `ACCEPTED`):** Owner merged PR [`#60`](https://github.com/iamtichin/azync/pull/60) (`e3a9853`, `11/11` GitHub Actions CI checks PASS) into `main`. Phase 9 acceptance is recorded in [poc-results/S01-04/owner-acceptance.md](../../poc-results/S01-04/owner-acceptance.md) and [docs/sprints/sprint-01/EXIT_GATE.md](../sprints/sprint-01/EXIT_GATE.md); all `S01-01`–`S01-05` task cards/backlog files are marked `DONE`.

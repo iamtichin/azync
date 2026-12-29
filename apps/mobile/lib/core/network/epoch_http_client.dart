@@ -7,6 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
 
+/// Default API base URL configurable via `--dart-define=AZYNC_API_BASE_URL=...`.
+const String kDefaultApiBaseUrl = String.fromEnvironment(
+  'AZYNC_API_BASE_URL',
+  defaultValue: 'http://127.0.0.1:3000',
+);
+
 /// Result wrapper for epoch-fenced HTTP calls (`F03`).
 class EpochGuardedResult<T> {
   const EpochGuardedResult._({
@@ -66,6 +72,7 @@ class EpochHttpClient {
     String path, {
     required T Function(Map<String, dynamic> json) decode,
     Map<String, dynamic>? queryParameters,
+    Duration? receiveTimeout,
   }) async {
     final startState = readEpochState();
     final response = await dio.get<Map<String, dynamic>>(
@@ -73,6 +80,7 @@ class EpochHttpClient {
       queryParameters: queryParameters,
       options: Options(
         headers: _authHeaders(startState),
+        receiveTimeout: receiveTimeout,
       ),
     );
 
@@ -98,12 +106,14 @@ class EpochHttpClient {
     String path, {
     required String idempotencyKey,
     required Map<String, dynamic> body,
+    Duration? receiveTimeout,
   }) {
     return _mutateIdempotent(
       method: 'POST',
       path: path,
       idempotencyKey: idempotencyKey,
       body: body,
+      receiveTimeout: receiveTimeout,
     );
   }
 
@@ -113,12 +123,48 @@ class EpochHttpClient {
     String path, {
     required String idempotencyKey,
     required Map<String, dynamic> body,
+    Duration? receiveTimeout,
   }) {
     return _mutateIdempotent(
       method: 'PATCH',
       path: path,
       idempotencyKey: idempotencyKey,
       body: body,
+      receiveTimeout: receiveTimeout,
+    );
+  }
+
+  /// Deduplicates concurrent PUT writes sharing [idempotencyKey] (`F08`) and
+  /// fences the response against [AccountEpochState] (`F03`).
+  Future<EpochGuardedResult<Map<String, dynamic>>> putIdempotent(
+    String path, {
+    required String idempotencyKey,
+    Map<String, dynamic>? body,
+    Duration? receiveTimeout,
+  }) {
+    return _mutateIdempotent(
+      method: 'PUT',
+      path: path,
+      idempotencyKey: idempotencyKey,
+      body: body,
+      receiveTimeout: receiveTimeout,
+    );
+  }
+
+  /// Deduplicates concurrent DELETE writes sharing [idempotencyKey] (`F08`) and
+  /// fences the response against [AccountEpochState] (`F03`).
+  Future<EpochGuardedResult<Map<String, dynamic>>> deleteIdempotent(
+    String path, {
+    required String idempotencyKey,
+    Map<String, dynamic>? body,
+    Duration? receiveTimeout,
+  }) {
+    return _mutateIdempotent(
+      method: 'DELETE',
+      path: path,
+      idempotencyKey: idempotencyKey,
+      body: body,
+      receiveTimeout: receiveTimeout,
     );
   }
 
@@ -126,7 +172,8 @@ class EpochHttpClient {
     required String method,
     required String path,
     required String idempotencyKey,
-    required Map<String, dynamic> body,
+    Map<String, dynamic>? body,
+    Duration? receiveTimeout,
   }) {
     final startState = readEpochState();
     final mutexKey = '${startState.epoch}:$method:$path:$idempotencyKey';
@@ -141,6 +188,7 @@ class EpochHttpClient {
       path: path,
       idempotencyKey: idempotencyKey,
       body: body,
+      receiveTimeout: receiveTimeout,
       startState: startState,
     ).whenComplete(() {
       _inFlightMutations.remove(mutexKey);
@@ -154,11 +202,13 @@ class EpochHttpClient {
     required String method,
     required String path,
     required String idempotencyKey,
-    required Map<String, dynamic> body,
+    Map<String, dynamic>? body,
+    Duration? receiveTimeout,
     required AccountEpochState startState,
   }) async {
     final options = Options(
       method: method,
+      receiveTimeout: receiveTimeout,
       headers: <String, dynamic>{
         ..._authHeaders(startState),
         'Idempotency-Key': idempotencyKey,
@@ -248,9 +298,9 @@ class SyntheticDioAdapter implements HttpClientAdapter {
 final dioProvider = Provider<Dio>((ref) {
   return Dio(
     BaseOptions(
-      baseUrl: 'http://127.0.0.1:3000',
+      baseUrl: kDefaultApiBaseUrl,
       connectTimeout: const Duration(seconds: 5),
-      receiveTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 30),
     ),
   );
 });

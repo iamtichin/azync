@@ -1,5 +1,16 @@
 # Current Task
 
+## `S02-01` & `S02-02` (Sprint 02 Wave `02.1`) — Paused Cleanly Mid-Verification (`2026-12-28T16:26+07:00`, Asia/Saigon)
+
+- **Branch:** `feat/sprint-02-profile-jobs-live-wiring` (atop `main` @ `ebcd6a6` / PR `#61` merged).
+- **Pause Reason:** Owner requested `"ngưng task nhé"` after `Gemini` family quota dropped to `12%` (`429` hit during `s02-02-mobile` Round 2 test run & `monitor-10`). All swarm members (`s02-01-backend`, `s02-02-mobile`, `verifier-10`, `monitor-10`) are kept alive (`waiting`, **`0` killed** so `share` workspace is preserved).
+- **Exact Preserved State:**
+  1. **`s02-01-backend` (`share` workspace `C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s02-01-backend-34d925f5`, commit `d4acf842f109e056b9e6a236eafdf7ca628e2841`):** Implemented `S02-01` (`@azync/contracts` `profile`/`jobs`, schema + migration `0011` `27`-table `FORCE RLS`, `AccountDeletionService` purge, `ProfileController`, `JobsController`, `poc-results/S02-01/`). **Unverified by `verifier-10` yet** (`agent-review.md` not yet written).
+  2. **`s02-02-mobile` (uncommitted working tree in `D:\azync`):** Implemented `S02-02` (`src/debug/` loopback `network_security_config.xml`, `EpochHttpClient`, `app_vi.arb`, `LS-P01`–`P05` & `LS-J01`–`J02` screens, tests, `poc-results/S02-02/`); `verifier-10` posted Round 1 `CHANGES_REQUESTED` (`IR-S02-02-01`, `IR-S02-02-02` at `#396`); `s02-02-mobile` reported remediating code in `#398` before hitting server restart / `429` while running `pnpm mobile:test` (**Round 2 post-remediation test output & `@verifier-10` Round 2 re-review remain pending**).
+- **Next Action on Resume:** Verify/complete `s02-02-mobile` Windows + Linux Docker `flutter test`, have `@verifier-10` re-review `S02-02` and run full independent review on `S02-01` (`d4acf84`), land `s02-01-backend` branch onto `feat/sprint-02-profile-jobs-live-wiring`, then run `S02-03` -> `S02-04`.
+
+---
+
 ## `LOCAL-AI-JAN18` — Sprint 01 Closed (`PR #60` `e3a9853`), Local-First AI Layer Specified & Sprints 02–03 Planned for Jan 18 Milestone — 2026-12-28T10:42+07:00 (Asia/Saigon)
 
 - **Owner Direction (`2026-12-28`):**
