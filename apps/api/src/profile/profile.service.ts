@@ -254,7 +254,7 @@ export class CareerProfileService {
           name,
           proficiency: 'unknown' as const,
           evidenceIds: [],
-          createdAt: now,
+          createdAt: new Date(now.getTime() + skillValues.length),
           updatedAt: now,
         });
       }
@@ -350,7 +350,12 @@ export class CareerProfileService {
       throw new SafeAppError('PROVIDER_UNAVAILABLE', 'Database client is not configured');
     }
     return withAccountRls(this.db, accountId, async (tx) => {
-      const profile = await this.ensureHydratedProfileInTx(tx, accountId, now);
+      const [existing] = await tx
+        .select()
+        .from(careerProfiles)
+        .where(eq(careerProfiles.accountId, accountId))
+        .limit(1);
+      const profile = existing ?? (await this.ensureHydratedProfileInTx(tx, accountId, now));
       return this.loadViewInTx(tx, accountId, profile);
     });
   }

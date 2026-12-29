@@ -35,6 +35,31 @@ function resolveRequestId(req: AuthenticatedRequest): string | null {
   return typeof raw === 'string' && raw.trim().length > 0 ? raw.trim() : null;
 }
 
+function mergeDeleteQueryAndBody(
+  query: Record<string, unknown>,
+  body: unknown,
+): Record<string, unknown> {
+  if (body === undefined) {
+    return query ?? {};
+  }
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+    throw new SafeAppError('VALIDATION_FAILED', 'Invalid delete request body');
+  }
+  const bodyObj = body as Record<string, unknown>;
+  const queryObj = query ?? {};
+  if (
+    queryObj.expectedVersion !== undefined &&
+    bodyObj.expectedVersion !== undefined &&
+    String(queryObj.expectedVersion) !== String(bodyObj.expectedVersion)
+  ) {
+    throw new SafeAppError(
+      'VALIDATION_FAILED',
+      'Conflicting expectedVersion in query and body',
+    );
+  }
+  return { ...bodyObj, ...queryObj };
+}
+
 @Controller('profile')
 @UseGuards(AuthSessionGuard)
 export class ProfileController {
@@ -115,6 +140,7 @@ export class ProfileController {
     @Req() req: AuthenticatedRequest,
     @Param('id') skillId: string,
     @Query() query: Record<string, unknown>,
+    @Body() body?: unknown,
   ) {
     const principal = requirePrincipal(req);
     return this.getService().deleteSkill({
@@ -122,7 +148,7 @@ export class ProfileController {
       actorRole: principal.role,
       requestId: resolveRequestId(req),
       skillId,
-      rawQueryOrBody: query,
+      rawQueryOrBody: mergeDeleteQueryAndBody(query, body),
     });
   }
 
@@ -158,6 +184,7 @@ export class ProfileController {
     @Req() req: AuthenticatedRequest,
     @Param('id') projectId: string,
     @Query() query: Record<string, unknown>,
+    @Body() body?: unknown,
   ) {
     const principal = requirePrincipal(req);
     return this.getService().deleteProject({
@@ -165,7 +192,7 @@ export class ProfileController {
       actorRole: principal.role,
       requestId: resolveRequestId(req),
       projectId,
-      rawQueryOrBody: query,
+      rawQueryOrBody: mergeDeleteQueryAndBody(query, body),
     });
   }
 
@@ -201,6 +228,7 @@ export class ProfileController {
     @Req() req: AuthenticatedRequest,
     @Param('id') experienceId: string,
     @Query() query: Record<string, unknown>,
+    @Body() body?: unknown,
   ) {
     const principal = requirePrincipal(req);
     return this.getService().deleteExperience({
@@ -208,7 +236,7 @@ export class ProfileController {
       actorRole: principal.role,
       requestId: resolveRequestId(req),
       experienceId,
-      rawQueryOrBody: query,
+      rawQueryOrBody: mergeDeleteQueryAndBody(query, body),
     });
   }
 }

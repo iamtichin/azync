@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CareerProfileViewSchema,
+  DeleteProfileItemInputSchema,
   JobDetailViewSchema,
   JobsListQuerySchema,
   PatchProfileInputSchema,
@@ -102,6 +103,10 @@ describe('S02-01 Profile & Jobs Zod contracts + completeness', () => {
         endDate: '2026-01-01',
       }),
     ).toThrow();
+
+    expect(() => DeleteProfileItemInputSchema.parse({ expectedVersion: true })).toThrow();
+    expect(() => JobsListQuerySchema.parse({ limit: true })).toThrow();
+    expect(() => JobsListQuerySchema.parse({ limit: '1.5' })).toThrow();
   });
 
   it('validates JobsListQuerySchema and JobDetailViewSchema with explicit unknown/null fields and matchSummary seam', () => {

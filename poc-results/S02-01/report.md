@@ -12,10 +12,10 @@
 - **API Modules:** `apps/api/src/profile/{profile.service.ts,profile.controller.ts,index.ts}`, `apps/api/src/jobs/{jobs-read.service.ts,jobs.controller.ts,dev-seed.ts,index.ts}`, `apps/api/src/auth/mount.ts`, `apps/api/src/app.module.ts`, `apps/api/src/main.ts`
 - **Tests:** `tests/unit/s02-01-profile-jobs-contracts.spec.ts`, `tests/security/s02-01-profile-jobs-rls-boundary.spec.ts`, `tests/integration/s02-01-profile-and-jobs-api.spec.ts`, plus updated 27-table RLS assertions in `tests/security/rls-aead-deletion-boundary.spec.ts` and `tests/security/s01-01-entry-onboarding-boundary.spec.ts`.
 
-## Verification Results
+## Verification Results (Round 2)
 - `pnpm build:ts`: PASS
 - `pnpm check:ts`: PASS
 - `pnpm exec eslint scripts tools packages apps tests`: PASS
-- `pnpm test:unit`: PASS (`19` files / `73` tests in `tests/unit`)
-- `pnpm test:security`: PASS (`18` files / `74` tests)
+- Workspace package unit suites (`@azync/api` 2 files / 10 tests + all workspace packages) + `tests/unit` (`19` files / `73` tests): PASS
+- `tests/security` (`18` files / `74` tests): PASS
 - `vitest run tests/integration/s02-01-profile-and-jobs-api.spec.ts tests/integration/s01-04-e2e-entry-onboarding-lifecycle.spec.ts tests/integration/s00-15-security-deletion.spec.ts --fileParallelism=false`: PASS (`3` files / `9` tests on PostgreSQL `18.7`)

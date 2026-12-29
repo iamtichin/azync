@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   Delete,
   Get,
@@ -12,6 +13,7 @@ import {
 } from '@nestjs/common';
 import type { AzyncDatabase } from '@azync/database';
 import { PgAuditTrailRepository, SafeAppError } from '@azync/security';
+import { z } from 'zod';
 import {
   AUDIT_REPO,
   AuthSessionGuard,
@@ -31,6 +33,16 @@ function requirePrincipal(req: AuthenticatedRequest): AuthPrincipal {
 function resolveRequestId(req: AuthenticatedRequest): string | null {
   const raw = req.headers['x-request-id'];
   return typeof raw === 'string' && raw.trim().length > 0 ? raw.trim() : null;
+}
+
+const EmptyStrictObjectSchema = z.object({}).strict();
+
+function assertEmptyQueryAndBody(query: Record<string, unknown>, body: unknown): void {
+  const parsedQuery = EmptyStrictObjectSchema.safeParse(query ?? {});
+  const parsedBody = EmptyStrictObjectSchema.safeParse(body === undefined ? {} : body);
+  if (!parsedQuery.success || !parsedBody.success) {
+    throw new SafeAppError('VALIDATION_FAILED', 'Unexpected query or body parameters');
+  }
 }
 
 @Controller()
@@ -66,8 +78,14 @@ export class JobsController {
   }
 
   @Put('saved-jobs/:jobId')
-  async saveJob(@Req() req: AuthenticatedRequest, @Param('jobId') jobId: string) {
+  async saveJob(
+    @Req() req: AuthenticatedRequest,
+    @Param('jobId') jobId: string,
+    @Query() query: Record<string, unknown>,
+    @Body() body?: unknown,
+  ) {
     const principal = requirePrincipal(req);
+    assertEmptyQueryAndBody(query, body);
     return this.getService().saveJob({
       accountId: principal.accountId,
       actorRole: principal.role,
@@ -77,8 +95,14 @@ export class JobsController {
   }
 
   @Delete('saved-jobs/:jobId')
-  async unsaveJob(@Req() req: AuthenticatedRequest, @Param('jobId') jobId: string) {
+  async unsaveJob(
+    @Req() req: AuthenticatedRequest,
+    @Param('jobId') jobId: string,
+    @Query() query: Record<string, unknown>,
+    @Body() body?: unknown,
+  ) {
     const principal = requirePrincipal(req);
+    assertEmptyQueryAndBody(query, body);
     return this.getService().unsaveJob({
       accountId: principal.accountId,
       actorRole: principal.role,

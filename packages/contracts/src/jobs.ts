@@ -41,6 +41,14 @@ const QueryBooleanSchema = z.preprocess((val) => {
   return val;
 }, z.boolean());
 
+const StrictLimitSchema = z.preprocess((val) => {
+  if (typeof val === 'number') return val;
+  if (typeof val === 'string' && /^\d+$/.test(val.trim())) {
+    return Number(val.trim());
+  }
+  return val;
+}, z.number().int().min(1).max(50));
+
 export const JobsListQuerySchema = z
   .object({
     q: z.string().trim().min(1).max(120).optional(),
@@ -49,7 +57,7 @@ export const JobsListQuerySchema = z
     savedOnly: QueryBooleanSchema.optional(),
     includeExpired: QueryBooleanSchema.optional(),
     cursor: z.string().trim().min(1).max(200).optional(),
-    limit: z.coerce.number().int().min(1).max(50).optional(),
+    limit: StrictLimitSchema.optional(),
   })
   .strict();
 

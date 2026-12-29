@@ -7,6 +7,9 @@ import {
   accountOnboardingStates,
   careerProfiles,
   createRuntimeDbConnection,
+  cvDrafts,
+  cvRevisions,
+  jobPostings,
   profileExperiences,
   profileProjects,
   profileSkills,
@@ -301,7 +304,27 @@ describe('S02-01 Career Profile CRUD & DB-First Jobs Read/Save API (PostgreSQL 1
     });
     expect(betaDelSkill.status).toBe(404);
 
-    // 7. Delete project -> unlinks evidenceIds from NestJS skill and bumps profileVersion to 5
+    // 7. Delete project via JSON body -> rejects stale expectedVersion (409) & unknown field (400), then succeeds
+    const delProjBadBodyRes = await fetch(`${baseUrl}/profile/projects/${projectId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${alphaBearer}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ expectedVersion: 4, unexpected: 1 }),
+    });
+    expect(delProjBadBodyRes.status).toBe(400);
+
+    const delProjStaleBodyRes = await fetch(`${baseUrl}/profile/projects/${projectId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${alphaBearer}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ expectedVersion: 1 }),
+    });
+    expect(delProjStaleBodyRes.status).toBe(409);
+
     const delProjRes = await fetch(`${baseUrl}/profile/projects/${projectId}?expectedVersion=4`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${alphaBearer}` },
@@ -312,6 +335,80 @@ describe('S02-01 Career Profile CRUD & DB-First Jobs Read/Save API (PostgreSQL 1
     expect(v5.projects).toHaveLength(0);
     const nestAfter = v5.skills.find((s) => s.name === 'NestJS');
     expect(nestAfter?.evidenceIds).toEqual([]);
+
+    // 8. Experience delete unlinks evidenceIds and leaves cv_revisions untouched
+    const now = new Date('2026-12-28T00:00:00.000Z');
+    await withAccountRls(conn.db, alphaAccountId, async (tx) => {
+      await tx.insert(cvDrafts).values({
+        id: 'cvd_s0201_alpha',
+        accountId: alphaAccountId,
+        templateId: 'classic_placeholder_v1',
+        templateVersion: '1.0',
+        title: 'Alpha CV Draft',
+        profileData: { profileVersion: 5 },
+        revisionCounter: 1,
+        createdAt: now,
+        updatedAt: now,
+      });
+      await tx.insert(cvRevisions).values({
+        id: 'cvr_s0201_alpha',
+        draftId: 'cvd_s0201_alpha',
+        accountId: alphaAccountId,
+        revisionNumber: 1,
+        templateId: 'classic_placeholder_v1',
+        templateVersion: '1.0',
+        snapshotData: { profileVersion: 5, skills: ['NestJS'] },
+        snapshotChecksum: 'chk_s0201_alpha_1',
+        createdAt: now,
+      });
+    });
+
+    const addExpRes = await fetch(`${baseUrl}/profile/experiences`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${alphaBearer}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        expectedVersion: 5,
+        company: 'VN Tech Corp',
+        title: 'Backend Intern',
+        achievements: 'Built APIs',
+      }),
+    });
+    expect(addExpRes.status).toBe(201);
+    const v6 = (await addExpRes.json()) as CareerProfileView;
+    const expId = v6.experiences[0]!.id;
+
+    const linkExpRes = await fetch(`${baseUrl}/profile/skills/${nestSkill!.id}`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${alphaBearer}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ expectedVersion: 6, evidenceIds: [expId] }),
+    });
+    expect(linkExpRes.status).toBe(200);
+
+    const delExpRes = await fetch(`${baseUrl}/profile/experiences/${expId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${alphaBearer}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ expectedVersion: 7 }),
+    });
+    expect(delExpRes.status).toBe(200);
+    const v8 = (await delExpRes.json()) as CareerProfileView;
+    expect(v8.profileVersion).toBe(8);
+    expect(v8.skills.find((s) => s.id === nestSkill!.id)?.evidenceIds).toEqual([]);
+
+    // Verify cv_revisions snapshot remained untouched across profile_version bumps
+    const [cvRevAfter] = await withAccountRls(conn.db, alphaAccountId, (tx) =>
+      tx.select().from(cvRevisions).where(eq(cvRevisions.id, 'cvr_s0201_alpha')).limit(1),
+    );
+    expect(cvRevAfter?.snapshotChecksum).toBe('chk_s0201_alpha_1');
+    expect((cvRevAfter?.snapshotData as { profileVersion?: number })?.profileVersion).toBe(5);
   });
 
   it('serves DB-only GET /jobs & GET /jobs/:id with 0 external HTTP calls, filters, expired honesty, and idempotent SavedJob', async () => {
@@ -397,6 +494,22 @@ describe('S02-01 Career Profile CRUD & DB-First Jobs Read/Save API (PostgreSQL 1
       expect(detail.workMode).toBe('unknown');
 
       // Idempotent DELETE /saved-jobs/:jobId
+      const badSaveQueryRes = await fetch(`${baseUrl}/saved-jobs/job_vn_dev_01?extra=1`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${alphaBearer}` },
+      });
+      expect(badSaveQueryRes.status).toBe(400);
+
+      const badSaveBodyRes = await fetch(`${baseUrl}/saved-jobs/job_vn_dev_01`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${alphaBearer}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ unexpected: true }),
+      });
+      expect(badSaveBodyRes.status).toBe(400);
+
       const delRes = await fetch(`${baseUrl}/saved-jobs/job_vn_dev_01`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${alphaBearer}` },
@@ -405,6 +518,69 @@ describe('S02-01 Career Profile CRUD & DB-First Jobs Read/Save API (PostgreSQL 1
       const delBody = (await delRes.json()) as SavedJobMutationResponse;
       expect(delBody.isSaved).toBe(false);
       expect(delBody.savedAt).toBeNull();
+
+      // Edge cases: employmentType=null with workMode=unknown, remote>hybrid precedence, and literal %/_/\ ILIKE escaping
+      const edgeTime = new Date('2026-12-27T12:00:00.000Z');
+      await conn.db.insert(jobPostings).values([
+        {
+          id: 'job_edge_null_emp',
+          primarySourceKey: 'synthetic_vn_it_dev',
+          canonicalUrl: 'https://jobs.example.invalid/vn/edge-null-emp',
+          contentHash: 'hash_edge_null_emp',
+          status: 'active',
+          title: '100%_real\\test Intern',
+          company: 'Can Tho Labs (Synthetic)',
+          location: 'Can Tho',
+          salaryText: null,
+          employmentType: null,
+          postedAt: null,
+          validThrough: null,
+          description: 'Null employmentType test',
+          quarantinedDirectives: [],
+          mergedFromCount: 1,
+          firstSeenAt: edgeTime,
+          lastSeenAt: edgeTime,
+        },
+        {
+          id: 'job_edge_remote_hybrid',
+          primarySourceKey: 'synthetic_vn_it_dev',
+          canonicalUrl: 'https://jobs.example.invalid/vn/edge-remote-hybrid',
+          contentHash: 'hash_edge_remote_hybrid',
+          status: 'active',
+          title: 'Dual Mode Engineer',
+          company: 'Remote Hybrid Co',
+          location: 'Remote / Hybrid',
+          salaryText: null,
+          employmentType: null,
+          postedAt: null,
+          validThrough: null,
+          description: 'Precedence test',
+          quarantinedDirectives: [],
+          mergedFromCount: 1,
+          firstSeenAt: edgeTime,
+          lastSeenAt: edgeTime,
+        },
+      ]);
+
+      const nullEmpRes = await fetch(`${baseUrl}/jobs?workMode=unknown`, {
+        headers: { Authorization: `Bearer ${alphaBearer}` },
+      });
+      const nullEmpBody = (await nullEmpRes.json()) as JobsListResponse;
+      expect(nullEmpBody.items.some((j) => j.id === 'job_edge_null_emp')).toBe(true);
+      expect(nullEmpBody.items.some((j) => j.id === 'job_edge_remote_hybrid')).toBe(false);
+
+      const hybridOnlyRes = await fetch(`${baseUrl}/jobs?workMode=hybrid`, {
+        headers: { Authorization: `Bearer ${alphaBearer}` },
+      });
+      const hybridOnlyBody = (await hybridOnlyRes.json()) as JobsListResponse;
+      expect(hybridOnlyBody.items.some((j) => j.id === 'job_edge_remote_hybrid')).toBe(false);
+
+      const literalWildcardRes = await fetch(
+        `${baseUrl}/jobs?q=${encodeURIComponent('100%_real\\test')}`,
+        { headers: { Authorization: `Bearer ${alphaBearer}` } },
+      );
+      const literalWildcardBody = (await literalWildcardRes.json()) as JobsListResponse;
+      expect(literalWildcardBody.items.map((j) => j.id)).toEqual(['job_edge_null_emp']);
 
       expect(outboundCalls).toEqual([]);
     } finally {

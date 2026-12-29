@@ -18,12 +18,14 @@
    - `CareerProfileService`: one-time non-destructive hydration from `account_onboarding_states`, `expectedVersion` -> `409 VERSION_CONFLICT`, `evidenceIds` validation on skill upsert + automatic cross-item `evidenceIds` unlink on project/experience delete, `profile_version` increment on every mutation (`LV-16` seam), and mandatory masked `audit_events`.
    - `JobsReadService`: DB-only `GET /jobs`, `GET /jobs/:id`, idempotent `PUT/DELETE /saved-jobs/:jobId` with `0` outbound HTTP/AI calls (`LV-02`), honest `'expired'` status (`LV-05`), cursor pagination, and fail-closed `seedDevSyntheticJobsIfEnabled` (`AZYNC_DEV_SEED_JOBS === 'true' && NODE_ENV !== 'production'`).
 
-## Verification Summary
+## Verification Summary (Round 2 Remediation)
+- Resolved `IR-S02-01-01` (`workModeCondition` non-null `coalesce` + `remote > hybrid > onsite > unknown` precedence + `ilike` wildcard escaping), `IR-S02-01-02` (`DELETE` JSON body + query `expectedVersion` merge, strict empty query/body on `PUT/DELETE /saved-jobs/:jobId`, strict positive-int preprocessing rejecting booleans/floats), and `IR-S02-01-03` (steady-state `getProfile()` fast-path avoiding `FOR UPDATE`).
 - `pnpm build:ts` — PASS
 - `pnpm check:ts` — PASS (`0` errors across all workspace packages and `tests/tsconfig.json`)
 - `pnpm exec eslint scripts tools packages apps tests` — PASS (`0` errors)
-- `pnpm test:unit` — PASS (`19` test files, `73` tests in `tests/unit` + all workspace package unit suites)
-- `pnpm test:security` — PASS (`18` test files, `74` tests)
+- Workspace package unit tests (`@azync/api` 2/2 files 10 tests, plus all other workspace packages) — PASS
+- `tests/unit` (`19` test files, `73` tests) — PASS
+- `tests/security` (`18` test files, `74` tests) — PASS
 - `pnpm exec vitest run tests/integration/s02-01-profile-and-jobs-api.spec.ts tests/integration/s01-04-e2e-entry-onboarding-lifecycle.spec.ts tests/integration/s00-15-security-deletion.spec.ts --fileParallelism=false` — PASS (`3` test files, `9` tests against real `postgres:18.7`)
 
 ## Limitations & Notes

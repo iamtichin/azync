@@ -65,26 +65,20 @@ export function deriveWorkMode(location: string, employmentType: string | null):
   return 'unknown';
 }
 
+function escapeIlikeLiteral(value: string): string {
+  return value.replace(/[\\%_]/g, '\\$&');
+}
+
 function workModeCondition(workMode: WorkMode): SQL {
-  const isRemote = or(
-    ilike(jobPostings.location, '%remote%'),
-    ilike(jobPostings.employmentType, '%remote%'),
-  )!;
-  const isHybrid = or(
-    ilike(jobPostings.location, '%hybrid%'),
-    ilike(jobPostings.employmentType, '%hybrid%'),
-  )!;
-  const isOnsite = or(
-    ilike(jobPostings.location, '%onsite%'),
-    ilike(jobPostings.location, '%on-site%'),
-    ilike(jobPostings.employmentType, '%onsite%'),
-    ilike(jobPostings.employmentType, '%on-site%'),
-  )!;
+  const haystack = sql<string>`(${jobPostings.location} || ' ' || coalesce(${jobPostings.employmentType}, ''))`;
+  const isRemote = ilike(haystack, '%remote%');
+  const isHybrid = ilike(haystack, '%hybrid%');
+  const isOnsite = or(ilike(haystack, '%onsite%'), ilike(haystack, '%on-site%'))!;
 
   if (workMode === 'remote') return isRemote;
-  if (workMode === 'hybrid') return isHybrid;
-  if (workMode === 'onsite') return isOnsite;
-  return not(or(isRemote, isHybrid, isOnsite)!);
+  if (workMode === 'hybrid') return and(not(isRemote), isHybrid)!;
+  if (workMode === 'onsite') return and(not(isRemote), not(isHybrid), isOnsite)!;
+  return and(not(isRemote), not(isHybrid), not(isOnsite))!;
 }
 
 @Injectable()
@@ -125,7 +119,7 @@ export class JobsReadService {
         baseFilters.push(eq(jobPostings.status, 'active'));
       }
       if (query.q) {
-        const pattern = `%${query.q}%`;
+        const pattern = `%${escapeIlikeLiteral(query.q)}%`;
         baseFilters.push(
           or(
             ilike(jobPostings.title, pattern),
@@ -135,7 +129,7 @@ export class JobsReadService {
         );
       }
       if (query.location) {
-        baseFilters.push(ilike(jobPostings.location, `%${query.location}%`));
+        baseFilters.push(ilike(jobPostings.location, `%${escapeIlikeLiteral(query.location)}%`));
       }
       if (query.workMode) {
         baseFilters.push(workModeCondition(query.workMode));

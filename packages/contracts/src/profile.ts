@@ -374,9 +374,17 @@ export const PatchProfileExperienceInputSchema = z
 
 export type PatchProfileExperienceInput = z.infer<typeof PatchProfileExperienceInputSchema>;
 
+const StrictPositiveIntSchema = z.preprocess((val) => {
+  if (typeof val === 'number') return val;
+  if (typeof val === 'string' && /^\d+$/.test(val.trim())) {
+    return Number(val.trim());
+  }
+  return val;
+}, z.number().int().min(1));
+
 export const DeleteProfileItemInputSchema = z
   .object({
-    expectedVersion: z.coerce.number().int().min(1).optional(),
+    expectedVersion: StrictPositiveIntSchema.optional(),
   })
   .strict();
 
