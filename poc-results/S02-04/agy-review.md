@@ -25,4 +25,10 @@
 ## Unchecked / Skipped & Risks
 
 - `docs/execution/*` and `docs/sprints/sprint-02/EXIT_GATE.md` are intentionally left untouched for the coordinator / owner review gate.
-- Independent cold-context review (`poc-results/S02-04/agent-review.md`) is pending `@verifier-11`.
+- Independent cold-context re-review (`poc-results/S02-04/agent-review.md`) is pending `@verifier-11` for Round 2.
+
+## Round 2 Remediation (`IR-S02-04-01`..`03`, `2026-12-30`)
+
+- **`IR-S02-04-01` (`RESOLVED`):** Updated `apps/mobile/test/s02_04_lv20_profile_jobs_a11y_test.dart` to use `'/jobs/detail/job_syn_001'` (`jobDetailSample.id`), add `AzyncLocalizations.delegate`, assert `expect(find.byKey(expectedRootKey), findsOneWidget)` across all 7 wired routes (`LS-P01`–`P05`, `LS-J01`–`J02`) in the `[320, 360, 393, 430]` × `[1.0, 1.3, 1.6]` + `300dp` keyboard matrix and across all 4 `(TargetPlatform, ThemeMode)` combinations at `320dp × 1.6x`, check touch targets across `LS-P01`–`P05` and `LS-J01`–`J02`, and verify `409` `profile_retry_btn` reload recovery plus both `PopScope` Cancel (`profileDiscardCancel`) and Confirm (`profileDiscardConfirm`) on `LS-P02`.
+- **`IR-S02-04-02` (`RESOLVED`):** Updated `apps/mobile/integration_test/live_api_smoke_test.dart` to wait for `profileSaveCta` completion after `PATCH /profile`, assert `profile_error_banner` / `profile_conflict_banner` absent, pop to `LS-P01` asserting `profile_basics_screen_root` gone and `'Nguyen Van MuMu'` persisted, and on returning from `LS-J02` to `LS-J01` tap `jobs_filter_saved` and assert `jobs_card_job_vn_dev_01` is visible before Sign Out; re-verified live on MuMu Player 12 (`127.0.0.1:16384`) against host NestJS API (`127.0.0.1:3100` via `adb reverse tcp:3000 tcp:3100`) + ephemeral PG `18.7`.
+- **`IR-S02-04-03` (`RESOLVED`):** Normalized `poc-results/S02-04/logs/mumu-s02-live-api-redacted.txt` to trim trailing spaces per line and end with a single `\n` (`git diff --check 60b1ab1..HEAD` exit `0`).

@@ -16,6 +16,7 @@ import 'package:mobile/core/network/epoch_http_client.dart';
 import 'package:mobile/core/router/app_router.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
 import 'package:mobile/core/theme/app_theme.dart';
+import 'package:mobile/core/theme/component_tokens.dart';
 import 'package:mobile/core/theme/semantic_tokens.dart';
 
 Map<String, dynamic> _loadFixtures() {
@@ -76,7 +77,16 @@ class _NoOpPermissionBridge implements AndroidPermissionBridge {
       NotificationPermissionStatus.denied;
 }
 
-Dio _createFixtureDio({bool forceConflictOnPatch = false}) {
+class _PreAuthenticatedAccountEpochNotifier extends AccountEpochNotifier {
+  @override
+  AccountEpochState build() => const AccountEpochState(
+        epoch: 1,
+        accountId: 'acct_alpha',
+        bearerToken: 'tok_lv20_synthetic',
+      );
+}
+
+Dio _createFixtureDio({bool forceConflictOnce = false}) {
   final fixtures = _loadFixtures();
   final profile = Map<String, dynamic>.from(
     fixtures['careerProfileSample'] as Map<String, dynamic>,
@@ -87,13 +97,15 @@ Dio _createFixtureDio({bool forceConflictOnPatch = false}) {
   final jobDetail = Map<String, dynamic>.from(
     fixtures['jobDetailSample'] as Map<String, dynamic>,
   );
+  var conflictRemaining = forceConflictOnce;
 
   final adapter = SyntheticDioAdapter((options) async {
     if (options.method == 'GET' && options.path == '/profile') {
       return SyntheticDioAdapter.jsonBody(profile);
     }
     if (options.method == 'PATCH' && options.path == '/profile') {
-      if (forceConflictOnPatch) {
+      if (conflictRemaining) {
+        conflictRemaining = false;
         return SyntheticDioAdapter.jsonBody(
           <String, dynamic>{
             'errorCode': 'VERSION_CONFLICT',
@@ -119,22 +131,13 @@ Dio _createFixtureDio({bool forceConflictOnPatch = false}) {
     ..httpClientAdapter = adapter;
 }
 
-class _PreAuthenticatedAccountEpochNotifier extends AccountEpochNotifier {
-  @override
-  AccountEpochState build() => const AccountEpochState(
-        epoch: 1,
-        accountId: 'acct_alpha',
-        bearerToken: 'tok_lv20_synthetic',
-      );
-}
-
 Future<Widget> _buildWiredHarness({
   required String initialLocation,
   required ThemeMode themeMode,
   required TargetPlatform platform,
   required double textScale,
   double keyboardBottom = 0,
-  bool forceConflictOnPatch = false,
+  bool forceConflictOnce = false,
 }) async {
   final theme = themeMode == ThemeMode.dark
       ? AzyncTheme.dark().copyWith(platform: platform)
@@ -150,7 +153,7 @@ Future<Widget> _buildWiredHarness({
     key: UniqueKey(),
     overrides: <Override>[
       dioProvider.overrideWithValue(
-        _createFixtureDio(forceConflictOnPatch: forceConflictOnPatch),
+        _createFixtureDio(forceConflictOnce: forceConflictOnce),
       ),
       secureTokenStoreProvider.overrideWithValue(tokenStore),
       taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
@@ -165,6 +168,7 @@ Future<Widget> _buildWiredHarness({
       locale: const Locale('vi'),
       supportedLocales: const <Locale>[Locale('vi'), Locale('en')],
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AzyncLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
@@ -190,20 +194,21 @@ Future<Widget> _buildWiredHarness({
 void main() {
   setUpAll(_loadBeVietnamProFonts);
 
+  const routeRoots = <String, Key>{
+    '/profile': Key('profile_hub_screen_root'),
+    '/profile/basics': Key('profile_basics_screen_root'),
+    '/profile/skills': Key('profile_skills_screen_root'),
+    '/profile/projects': Key('profile_projects_screen_root'),
+    '/profile/experiences': Key('profile_experiences_screen_root'),
+    '/jobs': Key('jobs_feed_screen_root'),
+    '/jobs/detail/job_syn_001': Key('job_detail_screen_root'),
+  };
+
   testWidgets(
     'LV-20 matrix: [320,360,393,430] x [1.0,1.3,1.6] + 300dp keyboard across wired LS-P01..P05 & LS-J01..J02 with zero overflow',
     (tester) async {
       const widths = <double>[320, 360, 393, 430];
       const scales = <double>[1.0, 1.3, 1.6];
-      const routes = <String>[
-        '/profile',
-        '/profile/basics',
-        '/profile/skills',
-        '/profile/projects',
-        '/profile/experiences',
-        '/jobs',
-        '/jobs/job_vn_01',
-      ];
 
       final errors = <String>[];
       final previousOnError = FlutterError.onError;
@@ -212,7 +217,10 @@ void main() {
       };
       addTearDown(() => FlutterError.onError = previousOnError);
 
-      for (final route in routes) {
+      for (final entry in routeRoots.entries) {
+        final route = entry.key;
+        final rootKey = entry.value;
+
         for (final width in widths) {
           for (final scale in scales) {
             final keyboard =
@@ -235,9 +243,43 @@ void main() {
             await tester.pumpAndSettle();
 
             expect(
+              find.byKey(rootKey),
+              findsOneWidget,
+              reason: 'Expected root $rootKey on $route',
+            );
+            expect(
               errors,
               isEmpty,
               reason: 'Overflow or framework error on $route w=$width s=$scale: $errors',
+            );
+          }
+        }
+
+        // Cover all 4 (platform x themeMode) combinations at worst-case 320dp x 1.6x
+        for (final platform in <TargetPlatform>[
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        ]) {
+          for (final themeMode in <ThemeMode>[ThemeMode.light, ThemeMode.dark]) {
+            tester.view.physicalSize = const Size(320, 800);
+            tester.view.devicePixelRatio = 1.0;
+
+            final harness = await _buildWiredHarness(
+              initialLocation: route,
+              themeMode: themeMode,
+              platform: platform,
+              textScale: 1.6,
+              keyboardBottom:
+                  route == '/profile/basics' || route == '/jobs' ? 300.0 : 0.0,
+            );
+            await tester.pumpWidget(harness);
+            await tester.pumpAndSettle();
+
+            expect(find.byKey(rootKey), findsOneWidget);
+            expect(
+              errors,
+              isEmpty,
+              reason: 'Overflow on $route ($platform, $themeMode) 320x1.6: $errors',
             );
           }
         }
@@ -249,28 +291,12 @@ void main() {
   );
 
   testWidgets(
-    'LV-20 touch targets, AMOLED dark contrast, and Vietnamese semantics on LS-P01 & LS-J01',
+    'LV-20 touch targets, AMOLED dark contrast, and Vietnamese semantics on LS-P01..P05 & LS-J01..J02',
     (tester) async {
       tester.view.physicalSize = const Size(393, 852);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-
-      // Android >= 48dp on LS-P01
-      await tester.pumpWidget(
-        await _buildWiredHarness(
-          initialLocation: '/profile',
-          themeMode: ThemeMode.dark,
-          platform: TargetPlatform.android,
-          textScale: 1.0,
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      final settingsBox = tester.getSize(find.byKey(const Key('profile_settings_btn')));
-      expect(settingsBox.width, greaterThanOrEqualTo(48));
-      expect(settingsBox.height, greaterThanOrEqualTo(48));
-      expect(find.text(AzyncLocalizationsVi.profileHubTitle), findsOneWidget);
 
       final darkSemantic = AzyncTheme.dark().extension<AzyncSemanticColors>()!;
       expect(
@@ -282,25 +308,85 @@ void main() {
         greaterThanOrEqualTo(4.5),
       );
 
-      // iOS >= 44pt on LS-J01
-      await tester.pumpWidget(
-        await _buildWiredHarness(
-          initialLocation: '/jobs',
-          themeMode: ThemeMode.light,
-          platform: TargetPlatform.iOS,
-          textScale: 1.0,
+      final targetChecks = <({
+        String route,
+        Key rootKey,
+        Key targetKey,
+        TargetPlatform platform,
+        ThemeMode themeMode,
+        String expectedText,
+      })>[
+        (
+          route: '/profile',
+          rootKey: const Key('profile_hub_screen_root'),
+          targetKey: const Key('profile_settings_btn'),
+          platform: TargetPlatform.android,
+          themeMode: ThemeMode.dark,
+          expectedText: AzyncLocalizationsVi.profileHubTitle,
         ),
-      );
-      await tester.pumpAndSettle();
+        (
+          route: '/profile/basics',
+          rootKey: const Key('profile_basics_screen_root'),
+          targetKey: const Key('profile_basics_save_btn'),
+          platform: TargetPlatform.iOS,
+          themeMode: ThemeMode.light,
+          expectedText: AzyncLocalizationsVi.profileBasicsTitle,
+        ),
+        (
+          route: '/profile/skills',
+          rootKey: const Key('profile_skills_screen_root'),
+          targetKey: const Key('profile_skill_add_btn'),
+          platform: TargetPlatform.android,
+          themeMode: ThemeMode.light,
+          expectedText: AzyncLocalizationsVi.profileSkillsTitle,
+        ),
+        (
+          route: '/jobs',
+          rootKey: const Key('jobs_feed_screen_root'),
+          targetKey: const Key('jobs_filter_saved'),
+          platform: TargetPlatform.iOS,
+          themeMode: ThemeMode.light,
+          expectedText: AzyncLocalizationsVi.jobsFeedTitle,
+        ),
+        (
+          route: '/jobs/detail/job_syn_001',
+          rootKey: const Key('job_detail_screen_root'),
+          targetKey: const Key('job_detail_save_btn'),
+          platform: TargetPlatform.android,
+          themeMode: ThemeMode.dark,
+          expectedText: AzyncLocalizationsVi.jobDetailTitle,
+        ),
+      ];
 
-      final savedChipBox = tester.getSize(find.byKey(const Key('jobs_filter_saved')));
-      expect(savedChipBox.height, greaterThanOrEqualTo(44));
-      expect(find.text(AzyncLocalizationsVi.jobsFeedTitle), findsOneWidget);
+      for (final check in targetChecks) {
+        await tester.pumpWidget(
+          await _buildWiredHarness(
+            initialLocation: check.route,
+            themeMode: check.themeMode,
+            platform: check.platform,
+            textScale: 1.0,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(check.rootKey), findsOneWidget);
+        expect(find.text(check.expectedText), findsOneWidget);
+
+        final finder = find.byKey(check.targetKey);
+        await tester.ensureVisible(finder);
+        final size = tester.getSize(finder);
+        final minTarget = AzyncComponentTokens.minTouchTargetFor(check.platform);
+        expect(
+          size.height,
+          greaterThanOrEqualTo(minTarget),
+          reason: '${check.targetKey} height ${size.height} < $minTarget on ${check.platform}',
+        );
+      }
     },
   );
 
   testWidgets(
-    'LS-P02 PopScope unsaved-edit guard & 409 VERSION_CONFLICT reload banner on LS-P01',
+    'LS-P02 PopScope Cancel/Confirm unsaved-edit guard & 409 VERSION_CONFLICT reload recovery',
     (tester) async {
       tester.view.physicalSize = const Size(393, 852);
       tester.view.devicePixelRatio = 1.0;
@@ -313,12 +399,12 @@ void main() {
           themeMode: ThemeMode.light,
           platform: TargetPlatform.android,
           textScale: 1.0,
-          forceConflictOnPatch: true,
+          forceConflictOnce: true,
         ),
       );
       await tester.pumpAndSettle();
 
-      // Trigger dirty edit -> save -> 409 VERSION_CONFLICT -> reload banner
+      // 1. Trigger dirty edit -> save -> 409 VERSION_CONFLICT -> reload clears banner
       final nameField = find.byKey(const Key('profile_full_name_field'));
       expect(nameField, findsOneWidget);
       await tester.enterText(nameField, 'Nguyen Van Conflict');
@@ -334,7 +420,20 @@ void main() {
         findsOneWidget,
       );
 
-      // Trigger back navigation while dirty -> PopScope confirmation dialog
+      final reloadBtn = find.byKey(const Key('profile_retry_btn'));
+      await tester.ensureVisible(reloadBtn);
+      await tester.tap(reloadBtn);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const Key('profile_conflict_banner')),
+        findsNothing,
+      );
+
+      // 2. Dirty edit -> back -> PopScope Cancel keeps user on LS-P02
+      await tester.enterText(nameField, 'Nguyen Van Dirty');
+      await tester.pump();
+
       await Navigator.of(
         tester.element(find.byKey(const Key('profile_basics_screen_root'))),
       ).maybePop();
@@ -344,6 +443,27 @@ void main() {
         find.text(AzyncLocalizationsVi.profileDiscardTitle),
         findsOneWidget,
       );
+      await tester.tap(find.text(AzyncLocalizationsVi.profileDiscardCancel));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('profile_basics_screen_root')),
+        findsOneWidget,
+      );
+
+      // 3. Back again -> PopScope Confirm pops to LS-P01
+      await Navigator.of(
+        tester.element(find.byKey(const Key('profile_basics_screen_root'))),
+      ).maybePop();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text(AzyncLocalizationsVi.profileDiscardConfirm));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const Key('profile_basics_screen_root')),
+        findsNothing,
+      );
+      expect(find.byKey(const Key('profile_hub_screen_root')), findsOneWidget);
     },
   );
 }

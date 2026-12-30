@@ -1,5 +1,5 @@
 === 1. Starting ephemeral PostgreSQL 18.7 Testcontainer ===
-PG 18.7 ready at localhost:32799/azync_tc_mumu, migrations applied.
+PG 18.7 ready at localhost:32777/azync_tc_mumu, migrations applied.
 === 2. Starting host NestJS API on 127.0.0.1:3100 ===
 Host NestJS API /health/ready -> 200 OK.
 === 3. Connecting ADB & bridging adb reverse tcp:3000 -> tcp:3100 ===
@@ -7,28 +7,28 @@ adb -s 127.0.0.1:16384 reverse tcp:3000 tcp:3100 active.
 === 4. Running pnpm mobile:bs:test (app_test.dart) ===
 Android device ready (127.0.0.1:16384, loopback-verified, warm session reused).
 00:00 +0: loading D:/azync/apps/mobile/integration_test/app_test.dart
-Running Gradle task 'assembleDebug'...                          
-Running Gradle task 'assembleDebug'...                            149.9s
+Running Gradle task 'assembleDebug'...
+Running Gradle task 'assembleDebug'...                            151.6s
 √ Built build\app\outputs\flutter-apk\app-debug.apk
-Installing build\app\outputs\flutter-apk\app-debug.apk...           8.3s
+Installing build\app\outputs\flutter-apk\app-debug.apk...           7.7s
 00:00 +0: Sprint 01 E2E on device: sign-in -> E03..E03C -> cold-restart resume at E03D -> H01 5-tab -> P06 theme -> sign out
-00:20 +1: (tearDownAll)
-00:21 +1: All tests passed!
+00:18 +1: (tearDownAll)
+00:19 +1: All tests passed!
 
 === 5. Running live_api_smoke_test.dart against real NestJS API + PG 18.7 ===
 Android device ready (127.0.0.1:16384, loopback-verified, warm session reused).
 00:00 +0: loading D:/azync/apps/mobile/integration_test/live_api_smoke_test.dart
-Running Gradle task 'assembleDebug'...                             61.2s
+Running Gradle task 'assembleDebug'...                             98.9s
 √ Built build\app\outputs\flutter-apk\app-debug.apk
-Installing build\app\outputs\flutter-apk\app-debug.apk...           5.0s
+Installing build\app\outputs\flutter-apk\app-debug.apk...           6.4s
 00:00 +0: Live API E2E on MuMu: Sign-Up -> Dev Mailbox Verify -> Sign-In -> Onboarding -> Profile Edit & Save (P01/P02/P03) -> Browse & Save DB Job (J01/J02) -> Sign Out
 [PASS] Live MuMu API smoke completed with 0 crashes
-00:27 +1: (tearDownAll)
-00:28 +1: All tests passed!
+00:42 +1: (tearDownAll)
+00:42 +1: All tests passed!
 
 === 6. Running pnpm mobile:bs:smoke (0-crash check) ===
 Android device ready (127.0.0.1:16384, loopback-verified, warm session reused).
-Running Gradle task 'assembleDebug'...                             37.3s
+Running Gradle task 'assembleDebug'...                             46.1s
 √ Built build\app\outputs\flutter-apk\app-debug.apk
 Performing Streamed Install
 Success: streamed 115894478 bytes
@@ -37,20 +37,20 @@ Starting: Intent { cmp=com.azync.mobile/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.azync.mobile/.MainActivity
-TotalTime: 7302
-WaitTime: 7324
+TotalTime: 8468
+WaitTime: 8476
 Complete
 Starting: Intent { cmp=com.azync.mobile/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.azync.mobile/.MainActivity
-TotalTime: 4909
-WaitTime: 4914
+TotalTime: 5044
+WaitTime: 5048
 Complete
 BlueStacks smoke PASS (com.azync.mobile/.MainActivity relaunched cleanly after force-stop; 0 crashes).
 
 === 7. Host API structured log excerpt ===
-{"level":30,"time":1798601916341,"outcome":"started","meta":{"port":3100,"host":"127.0.0.1"},"service":"api","event":"api.listening"}
+{"level":30,"time":1798616371588,"outcome":"started","meta":{"port":3100,"host":"127.0.0.1"},"service":"api","event":"api.listening"}
 
 Removed adb reverse tcp:3000 on 127.0.0.1:16384.
 Stopped host NestJS API process.

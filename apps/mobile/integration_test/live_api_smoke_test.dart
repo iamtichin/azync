@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:mobile/core/l10n/azync_localizations.dart';
 import 'package:mobile/core/lifecycle/android_permission_bridge.dart';
@@ -187,14 +188,23 @@ void main() {
         tester,
         find.byKey(const Key('profile_basics_save_btn')),
       );
-      await tester.pump(const Duration(seconds: 2));
+      await _pumpUntilFound(
+        tester,
+        find.text(AzyncLocalizationsVi.profileSaveCta),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('profile_error_banner')), findsNothing);
+      expect(find.byKey(const Key('profile_conflict_banner')), findsNothing);
       await Navigator.of(
         tester.element(find.byKey(const Key('profile_basics_screen_root'))),
       ).maybePop();
+      await tester.pumpAndSettle();
       await _pumpUntilFound(
         tester,
         find.byKey(const Key('profile_hub_screen_root')),
       );
+      expect(find.byKey(const Key('profile_basics_screen_root')), findsNothing);
+      expect(find.text('Nguyen Van MuMu'), findsOneWidget);
 
       if (find.byKey(const Key('profile_skills_card')).evaluate().isEmpty) {
         await tester.dragUntilVisible(
@@ -266,13 +276,27 @@ void main() {
         find.byKey(const Key('job_detail_save_btn')),
         waitFor: find.text(AzyncLocalizationsVi.jobDetailSavedCta),
       );
-      await Navigator.of(
+      GoRouter.of(
         tester.element(find.byKey(const Key('job_detail_screen_root'))),
-      ).maybePop();
+      ).go('/jobs');
+      await tester.pumpAndSettle();
+      if (find.byKey(const Key('jobs_filter_saved')).evaluate().isEmpty) {
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, 500));
+        await tester.pumpAndSettle();
+      }
       await _pumpUntilFound(
         tester,
-        find.byKey(const Key('jobs_feed_screen_root')),
+        find.byKey(const Key('jobs_filter_saved')),
       );
+      await _tapAndWait(
+        tester,
+        find.byKey(const Key('jobs_filter_saved')),
+      );
+      await _pumpUntilFound(
+        tester,
+        find.byKey(const Key('jobs_card_job_vn_dev_01')),
+      );
+      expect(find.byKey(const Key('jobs_card_job_vn_dev_01')), findsOneWidget);
 
       // 6. Sign Out
       await _tapAndWait(

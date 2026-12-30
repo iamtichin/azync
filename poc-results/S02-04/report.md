@@ -31,7 +31,7 @@
 | Windows Static Analysis | `pnpm mobile:analyze` | **PASS** — `No issues found! (ran in 55.0s)` |
 | Windows Mobile Suite | `cd apps/mobile; flutter pub get --offline; flutter test --concurrency=2` | **PASS** — `116/116` passed (without `--update-goldens`) |
 | MuMu Self-Contained E2E | `pnpm mobile:bs:test -- --device 127.0.0.1:16384` | **PASS** — `1/1` passed |
-| MuMu Live API E2E | `pnpm mobile:bs:test -- --device 127.0.0.1:16384 integration_test/live_api_smoke_test.dart` | **PASS** — `1/1` passed (`[PASS] Live MuMu API smoke completed with 0 crashes`) |
+| MuMu Live API E2E | `pnpm mobile:bs:test -- --device 127.0.0.1:16384 integration_test/live_api_smoke_test.dart` | **PASS** — `1/1` passed (`[PASS] Live MuMu API smoke completed with 0 crashes`, including `LS-P01` `'Nguyen Van MuMu'` persistence & `jobs_filter_saved` round-trip) |
 | MuMu Cold/Relaunch Smoke | `pnpm mobile:bs:smoke -- --device 127.0.0.1:16384` | **PASS** — `0` crashes |
 
 ## 3. Constraints & Cleanup
