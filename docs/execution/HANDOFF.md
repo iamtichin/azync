@@ -1,12 +1,15 @@
 # Active Agent Handoff
 
-## `S02-01` & `S02-02` Sprint 02 Wave `02.1` Paused Cleanly (`2026-12-28T16:26+07:00`, Asia/Saigon)
+## Sprint 02 (`S02-01`–`S02-04`) Complete (`REVIEW` / Ready for Owner Exit Review) — 2026-12-30T15:10+07:00 (Asia/Saigon)
 
-1. **State:** Sprint 02 Wave `02.1` (`feat/sprint-02-profile-jobs-live-wiring` atop `main` `ebcd6a6`) paused cleanly per owner request (`"ngưng task nhé"`). All swarm members remain parked (`waiting`, zero `kill` so `share` workspace `swarm-s02-01-backend-34d925f5` is preserved); `0` leftover Azync test containers in `docker ps -a`; pre-existing `poc-results/S00-01/bluestacks-check.png` preserved untouched.
-2. **Where each track stopped:**
-   - **`S02-01` (`s02-01-backend`):** Committed `d4acf84` in `C:\Users\tuanl\.gemini\antigravity\worktrees\6dd437e2-2a0a-417c-8946-05e6bb7be47c\swarm-s02-01-backend-34d925f5` (`#391`); **`verifier-10` independent review still pending**.
-   - **`S02-02` (`s02-02-mobile`):** Uncommitted changes in `D:\azync`; `verifier-10` Round 1 (`#396`) opened `IR-S02-02-01` & `IR-S02-02-02`; `s02-02-mobile` edited remediation fixes (`#398`) and stopped on `429` before finishing final `pnpm mobile:test` output & Round 2 re-review.
-3. **Exact next action:** When resuming `/swarm`, revive `@s02-02-mobile` to finish Round 2 verification tests -> `@verifier-10` to recheck `S02-02` + review `S02-01` (`d4acf84`) -> land `d4acf84` into `feat/sprint-02-profile-jobs-live-wiring` -> run `S02-03` & `S02-04`. (Note: Gemini family quota at pause time was `12%`, resetting `2026-12-30T04:26:49Z`.)
+1. **State & Lifecycle Phase:** **Phases 1–8 complete** on `feat/sprint-02-profile-jobs-live-wiring` (atop `main` `ebcd6a6` / PR `#61` merged). All four Sprint 02 work packages (`S02-01`, `S02-02`, `S02-03`, `S02-04`) reached **`Status: REVIEW`** with cold-context `INDEPENDENT_REVIEW` **`PASS`** (`0` unresolved findings) recorded in `poc-results/S02-0{1,2,3,4}/agent-review.md`.
+2. **Delivered Scope & Invariants:**
+   - `S02-01` (`f814678`, `6c5b711`, `dc716ee`): `@azync/contracts` `profile`/`jobs`, Drizzle migration `0011_career_profile_and_saved_jobs.sql` (`27`-table `FORCE RLS` + `AccountDeletionService` hard-purge parity), `/profile/*` CRUD (`expectedVersion` -> `409 VERSION_CONFLICT`, `profile_version` `LV-16`, `evidenceIds` unlink, `E03B`/`E03C` hydration), and DB-only `/jobs`, `/jobs/:id`, `/saved-jobs/:jobId` (`0` external calls `LV-02`, `AZYNC_DEV_SEED_JOBS` seed).
+   - `S02-02` (`6ace6a4`): debug-only Android `network_security_config.xml` (`127.0.0.1`/`localhost`), `EpochHttpClient` `putIdempotent`/`deleteIdempotent`/`receiveTimeout`, `app_vi.arb` (`303` keys), dual-platform adaptive `LS-P01`–`P05` & `LS-J01`–`J02` screens.
+   - `S02-03` (`4832228`, `ac08a38`, `51cd8bc`, `60b1ab1`): Freezed DTO parity (`P10.4` `6/6`), `ProfileRepository`/`Controller` + `JobsRepository`/`Controller`, and `GoRouter` `/profile/*` & `/jobs/*` mounting (`0%` Sprint 00/01 golden drift).
+   - `S02-04` (`84e6769`, `441da6c`, `9c52cfa`): PG `18.7` E2E (`s02-04-e2e-profile-and-jobs-db.spec.ts` `2/2`), `LV-20` wired-router matrix, dual-OS `LS-P01`/`LS-J01` goldens (`116/116` on Linux Docker + Windows without `--update-goldens`), and live **MuMu Player 12 (`127.0.0.1:16384`)** `adb reverse tcp:3000 tcp:3100` <-> real host NestJS API + PG `18.7` smoke (`app_test.dart` `1/1`, `live_api_smoke_test.dart` `1/1`, `mobile:bs:smoke` `0` crashes; [mumu-s02-live-api-redacted.txt](../../poc-results/S02-04/logs/mumu-s02-live-api-redacted.txt)).
+   - `0` new external npm/`pubspec` deps, `paidProviderCalls: 0`, `0` leftover Azync/Flutter test containers (`media-review-hub-*` untouched), pre-existing `poc-results/S00-01/bluestacks-check.png` and `Azync_Final_Handoff/` preserved untouched.
+3. **Exact next action:** Human owner reviews diff, [EXIT_GATE.md](../sprints/sprint-02/EXIT_GATE.md), and `poc-results/S02-0{1..4}/`, authorizes push + PR merge to `main`, and approves **Sprint 03** entry (*Local AI `Qwen3-4B`, Public ATS/VN Discovery, Evidence Matching & Populated Homepage `LS-H01`*).
 
 ---
 
