@@ -44,13 +44,15 @@ class JobsController extends StateNotifier<JobsFeatureState> {
 
   final JobsRepository repository;
   int _loadSeq = 0;
+  int _detailSeq = 0;
 
   void resetForEpochChange() {
     _loadSeq += 1;
+    _detailSeq += 1;
     state = const JobsFeatureState();
   }
 
-  void updateFilter(JobsFeedFilter filter) {
+  Future<void> updateFilter(JobsFeedFilter filter) {
     final prev = state.feed.filter;
     final changed = prev.query != filter.query ||
         prev.location != filter.location ||
@@ -61,14 +63,16 @@ class JobsController extends StateNotifier<JobsFeatureState> {
         items: state.feed.items,
         filter: filter,
         cachedLocations: state.feed.cachedLocations,
+        isServerFiltered: state.feed.isServerFiltered,
         isLoading: state.feed.isLoading,
         isRefreshing: state.feed.isRefreshing,
         errorMessage: state.feed.errorMessage,
       ),
     );
     if (changed) {
-      loadJobs();
+      return loadJobs();
     }
+    return Future<void>.value();
   }
 
   Future<void> loadJobs({bool isRefresh = false}) async {
@@ -79,6 +83,7 @@ class JobsController extends StateNotifier<JobsFeatureState> {
         items: state.feed.items,
         filter: activeFilter,
         cachedLocations: state.feed.cachedLocations,
+        isServerFiltered: true,
         isLoading: !isRefresh && state.feed.items.isEmpty,
         isRefreshing: isRefresh,
       ),
@@ -105,6 +110,7 @@ class JobsController extends StateNotifier<JobsFeatureState> {
           items: cards,
           filter: state.feed.filter,
           cachedLocations: nextCachedLocations,
+          isServerFiltered: true,
         ),
       );
     } catch (err) {
@@ -114,6 +120,7 @@ class JobsController extends StateNotifier<JobsFeatureState> {
           items: state.feed.items,
           filter: state.feed.filter,
           cachedLocations: state.feed.cachedLocations,
+          isServerFiltered: state.feed.isServerFiltered,
           errorMessage: _localizeError(err),
         ),
       );
@@ -121,20 +128,23 @@ class JobsController extends StateNotifier<JobsFeatureState> {
   }
 
   Future<void> loadJobDetail(String jobId) async {
+    final seq = ++_detailSeq;
     state = state.copyWith(
       isDetailLoading: true,
       detailErrorMessage: () => null,
     );
     try {
       final result = await repository.fetchJobDetail(jobId);
-      if (!mounted || result.isStale || result.data == null) return;
+      if (!mounted || result.isStale || result.data == null || seq != _detailSeq) {
+        return;
+      }
       state = state.copyWith(
         activeDetail: () => _toDetailUi(result.data!),
         isDetailLoading: false,
         detailErrorMessage: () => null,
       );
     } catch (err) {
-      if (!mounted) return;
+      if (!mounted || seq != _detailSeq) return;
       state = state.copyWith(
         isDetailLoading: false,
         detailErrorMessage: () => _localizeError(err),
@@ -189,6 +199,7 @@ class JobsController extends StateNotifier<JobsFeatureState> {
           items: updatedItems,
           filter: state.feed.filter,
           cachedLocations: state.feed.cachedLocations,
+          isServerFiltered: state.feed.isServerFiltered,
         ),
         activeDetail: () => updatedDetail,
       );
@@ -199,6 +210,7 @@ class JobsController extends StateNotifier<JobsFeatureState> {
           items: state.feed.items,
           filter: state.feed.filter,
           cachedLocations: state.feed.cachedLocations,
+          isServerFiltered: state.feed.isServerFiltered,
           errorMessage: _localizeError(err),
         ),
       );

@@ -407,6 +407,11 @@ void main() {
       expect(goalPatch['level'], isNull);
       expect(goalPatch['targetRole'], isNull);
 
+      // Unchanged saveBasicsAndGoal returns true and leaves isSaving == false
+      final unchangedOk = await notifier.saveBasicsAndGoal(form);
+      expect(unchangedOk, isTrue);
+      expect(container.read(profileControllerProvider).isSaving, isFalse);
+
       // (c) Error localization maps VALIDATION_FAILED & RATE_LIMITED accurately
       final validationErr = DioException(
         requestOptions: RequestOptions(path: '/profile'),
@@ -486,26 +491,31 @@ void main() {
       expect(container.read(jobsControllerProvider).feed.items, isEmpty);
       expect(container.read(jobsControllerProvider).activeDetail, isNull);
 
-      // (d) Query filter forwarding on GET /jobs & 404 detail error state
+      // (d) Query filter forwarding on GET /jobs, isServerFiltered description match, & 404 detail error state
       await container.read(accountEpochProvider.notifier).signIn(
             accountId: 'acct_syn_001',
             bearerToken: 'tok_syn_001',
           );
-      jobsNotifier.updateFilter(
+      await jobsNotifier.toggleSave('job_syn_001');
+      await jobsNotifier.updateFilter(
         const JobsFeedFilter(
-          query: 'Flutter',
+          query: 'Riverpod',
           location: 'TP. Hồ Chí Minh',
           workMode: JobWorkMode.hybrid,
           savedOnly: true,
         ),
       );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
       expect(api.queryParamsCaptured.last, <String, dynamic>{
-        'q': 'Flutter',
+        'q': 'Riverpod',
         'location': 'TP. Hồ Chí Minh',
         'workMode': 'hybrid',
         'savedOnly': true,
       });
+      // Description-only query 'Riverpod' is preserved by isServerFiltered == true
+      expect(
+        container.read(jobsControllerProvider).feed.filteredItems.length,
+        1,
+      );
 
       api.forceNotFoundOnDetail = true;
       await jobsNotifier.loadJobDetail('job_missing');
@@ -581,7 +591,7 @@ void main() {
           );
       await tester.pumpAndSettle();
 
-      // Conflict banner on LS-P02 renders and Reload clears conflict
+      // Conflict banner on LS-P02 renders and Reload resets dirty controller to server value
       api.forceConflictOnNextPatch = true;
       await tester.enterText(
         find.byKey(const Key('profile_full_name_field')),
@@ -596,10 +606,17 @@ void main() {
       await tester.tap(find.byKey(const Key('profile_retry_btn')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('profile_conflict_banner')), findsNothing);
+      final nameField = tester.widget<TextFormField>(
+        find.byKey(const Key('profile_full_name_field')),
+      );
+      expect(nameField.controller?.text, 'Nguyễn Văn A (Synthetic)');
 
-      // Navigating to missing job detail renders error scaffold with Back AppBar and Retry
+      // Navigating to missing job detail shows loading scaffold on Frame 1 (never error flash) then error scaffold
       api.forceNotFoundOnDetail = true;
       router.go('/jobs/detail/job_missing');
+      await tester.pump();
+      expect(find.byKey(const Key('job_detail_loading_scaffold')), findsOneWidget);
+      expect(find.byKey(const Key('job_detail_error_scaffold')), findsNothing);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('job_detail_error_scaffold')), findsOneWidget);
       expect(find.byKey(const Key('job_detail_retry_btn')), findsOneWidget);

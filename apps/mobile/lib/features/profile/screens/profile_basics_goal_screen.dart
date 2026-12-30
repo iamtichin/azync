@@ -47,6 +47,7 @@ class _ProfileBasicsGoalScreenState extends State<ProfileBasicsGoalScreen> {
   bool _isDirty = false;
   bool _isSaving = false;
   bool _allowPopOnce = false;
+  bool _pendingReloadSync = false;
 
   @override
   void initState() {
@@ -73,11 +74,14 @@ class _ProfileBasicsGoalScreenState extends State<ProfileBasicsGoalScreen> {
   @override
   void didUpdateWidget(covariant ProfileBasicsGoalScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final versionChanged =
-        widget.initialState.version != oldWidget.initialState.version;
-    final reloadClearedConflict = oldWidget.conflictMessage != null &&
-        widget.conflictMessage == null;
-    if (versionChanged && (!_isDirty || reloadClearedConflict)) {
+    final reloadCompleted = _pendingReloadSync &&
+        !widget.initialState.isLoading &&
+        widget.conflictMessage == null &&
+        widget.errorMessage == null;
+    final versionChangedClean =
+        widget.initialState.version != oldWidget.initialState.version &&
+            !_isDirty;
+    if (reloadCompleted || versionChangedClean) {
       final s = widget.initialState;
       _fullNameController.text = s.fullName ?? '';
       _headlineController.text = s.headline ?? '';
@@ -92,7 +96,14 @@ class _ProfileBasicsGoalScreenState extends State<ProfileBasicsGoalScreen> {
       _targetLevel = s.goal?.targetLevel ?? ProfileTargetLevel.intern;
       _workMode = s.goal?.preferredWorkMode ?? ProfileWorkMode.unknown;
       _isDirty = false;
+      _pendingReloadSync = false;
     }
+  }
+
+  Future<void> _handleReload() async {
+    if (widget.onReload == null) return;
+    setState(() => _pendingReloadSync = true);
+    await widget.onReload!();
   }
 
   @override
@@ -242,7 +253,7 @@ class _ProfileBasicsGoalScreenState extends State<ProfileBasicsGoalScreen> {
                       background: semantic.statusWarningContainer,
                       foreground: semantic.statusWarning,
                       actionLabel: AzyncLocalizationsVi.profileErrorRetry,
-                      onAction: widget.onReload,
+                      onAction: widget.onReload == null ? null : _handleReload,
                       minTarget: minTarget,
                     ),
                     const SizedBox(height: AzyncPrimitiveTokens.space12),
@@ -254,7 +265,7 @@ class _ProfileBasicsGoalScreenState extends State<ProfileBasicsGoalScreen> {
                       background: semantic.statusErrorContainer,
                       foreground: semantic.statusError,
                       actionLabel: AzyncLocalizationsVi.profileErrorRetry,
-                      onAction: widget.onReload,
+                      onAction: widget.onReload == null ? null : _handleReload,
                       minTarget: minTarget,
                     ),
                     const SizedBox(height: AzyncPrimitiveTokens.space12),

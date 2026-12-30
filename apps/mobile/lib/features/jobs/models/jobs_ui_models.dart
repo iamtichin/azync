@@ -183,6 +183,7 @@ class JobsFeedUiState {
     this.items = const <JobCardUi>[],
     this.filter = const JobsFeedFilter(),
     this.cachedLocations = const <String>[],
+    this.isServerFiltered = false,
     this.isLoading = false,
     this.isRefreshing = false,
     this.errorMessage,
@@ -191,6 +192,7 @@ class JobsFeedUiState {
   final List<JobCardUi> items;
   final JobsFeedFilter filter;
   final List<String> cachedLocations;
+  final bool isServerFiltered;
   final bool isLoading;
   final bool isRefreshing;
   final String? errorMessage;
@@ -205,6 +207,11 @@ class JobsFeedUiState {
   }
 
   List<JobCardUi> get filteredItems {
+    if (isServerFiltered) {
+      return filter.savedOnly
+          ? items.where((item) => item.isSaved).toList()
+          : items;
+    }
     final q = filter.query.trim().toLowerCase();
     final loc = (filter.location ?? '').trim().toLowerCase();
     return items.where((item) {

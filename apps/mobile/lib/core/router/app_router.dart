@@ -610,11 +610,14 @@ class _LiveJobDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _LiveJobDetailScreenState extends ConsumerState<_LiveJobDetailScreen> {
+  bool _pendingDetailKickoff = true;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      setState(() => _pendingDetailKickoff = false);
       ref.read(jobsControllerProvider.notifier).loadJobDetail(widget.jobId);
     });
   }
@@ -623,8 +626,10 @@ class _LiveJobDetailScreenState extends ConsumerState<_LiveJobDetailScreen> {
   void didUpdateWidget(covariant _LiveJobDetailScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.jobId != widget.jobId) {
+      _pendingDetailKickoff = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
+        setState(() => _pendingDetailKickoff = false);
         ref.read(jobsControllerProvider.notifier).loadJobDetail(widget.jobId);
       });
     }
@@ -640,7 +645,7 @@ class _LiveJobDetailScreenState extends ConsumerState<_LiveJobDetailScreen> {
       Theme.of(context).platform,
     );
 
-    if (jobsState.isDetailLoading) {
+    if (jobsState.isDetailLoading || _pendingDetailKickoff) {
       return const Scaffold(
         key: Key('job_detail_loading_scaffold'),
         appBar: AzyncAdaptiveAppBar(

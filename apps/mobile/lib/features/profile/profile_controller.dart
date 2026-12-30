@@ -86,7 +86,6 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
 
   Future<bool> _executeSaveBasicsAndGoal(ProfileBasicsFormData form) async {
     final expectedVersion = state.version > 0 ? state.version : null;
-    state = _copySaving(true);
 
     try {
       final existingEdu =
@@ -109,9 +108,7 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
                     existingEdu.isNotEmpty ? existingEdu.first.startDate : null,
                 endDate: form.graduationYear != null
                     ? '${form.graduationYear}-06-30'
-                    : (existingEdu.isNotEmpty
-                        ? existingEdu.first.endDate
-                        : null),
+                    : null,
               ),
               ...existingEdu.skip(1),
             ]
@@ -166,6 +163,21 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
             basicsPayload['links'] as List<dynamic>,
           );
 
+      final goalUnchanged = _lastView != null &&
+          _lastView!.careerGoal?.targetRole == targetRole &&
+          _lastView!.careerGoal?.level?.wireValue == levelWire &&
+          _listEquals(
+            _lastView!.careerGoal?.workModes.map((m) => m.name).toList() ??
+                const <String>[],
+            workModesWire,
+          );
+
+      if (basicsUnchanged && goalUnchanged) {
+        return true;
+      }
+
+      state = _copySaving(true);
+
       var goalVersion = expectedVersion;
       if (!basicsUnchanged) {
         final basicsResult = await repository.patchBasicsRaw(
@@ -175,19 +187,13 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
           },
           idempotencyKey: 'profile_basics_v${expectedVersion ?? 0}',
         );
-        if (basicsResult.isStale || basicsResult.data == null) return false;
+        if (basicsResult.isStale || basicsResult.data == null) {
+          if (!basicsResult.isStale) state = _copySaving(false);
+          return false;
+        }
         _applyView(basicsResult.data!);
         goalVersion = basicsResult.data!.profileVersion;
       }
-
-      final goalUnchanged = _lastView != null &&
-          _lastView!.careerGoal?.targetRole == targetRole &&
-          _lastView!.careerGoal?.level?.wireValue == levelWire &&
-          _listEquals(
-            _lastView!.careerGoal?.workModes.map((m) => m.name).toList() ??
-                const <String>[],
-            workModesWire,
-          );
 
       if (!goalUnchanged) {
         final goalResult = await repository.patchGoalRaw(
@@ -199,7 +205,10 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
           },
           idempotencyKey: 'profile_goal_v${goalVersion ?? 0}',
         );
-        if (goalResult.isStale || goalResult.data == null) return false;
+        if (goalResult.isStale || goalResult.data == null) {
+          if (!goalResult.isStale) state = _copySaving(false);
+          return false;
+        }
         _applyView(goalResult.data!);
       }
       return true;
