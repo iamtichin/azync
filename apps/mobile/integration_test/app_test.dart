@@ -113,6 +113,39 @@ class _SyntheticS01Backend {
         };
         return SyntheticDioAdapter.jsonBody(onboarding);
       }
+      if (path == '/jobs' && options.method == 'GET') {
+        return SyntheticDioAdapter.jsonBody(<String, dynamic>{
+          'items': <dynamic>[],
+          'nextCursor': null,
+          'totalCount': 0,
+        });
+      }
+      if (path == '/profile' && options.method == 'GET') {
+        return SyntheticDioAdapter.jsonBody(<String, dynamic>{
+          'accountId': 'acct_alpha',
+          'profileVersion': 1,
+          'basics': <String, dynamic>{
+            'fullName': 'Alpha Synthetic',
+            'contactEmail': null,
+            'phone': null,
+            'headline': null,
+            'location': null,
+            'summary': null,
+            'education': <dynamic>[],
+            'links': <dynamic>[],
+          },
+          'careerGoal': null,
+          'skills': <dynamic>[],
+          'projects': <dynamic>[],
+          'experiences': <dynamic>[],
+          'completeness': <String, dynamic>{
+            'percent': 25,
+            'completedKeys': <String>['basics'],
+            'missingKeys': <String>['careerGoal', 'skills', 'evidence'],
+          },
+          'updatedAt': '2026-12-26T08:00:00.000Z',
+        });
+      }
       if (path.startsWith('/notifications/bindings/') &&
           path.endsWith('/revoke')) {
         revokeCalls += 1;
@@ -290,9 +323,9 @@ void main() {
     await _tapAndWait(
       tester,
       find.byKey(const Key('nav_item_jobs')),
-      waitFor: find.byKey(const Key('jobs_screen_root')),
+      waitFor: find.byKey(const Key('jobs_feed_screen_root')),
     );
-    expect(find.byKey(const Key('jobs_screen_root')), findsOneWidget);
+    expect(find.byKey(const Key('jobs_feed_screen_root')), findsOneWidget);
 
     await _tapAndWait(
       tester,
@@ -311,9 +344,9 @@ void main() {
     await _tapAndWait(
       tester,
       find.byKey(const Key('nav_item_profile')),
-      waitFor: find.byKey(const Key('profile_screen_root')),
+      waitFor: find.byKey(const Key('profile_hub_screen_root')),
     );
-    expect(find.byKey(const Key('profile_screen_root')), findsOneWidget);
+    expect(find.byKey(const Key('profile_hub_screen_root')), findsOneWidget);
 
     // 6. Navigate to AccountSettingsScreen (LS-P06) & toggle Light <-> AMOLED Dark
     await _tapAndWait(
