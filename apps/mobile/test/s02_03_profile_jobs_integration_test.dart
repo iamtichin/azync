@@ -16,6 +16,7 @@ import 'package:mobile/core/router/app_router.dart';
 import 'package:mobile/core/storage/secure_token_store.dart';
 import 'package:mobile/core/theme/app_theme.dart';
 import 'package:mobile/features/jobs/jobs_controller.dart';
+import 'package:mobile/features/jobs/models/jobs_ui_models.dart';
 import 'package:mobile/features/profile/models/profile_ui_models.dart';
 import 'package:mobile/features/profile/profile_controller.dart';
 
@@ -45,15 +46,24 @@ class _FakeProfileJobsApi {
         );
 
   final List<String> calls = <String>[];
+  final List<Map<String, dynamic>> queryParamsCaptured =
+      <Map<String, dynamic>>[];
+  final List<Map<String, dynamic>> patchBodies = <Map<String, dynamic>>[];
   final Map<String, dynamic> profile;
   final Map<String, dynamic> jobsList;
   final Map<String, dynamic> jobDetail;
   bool forceConflictOnNextPatch = false;
+  bool forceNotFoundOnDetail = false;
   Completer<void>? gate;
 
   SyntheticDioAdapter createAdapter() {
     return SyntheticDioAdapter((options) async {
       calls.add('${options.method} ${options.path}');
+      if (options.queryParameters.isNotEmpty) {
+        queryParamsCaptured.add(
+          Map<String, dynamic>.from(options.queryParameters),
+        );
+      }
       if (gate != null) {
         await gate!.future;
       }
@@ -76,6 +86,7 @@ class _FakeProfileJobsApi {
           );
         }
         final body = options.data as Map<String, dynamic>;
+        patchBodies.add(Map<String, dynamic>.from(body));
         final basics = Map<String, dynamic>.from(
           profile['basics'] as Map<String, dynamic>,
         );
@@ -88,6 +99,7 @@ class _FakeProfileJobsApi {
 
       if (options.method == 'PATCH' && options.path == '/profile/goal') {
         final body = options.data as Map<String, dynamic>;
+        patchBodies.add(Map<String, dynamic>.from(body));
         final goal = Map<String, dynamic>.from(
           (profile['careerGoal'] as Map<String, dynamic>?) ??
               <String, dynamic>{},
@@ -127,6 +139,17 @@ class _FakeProfileJobsApi {
       }
 
       if (options.method == 'GET' && options.path.startsWith('/jobs/')) {
+        if (forceNotFoundOnDetail) {
+          return SyntheticDioAdapter.jsonBody(
+            <String, dynamic>{
+              'errorCode': 'NOT_FOUND',
+              'message': 'Job not found',
+              'statusCode': 404,
+              'retryable': false,
+            },
+            statusCode: 404,
+          );
+        }
         return SyntheticDioAdapter.jsonBody(jobDetail);
       }
 
@@ -221,6 +244,38 @@ void main() {
       );
       expect(detail.provenance.sourceKey, 'synthetic_board');
       expect(detail.description, contains('Flutter'));
+
+      // Round-trip fromJson -> toJson -> fromJson parity (IR-S02-03-04)
+      final profileRoundTrip = CareerProfileView.fromJson(profile.toJson());
+      expect(profileRoundTrip, profile);
+
+      final patchRoundTrip = PatchProfileInput.fromJson(patch.toJson());
+      expect(patchRoundTrip, patch);
+
+      const goalPatch = PatchCareerGoalInput(
+        expectedVersion: 3,
+        targetRole: 'Flutter Developer',
+        level: CareerLevel.fresher,
+        workModes: <ContractWorkMode>[ContractWorkMode.remote],
+      );
+      final goalRoundTrip = PatchCareerGoalInput.fromJson(goalPatch.toJson());
+      expect(goalRoundTrip, goalPatch);
+
+      final jobsRoundTrip = JobsListResponse.fromJson(jobsList.toJson());
+      expect(jobsRoundTrip, jobsList);
+
+      final detailRoundTrip = JobDetailView.fromJson(detail.toJson());
+      expect(detailRoundTrip, detail);
+
+      const savedMutation = SavedJobMutationResponse(
+        jobId: 'job_syn_001',
+        isSaved: true,
+        savedAt: '2026-12-28T08:30:00.000Z',
+      );
+      expect(
+        SavedJobMutationResponse.fromJson(savedMutation.toJson()),
+        savedMutation,
+      );
     });
   });
 
@@ -287,6 +342,108 @@ void main() {
       expect(container.read(profileControllerProvider).skills, isEmpty);
     });
 
+    test('IR-S02-03-01/02 regression: saveBasicsAndGoal deduplicates double-tap, clears optional fields, sends null level for unknown, and localizes error codes', () async {
+      final fixtures = _loadFixtures();
+      final api = _FakeProfileJobsApi(fixtures);
+      final dio = Dio(BaseOptions(baseUrl: 'http://127.0.0.1:3000'))
+        ..httpClientAdapter = api.createAdapter();
+
+      final container = ProviderContainer(
+        overrides: <Override>[
+          secureTokenStoreProvider.overrideWithValue(InMemorySecureTokenStore()),
+          taskStateStoreProvider.overrideWithValue(InMemoryTaskStateStore()),
+          dioProvider.overrideWithValue(dio),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container.read(accountEpochProvider.notifier).signIn(
+            accountId: 'acct_syn_001',
+            bearerToken: 'tok_syn_001',
+          );
+
+      final notifier = container.read(profileControllerProvider.notifier);
+      await notifier.loadProfile();
+
+      // (a) Concurrent double-tap on saveBasicsAndGoal deduplicates (F08)
+      api.gate = Completer<void>();
+      const form = ProfileBasicsFormData(
+        fullName: 'Nguyễn Văn A (Cleared)',
+        headline: null,
+        location: null,
+        contactEmail: null,
+        phone: null,
+        school: null,
+        portfolioUrl: null,
+        targetRole: '',
+        targetLevel: ProfileTargetLevel.unknown,
+        preferredWorkMode: ProfileWorkMode.unknown,
+      );
+      final save1 = notifier.saveBasicsAndGoal(form);
+      final save2 = notifier.saveBasicsAndGoal(form);
+      api.gate!.complete();
+      final saveResults = await Future.wait(<Future<bool>>[save1, save2]);
+      api.gate = null;
+      expect(saveResults, <bool>[true, true]);
+      expect(
+        api.calls.where((c) => c == 'PATCH /profile').length,
+        1,
+      );
+      expect(
+        api.calls.where((c) => c == 'PATCH /profile/goal').length,
+        1,
+      );
+
+      // (b) Explicit nulls sent for cleared optional fields & unknown level
+      final basicsPatch = api.patchBodies[0]['basics'] as Map<String, dynamic>;
+      expect(basicsPatch.containsKey('headline'), isTrue);
+      expect(basicsPatch['headline'], isNull);
+      expect(basicsPatch['contactEmail'], isNull);
+      expect(basicsPatch['education'], isEmpty);
+      expect(basicsPatch['links'], isEmpty);
+
+      final goalPatch = api.patchBodies[1];
+      expect(goalPatch.containsKey('level'), isTrue);
+      expect(goalPatch['level'], isNull);
+      expect(goalPatch['targetRole'], isNull);
+
+      // (c) Error localization maps VALIDATION_FAILED & RATE_LIMITED accurately
+      final validationErr = DioException(
+        requestOptions: RequestOptions(path: '/profile'),
+        response: Response<Map<String, dynamic>>(
+          requestOptions: RequestOptions(path: '/profile'),
+          statusCode: 400,
+          data: <String, dynamic>{
+            'errorCode': 'VALIDATION_FAILED',
+            'message': 'Bad input',
+            'statusCode': 400,
+            'retryable': false,
+          },
+        ),
+      );
+      expect(
+        EpochHttpClient.localizeError(validationErr),
+        AzyncLocalizationsVi.errorValidationFailed,
+      );
+      final rateLimitErr = DioException(
+        requestOptions: RequestOptions(path: '/profile'),
+        response: Response<Map<String, dynamic>>(
+          requestOptions: RequestOptions(path: '/profile'),
+          statusCode: 429,
+          data: <String, dynamic>{
+            'errorCode': 'RATE_LIMITED',
+            'message': 'Too fast',
+            'statusCode': 429,
+            'retryable': true,
+          },
+        ),
+      );
+      expect(
+        EpochHttpClient.localizeError(rateLimitErr),
+        AzyncLocalizationsVi.errorRateLimited,
+      );
+    });
+
     test('JobsController refreshes DB-only, atomically syncs PUT/DELETE saved-jobs, and purges on account switch', () async {
       final fixtures = _loadFixtures();
       final api = _FakeProfileJobsApi(fixtures);
@@ -328,6 +485,35 @@ void main() {
           );
       expect(container.read(jobsControllerProvider).feed.items, isEmpty);
       expect(container.read(jobsControllerProvider).activeDetail, isNull);
+
+      // (d) Query filter forwarding on GET /jobs & 404 detail error state
+      await container.read(accountEpochProvider.notifier).signIn(
+            accountId: 'acct_syn_001',
+            bearerToken: 'tok_syn_001',
+          );
+      jobsNotifier.updateFilter(
+        const JobsFeedFilter(
+          query: 'Flutter',
+          location: 'TP. Hồ Chí Minh',
+          workMode: JobWorkMode.hybrid,
+          savedOnly: true,
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(api.queryParamsCaptured.last, <String, dynamic>{
+        'q': 'Flutter',
+        'location': 'TP. Hồ Chí Minh',
+        'workMode': 'hybrid',
+        'savedOnly': true,
+      });
+
+      api.forceNotFoundOnDetail = true;
+      await jobsNotifier.loadJobDetail('job_missing');
+      expect(
+        container.read(jobsControllerProvider).detailErrorMessage,
+        AzyncLocalizationsVi.errorUnknown,
+      );
+      expect(container.read(jobsControllerProvider).isDetailLoading, isFalse);
     });
   });
 
@@ -384,6 +570,43 @@ void main() {
       await tester.tap(find.byKey(const Key('profile_basics_card')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('profile_basics_screen_root')), findsOneWidget);
+
+      // Sign in epoch so authenticated mutation guard passes
+      final container = ProviderScope.containerOf(
+        tester.element(find.byKey(const Key('profile_basics_screen_root'))),
+      );
+      await container.read(accountEpochProvider.notifier).signIn(
+            accountId: 'acct_syn_001',
+            bearerToken: 'tok_syn_001',
+          );
+      await tester.pumpAndSettle();
+
+      // Conflict banner on LS-P02 renders and Reload clears conflict
+      api.forceConflictOnNextPatch = true;
+      await tester.enterText(
+        find.byKey(const Key('profile_full_name_field')),
+        'Conflict Name',
+      );
+      await tester.ensureVisible(find.byKey(const Key('profile_basics_save_btn')));
+      await tester.tap(find.byKey(const Key('profile_basics_save_btn')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('profile_conflict_banner')), findsOneWidget);
+
+      await tester.ensureVisible(find.byKey(const Key('profile_retry_btn')));
+      await tester.tap(find.byKey(const Key('profile_retry_btn')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('profile_conflict_banner')), findsNothing);
+
+      // Navigating to missing job detail renders error scaffold with Back AppBar and Retry
+      api.forceNotFoundOnDetail = true;
+      router.go('/jobs/detail/job_missing');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('job_detail_error_scaffold')), findsOneWidget);
+      expect(find.byKey(const Key('job_detail_retry_btn')), findsOneWidget);
+
+      api.forceNotFoundOnDetail = false;
+      await tester.tap(find.byKey(const Key('job_detail_retry_btn')));
+      await tester.pumpAndSettle();
     });
   });
 }

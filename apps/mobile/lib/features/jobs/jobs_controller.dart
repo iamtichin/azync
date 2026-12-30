@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
-import 'package:mobile/core/l10n/azync_localizations.dart';
 import 'package:mobile/core/network/epoch_http_client.dart';
 import 'package:mobile/features/jobs/jobs_repository.dart';
 import 'package:mobile/features/jobs/models/jobs_ui_models.dart';
@@ -13,21 +12,27 @@ class JobsFeatureState {
     this.feed = const JobsFeedUiState(),
     this.activeDetail,
     this.isDetailLoading = false,
+    this.detailErrorMessage,
   });
 
   final JobsFeedUiState feed;
   final JobDetailUi? activeDetail;
   final bool isDetailLoading;
+  final String? detailErrorMessage;
 
   JobsFeatureState copyWith({
     JobsFeedUiState? feed,
     JobDetailUi? Function()? activeDetail,
     bool? isDetailLoading,
+    String? Function()? detailErrorMessage,
   }) {
     return JobsFeatureState(
       feed: feed ?? this.feed,
       activeDetail: activeDetail != null ? activeDetail() : this.activeDetail,
       isDetailLoading: isDetailLoading ?? this.isDetailLoading,
+      detailErrorMessage: detailErrorMessage != null
+          ? detailErrorMessage()
+          : this.detailErrorMessage,
     );
   }
 }
@@ -38,48 +43,77 @@ class JobsController extends StateNotifier<JobsFeatureState> {
   }) : super(const JobsFeatureState());
 
   final JobsRepository repository;
+  int _loadSeq = 0;
 
   void resetForEpochChange() {
+    _loadSeq += 1;
     state = const JobsFeatureState();
   }
 
   void updateFilter(JobsFeedFilter filter) {
+    final prev = state.feed.filter;
+    final changed = prev.query != filter.query ||
+        prev.location != filter.location ||
+        prev.workMode != filter.workMode ||
+        prev.savedOnly != filter.savedOnly;
     state = state.copyWith(
       feed: JobsFeedUiState(
         items: state.feed.items,
         filter: filter,
+        cachedLocations: state.feed.cachedLocations,
         isLoading: state.feed.isLoading,
         isRefreshing: state.feed.isRefreshing,
         errorMessage: state.feed.errorMessage,
       ),
     );
+    if (changed) {
+      loadJobs();
+    }
   }
 
   Future<void> loadJobs({bool isRefresh = false}) async {
+    final seq = ++_loadSeq;
+    final activeFilter = state.feed.filter;
     state = state.copyWith(
       feed: JobsFeedUiState(
         items: state.feed.items,
-        filter: state.feed.filter,
+        filter: activeFilter,
+        cachedLocations: state.feed.cachedLocations,
         isLoading: !isRefresh && state.feed.items.isEmpty,
         isRefreshing: isRefresh,
       ),
     );
 
     try {
-      final result = await repository.fetchJobs();
-      if (result.isStale || result.data == null) return;
+      final result = await repository.fetchJobs(
+        query: activeFilter.query,
+        location: activeFilter.location,
+        workMode: _toContractWorkModeFilter(activeFilter.workMode),
+        savedOnly: activeFilter.savedOnly,
+      );
+      if (!mounted || result.isStale || result.data == null || seq != _loadSeq) {
+        return;
+      }
       final cards = result.data!.items.map(_toCardUi).toList();
+      final nextCachedLocations = <String>{
+        ...state.feed.cachedLocations,
+        ...cards.map((e) => (e.location ?? '').trim()).where((e) => e.isNotEmpty),
+      }.toList()
+        ..sort();
       state = state.copyWith(
         feed: JobsFeedUiState(
           items: cards,
           filter: state.feed.filter,
+          cachedLocations: nextCachedLocations,
         ),
       );
     } catch (err) {
+      if (!mounted || seq != _loadSeq) return;
       state = state.copyWith(
         feed: JobsFeedUiState(
           items: state.feed.items,
           filter: state.feed.filter,
+          cachedLocations: state.feed.cachedLocations,
           errorMessage: _localizeError(err),
         ),
       );
@@ -87,16 +121,24 @@ class JobsController extends StateNotifier<JobsFeatureState> {
   }
 
   Future<void> loadJobDetail(String jobId) async {
-    state = state.copyWith(isDetailLoading: true);
+    state = state.copyWith(
+      isDetailLoading: true,
+      detailErrorMessage: () => null,
+    );
     try {
       final result = await repository.fetchJobDetail(jobId);
-      if (result.isStale || result.data == null) return;
+      if (!mounted || result.isStale || result.data == null) return;
       state = state.copyWith(
         activeDetail: () => _toDetailUi(result.data!),
         isDetailLoading: false,
+        detailErrorMessage: () => null,
       );
-    } catch (_) {
-      state = state.copyWith(isDetailLoading: false);
+    } catch (err) {
+      if (!mounted) return;
+      state = state.copyWith(
+        isDetailLoading: false,
+        detailErrorMessage: () => _localizeError(err),
+      );
     }
   }
 
@@ -113,7 +155,7 @@ class JobsController extends StateNotifier<JobsFeatureState> {
         save: nextSaved,
         idempotencyKey: 'save_job_${jobId}_$nextSaved',
       );
-      if (result.isStale || result.data == null) return;
+      if (!mounted || result.isStale || result.data == null) return;
       final confirmedSaved = result.data!.isSaved;
 
       final updatedItems = state.feed.items
@@ -146,28 +188,38 @@ class JobsController extends StateNotifier<JobsFeatureState> {
         feed: JobsFeedUiState(
           items: updatedItems,
           filter: state.feed.filter,
+          cachedLocations: state.feed.cachedLocations,
         ),
         activeDetail: () => updatedDetail,
       );
     } catch (err) {
+      if (!mounted) return;
       state = state.copyWith(
         feed: JobsFeedUiState(
           items: state.feed.items,
           filter: state.feed.filter,
+          cachedLocations: state.feed.cachedLocations,
           errorMessage: _localizeError(err),
         ),
       );
     }
   }
 
-  String _localizeError(Object err) {
-    final boundary = EpochHttpClient.parseBoundaryError(err);
-    if (boundary != null) {
-      return AzyncLocalizations.vi.errorForCode(
-        boundary.errorCode.name.toUpperCase(),
-      );
+  String _localizeError(Object err) => EpochHttpClient.localizeError(err);
+
+  static ContractWorkMode? _toContractWorkModeFilter(JobWorkMode? mode) {
+    switch (mode) {
+      case JobWorkMode.onsite:
+        return ContractWorkMode.onsite;
+      case JobWorkMode.hybrid:
+        return ContractWorkMode.hybrid;
+      case JobWorkMode.remote:
+        return ContractWorkMode.remote;
+      case JobWorkMode.unknown:
+        return ContractWorkMode.unknown;
+      case null:
+        return null;
     }
-    return AzyncLocalizationsVi.errorNetworkOffline;
   }
 
   static JobCardUi _toCardUi(JobCardSummary dto) {

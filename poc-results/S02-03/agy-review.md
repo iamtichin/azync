@@ -26,3 +26,10 @@
 
 - Live mobile-to-NestJS (`127.0.0.1:3000` over `adb reverse`) on MuMu Player 12 is scoped to `S02-04`.
 - `ProfileController.saveBasicsAndGoal` issues sequential `PATCH /profile` then `PATCH /profile/goal` using the updated `profileVersion`; if `PATCH /profile/goal` fails with `409`, basics were already persisted at the intermediate version (user reloads via conflict banner).
+
+## Round 2 Remediation (`IR-S02-03-01`..`04`, `2026-12-30`)
+
+- **`IR-S02-03-01` (`RESOLVED`):** Added `@JsonKey(unknownEnumValue: ...)` on `PatchCareerGoalInput` and regenerated Freezed/JSON code; updated `saveBasicsAndGoal` to send explicit `null` for cleared optional fields (`contactEmail`, `phone`, `headline`, `location`, `targetRole`, `level: null` for `ProfileTargetLevel.unknown`), omit `summary`, clear primary `education`/`links` when emptied, skip unchanged halves, coalesce concurrent calls via `_inFlightBasicsSave` + version-scoped deterministic `Idempotency-Key`s (`_v<N>`), omit `technologies` on `PATCH /profile/experiences/:id`, and align `computeProfileCompletenessUi` with backend `computeProfileCompleteness`.
+- **`IR-S02-03-02` (`RESOLVED`):** Added `CanonicalErrorCodeWireX.wireCode` + `EpochHttpClient.localizeError`; wired `conflictMessage`, `errorMessage`, and `onReload` onto `LS-P01`..`P05`; added `didUpdateWidget` controller/picker sync on `ProfileBasicsGoalScreen` and `loadProfile()` on direct sub-route mount.
+- **`IR-S02-03-03` (`RESOLVED`):** Added `detailErrorMessage`, `didUpdateWidget` on `:jobId` change, `AzyncAdaptiveAppBar` + `AzyncSkeletonPulse`/Error Retry UI on `_LiveJobDetailScreen`, `GET /jobs` query param forwarding (`q`, `location`, `workMode`, `savedOnly`) with `_loadSeq` fencing + `cachedLocations`, and `accountEpochProvider` listeners on mounted `/jobs` and `/profile` tabs.
+- **`IR-S02-03-04` (`RESOLVED`):** Added Freezed `fromJson -> toJson -> fromJson` round-trip parity assertions and regression tests for (a)–(d) in `s02_03_profile_jobs_integration_test.dart` (`109/109` Windows + Linux Docker).

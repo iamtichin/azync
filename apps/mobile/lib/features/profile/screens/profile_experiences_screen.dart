@@ -5,6 +5,7 @@ import 'package:mobile/core/theme/primitive_tokens.dart';
 import 'package:mobile/core/theme/semantic_tokens.dart';
 import 'package:mobile/core/widgets/azync_adaptive_controls.dart';
 import 'package:mobile/features/profile/models/profile_ui_models.dart';
+import 'package:mobile/features/profile/screens/profile_hub_screen.dart';
 
 /// `LS-P05` Experiences list & add/edit screen (explicitly optional for Interns/Freshers).
 class ProfileExperiencesScreen extends StatelessWidget {
@@ -14,12 +15,18 @@ class ProfileExperiencesScreen extends StatelessWidget {
     required this.onSaveExperience,
     this.onDeleteExperience,
     this.isSaving = false,
+    this.conflictMessage,
+    this.errorMessage,
+    this.onReload,
   });
 
   final List<ProfileExperienceUi> experiences;
   final Future<void> Function(ProfileExperienceUi experience) onSaveExperience;
   final Future<void> Function(String experienceId)? onDeleteExperience;
   final bool isSaving;
+  final String? conflictMessage;
+  final String? errorMessage;
+  final Future<void> Function()? onReload;
 
   Future<void> _openEditor(
     BuildContext context, {
@@ -65,7 +72,46 @@ class ProfileExperiencesScreen extends StatelessWidget {
         ],
       ),
       body: SafeArea(
-        child: experiences.isEmpty
+        child: Column(
+          children: <Widget>[
+            if (conflictMessage != null)
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  horizontalMargin,
+                  AzyncPrimitiveTokens.space12,
+                  horizontalMargin,
+                  0,
+                ),
+                child: ProfileStatusBanner(
+                  key: const Key('profile_conflict_banner'),
+                  message: conflictMessage!,
+                  background: semantic.statusWarningContainer,
+                  foreground: semantic.statusWarning,
+                  actionLabel: AzyncLocalizationsVi.profileErrorRetry,
+                  onAction: onReload,
+                  minTarget: minTarget,
+                ),
+              ),
+            if (errorMessage != null)
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  horizontalMargin,
+                  AzyncPrimitiveTokens.space12,
+                  horizontalMargin,
+                  0,
+                ),
+                child: ProfileStatusBanner(
+                  key: const Key('profile_error_banner'),
+                  message: errorMessage!,
+                  background: semantic.statusErrorContainer,
+                  foreground: semantic.statusError,
+                  actionLabel: AzyncLocalizationsVi.profileErrorRetry,
+                  onAction: onReload,
+                  minTarget: minTarget,
+                ),
+              ),
+            Expanded(
+              child: experiences.isEmpty
             ? SingleChildScrollView(
                 padding: EdgeInsets.all(horizontalMargin),
                 child: Card(
@@ -145,6 +191,9 @@ class ProfileExperiencesScreen extends StatelessWidget {
                   );
                 },
               ),
+            ),
+          ],
+        ),
       ),
     );
   }

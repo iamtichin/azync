@@ -6952,7 +6952,7 @@ $PatchProfileBasicsInputCopyWith<$Res> get basics {
 /// @nodoc
 mixin _$PatchCareerGoalInput {
 
-@JsonKey(includeIfNull: false) int? get expectedVersion;@JsonKey(includeIfNull: false) String? get targetRole;@JsonKey(includeIfNull: false) CareerLevel? get level;@JsonKey(includeIfNull: false) List<String>? get preferredLocations;@JsonKey(includeIfNull: false) List<ContractWorkMode>? get workModes;
+@JsonKey(includeIfNull: false) int? get expectedVersion;@JsonKey(includeIfNull: false) String? get targetRole;@JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown) CareerLevel? get level;@JsonKey(includeIfNull: false) List<String>? get preferredLocations;@JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown) List<ContractWorkMode>? get workModes;
 /// Create a copy of PatchCareerGoalInput
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -6990,7 +6990,7 @@ abstract mixin class $PatchCareerGoalInputCopyWith<$Res>  {
   factory $PatchCareerGoalInputCopyWith(PatchCareerGoalInput value, $Res Function(PatchCareerGoalInput) _then) = _$PatchCareerGoalInputCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeIfNull: false) int? expectedVersion,@JsonKey(includeIfNull: false) String? targetRole,@JsonKey(includeIfNull: false) CareerLevel? level,@JsonKey(includeIfNull: false) List<String>? preferredLocations,@JsonKey(includeIfNull: false) List<ContractWorkMode>? workModes
+@JsonKey(includeIfNull: false) int? expectedVersion,@JsonKey(includeIfNull: false) String? targetRole,@JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown) CareerLevel? level,@JsonKey(includeIfNull: false) List<String>? preferredLocations,@JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown) List<ContractWorkMode>? workModes
 });
 
 
@@ -7099,7 +7099,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  int? expectedVersion, @JsonKey(includeIfNull: false)  String? targetRole, @JsonKey(includeIfNull: false)  CareerLevel? level, @JsonKey(includeIfNull: false)  List<String>? preferredLocations, @JsonKey(includeIfNull: false)  List<ContractWorkMode>? workModes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  int? expectedVersion, @JsonKey(includeIfNull: false)  String? targetRole, @JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown)  CareerLevel? level, @JsonKey(includeIfNull: false)  List<String>? preferredLocations, @JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown)  List<ContractWorkMode>? workModes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PatchCareerGoalInput() when $default != null:
 return $default(_that.expectedVersion,_that.targetRole,_that.level,_that.preferredLocations,_that.workModes);case _:
@@ -7120,7 +7120,7 @@ return $default(_that.expectedVersion,_that.targetRole,_that.level,_that.preferr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  int? expectedVersion, @JsonKey(includeIfNull: false)  String? targetRole, @JsonKey(includeIfNull: false)  CareerLevel? level, @JsonKey(includeIfNull: false)  List<String>? preferredLocations, @JsonKey(includeIfNull: false)  List<ContractWorkMode>? workModes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  int? expectedVersion, @JsonKey(includeIfNull: false)  String? targetRole, @JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown)  CareerLevel? level, @JsonKey(includeIfNull: false)  List<String>? preferredLocations, @JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown)  List<ContractWorkMode>? workModes)  $default,) {final _that = this;
 switch (_that) {
 case _PatchCareerGoalInput():
 return $default(_that.expectedVersion,_that.targetRole,_that.level,_that.preferredLocations,_that.workModes);case _:
@@ -7140,7 +7140,7 @@ return $default(_that.expectedVersion,_that.targetRole,_that.level,_that.preferr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeIfNull: false)  int? expectedVersion, @JsonKey(includeIfNull: false)  String? targetRole, @JsonKey(includeIfNull: false)  CareerLevel? level, @JsonKey(includeIfNull: false)  List<String>? preferredLocations, @JsonKey(includeIfNull: false)  List<ContractWorkMode>? workModes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeIfNull: false)  int? expectedVersion, @JsonKey(includeIfNull: false)  String? targetRole, @JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown)  CareerLevel? level, @JsonKey(includeIfNull: false)  List<String>? preferredLocations, @JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown)  List<ContractWorkMode>? workModes)?  $default,) {final _that = this;
 switch (_that) {
 case _PatchCareerGoalInput() when $default != null:
 return $default(_that.expectedVersion,_that.targetRole,_that.level,_that.preferredLocations,_that.workModes);case _:
@@ -7155,12 +7155,12 @@ return $default(_that.expectedVersion,_that.targetRole,_that.level,_that.preferr
 @JsonSerializable()
 
 class _PatchCareerGoalInput implements PatchCareerGoalInput {
-  const _PatchCareerGoalInput({@JsonKey(includeIfNull: false) this.expectedVersion, @JsonKey(includeIfNull: false) this.targetRole, @JsonKey(includeIfNull: false) this.level, @JsonKey(includeIfNull: false)  List<String>? preferredLocations, @JsonKey(includeIfNull: false)  List<ContractWorkMode>? workModes}): _preferredLocations = preferredLocations,_workModes = workModes;
+  const _PatchCareerGoalInput({@JsonKey(includeIfNull: false) this.expectedVersion, @JsonKey(includeIfNull: false) this.targetRole, @JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown) this.level, @JsonKey(includeIfNull: false)  List<String>? preferredLocations, @JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown)  List<ContractWorkMode>? workModes}): _preferredLocations = preferredLocations,_workModes = workModes;
   factory _PatchCareerGoalInput.fromJson(Map<String, dynamic> json) => _$PatchCareerGoalInputFromJson(json);
 
 @override@JsonKey(includeIfNull: false) final  int? expectedVersion;
 @override@JsonKey(includeIfNull: false) final  String? targetRole;
-@override@JsonKey(includeIfNull: false) final  CareerLevel? level;
+@override@JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown) final  CareerLevel? level;
  final  List<String>? _preferredLocations;
 @override@JsonKey(includeIfNull: false) List<String>? get preferredLocations {
   final value = _preferredLocations;
@@ -7171,7 +7171,7 @@ class _PatchCareerGoalInput implements PatchCareerGoalInput {
 }
 
  final  List<ContractWorkMode>? _workModes;
-@override@JsonKey(includeIfNull: false) List<ContractWorkMode>? get workModes {
+@override@JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown) List<ContractWorkMode>? get workModes {
   final value = _workModes;
   if (value == null) return null;
   if (_workModes is EqualUnmodifiableListView) return _workModes;
@@ -7215,7 +7215,7 @@ abstract mixin class _$PatchCareerGoalInputCopyWith<$Res> implements $PatchCaree
   factory _$PatchCareerGoalInputCopyWith(_PatchCareerGoalInput value, $Res Function(_PatchCareerGoalInput) _then) = __$PatchCareerGoalInputCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeIfNull: false) int? expectedVersion,@JsonKey(includeIfNull: false) String? targetRole,@JsonKey(includeIfNull: false) CareerLevel? level,@JsonKey(includeIfNull: false) List<String>? preferredLocations,@JsonKey(includeIfNull: false) List<ContractWorkMode>? workModes
+@JsonKey(includeIfNull: false) int? expectedVersion,@JsonKey(includeIfNull: false) String? targetRole,@JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown) CareerLevel? level,@JsonKey(includeIfNull: false) List<String>? preferredLocations,@JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown) List<ContractWorkMode>? workModes
 });
 
 

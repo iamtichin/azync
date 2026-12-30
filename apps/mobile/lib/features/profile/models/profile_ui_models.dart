@@ -312,7 +312,9 @@ ProfileCompletenessUi computeProfileCompletenessUi(
     missing.add(ProfileMissingItem.fullName);
   }
 
-  if (state.goal != null && state.goal!.targetRole.trim().isNotEmpty) {
+  if (state.goal != null &&
+      (state.goal!.targetRole.trim().isNotEmpty ||
+          state.goal!.targetLevel != ProfileTargetLevel.unknown)) {
     score += 25;
   } else {
     missing.add(ProfileMissingItem.careerGoal);

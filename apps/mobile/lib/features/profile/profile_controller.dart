@@ -15,10 +15,11 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
   final ProfileRepository repository;
   final AccountEpochState Function() readEpoch;
   CareerProfileView? _lastView;
-  int _mutationSeq = 0;
+  Future<bool>? _inFlightBasicsSave;
 
   void resetForEpochChange() {
     _lastView = null;
+    _inFlightBasicsSave = null;
     state = const CareerProfileUiState();
   }
 
@@ -66,77 +67,163 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
     }
   }
 
-  Future<bool> saveBasicsAndGoal(ProfileBasicsFormData form) async {
-    if (!readEpoch().isAuthenticated) return false;
+  Future<bool> saveBasicsAndGoal(ProfileBasicsFormData form) {
+    if (!readEpoch().isAuthenticated) return Future<bool>.value(false);
+    if (form.fullName.trim().isEmpty) return Future<bool>.value(false);
+    final existing = _inFlightBasicsSave;
+    if (existing != null) return existing;
+
+    final startEpoch = readEpoch();
+    final future = _executeSaveBasicsAndGoal(form).whenComplete(() {
+      if (readEpoch().epoch == startEpoch.epoch &&
+          readEpoch().accountId == startEpoch.accountId) {
+        _inFlightBasicsSave = null;
+      }
+    });
+    _inFlightBasicsSave = future;
+    return future;
+  }
+
+  Future<bool> _executeSaveBasicsAndGoal(ProfileBasicsFormData form) async {
     final expectedVersion = state.version > 0 ? state.version : null;
     state = _copySaving(true);
 
     try {
-      final existingEdu = _lastView?.basics.education ?? const <ProfileEducationItem>[];
-      final existingLinks = _lastView?.basics.links ?? const <ProfileLinkItem>[];
+      final existingEdu =
+          _lastView?.basics.education ?? const <ProfileEducationItem>[];
+      final existingLinks =
+          _lastView?.basics.links ?? const <ProfileLinkItem>[];
 
       final nextEducation = (form.school ?? '').trim().isNotEmpty
           ? <ProfileEducationItem>[
               ProfileEducationItem(
-                id: existingEdu.isNotEmpty ? existingEdu.first.id : 'edu_primary',
+                id: existingEdu.isNotEmpty
+                    ? existingEdu.first.id
+                    : 'edu_primary',
                 school: form.school!.trim(),
-                degree: existingEdu.isNotEmpty ? existingEdu.first.degree : 'Cử nhân',
+                degree: existingEdu.isNotEmpty
+                    ? existingEdu.first.degree
+                    : 'Cử nhân',
                 major: form.major,
-                startDate: existingEdu.isNotEmpty ? existingEdu.first.startDate : null,
+                startDate:
+                    existingEdu.isNotEmpty ? existingEdu.first.startDate : null,
                 endDate: form.graduationYear != null
                     ? '${form.graduationYear}-06-30'
-                    : (existingEdu.isNotEmpty ? existingEdu.first.endDate : null),
+                    : (existingEdu.isNotEmpty
+                        ? existingEdu.first.endDate
+                        : null),
               ),
               ...existingEdu.skip(1),
             ]
-          : existingEdu;
+          : existingEdu.skip(1).toList();
 
       final nextLinks = (form.portfolioUrl ?? '').trim().isNotEmpty
           ? <ProfileLinkItem>[
               ProfileLinkItem(
-                id: existingLinks.isNotEmpty ? existingLinks.first.id : 'lnk_primary',
-                label: existingLinks.isNotEmpty ? existingLinks.first.label : 'Portfolio',
+                id: existingLinks.isNotEmpty
+                    ? existingLinks.first.id
+                    : 'lnk_primary',
+                label: existingLinks.isNotEmpty
+                    ? existingLinks.first.label
+                    : 'Portfolio',
                 url: form.portfolioUrl!.trim(),
               ),
               ...existingLinks.skip(1),
             ]
-          : existingLinks;
+          : existingLinks.skip(1).toList();
 
-      final basicsResult = await repository.patchBasics(
-        input: PatchProfileInput(
-          expectedVersion: expectedVersion,
-          basics: PatchProfileBasicsInput(
-            fullName: form.fullName,
-            contactEmail: form.contactEmail,
-            phone: form.phone,
-            headline: form.headline,
-            location: form.location,
-            education: nextEducation,
-            links: nextLinks,
-          ),
-        ),
-        idempotencyKey: 'profile_basics_${++_mutationSeq}',
-      );
-      if (basicsResult.isStale || basicsResult.data == null) return false;
-      _applyView(basicsResult.data!);
+      final basicsPayload = <String, dynamic>{
+        'fullName': form.fullName.trim(),
+        'contactEmail': form.contactEmail,
+        'phone': form.phone,
+        'headline': form.headline,
+        'location': form.location,
+        'education': nextEducation.map((e) => e.toJson()).toList(),
+        'links': nextLinks.map((e) => e.toJson()).toList(),
+      };
 
-      final goalVersion = basicsResult.data!.profileVersion;
-      final goalResult = await repository.patchGoal(
-        input: PatchCareerGoalInput(
-          expectedVersion: goalVersion,
-          targetRole: form.targetRole.trim().isEmpty ? null : form.targetRole.trim(),
-          level: _toCareerLevel(form.targetLevel),
-          workModes: <ContractWorkMode>[_toContractWorkMode(form.preferredWorkMode)],
-        ),
-        idempotencyKey: 'profile_goal_${++_mutationSeq}',
-      );
-      if (goalResult.isStale || goalResult.data == null) return false;
-      _applyView(goalResult.data!);
+      final targetRole =
+          form.targetRole.trim().isEmpty ? null : form.targetRole.trim();
+      final levelWire = form.targetLevel == ProfileTargetLevel.unknown
+          ? null
+          : _toCareerLevel(form.targetLevel).wireValue;
+      final workModesWire = form.preferredWorkMode == ProfileWorkMode.unknown
+          ? <String>[]
+          : <String>[_toContractWorkMode(form.preferredWorkMode).name];
+
+      final basicsUnchanged = _lastView != null &&
+          _lastView!.basics.fullName == basicsPayload['fullName'] &&
+          _lastView!.basics.contactEmail == basicsPayload['contactEmail'] &&
+          _lastView!.basics.phone == basicsPayload['phone'] &&
+          _lastView!.basics.headline == basicsPayload['headline'] &&
+          _lastView!.basics.location == basicsPayload['location'] &&
+          _listEquals(
+            _lastView!.basics.education.map((e) => e.toJson()).toList(),
+            basicsPayload['education'] as List<dynamic>,
+          ) &&
+          _listEquals(
+            _lastView!.basics.links.map((e) => e.toJson()).toList(),
+            basicsPayload['links'] as List<dynamic>,
+          );
+
+      var goalVersion = expectedVersion;
+      if (!basicsUnchanged) {
+        final basicsResult = await repository.patchBasicsRaw(
+          body: <String, dynamic>{
+            'expectedVersion': ?expectedVersion,
+            'basics': basicsPayload,
+          },
+          idempotencyKey: 'profile_basics_v${expectedVersion ?? 0}',
+        );
+        if (basicsResult.isStale || basicsResult.data == null) return false;
+        _applyView(basicsResult.data!);
+        goalVersion = basicsResult.data!.profileVersion;
+      }
+
+      final goalUnchanged = _lastView != null &&
+          _lastView!.careerGoal?.targetRole == targetRole &&
+          _lastView!.careerGoal?.level?.wireValue == levelWire &&
+          _listEquals(
+            _lastView!.careerGoal?.workModes.map((m) => m.name).toList() ??
+                const <String>[],
+            workModesWire,
+          );
+
+      if (!goalUnchanged) {
+        final goalResult = await repository.patchGoalRaw(
+          body: <String, dynamic>{
+            'expectedVersion': ?goalVersion,
+            'targetRole': targetRole,
+            'level': levelWire,
+            'workModes': workModesWire,
+          },
+          idempotencyKey: 'profile_goal_v${goalVersion ?? 0}',
+        );
+        if (goalResult.isStale || goalResult.data == null) return false;
+        _applyView(goalResult.data!);
+      }
       return true;
     } catch (err) {
       _handleMutationError(err);
       return false;
     }
+  }
+
+  static bool _listEquals(List<dynamic> a, List<dynamic> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      final va = a[i];
+      final vb = b[i];
+      if (va is Map && vb is Map) {
+        if (va.length != vb.length) return false;
+        for (final key in va.keys) {
+          if (va[key] != vb[key]) return false;
+        }
+      } else if (va != vb) {
+        return false;
+      }
+    }
+    return true;
   }
 
   Future<void> saveSkill(ProfileSkillUi skill) async {
@@ -156,11 +243,13 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
           ? await repository.updateSkill(
               skillId: skill.id,
               body: body,
-              idempotencyKey: 'skill_upd_${skill.id}',
+              idempotencyKey:
+                  'skill_upd_${skill.id}_v${expectedVersion ?? 0}',
             )
           : await repository.createSkill(
               body: body,
-              idempotencyKey: 'skill_add_${skill.id}',
+              idempotencyKey:
+                  'skill_add_${skill.id}_v${expectedVersion ?? 0}',
             );
       if (result.isStale || result.data == null) return;
       _applyView(result.data!);
@@ -177,7 +266,7 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
       final result = await repository.deleteSkill(
         skillId: skillId,
         expectedVersion: expectedVersion,
-        idempotencyKey: 'skill_del_$skillId',
+        idempotencyKey: 'skill_del_${skillId}_v${expectedVersion ?? 0}',
       );
       if (result.isStale || result.data == null) return;
       _applyView(result.data!);
@@ -209,11 +298,13 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
           ? await repository.updateProject(
               projectId: project.id,
               body: body,
-              idempotencyKey: 'proj_upd_${project.id}',
+              idempotencyKey:
+                  'proj_upd_${project.id}_v${expectedVersion ?? 0}',
             )
           : await repository.createProject(
               body: body,
-              idempotencyKey: 'proj_add_${project.id}',
+              idempotencyKey:
+                  'proj_add_${project.id}_v${expectedVersion ?? 0}',
             );
       if (result.isStale || result.data == null) return;
       _applyView(result.data!);
@@ -230,7 +321,7 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
       final result = await repository.deleteProject(
         projectId: projectId,
         expectedVersion: expectedVersion,
-        idempotencyKey: 'proj_del_$projectId',
+        idempotencyKey: 'proj_del_${projectId}_v${expectedVersion ?? 0}',
       );
       if (result.isStale || result.data == null) return;
       _applyView(result.data!);
@@ -253,7 +344,7 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
         'achievements': (exp.summary ?? '').trim().isNotEmpty
             ? exp.summary!.trim()
             : exp.title,
-        'technologies': const <String>[],
+        if (!exists) 'technologies': const <String>[],
         'startDate': exp.startDate,
         'endDate': exp.endDate,
       };
@@ -261,11 +352,11 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
           ? await repository.updateExperience(
               experienceId: exp.id,
               body: body,
-              idempotencyKey: 'exp_upd_${exp.id}',
+              idempotencyKey: 'exp_upd_${exp.id}_v${expectedVersion ?? 0}',
             )
           : await repository.createExperience(
               body: body,
-              idempotencyKey: 'exp_add_${exp.id}',
+              idempotencyKey: 'exp_add_${exp.id}_v${expectedVersion ?? 0}',
             );
       if (result.isStale || result.data == null) return;
       _applyView(result.data!);
@@ -282,7 +373,7 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
       final result = await repository.deleteExperience(
         experienceId: experienceId,
         expectedVersion: expectedVersion,
-        idempotencyKey: 'exp_del_$experienceId',
+        idempotencyKey: 'exp_del_${experienceId}_v${expectedVersion ?? 0}',
       );
       if (result.isStale || result.data == null) return;
       _applyView(result.data!);
@@ -409,15 +500,7 @@ class ProfileController extends StateNotifier<CareerProfileUiState> {
     );
   }
 
-  String _localizeError(Object err) {
-    final boundary = EpochHttpClient.parseBoundaryError(err);
-    if (boundary != null) {
-      return AzyncLocalizations.vi.errorForCode(
-        boundary.errorCode.name.toUpperCase(),
-      );
-    }
-    return AzyncLocalizationsVi.errorNetworkOffline;
-  }
+  String _localizeError(Object err) => EpochHttpClient.localizeError(err);
 
   static CareerLevel _toCareerLevel(ProfileTargetLevel level) {
     switch (level) {

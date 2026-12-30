@@ -17,11 +17,21 @@ class ProfileRepository {
   Future<EpochGuardedResult<CareerProfileView>> patchBasics({
     required PatchProfileInput input,
     required String idempotencyKey,
+  }) {
+    return patchBasicsRaw(
+      body: input.toJson(),
+      idempotencyKey: idempotencyKey,
+    );
+  }
+
+  Future<EpochGuardedResult<CareerProfileView>> patchBasicsRaw({
+    required Map<String, dynamic> body,
+    required String idempotencyKey,
   }) async {
     final res = await client.patchIdempotent(
       '/profile',
       idempotencyKey: idempotencyKey,
-      body: input.toJson(),
+      body: body,
     );
     return _decodeViewResult(res);
   }
@@ -29,11 +39,21 @@ class ProfileRepository {
   Future<EpochGuardedResult<CareerProfileView>> patchGoal({
     required PatchCareerGoalInput input,
     required String idempotencyKey,
+  }) {
+    return patchGoalRaw(
+      body: input.toJson(),
+      idempotencyKey: idempotencyKey,
+    );
+  }
+
+  Future<EpochGuardedResult<CareerProfileView>> patchGoalRaw({
+    required Map<String, dynamic> body,
+    required String idempotencyKey,
   }) async {
     final res = await client.patchIdempotent(
       '/profile/goal',
       idempotencyKey: idempotencyKey,
-      body: input.toJson(),
+      body: body,
     );
     return _decodeViewResult(res);
   }

@@ -5,6 +5,7 @@ import 'package:mobile/core/theme/primitive_tokens.dart';
 import 'package:mobile/core/theme/semantic_tokens.dart';
 import 'package:mobile/core/widgets/azync_adaptive_controls.dart';
 import 'package:mobile/features/profile/models/profile_ui_models.dart';
+import 'package:mobile/features/profile/screens/profile_hub_screen.dart';
 
 /// `LS-P02` Basics, Active Career Goal, Education & Links editor.
 class ProfileBasicsGoalScreen extends StatefulWidget {
@@ -12,10 +13,16 @@ class ProfileBasicsGoalScreen extends StatefulWidget {
     super.key,
     required this.initialState,
     required this.onSave,
+    this.conflictMessage,
+    this.errorMessage,
+    this.onReload,
   });
 
   final CareerProfileUiState initialState;
   final Future<bool> Function(ProfileBasicsFormData data) onSave;
+  final String? conflictMessage;
+  final String? errorMessage;
+  final Future<void> Function()? onReload;
 
   @override
   State<ProfileBasicsGoalScreen> createState() =>
@@ -61,6 +68,31 @@ class _ProfileBasicsGoalScreenState extends State<ProfileBasicsGoalScreen> {
     _portfolioController = TextEditingController(text: s.portfolioUrl ?? '');
     _targetLevel = s.goal?.targetLevel ?? ProfileTargetLevel.intern;
     _workMode = s.goal?.preferredWorkMode ?? ProfileWorkMode.unknown;
+  }
+
+  @override
+  void didUpdateWidget(covariant ProfileBasicsGoalScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final versionChanged =
+        widget.initialState.version != oldWidget.initialState.version;
+    final reloadClearedConflict = oldWidget.conflictMessage != null &&
+        widget.conflictMessage == null;
+    if (versionChanged && (!_isDirty || reloadClearedConflict)) {
+      final s = widget.initialState;
+      _fullNameController.text = s.fullName ?? '';
+      _headlineController.text = s.headline ?? '';
+      _locationController.text = s.location ?? '';
+      _contactEmailController.text = s.contactEmail ?? '';
+      _phoneController.text = s.phone ?? '';
+      _targetRoleController.text = s.goal?.targetRole ?? '';
+      _schoolController.text = s.school ?? '';
+      _majorController.text = s.major ?? '';
+      _gradYearController.text = s.graduationYear?.toString() ?? '';
+      _portfolioController.text = s.portfolioUrl ?? '';
+      _targetLevel = s.goal?.targetLevel ?? ProfileTargetLevel.intern;
+      _workMode = s.goal?.preferredWorkMode ?? ProfileWorkMode.unknown;
+      _isDirty = false;
+    }
   }
 
   @override
@@ -203,6 +235,30 @@ class _ProfileBasicsGoalScreenState extends State<ProfileBasicsGoalScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
+                  if (widget.conflictMessage != null) ...<Widget>[
+                    ProfileStatusBanner(
+                      key: const Key('profile_conflict_banner'),
+                      message: widget.conflictMessage!,
+                      background: semantic.statusWarningContainer,
+                      foreground: semantic.statusWarning,
+                      actionLabel: AzyncLocalizationsVi.profileErrorRetry,
+                      onAction: widget.onReload,
+                      minTarget: minTarget,
+                    ),
+                    const SizedBox(height: AzyncPrimitiveTokens.space12),
+                  ],
+                  if (widget.errorMessage != null) ...<Widget>[
+                    ProfileStatusBanner(
+                      key: const Key('profile_error_banner'),
+                      message: widget.errorMessage!,
+                      background: semantic.statusErrorContainer,
+                      foreground: semantic.statusError,
+                      actionLabel: AzyncLocalizationsVi.profileErrorRetry,
+                      onAction: widget.onReload,
+                      minTarget: minTarget,
+                    ),
+                    const SizedBox(height: AzyncPrimitiveTokens.space12),
+                  ],
                   AzyncLabeledField(
                     label: AzyncLocalizationsVi.profileFullNameLabel,
                     requiredField: true,

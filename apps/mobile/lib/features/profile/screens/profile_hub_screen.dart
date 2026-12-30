@@ -77,16 +77,20 @@ class ProfileHubScreen extends StatelessWidget {
                       ? _buildLoadingSkeletons()
                       : <Widget>[
                           if (state.conflictMessage != null) ...<Widget>[
-                            _StatusBanner(
+                            ProfileStatusBanner(
                               key: const Key('profile_conflict_banner'),
                               message: state.conflictMessage!,
                               background: semantic.statusWarningContainer,
                               foreground: semantic.statusWarning,
+                              actionLabel:
+                                  AzyncLocalizationsVi.profileErrorRetry,
+                              onAction: onRefresh,
+                              minTarget: minTarget,
                             ),
                             const SizedBox(height: AzyncPrimitiveTokens.space12),
                           ],
                           if (state.errorMessage != null) ...<Widget>[
-                            _StatusBanner(
+                            ProfileStatusBanner(
                               key: const Key('profile_error_banner'),
                               message: state.errorMessage!,
                               background: semantic.statusErrorContainer,
@@ -213,8 +217,8 @@ class ProfileHubScreen extends StatelessWidget {
   }
 }
 
-class _StatusBanner extends StatelessWidget {
-  const _StatusBanner({
+class ProfileStatusBanner extends StatelessWidget {
+  const ProfileStatusBanner({
     super.key,
     required this.message,
     required this.background,

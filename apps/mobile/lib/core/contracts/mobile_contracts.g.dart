@@ -761,12 +761,22 @@ _PatchCareerGoalInput _$PatchCareerGoalInputFromJson(
 ) => _PatchCareerGoalInput(
   expectedVersion: (json['expectedVersion'] as num?)?.toInt(),
   targetRole: json['targetRole'] as String?,
-  level: $enumDecodeNullable(_$CareerLevelEnumMap, json['level']),
+  level: $enumDecodeNullable(
+    _$CareerLevelEnumMap,
+    json['level'],
+    unknownValue: CareerLevel.unknown,
+  ),
   preferredLocations: (json['preferredLocations'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
   workModes: (json['workModes'] as List<dynamic>?)
-      ?.map((e) => $enumDecode(_$ContractWorkModeEnumMap, e))
+      ?.map(
+        (e) => $enumDecode(
+          _$ContractWorkModeEnumMap,
+          e,
+          unknownValue: ContractWorkMode.unknown,
+        ),
+      )
       .toList(),
 );
 

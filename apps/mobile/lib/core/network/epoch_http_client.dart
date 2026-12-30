@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/auth/account_epoch.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
+import 'package:mobile/core/l10n/azync_localizations.dart';
 
 /// Default API base URL configurable via `--dart-define=AZYNC_API_BASE_URL=...`.
 const String kDefaultApiBaseUrl = String.fromEnvironment(
@@ -248,6 +249,29 @@ class EpochHttpClient {
       }
     }
     return null;
+  }
+
+  /// Maps any [DioException] or boundary error into a localized Vietnamese message.
+  static String localizeError(Object error) {
+    final boundary = parseBoundaryError(error);
+    if (boundary != null) {
+      return AzyncLocalizations.vi.errorForCode(boundary.errorCode.wireCode);
+    }
+    if (error is DioException) {
+      switch (error.type) {
+        case DioExceptionType.connectionTimeout:
+        case DioExceptionType.sendTimeout:
+        case DioExceptionType.receiveTimeout:
+        case DioExceptionType.connectionError:
+          return AzyncLocalizationsVi.errorNetworkOffline;
+        case DioExceptionType.badCertificate:
+        case DioExceptionType.badResponse:
+        case DioExceptionType.cancel:
+        case DioExceptionType.unknown:
+          return AzyncLocalizationsVi.errorUnknown;
+      }
+    }
+    return AzyncLocalizationsVi.errorUnknown;
   }
 
   Map<String, dynamic> _authHeaders(AccountEpochState state) {

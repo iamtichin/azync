@@ -26,8 +26,8 @@
 | TS Parity & Golden Integrity | `pnpm exec vitest run tests/unit/s00-16-observability-acceptance.spec.ts --fileParallelism=false` | **PASS** — `6/6` passed |
 | ESLint | `pnpm exec eslint tests/unit/s00-16-observability-acceptance.spec.ts` | **PASS** — exit `0` |
 | Dart Static Analysis | `pnpm mobile:analyze` | **PASS** — `No issues found! (ran in 36.3s)` |
-| Windows Full Mobile Suite | `cd apps/mobile; flutter test --concurrency=2` | **PASS** — `108/108` passed (`0` golden changes/failures) |
-| Linux Docker Full Mobile Suite | `docker run --rm -v "${PWD}:/workspace" -w /workspace/apps/mobile ghcr.io/gmeligio/flutter-android:3.47.7 bash -c "git config --global --add safe.directory /workspace && flutter pub get && flutter test --concurrency=2"` | **PASS** — `108/108` passed (`0` leftover test containers) |
+| Windows Full Mobile Suite | `cd apps/mobile; flutter test --concurrency=2` | **PASS** — `109/109` passed (`0` golden changes/failures) |
+| Linux Docker Full Mobile Suite | `docker run --rm -v "${PWD}:/workspace" -w /workspace/apps/mobile ghcr.io/gmeligio/flutter-android:3.47.7 bash -c "git config --global --add safe.directory /workspace && flutter pub get && flutter test --concurrency=2"` | **PASS** — `109/109` passed (`0` leftover test containers) |
 
 ## 3. Limitations & Carry-Forwards
 

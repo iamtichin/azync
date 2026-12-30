@@ -30,6 +30,37 @@ enum CanonicalErrorCode {
   unknown,
 }
 
+extension CanonicalErrorCodeWireX on CanonicalErrorCode {
+  String get wireCode {
+    switch (this) {
+      case CanonicalErrorCode.validationFailed:
+        return 'VALIDATION_FAILED';
+      case CanonicalErrorCode.unauthenticated:
+        return 'UNAUTHENTICATED';
+      case CanonicalErrorCode.forbidden:
+        return 'FORBIDDEN';
+      case CanonicalErrorCode.notFound:
+        return 'NOT_FOUND';
+      case CanonicalErrorCode.versionConflict:
+        return 'VERSION_CONFLICT';
+      case CanonicalErrorCode.approvalRequired:
+        return 'APPROVAL_REQUIRED';
+      case CanonicalErrorCode.quotaExceeded:
+        return 'QUOTA_EXCEEDED';
+      case CanonicalErrorCode.rateLimited:
+        return 'RATE_LIMITED';
+      case CanonicalErrorCode.providerUnavailable:
+        return 'PROVIDER_UNAVAILABLE';
+      case CanonicalErrorCode.taskTerminal:
+        return 'TASK_TERMINAL';
+      case CanonicalErrorCode.unsupportedForm:
+        return 'UNSUPPORTED_FORM';
+      case CanonicalErrorCode.unknown:
+        return 'UNKNOWN';
+    }
+  }
+}
+
 @freezed
 abstract class SafeBoundaryErrorResponse with _$SafeBoundaryErrorResponse {
   const factory SafeBoundaryErrorResponse({
@@ -638,9 +669,11 @@ abstract class PatchCareerGoalInput with _$PatchCareerGoalInput {
   const factory PatchCareerGoalInput({
     @JsonKey(includeIfNull: false) int? expectedVersion,
     @JsonKey(includeIfNull: false) String? targetRole,
-    @JsonKey(includeIfNull: false) CareerLevel? level,
+    @JsonKey(includeIfNull: false, unknownEnumValue: CareerLevel.unknown)
+    CareerLevel? level,
     @JsonKey(includeIfNull: false) List<String>? preferredLocations,
-    @JsonKey(includeIfNull: false) List<ContractWorkMode>? workModes,
+    @JsonKey(includeIfNull: false, unknownEnumValue: ContractWorkMode.unknown)
+    List<ContractWorkMode>? workModes,
   }) = _PatchCareerGoalInput;
 
   factory PatchCareerGoalInput.fromJson(Map<String, dynamic> json) =>

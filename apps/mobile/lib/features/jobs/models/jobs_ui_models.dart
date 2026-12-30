@@ -182,6 +182,7 @@ class JobsFeedUiState {
   const JobsFeedUiState({
     this.items = const <JobCardUi>[],
     this.filter = const JobsFeedFilter(),
+    this.cachedLocations = const <String>[],
     this.isLoading = false,
     this.isRefreshing = false,
     this.errorMessage,
@@ -189,16 +190,16 @@ class JobsFeedUiState {
 
   final List<JobCardUi> items;
   final JobsFeedFilter filter;
+  final List<String> cachedLocations;
   final bool isLoading;
   final bool isRefreshing;
   final String? errorMessage;
 
   List<String> get availableLocations {
-    final locs = items
-        .map((e) => (e.location ?? '').trim())
-        .where((e) => e.isNotEmpty)
-        .toSet()
-        .toList();
+    final locs = <String>{
+      ...cachedLocations.map((e) => e.trim()).where((e) => e.isNotEmpty),
+      ...items.map((e) => (e.location ?? '').trim()).where((e) => e.isNotEmpty),
+    }.toList();
     locs.sort();
     return locs;
   }
