@@ -31,6 +31,11 @@ export const RLS_ENABLED_TABLES = [
   'notifications',
   'notification_deliveries',
   'account_onboarding_states',
+  'career_profiles',
+  'profile_skills',
+  'profile_projects',
+  'profile_experiences',
+  'saved_jobs',
 ] as const;
 
 export async function setAccountRlsInTx(

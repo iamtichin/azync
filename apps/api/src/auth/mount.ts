@@ -80,6 +80,15 @@ function resolveRouteGroup(rawUrl: string | undefined): string {
   if (pathname === '/devices' || pathname.startsWith('/devices/')) {
     return 'devices';
   }
+  if (pathname === '/profile' || pathname.startsWith('/profile/')) {
+    return 'profile';
+  }
+  if (pathname === '/jobs' || pathname.startsWith('/jobs/')) {
+    return 'jobs';
+  }
+  if (pathname === '/saved-jobs' || pathname.startsWith('/saved-jobs/')) {
+    return 'saved_jobs';
+  }
   return 'other';
 }
 

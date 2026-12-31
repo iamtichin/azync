@@ -758,3 +758,108 @@ export const accountOnboardingStates = pgTable('account_onboarding_states', {
 
 export type AccountOnboardingStateRow = typeof accountOnboardingStates.$inferSelect;
 export type NewAccountOnboardingStateRow = typeof accountOnboardingStates.$inferInsert;
+
+export const careerProfiles = pgTable('career_profiles', {
+  accountId: text('account_id')
+    .primaryKey()
+    .references(() => accounts.id, { onDelete: 'cascade' }),
+  profileVersion: integer('profile_version').notNull().default(1),
+  fullName: text('full_name'),
+  contactEmail: text('contact_email'),
+  phone: text('phone'),
+  headline: text('headline'),
+  location: text('location'),
+  summary: text('summary'),
+  education: jsonb('education').$type<Record<string, unknown>[]>().notNull().default([]),
+  links: jsonb('links').$type<Record<string, unknown>[]>().notNull().default([]),
+  careerGoal: jsonb('career_goal').$type<Record<string, unknown> | null>(),
+  hydratedFromOnboardingAt: timestamp('hydrated_from_onboarding_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+});
+
+export const profileSkills = pgTable(
+  'profile_skills',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    proficiency: text('proficiency').notNull().default('unknown'),
+    evidenceIds: jsonb('evidence_ids').$type<string[]>().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [index('profile_skills_account_idx').on(table.accountId)],
+);
+
+export const profileProjects = pgTable(
+  'profile_projects',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    role: text('role').notNull(),
+    contribution: text('contribution').notNull(),
+    technologies: jsonb('technologies').$type<string[]>().notNull().default([]),
+    repoUrl: text('repo_url'),
+    demoUrl: text('demo_url'),
+    startDate: text('start_date'),
+    endDate: text('end_date'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [index('profile_projects_account_idx').on(table.accountId)],
+);
+
+export const profileExperiences = pgTable(
+  'profile_experiences',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    company: text('company').notNull(),
+    title: text('title').notNull(),
+    achievements: text('achievements').notNull(),
+    technologies: jsonb('technologies').$type<string[]>().notNull().default([]),
+    startDate: text('start_date'),
+    endDate: text('end_date'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [index('profile_experiences_account_idx').on(table.accountId)],
+);
+
+export const savedJobs = pgTable(
+  'saved_jobs',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    jobPostingId: text('job_posting_id')
+      .notNull()
+      .references(() => jobPostings.id, { onDelete: 'cascade' }),
+    savedAt: timestamp('saved_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('saved_jobs_account_job_idx').on(table.accountId, table.jobPostingId),
+  ],
+);
+
+export type CareerProfileRow = typeof careerProfiles.$inferSelect;
+export type NewCareerProfileRow = typeof careerProfiles.$inferInsert;
+export type ProfileSkillRow = typeof profileSkills.$inferSelect;
+export type NewProfileSkillRow = typeof profileSkills.$inferInsert;
+export type ProfileProjectRow = typeof profileProjects.$inferSelect;
+export type NewProfileProjectRow = typeof profileProjects.$inferInsert;
+export type ProfileExperienceRow = typeof profileExperiences.$inferSelect;
+export type NewProfileExperienceRow = typeof profileExperiences.$inferInsert;
+export type SavedJobRow = typeof savedJobs.$inferSelect;
+export type NewSavedJobRow = typeof savedJobs.$inferInsert;

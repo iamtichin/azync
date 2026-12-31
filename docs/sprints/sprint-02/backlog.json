@@ -21,7 +21,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "REVIEW",
     "path": "docs/sprints/sprint-02/tasks/S02-01.md"
   },
   {
@@ -45,7 +45,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "REVIEW",
     "path": "docs/sprints/sprint-02/tasks/S02-02.md"
   },
   {
@@ -68,7 +68,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent",
-    "status": "NOT_STARTED",
+    "status": "REVIEW",
     "path": "docs/sprints/sprint-02/tasks/S02-03.md"
   },
   {
@@ -88,7 +88,7 @@
     ],
     "priority": "P0",
     "proposedOwner": "Active agent (independent review)",
-    "status": "NOT_STARTED",
+    "status": "REVIEW",
     "path": "docs/sprints/sprint-02/tasks/S02-04.md"
   }
 ]

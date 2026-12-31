@@ -16,6 +16,7 @@ paths = [
   '''^packages/contracts/src/contracts\.spec\.ts$''',
   '''^tests/security/s01-01-entry-onboarding-boundary\.spec\.ts$''',
   '''^docs/sprints/sprint-00/tasks/S00-03\.md$''',
+  '''^apps/mobile/test/s02_04_lv20_profile_jobs_a11y_test\.dart$''',
 ]
 regexTarget = "secret"
 regexes = [
@@ -25,4 +26,5 @@ regexes = [
   '''^ghp_123456789012345678901234$''',
   '''^(dedup-notif-s19-1|idem-reconcile-s19-1)$''',
   '''^(tok_synthetic_valid_123456|synth_verif_tok_1234|Gitleaks/OSV)$''',
+  '''^tok_lv20_synthetic$''',
 ]

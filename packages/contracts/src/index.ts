@@ -5,3 +5,5 @@ export * from './forms.js';
 export * from './evals.js';
 export * from './notifications.js';
 export * from './onboarding.js';
+export * from './profile.js';
+export * from './jobs.js';

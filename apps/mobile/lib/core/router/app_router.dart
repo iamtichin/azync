@@ -6,16 +6,27 @@ import 'package:mobile/core/brand/azync_lockup.dart';
 import 'package:mobile/core/contracts/mobile_contracts.dart';
 import 'package:mobile/core/l10n/azync_localizations.dart';
 import 'package:mobile/core/notifications/notification_recovery_service.dart';
+import 'package:mobile/core/theme/component_tokens.dart';
 import 'package:mobile/core/theme/primitive_tokens.dart';
 import 'package:mobile/core/theme/semantic_tokens.dart';
+import 'package:mobile/core/widgets/azync_adaptive_controls.dart';
 import 'package:mobile/features/auth/presentation/recovery_screen.dart';
 import 'package:mobile/features/auth/presentation/sign_in_screen.dart';
 import 'package:mobile/features/auth/presentation/sign_up_screen.dart';
 import 'package:mobile/features/auth/state/auth_controller.dart';
 import 'package:mobile/features/forms/form_registry.dart';
+import 'package:mobile/features/jobs/jobs_controller.dart';
+import 'package:mobile/features/jobs/screens/job_detail_screen.dart';
+import 'package:mobile/features/jobs/screens/jobs_feed_screen.dart';
 import 'package:mobile/features/onboarding/presentation/onboarding_agent_setup_screen.dart';
 import 'package:mobile/features/onboarding/presentation/onboarding_flow_screen.dart';
 import 'package:mobile/features/profile/presentation/account_settings_screen.dart';
+import 'package:mobile/features/profile/profile_controller.dart';
+import 'package:mobile/features/profile/screens/profile_basics_goal_screen.dart';
+import 'package:mobile/features/profile/screens/profile_experiences_screen.dart';
+import 'package:mobile/features/profile/screens/profile_hub_screen.dart';
+import 'package:mobile/features/profile/screens/profile_projects_screen.dart';
+import 'package:mobile/features/profile/screens/profile_skills_screen.dart';
 import 'package:mobile/features/shell/azync_shell_scaffold.dart';
 import 'package:mobile/features/shell/root_task_overlay.dart';
 
@@ -30,9 +41,11 @@ import 'package:mobile/features/shell/root_task_overlay.dart';
 GoRouter createAppRouter({
   String initialLocation = '/home',
   bool enableAuthGuard = false,
+  bool? useLiveProfileAndJobs,
   Ref? ref,
   Listenable? refreshListenable,
 }) {
+  final liveTabs = useLiveProfileAndJobs ?? enableAuthGuard;
   return GoRouter(
     initialLocation: enableAuthGuard && initialLocation == '/home'
         ? '/auth/sign-in'
@@ -159,14 +172,21 @@ GoRouter createAppRouter({
             routes: <RouteBase>[
               GoRoute(
                 path: '/jobs',
-                builder: (context, state) => const _JobsBranchScreen(),
+                builder: (context, state) => liveTabs
+                    ? const _LiveJobsBranchScreen()
+                    : const _JobsBranchScreen(),
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'detail/:jobId',
-                    builder: (context, state) => _DetailScreen(
-                      title: AzyncLocalizationsVi.routerJobDetailTitle,
-                      itemId: state.pathParameters['jobId'] ?? 'unknown',
-                    ),
+                    builder: (context, state) {
+                      final jobId = state.pathParameters['jobId'] ?? 'unknown';
+                      return liveTabs
+                          ? _LiveJobDetailScreen(jobId: jobId)
+                          : _DetailScreen(
+                              title: AzyncLocalizationsVi.routerJobDetailTitle,
+                              itemId: jobId,
+                            );
+                    },
                   ),
                 ],
               ),
@@ -210,8 +230,30 @@ GoRouter createAppRouter({
             routes: <RouteBase>[
               GoRoute(
                 path: '/profile',
-                builder: (context, state) => const _ProfileBranchScreen(),
+                builder: (context, state) => liveTabs
+                    ? const _LiveProfileBranchScreen()
+                    : const _ProfileBranchScreen(),
                 routes: <RouteBase>[
+                  GoRoute(
+                    path: 'basics',
+                    builder: (context, state) =>
+                        const _LiveProfileBasicsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'skills',
+                    builder: (context, state) =>
+                        const _LiveProfileSkillsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'projects',
+                    builder: (context, state) =>
+                        const _LiveProfileProjectsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'experiences',
+                    builder: (context, state) =>
+                        const _LiveProfileExperiencesScreen(),
+                  ),
                   GoRoute(
                     path: 'settings',
                     builder: (context, state) => const AccountSettingsScreen(),
@@ -497,6 +539,395 @@ class _DetailScreen extends StatelessWidget {
         padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
         child: Text(AzyncLocalizationsVi.routerItemIdLabel(itemId)),
       ),
+    );
+  }
+}
+
+class _LiveJobsBranchScreen extends ConsumerStatefulWidget {
+  const _LiveJobsBranchScreen();
+
+  @override
+  ConsumerState<_LiveJobsBranchScreen> createState() =>
+      _LiveJobsBranchScreenState();
+}
+
+class _LiveJobsBranchScreenState extends ConsumerState<_LiveJobsBranchScreen> {
+  ProviderSubscription<AccountEpochState>? _epochSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _epochSub = ref.listenManual<AccountEpochState>(
+      accountEpochProvider,
+      (prev, next) {
+        if ((prev?.epoch != next.epoch || prev?.accountId != next.accountId) &&
+            next.isAuthenticated) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              ref.read(jobsControllerProvider.notifier).loadJobs();
+            }
+          });
+        }
+      },
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final jobsState = ref.read(jobsControllerProvider);
+      if (jobsState.feed.items.isEmpty && !jobsState.feed.isLoading) {
+        ref.read(jobsControllerProvider.notifier).loadJobs();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _epochSub?.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final jobsState = ref.watch(jobsControllerProvider);
+    final notifier = ref.read(jobsControllerProvider.notifier);
+    return JobsFeedScreen(
+      state: jobsState.feed,
+      onFilterChanged: notifier.updateFilter,
+      onRefresh: () => notifier.loadJobs(isRefresh: true),
+      onToggleSave: notifier.toggleSave,
+      onOpenDetail: (jobId) => context.go('/jobs/detail/$jobId'),
+    );
+  }
+}
+
+class _LiveJobDetailScreen extends ConsumerStatefulWidget {
+  const _LiveJobDetailScreen({required this.jobId});
+
+  final String jobId;
+
+  @override
+  ConsumerState<_LiveJobDetailScreen> createState() =>
+      _LiveJobDetailScreenState();
+}
+
+class _LiveJobDetailScreenState extends ConsumerState<_LiveJobDetailScreen> {
+  bool _pendingDetailKickoff = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() => _pendingDetailKickoff = false);
+      ref.read(jobsControllerProvider.notifier).loadJobDetail(widget.jobId);
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant _LiveJobDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.jobId != widget.jobId) {
+      _pendingDetailKickoff = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() => _pendingDetailKickoff = false);
+        ref.read(jobsControllerProvider.notifier).loadJobDetail(widget.jobId);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final jobsState = ref.watch(jobsControllerProvider);
+    final notifier = ref.read(jobsControllerProvider.notifier);
+    final detail = jobsState.activeDetail;
+    final semantic = AzyncSemanticColors.of(context);
+    final minTarget = AzyncComponentTokens.minTouchTargetFor(
+      Theme.of(context).platform,
+    );
+
+    if (jobsState.isDetailLoading || _pendingDetailKickoff) {
+      return const Scaffold(
+        key: Key('job_detail_loading_scaffold'),
+        appBar: AzyncAdaptiveAppBar(
+          title: Text(AzyncLocalizationsVi.jobDetailTitle),
+        ),
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.all(AzyncPrimitiveTokens.space16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                AzyncSkeletonPulse(height: 28),
+                SizedBox(height: AzyncPrimitiveTokens.space12),
+                AzyncSkeletonPulse(height: 120),
+                SizedBox(height: AzyncPrimitiveTokens.space16),
+                Center(child: AzyncAdaptiveSpinner(size: 24)),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (jobsState.detailErrorMessage != null ||
+        detail == null ||
+        detail.id != widget.jobId) {
+      return Scaffold(
+        key: const Key('job_detail_error_scaffold'),
+        appBar: const AzyncAdaptiveAppBar(
+          title: Text(AzyncLocalizationsVi.jobDetailTitle),
+        ),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(AzyncPrimitiveTokens.space16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Text(
+                      jobsState.detailErrorMessage ??
+                          AzyncLocalizationsVi.errorUnknown,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: semantic.statusError,
+                          ),
+                    ),
+                    const SizedBox(height: AzyncPrimitiveTokens.space12),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: minTarget),
+                      child: OutlinedButton(
+                        key: const Key('job_detail_retry_btn'),
+                        onPressed: () =>
+                            notifier.loadJobDetail(widget.jobId),
+                        child: const Text(
+                          AzyncLocalizationsVi.profileErrorRetry,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return JobDetailScreen(
+      detail: detail,
+      onToggleSave: () => notifier.toggleSave(widget.jobId),
+    );
+  }
+}
+
+class _LiveProfileBranchScreen extends ConsumerStatefulWidget {
+  const _LiveProfileBranchScreen();
+
+  @override
+  ConsumerState<_LiveProfileBranchScreen> createState() =>
+      _LiveProfileBranchScreenState();
+}
+
+class _LiveProfileBranchScreenState
+    extends ConsumerState<_LiveProfileBranchScreen> {
+  ProviderSubscription<AccountEpochState>? _epochSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _epochSub = ref.listenManual<AccountEpochState>(
+      accountEpochProvider,
+      (prev, next) {
+        if ((prev?.epoch != next.epoch || prev?.accountId != next.accountId) &&
+            next.isAuthenticated) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              ref.read(profileControllerProvider.notifier).loadProfile();
+            }
+          });
+        }
+      },
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final profile = ref.read(profileControllerProvider);
+      if (profile.version == 0 && !profile.isLoading) {
+        ref.read(profileControllerProvider.notifier).loadProfile();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _epochSub?.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final profileState = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileHubScreen(
+      state: profileState,
+      onRefresh: notifier.loadProfile,
+      onOpenBasics: () => context.go('/profile/basics'),
+      onOpenSkills: () => context.go('/profile/skills'),
+      onOpenProjects: () => context.go('/profile/projects'),
+      onOpenExperiences: () => context.go('/profile/experiences'),
+      onOpenSettings: () => context.go('/profile/settings'),
+    );
+  }
+}
+
+class _LiveProfileBasicsScreen extends ConsumerStatefulWidget {
+  const _LiveProfileBasicsScreen();
+
+  @override
+  ConsumerState<_LiveProfileBasicsScreen> createState() =>
+      _LiveProfileBasicsScreenState();
+}
+
+class _LiveProfileBasicsScreenState
+    extends ConsumerState<_LiveProfileBasicsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final profile = ref.read(profileControllerProvider);
+      if (profile.version == 0 && !profile.isLoading) {
+        ref.read(profileControllerProvider.notifier).loadProfile();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileBasicsGoalScreen(
+      initialState: state,
+      conflictMessage: state.conflictMessage,
+      errorMessage: state.errorMessage,
+      onReload: notifier.loadProfile,
+      onSave: notifier.saveBasicsAndGoal,
+    );
+  }
+}
+
+class _LiveProfileSkillsScreen extends ConsumerStatefulWidget {
+  const _LiveProfileSkillsScreen();
+
+  @override
+  ConsumerState<_LiveProfileSkillsScreen> createState() =>
+      _LiveProfileSkillsScreenState();
+}
+
+class _LiveProfileSkillsScreenState
+    extends ConsumerState<_LiveProfileSkillsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final profile = ref.read(profileControllerProvider);
+      if (profile.version == 0 && !profile.isLoading) {
+        ref.read(profileControllerProvider.notifier).loadProfile();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileSkillsScreen(
+      skills: state.skills,
+      evidenceOptions: state.evidenceOptions,
+      isSaving: state.isSaving,
+      conflictMessage: state.conflictMessage,
+      errorMessage: state.errorMessage,
+      onReload: notifier.loadProfile,
+      onSaveSkill: notifier.saveSkill,
+      onDeleteSkill: notifier.deleteSkill,
+    );
+  }
+}
+
+class _LiveProfileProjectsScreen extends ConsumerStatefulWidget {
+  const _LiveProfileProjectsScreen();
+
+  @override
+  ConsumerState<_LiveProfileProjectsScreen> createState() =>
+      _LiveProfileProjectsScreenState();
+}
+
+class _LiveProfileProjectsScreenState
+    extends ConsumerState<_LiveProfileProjectsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final profile = ref.read(profileControllerProvider);
+      if (profile.version == 0 && !profile.isLoading) {
+        ref.read(profileControllerProvider.notifier).loadProfile();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileProjectsScreen(
+      projects: state.projects,
+      isSaving: state.isSaving,
+      conflictMessage: state.conflictMessage,
+      errorMessage: state.errorMessage,
+      onReload: notifier.loadProfile,
+      onSaveProject: notifier.saveProject,
+      onDeleteProject: notifier.deleteProject,
+    );
+  }
+}
+
+class _LiveProfileExperiencesScreen extends ConsumerStatefulWidget {
+  const _LiveProfileExperiencesScreen();
+
+  @override
+  ConsumerState<_LiveProfileExperiencesScreen> createState() =>
+      _LiveProfileExperiencesScreenState();
+}
+
+class _LiveProfileExperiencesScreenState
+    extends ConsumerState<_LiveProfileExperiencesScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final profile = ref.read(profileControllerProvider);
+      if (profile.version == 0 && !profile.isLoading) {
+        ref.read(profileControllerProvider.notifier).loadProfile();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(profileControllerProvider);
+    final notifier = ref.read(profileControllerProvider.notifier);
+    return ProfileExperiencesScreen(
+      experiences: state.experiences,
+      isSaving: state.isSaving,
+      conflictMessage: state.conflictMessage,
+      errorMessage: state.errorMessage,
+      onReload: notifier.loadProfile,
+      onSaveExperience: notifier.saveExperience,
+      onDeleteExperience: notifier.deleteExperience,
     );
   }
 }

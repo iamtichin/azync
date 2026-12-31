@@ -58,7 +58,7 @@ describe('S00-15 Security Boundary: AEAD key hygiene & RLS coverage (P08.4, P08.
     expect(() => assertNoSecretCanaries(env, 'aead.envelope')).not.toThrow();
   });
 
-  it('enforces selective RLS across all 22 account-scoped private tables', () => {
+  it('enforces selective RLS across all 27 account-scoped private tables', () => {
     expect(RLS_ENABLED_TABLES).toEqual([
       'usage_reservations',
       'usage_events',
@@ -82,6 +82,11 @@ describe('S00-15 Security Boundary: AEAD key hygiene & RLS coverage (P08.4, P08.
       'notifications',
       'notification_deliveries',
       'account_onboarding_states',
+      'career_profiles',
+      'profile_skills',
+      'profile_projects',
+      'profile_experiences',
+      'saved_jobs',
     ]);
   });
 

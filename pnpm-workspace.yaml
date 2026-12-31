@@ -22,5 +22,5 @@ minimumReleaseAgeExclude:
 
 overrides:
   "@esbuild-kit/core-utils>esbuild": "0.25.12"
-  "archiver-utils>glob": ">=13.0.7"
-  "glob>minimatch": ">=11.0.10"
+  "archiver-utils>glob": ">=15.0.5"
+  "minimatch@^11.0.0": ">=11.0.25"

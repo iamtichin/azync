@@ -5,11 +5,20 @@ import {
   ADAPTIVE_FORM_ACTIONS,
   AdaptiveFormSchemaContract,
   CANONICAL_ERROR_CODES,
+  CareerProfileViewSchema,
   FORM_FIELD_TYPES,
+  JOB_MATCH_TIERS,
+  JOB_POSTING_STATUSES,
+  JobDetailViewSchema,
+  JobsListResponseSchema,
   NOTIFICATION_EVENT_TYPES,
   ORCHESTRATION_TASK_STATES,
+  PROFILE_COMPLETENESS_KEYS,
+  PatchProfileInputSchema,
   RestRecoveryDeltaResponseSchema,
+  SKILL_PROFICIENCIES,
   SafeBoundaryErrorResponseSchema,
+  WORK_MODES,
 } from '@azync/contracts';
 import {
   InMemorySpanExporter,
@@ -163,6 +172,10 @@ describe('S00-16 Observability, Contract Drift & Golden Integrity (P07.6, P07.8,
       validFormSchema: Record<string, unknown>;
       unknownFieldFormSchema: Record<string, unknown>;
       boundaryErrorSample: Record<string, unknown>;
+      careerProfileSample: Record<string, unknown>;
+      patchProfileSample: Record<string, unknown>;
+      jobsListSample: Record<string, unknown>;
+      jobDetailSample: Record<string, unknown>;
     };
     const dartSource = readFileSync(dartPath, 'utf8');
 
@@ -234,6 +247,26 @@ describe('S00-16 Observability, Contract Drift & Golden Integrity (P07.6, P07.8,
     for (const key of Object.keys(RestRecoveryDeltaResponseSchema.shape)) {
       expect(recoveryDartSource).toContain(`'${key}'`);
     }
+
+    // 9. S02-03 Profile & Jobs TS <-> Dart enum + fixture parity
+    expect(extractDartJsonValues(dartSource, 'ContractWorkMode')).toEqual([...WORK_MODES]);
+    expect(extractDartJsonValues(dartSource, 'ContractSkillProficiency')).toEqual([
+      ...SKILL_PROFICIENCIES,
+    ]);
+    expect(extractDartJsonValues(dartSource, 'ContractProfileCompletenessKey')).toEqual([
+      ...PROFILE_COMPLETENESS_KEYS,
+    ]);
+    expect(extractDartJsonValues(dartSource, 'ContractJobStatus')).toEqual([
+      ...JOB_POSTING_STATUSES,
+    ]);
+    expect(extractDartJsonValues(dartSource, 'ContractJobMatchTier')).toEqual([
+      ...JOB_MATCH_TIERS,
+    ]);
+
+    expect(CareerProfileViewSchema.safeParse(fixtures.careerProfileSample).success).toBe(true);
+    expect(PatchProfileInputSchema.safeParse(fixtures.patchProfileSample).success).toBe(true);
+    expect(JobsListResponseSchema.safeParse(fixtures.jobsListSample).success).toBe(true);
+    expect(JobDetailViewSchema.safeParse(fixtures.jobDetailSample).success).toBe(true);
   });
 
   it('P10.7: verifies OS-keyed golden PNG baselines and test harness integrity', () => {

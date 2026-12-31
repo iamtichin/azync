@@ -236,6 +236,197 @@ class AzyncLocalizationsVi {
   static const String errorUnknown =
       'Đã xảy ra lỗi ngoài dự kiến, vui lòng thử lại.';
 
+  // Career Profile (`LS-P01`–`LS-P05`)
+  static const String profileHubTitle = 'Hồ sơ nghề nghiệp';
+  static const String profileCompletenessTitle = 'Độ hoàn thiện hồ sơ';
+  static String profileCompletenessPercent(int percent) => '$percent%';
+  static const String profileMissingChecklistLabel =
+      'Cần bổ sung để sẵn sàng:';
+  static const String profileMissingFullName = 'Họ và tên';
+  static const String profileMissingGoal = 'Mục tiêu nghề nghiệp';
+  static const String profileMissingSkills = 'Ít nhất 3 kỹ năng';
+  static const String profileMissingEvidence =
+      'Ít nhất 1 dự án hoặc kinh nghiệm';
+  static const String profileCompletenessReady =
+      'Hồ sơ đã đủ thông tin cốt lõi cho gợi ý việc làm và CV.';
+  static const String profileGoalSectionTitle = 'Mục tiêu nghề nghiệp';
+  static const String profileGoalEmpty = 'Chưa thiết lập mục tiêu nghề nghiệp';
+  static const String profileBasicsSectionTitle = 'Thông tin cơ bản & Học vấn';
+  static const String profileSkillsSectionTitle = 'Kỹ năng & Minh chứng';
+  static const String profileProjectsSectionTitle = 'Dự án cá nhân';
+  static const String profileExperiencesSectionTitle = 'Kinh nghiệm làm việc';
+  static const String profileSettingsActionTooltip = 'Cài đặt tài khoản';
+  static const String profileEditAction = 'Chỉnh sửa';
+  static const String profileAddAction = 'Thêm mới';
+  static const String profileViewAllAction = 'Xem chi tiết';
+  static String profileItemsCount(int count) => '$count mục';
+  static const String profileUnknownValue = 'Chưa rõ';
+  static const String profileErrorRetry = 'Thử lại';
+  static const String profileConflictBanner =
+      'Hồ sơ đã được cập nhật ở nơi khác, vui lòng tải lại trước khi lưu.';
+  static const String profileSaveSuccessNotice = 'Đã lưu hồ sơ thành công.';
+
+  static const String profileBasicsTitle = 'Thông tin cơ bản & Mục tiêu';
+  static const String profileFullNameLabel = 'Họ và tên';
+  static const String profileFullNameHint = 'Ví dụ: Nguyễn Văn A';
+  static const String profileHeadlineLabel = 'Giới thiệu ngắn';
+  static const String profileHeadlineHint =
+      'Ví dụ: Sinh viên năm 4 chuyên ngành Kỹ thuật phần mềm';
+  static const String profileLocationLabel = 'Khu vực sinh sống';
+  static const String profileLocationHint = 'Ví dụ: TP. Hồ Chí Minh';
+  static const String profileTargetRoleLabel = 'Vị trí mục tiêu';
+  static const String profileTargetRoleHint =
+      'Ví dụ: Flutter Developer Intern';
+  static const String profileTargetLevelLabel = 'Cấp bậc mục tiêu';
+  static const String profileWorkModeLabel = 'Hình thức làm việc ưu tiên';
+  static const String profileEducationSection = 'Học vấn & Liên kết';
+  static const String profileSchoolLabel = 'Trường / Tổ chức đào tạo';
+  static const String profileSchoolHint = 'Ví dụ: ĐH Bách Khoa TP.HCM';
+  static const String profileMajorLabel = 'Chuyên ngành';
+  static const String profileMajorHint = 'Ví dụ: Khoa học máy tính';
+  static const String profileGraduationYearLabel = 'Năm tốt nghiệp dự kiến';
+  static const String profileGraduationYearHint = 'Ví dụ: 2027';
+  static const String profilePortfolioUrlLabel = 'Liên kết Portfolio / GitHub';
+  static const String profilePortfolioUrlHint = 'https://github.com/username';
+  static const String profileSaveCta = 'Lưu thay đổi';
+  static const String profileDiscardTitle = 'Bỏ thay đổi chưa lưu?';
+  static const String profileDiscardMessage =
+      'Bạn có chỉnh sửa chưa lưu. Rời khỏi màn hình sẽ làm mất các thay đổi này.';
+  static const String profileDiscardConfirm = 'Rời khỏi';
+  static const String profileDiscardCancel = 'Tiếp tục chỉnh sửa';
+  static const String profileLevelIntern = 'Thực tập sinh (Intern)';
+  static const String profileLevelFresher = 'Mới tốt nghiệp (Fresher)';
+  static const String profileLevelJunior = 'Junior';
+  static const String profileLevelMid = 'Middle';
+  static const String profileLevelUnknown = 'Chưa rõ';
+  static const String profileWorkModeOnsite = 'Tại văn phòng (Onsite)';
+  static const String profileWorkModeHybrid = 'Kết hợp (Hybrid)';
+  static const String profileWorkModeRemote = 'Từ xa (Remote)';
+  static const String profileWorkModeUnknown = 'Chưa rõ';
+
+  static const String profileSkillsTitle = 'Kỹ năng & Minh chứng';
+  static const String profileSkillsEmptyTitle = 'Chưa có kỹ năng nào';
+  static const String profileSkillsEmptySubtitle =
+      'Thêm ít nhất 3 kỹ năng chính và liên kết với dự án hoặc kinh nghiệm để tăng độ tin cậy.';
+  static const String profileSkillNameLabel = 'Tên kỹ năng';
+  static const String profileSkillNameHint = 'Ví dụ: Flutter, Dart, PostgreSQL';
+  static const String profileSkillProficiencyLabel = 'Mức độ thành thạo';
+  static const String profileProficiencyBeginner = 'Cơ bản';
+  static const String profileProficiencyIntermediate = 'Trung bình';
+  static const String profileProficiencyAdvanced = 'Thành thạo';
+  static const String profileProficiencyUnknown = 'Chưa rõ';
+  static const String profileSkillEvidenceLabel =
+      'Liên kết minh chứng (Dự án / Kinh nghiệm)';
+  static const String profileSkillEvidenceEmpty =
+      'Chưa có dự án hoặc kinh nghiệm để liên kết.';
+  static const String profileSkillAddCta = 'Thêm kỹ năng';
+  static const String profileSkillSaveCta = 'Lưu kỹ năng';
+  static const String profileDeleteCta = 'Xóa';
+
+  static const String profileProjectsTitle = 'Dự án cá nhân';
+  static const String profileProjectsEmptyTitle = 'Chưa có dự án nào';
+  static const String profileProjectsEmptySubtitle =
+      'Dự án học tập hoặc cá nhân giúp chứng minh kỹ năng ngay cả khi bạn chưa đi làm.';
+  static const String profileProjectNameLabel = 'Tên dự án';
+  static const String profileProjectNameHint =
+      'Ví dụ: Ứng dụng quản lý chi tiêu Flutter';
+  static const String profileProjectRoleLabel = 'Vai trò của bạn';
+  static const String profileProjectRoleHint = 'Ví dụ: Mobile Developer';
+  static const String profileProjectContributionLabel = 'Đóng góp cá nhân';
+  static const String profileProjectContributionHint =
+      'Mô tả ngắn gọn phần việc bạn trực tiếp thực hiện';
+  static const String profileProjectTechTagsLabel =
+      'Công nghệ sử dụng (cách nhau bằng dấu phẩy)';
+  static const String profileProjectTechTagsHint =
+      'Ví dụ: Flutter, Riverpod, REST API';
+  static const String profileProjectRepoUrlLabel =
+      'Liên kết mã nguồn / Demo (tùy chọn)';
+  static const String profileProjectRepoUrlHint = 'https://github.com/...';
+  static const String profileStartDateLabel = 'Ngày bắt đầu';
+  static const String profileEndDateLabel = 'Ngày kết thúc (tùy chọn)';
+  static const String profilePickDateHint = 'Chọn ngày (YYYY-MM-DD)';
+  static const String profileClearDateTooltip = 'Xóa ngày';
+  static const String profileProjectAddCta = 'Thêm dự án';
+  static const String profileProjectSaveCta = 'Lưu dự án';
+
+  static const String profileExperiencesTitle = 'Kinh nghiệm làm việc';
+  static const String profileExperiencesEmptyTitle =
+      'Chưa có kinh nghiệm — hoàn toàn bình thường!';
+  static const String profileExperiencesEmptySubtitle =
+      'Mục này không bắt buộc đối với Thực tập sinh hoặc Fresher. Bạn có thể dùng Dự án cá nhân để chứng minh năng lực.';
+  static const String profileExperienceOrgLabel = 'Công ty / Tổ chức';
+  static const String profileExperienceOrgHint =
+      'Ví dụ: CLB Công nghệ / Công ty ABC';
+  static const String profileExperienceTitleLabel = 'Vị trí đảm nhiệm';
+  static const String profileExperienceTitleHint =
+      'Ví dụ: Thực tập sinh Mobile';
+  static const String profileExperienceSummaryLabel = 'Mô tả công việc';
+  static const String profileExperienceSummaryHint =
+      'Những đầu việc và kết quả bạn đã tham gia';
+  static const String profileExperienceAddCta = 'Thêm kinh nghiệm';
+  static const String profileExperienceSaveCta = 'Lưu kinh nghiệm';
+
+  // Jobs (`LS-J01`–`LS-J02`)
+  static const String jobsFeedTitle = 'Việc làm';
+  static const String jobsSearchHint = 'Tìm vị trí, công ty, kỹ năng...';
+  static const String jobsSearchClearTooltip = 'Xóa từ khóa tìm kiếm';
+  static const String jobsFilterAll = 'Tất cả';
+  static const String jobsFilterSaved = 'Đã lưu';
+  static const String jobsFilterRemote = 'Remote';
+  static const String jobsFilterHybrid = 'Hybrid';
+  static const String jobsFilterOnsite = 'Onsite';
+  static const String jobsDbOnlyNote =
+      'Chỉ tìm trong dữ liệu đã lưu trên máy chủ, không tự động quét web.';
+  static const String jobsEmptyTitle = 'Chưa có việc làm phù hợp';
+  static const String jobsEmptySubtitle =
+      'Thử xóa bộ lọc hoặc quay lại sau khi dữ liệu việc làm được cập nhật.';
+  static const String jobsFilteredEmptyTitle = 'Không tìm thấy kết quả';
+  static const String jobsFilteredEmptySubtitle =
+      'Thử từ khóa khác hoặc bỏ bớt bộ lọc hiện tại.';
+  static const String jobsClearFiltersCta = 'Xóa bộ lọc';
+  static const String jobsStatusActive = 'Đang tuyển';
+  static const String jobsStatusExpired = 'Đã hết hạn';
+  static const String jobsSaveTooltip = 'Lưu việc làm';
+  static const String jobsUnsaveTooltip = 'Bỏ lưu việc làm';
+  static const String jobsMatchStaleNote = 'Cần đánh giá lại';
+
+  static const String jobDetailTitle = 'Chi tiết việc làm';
+  static const String jobDetailSalaryLabel = 'Mức lương';
+  static const String jobDetailLocationLabel = 'Địa điểm';
+  static const String jobDetailWorkModeLabel = 'Hình thức';
+  static const String jobDetailDeadlineLabel = 'Hạn nộp';
+  static const String jobDetailUnknownValue = 'Chưa rõ';
+  static const String jobDetailDescriptionSection = 'Mô tả công việc';
+  static const String jobDetailRequirementsSection = 'Yêu cầu';
+  static const String jobDetailBenefitsSection = 'Quyền lợi';
+  static const String jobDetailProvenanceSection = 'Nguồn dữ liệu';
+  static String jobDetailSourceLabel(String sourceKey) => 'Nguồn: $sourceKey';
+  static String jobDetailFetchedAtLabel(String fetchedAt) =>
+      'Cập nhật: $fetchedAt';
+  static const String jobDetailSaveCta = 'Lưu việc làm';
+  static const String jobDetailSavedCta = 'Đã lưu';
+  static const String jobDetailOpenSourceCta = 'Mở tin gốc';
+  static const String jobDetailExternalNotice =
+      'Mở liên kết ngoài chỉ để tham khảo, hệ thống không tự đánh dấu đã ứng tuyển.';
+  static const String profileContactEmailLabel = 'Email liên hệ (tùy chọn)';
+  static const String profileContactEmailHint = 'ten@example.com';
+  static const String profileContactEmailInvalidError =
+      'Email liên hệ chưa đúng định dạng.';
+  static const String profilePhoneLabel = 'Số điện thoại (tùy chọn)';
+  static const String profilePhoneHint = '09xx xxx xxx';
+  static const String profileGraduationYearInvalidError =
+      'Năm tốt nghiệp phải từ 1970 đến 2040.';
+  static const String profileDateRangeInvalidError =
+      'Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu.';
+  static const String jobsFilterLocation = 'Địa điểm';
+  static const String jobsFilterLocationAll = 'Tất cả địa điểm';
+  static const String jobsSearchSemanticsLabel = 'Tìm kiếm việc làm';
+  static const String jobsMatchTierHigh = 'Phù hợp cao';
+  static const String jobsMatchTierMedium = 'Phù hợp vừa';
+  static const String jobsMatchTierLow = 'Phù hợp thấp';
+  static const String jobsMatchTierStretch = 'Thử sức';
+  static const String jobsMatchTierUnknown = 'Chưa rõ mức độ phù hợp';
+
   String errorForCode(String code) {
     switch (code) {
       case 'UNAUTHENTICATED':
